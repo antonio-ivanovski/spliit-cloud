@@ -20,9 +20,11 @@ who is affected, and the exact migration steps.
 ### 🚀 Features
 
 - The balances page can show debts as Direct instead of Simplified: what each person owes the people they actually shared expenses with, without combining debts across the group. Thanks @Enigma2k8 for opening [#167](https://github.com/antonio-ivanovski/spliit-cloud/issues/167) (`TBD` by @roundworm322)
+- New expenses now open with the title field focused, and Enter in the title moves to the amount for faster manual entry, while copies, settlements, imports, and other prefilled flows keep their existing focus behavior ([#171](https://github.com/antonio-ivanovski/spliit-cloud/issues/171), thanks @eikaramba). (`TBD` by @TBD)
 
 ### 🐛 Bug fixes
 
-- Short entry per fix (`TBD` by @TBD)
+- Guest account deletion no longer sends email to synthetic addresses or claims a confirmation email was sent. (`TBD` by @TBD)
+- Password reset from the sign-in flow now completes on Docker Compose deployments: the web container forwards the reset form submission to the API instead of rejecting it with 405 ([#175](https://github.com/antonio-ivanovski/spliit-cloud/issues/175), thanks @yhterrance). (`TBD` by @TBD)
 
 **Full Changelog**: TBD
