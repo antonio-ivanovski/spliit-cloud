@@ -59,13 +59,14 @@ export const SPLIIT_SCOPES = {
   /**
    * Create, list, copy, regenerate and revoke invite links and QR sessions. An
    * invite link lets whoever holds it join the group, so this scope can grant
-   * group access to other people. Email invitations stay session-only: a token
-   * must not send email on the account's behalf.
+   * group access to other people. A group's email invitations stay out of reach
+   * (not created, edited, listed or revoked by a token): a token must not send
+   * email on the account's behalf or read invitees' addresses.
    */
   invitationsManage: 'spliit:invitations:manage',
   /**
-   * Join a group through an invite link, accept or decline an invitation, and
-   * list the account's pending invitations. Joining adds the account to a
+   * Join a group through an invite link, and list, accept or decline the email
+   * invitations sent to the account itself. Joining adds the account to a
    * group, so it is kept apart from creating invitations for others.
    */
   invitationsAccept: 'spliit:invitations:accept',

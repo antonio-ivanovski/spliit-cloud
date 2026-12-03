@@ -36,7 +36,7 @@
       "tags": ["budgets", "read", "write"]
     },
     {
-      "description": "Create and revoke invite links for a group with spliit:invitations:manage, and join groups through invite links with spliit:invitations:accept. Email invitations are not available to tokens.",
+      "description": "Create and revoke invite links for a group with spliit:invitations:manage, and join groups through invite links with spliit:invitations:accept. A group's email invitations are not sent, listed or revoked through tokens.",
       "id": "invitations",
       "name": "Invite and join",
       "tags": ["groups", "invitations"]

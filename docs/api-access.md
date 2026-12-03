@@ -65,16 +65,19 @@ expenses that member created.
 
 `spliit:invitations:manage` covers invite links and QR sessions only. An invite
 link lets whoever holds it join the group, so this scope can grant group
-access to other people, and the consent screen says so. Email invitations
-(`invitations.create`, `invitations.updatePending`) stay session-only: a token
-must not send email on the account's behalf. Revoking an invitation with
+access to other people, and the consent screen says so. A group's email
+invitations stay out of reach of tokens: `invitations.create` and
+`invitations.updatePending` answer `401` (a token must not send email on the
+account's behalf), `invitations.list` leaves email rows out (they carry the
+invitee's address and profile), and `invitations.revoke` and
+`invitations.revokePreview` answer `404` for them. Revoking an invite link with
 `settleBalances=true` creates settlement expenses, so that call also needs
 `spliit:expenses:manage`.
 
-`spliit:invitations:accept` covers joining through an invite link, accepting
-or declining an invitation, and listing the account's pending invitations. It
-is kept apart from `manage` because joining a group and inviting other people
-are different levels of trust.
+`spliit:invitations:accept` covers joining through an invite link, and
+listing, accepting or declining the email invitations sent to the account
+itself. It is kept apart from `manage` because joining a group and inviting
+other people are different levels of trust.
 
 `spliit:uploads:write` covers the expense-document presign
 (`uploads.presign`). Profile images and import documents stay session-only.
@@ -87,12 +90,13 @@ instance flags (`PUBLIC_ENABLE_RECEIPT_EXTRACT`,
 ## What a token cannot reach
 
 Everything else stays session-only for now and answers `401` to a token,
-whatever scopes it holds:
+whatever scopes it holds (email invitations behave as described above):
 
 - subgroups, saved views
 - expense comments, category memory, common currencies
 - imports and exports
-- email invitations, member roles, leaving a group
+- sending, editing, listing or revoking a group's email invitations (see
+  above), member roles, leaving a group
 - account preferences and profile
 
 This is a deliberate starting surface rather than an oversight. Say so if your

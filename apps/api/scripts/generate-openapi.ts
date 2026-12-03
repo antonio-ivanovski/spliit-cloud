@@ -116,9 +116,9 @@ const SCOPE_DESCRIPTIONS: Record<string, string> = {
   [SPLIIT_SCOPES.budgetsDelete]:
     'Read and delete budgets. Never granted by default.',
   [SPLIIT_SCOPES.invitationsManage]:
-    'Create, list, copy, regenerate and revoke invite links and QR sessions. Invite links let other people join the group. Email invitations stay session-only.',
+    "Create, list, copy, regenerate and revoke invite links and QR sessions. Invite links let other people join the group. A group's email invitations are not sent, listed or revoked through tokens.",
   [SPLIIT_SCOPES.invitationsAccept]:
-    "Join groups through invite links, accept or decline invitations, and list the account's pending invitations.",
+    'Join groups through invite links, and list, accept or decline the email invitations sent to the account.',
   [SPLIIT_SCOPES.uploadsWrite]:
     'Upload expense documents such as receipt photos and PDFs.',
   [SPLIIT_SCOPES.aiScan]:

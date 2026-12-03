@@ -119,6 +119,26 @@ const acceptInvitationsProcedure = invitationApiProcedure(
   SPLIIT_SCOPES.invitationsAccept,
 )
 
+/**
+ * `spliit:invitations:manage` reaches invite links and QR sessions only. A
+ * group's email invitations stay session-only: a token cannot send them, list
+ * them (they carry the invitee's address and profile, which the invitee never
+ * shared with the app) or revoke them. Answering invitations sent to the
+ * token's own account goes through `spliit:invitations:accept` instead.
+ * Allowlisting LINK keeps any future invitation type out of reach until it is
+ * opened on purpose.
+ */
+function isTokenCaller(auth: object): boolean {
+  return 'credentialKind' in auth && auth.credentialKind === 'oauth'
+}
+
+function tokenCanReachInvitation(
+  auth: object,
+  invitation: { type: GroupInvitationType },
+): boolean {
+  return !isTokenCaller(auth) || invitation.type === GroupInvitationType.LINK
+}
+
 // Only ADMIN and MEMBER roles are exposed in the invitation form. The
 // group creator becomes an ADMIN at create time, so admins invite new
 // admins or members; ownership transfers are not a separate flow.
@@ -243,6 +263,7 @@ export const invitationsRouter = createTRPCRouter({
       const invitations = allInvitations.filter(
         (invitation) =>
           invitation.status === GroupInvitationStatus.PENDING &&
+          tokenCanReachInvitation(ctx.auth, invitation) &&
           !isDeadQrSession(invitation) &&
           (member.role === 'ADMIN' ||
             invitation.invitedById === ctx.auth.user.id ||
@@ -969,9 +990,14 @@ export const invitationsRouter = createTRPCRouter({
           status: true,
           isMultiUse: true,
           linkToken: true,
+          type: true,
         },
       })
-      if (!invitation || invitation.groupId !== groupId) {
+      if (
+        !invitation ||
+        invitation.groupId !== groupId ||
+        !tokenCanReachInvitation(ctx.auth, invitation)
+      ) {
         throw new TRPCError({
           code: 'NOT_FOUND',
           message: 'Invitation not found',
@@ -1039,10 +1065,11 @@ export const invitationsRouter = createTRPCRouter({
           status: true,
           isMultiUse: true,
           linkToken: true,
+          type: true,
           group: { select: { groupType: true } },
         },
       })
-      if (!existing) {
+      if (!existing || !tokenCanReachInvitation(ctx.auth, existing)) {
         throw new TRPCError({
           code: 'NOT_FOUND',
           message: 'Invitation not found',
