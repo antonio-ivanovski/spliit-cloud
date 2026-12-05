@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import '../../../test/mocks'
+import { getApiBaseUrl } from '../../../lib/auth/urls'
 import {
   authState,
   prisma$Transaction,
@@ -1053,6 +1054,8 @@ function seedRevokeContext(args: {
   groupId?: string
   ledgerId?: string
   invitedById?: string
+  /** Left unset by default, as the historical fixtures were. */
+  type?: 'EMAIL' | 'LINK'
 }) {
   const groupId = args.groupId ?? 'grp-1'
   const ledgerId = args.ledgerId ?? 'ledger-1'
@@ -1083,6 +1086,7 @@ function seedRevokeContext(args: {
     status: invitationStatus,
     ledgerParticipantId: participantId,
     invitedById: args.invitedById ?? 'acct-admin',
+    ...(args.type ? { type: args.type } : {}),
     group: { groupType: 'GROUP' },
   } as never)
   prismaMock.groupInvitation.update.mockResolvedValue({
@@ -1369,6 +1373,176 @@ describe('invitationsRouter.revoke — unsettled balances', () => {
         data: expect.objectContaining({ removedAt: expect.any(Date) }),
       }),
     )
+  })
+})
+
+describe('invitationsRouter — OAuth tokens', () => {
+  function makeTokenCaller(accountId: string, scopes: string[]) {
+    return invitationsRouter.createCaller({
+      auth: {
+        credentialKind: 'oauth',
+        accessToken: 'redacted',
+        scopes,
+        audiences: [getApiBaseUrl()],
+        user: {
+          id: accountId,
+          email: 'alice@example.com',
+          emailVerified: true,
+          name: 'Alice',
+        },
+        session: { id: 'oauth-session' },
+      },
+    } as never)
+  }
+
+  it('lets the manage scope revoke an invite link without settling', async () => {
+    await authAs('acct-admin')
+    seedRevokeContext({ participantId: null, type: 'LINK' })
+
+    const caller = makeTokenCaller('acct-admin', ['spliit:invitations:manage'])
+    await expect(caller.revoke({ invitationId: 'inv-1' })).resolves.toEqual({})
+  })
+
+  it('needs the expense manage scope to settle balances while revoking', async () => {
+    // Settling writes settlement expenses, which the invitations scope alone
+    // must not be able to do.
+    await authAs('acct-admin')
+    seedRevokeContext({ participantId: 'lp-invitee', type: 'LINK' })
+
+    const caller = makeTokenCaller('acct-admin', ['spliit:invitations:manage'])
+    await expect(
+      caller.revoke({ invitationId: 'inv-1', settleBalances: true }),
+    ).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+      message: 'Missing required scope: spliit:expenses:manage',
+    })
+    expect(prismaMock.expense.create).not.toHaveBeenCalled()
+    expect(prismaMock.groupInvitation.update).not.toHaveBeenCalled()
+  })
+
+  it('keeps email invitations out of reach of any token', async () => {
+    const caller = makeTokenCaller('acct-admin', [
+      'spliit:invitations:manage',
+      'spliit:invitations:accept',
+    ])
+    await expect(
+      caller.create({
+        groupId: 'grp-1',
+        email: 'bob@example.com',
+        requestId: '00000000-0000-4000-8000-000000000001',
+      } as never),
+    ).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
+    expect(sendEmailMock).not.toHaveBeenCalled()
+  })
+
+  describe("a group's email invitations", () => {
+    // They carry the invitee's address and profile, which the invitee never
+    // shared with the app, so the manage scope reaches links only.
+    function seedListedGroup() {
+      prismaMock.user.findMany.mockResolvedValue([] as never)
+      prismaMock.group.findUnique.mockResolvedValue({
+        id: 'grp-1',
+        ledgerId: 'ledger-1',
+        ledger: { id: 'ledger-1' },
+        archived: false,
+      } as never)
+      prismaMock.groupMember.findUnique.mockResolvedValue({
+        groupId: 'grp-1',
+        accountId: 'acct-admin',
+        role: 'ADMIN',
+        status: 'ACTIVE',
+      } as never)
+      const row = {
+        groupId: 'grp-1',
+        temporaryName: null,
+        role: 'MEMBER',
+        status: 'PENDING',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        expiresAt: null,
+        ledgerParticipantId: null,
+        invitedById: 'acct-admin',
+      }
+      prismaMock.groupInvitation.findMany.mockResolvedValue([
+        { ...row, id: 'inv-email', type: 'EMAIL', email: 'bob@example.com' },
+        {
+          ...row,
+          id: 'inv-link',
+          type: 'LINK',
+          email: 'link-1@invite.placeholder.local',
+          isMultiUse: false,
+        },
+      ] as never)
+    }
+
+    it('leaves them out of the list for a token', async () => {
+      await authAs('acct-admin')
+      seedListedGroup()
+
+      const caller = makeTokenCaller('acct-admin', [
+        'spliit:invitations:manage',
+      ])
+      const result = await caller.list({ groupId: 'grp-1' })
+
+      expect(result.invitations.map((i) => i.id)).toEqual(['inv-link'])
+      expect(JSON.stringify(result)).not.toContain('bob@example.com')
+      // The invitee's account is not even looked up for a token.
+      for (const [args] of prismaMock.user.findMany.mock.calls) {
+        expect(JSON.stringify(args)).not.toContain('bob@example.com')
+      }
+    })
+
+    it('still lists them for a browser session', async () => {
+      await authAs('acct-admin')
+      seedListedGroup()
+
+      const result = await makeCaller('acct-admin').list({ groupId: 'grp-1' })
+      expect(result.invitations.map((i) => i.id).sort()).toEqual([
+        'inv-email',
+        'inv-link',
+      ])
+    })
+
+    it('answers not found when a token revokes one', async () => {
+      await authAs('acct-admin')
+      seedRevokeContext({ participantId: null, type: 'EMAIL' })
+
+      const caller = makeTokenCaller('acct-admin', [
+        'spliit:invitations:manage',
+      ])
+      await expect(
+        caller.revoke({ invitationId: 'inv-1' }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+      expect(prismaMock.groupInvitation.update).not.toHaveBeenCalled()
+    })
+
+    it('answers not found when a token previews revoking one', async () => {
+      await authAs('acct-admin')
+      seedRevokeContext({ participantId: null, type: 'EMAIL' })
+
+      const caller = makeTokenCaller('acct-admin', [
+        'spliit:invitations:manage',
+      ])
+      await expect(
+        caller.revokePreview({ invitationId: 'inv-1', groupId: 'grp-1' }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    })
+
+    it('still lets a browser session revoke one', async () => {
+      await authAs('acct-admin')
+      seedRevokeContext({ participantId: null, type: 'EMAIL' })
+
+      await expect(
+        makeCaller('acct-admin').revoke({ invitationId: 'inv-1' }),
+      ).resolves.toEqual({})
+    })
+  })
+
+  it('does not let the accept scope list group invitations', async () => {
+    const caller = makeTokenCaller('acct-admin', ['spliit:invitations:accept'])
+    await expect(caller.list({ groupId: 'grp-1' })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    })
   })
 })
 
