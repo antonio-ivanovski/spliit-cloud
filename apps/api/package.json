@@ -89,7 +89,7 @@
   "devDependencies": {
     "@react-email/ui": "^6.9.5",
     "@spliit/config": "workspace:*",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.5.0",
     "@types/content-disposition": "^0.5.9",
     "@types/node": "24.13.2",
     "@types/react": "^19.3.0",

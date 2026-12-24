@@ -4,7 +4,7 @@
 # compilation stage runs on the build platform (`$BUILDPLATFORM`). Only the
 # final nginx stage varies per target platform. This lets a single
 # multi-platform build run Vite once instead of once per architecture.
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.0-slim AS base
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0-slim AS base
 WORKDIR /app
 
 FROM --platform=$BUILDPLATFORM base AS pruner

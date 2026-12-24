@@ -40,7 +40,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.0
+          bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
       - name: Validate tag and signing configuration

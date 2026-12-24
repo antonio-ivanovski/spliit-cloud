@@ -21,7 +21,7 @@
       "name": "@spliit/android",
       "devDependencies": {
         "@spliit/config": "workspace:*",
-        "@types/bun": "^1.4.2",
+        "@types/bun": "^1.5.0",
       },
     },
     "apps/api": {
@@ -67,7 +67,7 @@
       "devDependencies": {
         "@react-email/ui": "^6.9.5",
         "@spliit/config": "workspace:*",
-        "@types/bun": "^1.4.2",
+        "@types/bun": "^1.5.0",
         "@types/content-disposition": "^0.5.9",
         "@types/node": "24.13.2",
         "@types/react": "^19.3.0",
@@ -211,7 +211,7 @@
       },
       "devDependencies": {
         "@spliit/config": "workspace:*",
-        "@types/bun": "^1.4.0",
+        "@types/bun": "^1.5.0",
         "typescript": "7.0.2",
         "vitest": "^5.0.0",
       },
@@ -281,7 +281,7 @@
       "name": "@spliit/i18n-tools",
       "version": "0.1.0",
       "devDependencies": {
-        "@types/bun": "^1.4.0",
+        "@types/bun": "^1.5.0",
         "vitest": "^5.0.0",
       },
     },
@@ -1510,7 +1510,7 @@
 
     "@types/babel__traverse": ["@types/babel__traverse@7.28.0", "", { "dependencies": { "@babel/types": "^7.28.2" } }, "sha512-8PvcXf70gTDZBgt9ptxJ8elBeBjcLOAcOtoO/mPJjtji1+CdGbHgm77om1GrsPxsiE+uXIpNSK64UYaIwQXd4Q=="],
 
-    "@types/bun": ["@types/bun@1.4.2", "", { "dependencies": { "bun-types": "1.4.2" } }, "sha512-GimotNn7+ZV0uVArItBbriZsR1oNf0+WTzPkdcFrzShI7k2norL0uzEaJT8T33dWr7O/c9ZDuAFQrctKCi72oQ=="],
+    "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
     "@types/chai": ["@types/chai@5.2.3", "", { "dependencies": { "@types/deep-eql": "*", "assertion-error": "^2.0.1" } }, "sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA=="],
 
@@ -1780,7 +1780,7 @@
 
     "buffer-image-size": ["buffer-image-size@0.6.4", "", { "dependencies": { "@types/node": "*" } }, "sha512-nEh+kZOPY1w+gcCMobZ6ETUp9WfibndnosbpwB1iJk/8Gt5ZF2bhS6+B6bPYz424KtwsR6Rflc3tCz1/ghX2dQ=="],
 
-    "bun-types": ["bun-types@1.4.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-bxV1FgK7yBIzjRe5zBozIM4Bem11ZJcCXSrjWRG3YWLt8yFDePu4cLjpebO8OvPeIE9trbyPF4fuj3Cia4Fj3w=="],
+    "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
     "bundle-name": ["bundle-name@4.1.0", "", { "dependencies": { "run-applescript": "^7.0.0" } }, "sha512-tjwM5exMg6BGRI+kNmTntNsvdZS1X8BFYS6tnJ2hdH0kVxM6/eVZ2xy+FqStSWvYmtfFMDLIxurorHwDKfDz5Q=="],
 
