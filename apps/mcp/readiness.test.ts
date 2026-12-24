@@ -23,7 +23,7 @@ function fakeFetch(routes: Record<string, Route | 'throw'>) {
   return { impl, calls }
 }
 
-function healthyRoutes(): Record<string, Route> {
+function healthyRoutes(): Record<string, Route | 'throw'> {
   return {
     [`${API}/health/readiness`]: { status: 200, body: { status: 'healthy' } },
     [`${API}/.well-known/oauth-authorization-server`]: {

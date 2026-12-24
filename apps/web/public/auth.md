@@ -32,6 +32,11 @@ The server document lists `issuer`, `authorization_endpoint`, `token_endpoint`,
 `jwks_uri`, `grant_types_supported: ["authorization_code", "refresh_token"]`,
 and `response_types_supported: ["code"]`.
 
+When `client_id_metadata_document_supported` is true, clients can use an
+HTTPS Client ID Metadata Document URL as `client_id` instead of registering
+dynamically. Publish a matching `client_id`, `client_name` and `redirect_uris`
+at that URL. PKCE and the account holder's consent still apply.
+
 ## Machine-readable agent metadata
 
 The authorization server advertises the registration surface in an `agent_auth`
@@ -53,8 +58,8 @@ block; the live document is authoritative:
 }
 ```
 
-`service_auth` is the only supported registration method: the agent registers
-an OAuth client, then the account holder completes the ceremony in the browser
+`service_auth` is the supported agent flow: the agent identifies its OAuth
+client, then the account holder completes the ceremony in the browser
 (sign-in and scope consent). There is no ID-JAG (`identity_assertion`) path and
 no anonymous credential issuance — the API never issues credentials without the
 account holder approving them.

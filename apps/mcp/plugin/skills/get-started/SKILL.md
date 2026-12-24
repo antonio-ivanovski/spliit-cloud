@@ -18,9 +18,11 @@ to record, split, or review a shared expense.
 3. Call `prepare-expense` in the same turn once group, amount, and title are
    known. It validates access and returns the non-editable confirmation
    preview. It never creates an expense.
-4. The preview button calls the widget-only `create-expense` tool. Never call
-   `create-expense` conversationally and never claim the expense exists until
-   the preview button succeeds.
+4. When a card appears, ask the user to press **Create expense**. Otherwise,
+   show the preview including payers and split. Obtain explicit approval in
+   chat or use the host confirmation form through `create-expense`. Pass the
+   original `confirmationToken` unchanged and never display it. Prepare a new
+   preview for changes. Only report creation after the tool succeeds.
 
 ## Rules
 

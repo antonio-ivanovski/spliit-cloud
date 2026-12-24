@@ -269,7 +269,9 @@ export const expensePreviewMetadataSchema = z.object({
   confirmationToken: z.string().min(20),
 })
 
-export const prepareExpenseOutputSchema = expensePreviewPropsSchema
+export const prepareExpenseOutputSchema = expensePreviewPropsSchema.extend(
+  expensePreviewMetadataSchema.partial().shape,
+)
 
 export const createExpenseOutputSchema = z.object({
   expenseId: z.string(),

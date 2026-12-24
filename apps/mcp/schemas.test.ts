@@ -232,14 +232,14 @@ describe('MCP tool output schemas', () => {
     }
   })
 
-  it('keeps the preparation schema free of confirmation credentials', () => {
-    const result = prepareExpenseOutputSchema.parse({
+  it('rejects a malformed confirmation credential on a plain preview', () => {
+    const result = prepareExpenseOutputSchema.safeParse({
       preview,
       expenseUrlBase: 'https://spliit.example/groups/group-1/expenses',
       confirmationToken: 'must-be-stripped',
     })
 
-    expect(result).not.toHaveProperty('confirmationToken')
+    expect(result.success).toBe(false)
   })
 
   it('validates the idempotent create result', () => {

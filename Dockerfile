@@ -71,19 +71,16 @@ CMD ["bun", "run", "apps/worker/dist/server.js"]
 FROM installer AS mcp-builder
 ENV NODE_ENV=production
 COPY --from=pruner /app/out/full/ ./
-# mcp-use imports the server while compiling widgets. These non-routable
-# origins are build-time placeholders only; the runtime MCP image requires
-# MCP_PUBLIC_URL, MCP_API_URL, and MCP_WEB_URL from deployment env. Clear
-# NODE_ENV so runtime-only widget-domain preparation does not run before
-# mcp-use has created the manifest.
-RUN NODE_ENV= MCP_API_URL=https://api-build.invalid MCP_PUBLIC_URL=https://mcp-build.invalid MCP_WEB_URL=https://web-build.invalid bun --filter @spliit/mcp build
+# mcp-use imports the server entry while compiling views. Runtime origins
+# come from deployment env, not the image.
+RUN bun --filter @spliit/mcp build
 RUN bun --filter @spliit/mcp bundle:runtime
-RUN find apps/mcp/dist -type f -name '*.map' -delete
+RUN find apps/mcp/.mcp-use/build -type f -name '*.map' -delete
 
 FROM node:24.12.0-bookworm-slim AS mcp
 WORKDIR /app/apps/mcp
 ENV NODE_ENV=production
-COPY --chown=node:node --from=mcp-builder /app/apps/mcp/dist ./dist
+COPY --chown=node:node --from=mcp-builder /app/apps/mcp/.mcp-use/build ./.mcp-use/build
 USER node
 EXPOSE 3002
-CMD ["node", "dist/runtime.mjs"]
+CMD ["node", ".mcp-use/build/runtime.mjs"]

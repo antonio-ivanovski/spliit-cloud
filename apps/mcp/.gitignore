@@ -5,6 +5,7 @@ node_modules/
 # Build output
 dist/
 .mcp-use/
+mcp-env.d.ts
 .vite/
 
 # TypeScript

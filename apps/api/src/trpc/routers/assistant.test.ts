@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { expenseApiSchema } from '@spliit/domain'
 
 import '../../test/mocks'
+import { sealConfirmation } from '../../lib/assistant/expense'
 import { getMcpAudience } from '../../lib/auth/urls'
 import { prismaMock } from '../../test/state'
 import { assistantRouter, GROUP_RESPONSE_CAP } from './assistant'
@@ -289,5 +292,86 @@ describe('assistant listGroups narrowing and cap', () => {
       id: 'group-3',
       name: 'Unique Cabin',
     })
+  })
+})
+
+describe('assistant reviewExpense', () => {
+  const summary =
+    'Dinner: 50 USD in Summer trip, dated 2026-07-29, paid by Alice, split EVENLY among Alice, Bob.'
+  const claims = {
+    accountId: 'account-a',
+    groupId: 'group-abcdef1234',
+    ledgerCurrencyCode: 'USD',
+    requestId: 'f58ea0c0-82a8-4eb1-a653-67ff76b2cc81',
+    expense: expenseApiSchema.parse({
+      expenseDate: new Date('2026-07-29T00:00:00.000Z'),
+      expenseTimeZone: 'UTC',
+      title: 'Dinner',
+      category: 'general',
+      amount: 5000,
+      paidBySplitMode: 'BY_AMOUNT',
+      paidByList: [{ participant: 'participant-alice', shares: 5000 }],
+      isMultiPayer: false,
+      splitMode: 'EVENLY',
+      paidFor: [
+        { participant: 'participant-alice', shares: 1 },
+        { participant: 'participant-bob', shares: 1 },
+      ],
+      documents: [],
+      recurrenceRule: 'NONE',
+      recurrence: null,
+    }),
+    conversion: {
+      conversionSource: null,
+      conversionRate: null,
+      originalAmount: null,
+      originalCurrency: null,
+      ledgerAmountMinor: 5000,
+      inputAmountMinor: 5000,
+    },
+  }
+
+  afterEach(() => vi.useRealTimers())
+
+  it('returns the sealed summary without writing an expense', async () => {
+    const confirmationToken = await sealConfirmation({ ...claims, summary })
+
+    const result = await assistantRouter
+      .createCaller(oauthContext('account-a'))
+      .reviewExpense({ confirmationToken })
+
+    expect(result).toEqual({ summary })
+    expect(prismaMock.expense.create).not.toHaveBeenCalled()
+    expect(prismaMock.expense.findUnique).not.toHaveBeenCalled()
+  })
+
+  it('rejects invalid, expired, missing-summary and cross-account previews', async () => {
+    const confirmationToken = await sealConfirmation({ ...claims, summary })
+    const caller = assistantRouter.createCaller(oauthContext('account-a'))
+
+    await expect(
+      caller.reviewExpense({
+        confirmationToken: 'not-a-valid-confirmation-token',
+      }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    await expect(
+      caller.reviewExpense({
+        confirmationToken: await sealConfirmation(claims),
+      }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    await expect(
+      assistantRouter
+        .createCaller(oauthContext('account-b'))
+        .reviewExpense({ confirmationToken }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-07-28T10:00:00.000Z'))
+    const expiringToken = await sealConfirmation({ ...claims, summary })
+    vi.setSystemTime(new Date('2026-07-28T10:16:00.000Z'))
+
+    await expect(
+      caller.reviewExpense({ confirmationToken: expiringToken }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
   })
 })

@@ -85,9 +85,10 @@ Check the service itself:
 
 ```bash
 curl --fail https://mcp.spliit.example/health
+curl --fail https://mcp.spliit.example/health/readiness
 ```
 
-Expected response:
+Expected liveness response (readiness should report `ready`):
 
 ```json
 { "status": "ok" }
@@ -97,7 +98,7 @@ Check the protected resource metadata:
 
 ```bash
 curl --fail \
-  https://mcp.spliit.example/.well-known/oauth-protected-resource
+  https://mcp.spliit.example/.well-known/oauth-protected-resource/mcp
 ```
 
 It must advertise:
@@ -116,7 +117,8 @@ curl --fail \
   https://api.spliit.example/.well-known/openid-configuration
 ```
 
-The metadata must contain a `registration_endpoint`, PKCE support, and
+The metadata must contain `client_id_metadata_document_supported: true`,
+a `registration_endpoint` for dynamic registration, PKCE support, and
 `offline_access` in `scopes_supported`.
 
 Finally, verify that an unauthenticated MCP request is challenged rather than
@@ -127,12 +129,29 @@ curl --include \
   --request POST \
   --header 'content-type: application/json' \
   --header 'accept: application/json, text/event-stream' \
-  --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"preflight","version":"1.0.0"}}}' \
+  --header 'Mcp-Protocol-Version: 2026-07-28' \
+  --header 'Mcp-Method: server/discover' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"preflight","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}' \
   https://mcp.spliit.example/mcp
 ```
 
 Expected: HTTP `401` with a `WWW-Authenticate` header pointing to the protected
-resource metadata.
+resource metadata. If `/health`, discovery and `/mcp` all return a plain 404,
+check the deployed image, container health, DNS and the Dokploy host rule.
+Forward the whole hostname to port 3002, preserving paths and MCP headers.
+For browser clients that read the bearer challenge directly, configure the
+proxy to add `Access-Control-Expose-Headers: WWW-Authenticate` on `/mcp`
+including 401 and 403 responses. Add other trusted browser origins to
+`MCP_BROWSER_ORIGINS` as a comma-separated list.
+
+For raw requests, repeat the probe with `--header "Authorization: Bearer $TOKEN"`.
+Obtain the token with `resource=https://mcp.spliit.example/mcp` at authorization
+and token exchange. Request `spliit:groups:read` for reads and
+`spliit:expenses:write` for preparation and creation. Request `offline_access`
+for refresh. Change both the method header and JSON method to `tools/list`,
+then `tools/call` with `Mcp-Name: get-expense-context` and
+`"name":"get-expense-context","arguments":{}` alongside `_meta` in `params`.
+Send the metadata on every request. For `resources/read`, use the view URI as `Mcp-Name`.
 
 Before using either host, connect with MCP Inspector and complete OAuth:
 
@@ -141,18 +160,15 @@ bunx @modelcontextprotocol/inspector@latest
 ```
 
 Use `https://mcp.spliit.example/mcp` as the Streamable HTTP endpoint. Confirm
-that the three model-facing tools are discovered (`get-expense-context`,
-`get-group-summary`, `prepare-expense`; `create-expense` is widget-only and
-`add-spliit-expense` is a prompt), read tools only expose the signed-in
-account, `prepare-expense` renders the widget, and the widget button creates
-exactly one expense.
+that all four tools are discovered, reads only expose the signed-in account,
+and `add-spliit-expense` is listed as a prompt. Test the
+[card, form and plain-client approval paths](../apps/mcp/README.md#expense-workflow).
+Deploy matching API and MCP versions and reconnect clients to refresh cached tools.
 
 ## 3. Add and test in ChatGPT
 
-OpenAI currently requires a remote public HTTPS MCP endpoint. The complete
-Spliit Cloud flow, including the widget's write action, currently requires ChatGPT
-Business, Enterprise, or Edu on the web. Pro developer mode supports
-read/fetch MCP access, so it cannot complete expense creation.
+OpenAI requires a remote public HTTPS MCP endpoint. Confirm the selected
+plan and workspace allow write tools before testing creation.
 
 1. Sign in to ChatGPT on the web.
 2. Enable Developer mode:
@@ -176,7 +192,7 @@ read/fetch MCP access, so it cannot complete expense creation.
    - `get-expense-context`
    - `get-group-summary`
    - `prepare-expense`
-   - the private widget-only `create-expense` action
+   - `create-expense`
 10. Start a new chat, enable Spliit from the tools menu, and test:
     - `Add $50 for bar drinks and pizza to Portugal, split evenly.`
     - a named-participant split
@@ -318,7 +334,7 @@ Before announcing either integration:
 - Browser visits to the production MCP/inspector routes do not expose a
   dashboard.
 - A flat, FX, and itemized expense preview render in ChatGPT and Claude.
-- Only the widget button can call the private create tool.
+- Card results keep the confirmation token out of model-visible output. Without a card, verify the host waits for approval and cancellation creates nothing.
 - Expired/tampered previews fail safely.
 - Repeated and concurrent confirmation produces one expense.
 - Logs contain no access token, confirmation token, notes, participant payload,

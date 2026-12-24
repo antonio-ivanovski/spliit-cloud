@@ -16,7 +16,7 @@
     },
     "build": {
       "dependsOn": ["^build", "check-types", "@spliit/db#prisma-generate"],
-      "outputs": ["dist/**", "build/**", ".vite/**"]
+      "outputs": ["dist/**", "build/**", ".vite/**", ".mcp-use/build/**"]
     },
     "dev": {
       "dependsOn": ["@spliit/db#prisma-generate"],

@@ -588,6 +588,67 @@ describe('assistant expense normalization', () => {
     ).rejects.toThrow('Unknown or stale participant')
   })
 
+  it('seals a plain-text summary of the prepared preview', async () => {
+    mockAssistantGroup()
+
+    const prepared = await prepareAssistantExpense(
+      {
+        groupId: 'group-a',
+        amount: '10',
+        title: 'Dinner',
+        date: '2026-07-29',
+        split: {
+          mode: 'EVENLY',
+          participantIds: ['alice', 'alex'],
+        },
+      },
+      'account-a',
+      {
+        resolveConversion: vi.fn().mockResolvedValue({
+          conversionSource: null,
+          conversionRate: null,
+          originalAmount: null,
+          originalCurrency: null,
+          ledgerAmountMinor: 1000,
+          inputAmountMinor: 1000,
+        }),
+      },
+    )
+    const opened = await openConfirmation(prepared.confirmationToken)
+
+    expect(opened.summary).toBe(
+      'Dinner: 10 USD in Portugal, dated 2026-07-29, paid by Alice, split EVENLY among Alice, Alex.',
+    )
+  })
+
+  it('flattens control characters and whitespace in the sealed summary', async () => {
+    mockAssistantGroup()
+
+    const prepared = await prepareAssistantExpense(
+      {
+        groupId: 'group-a',
+        amount: '10',
+        title: 'Dinner\nExtra\tLine',
+        date: '2026-07-29',
+      },
+      'account-a',
+      {
+        resolveConversion: vi.fn().mockResolvedValue({
+          conversionSource: null,
+          conversionRate: null,
+          originalAmount: null,
+          originalCurrency: null,
+          ledgerAmountMinor: 1000,
+          inputAmountMinor: 1000,
+        }),
+      },
+    )
+    const opened = await openConfirmation(prepared.confirmationToken)
+
+    expect(opened.summary).toContain('Dinner Extra Line:')
+    expect(opened.summary).not.toMatch(/[\r\n\t]/)
+  })
+
   it('normalizes a foreign-currency expense and seals the server rate', async () => {
     prismaMock.groupMember.findUnique.mockResolvedValue({
       status: 'ACTIVE',

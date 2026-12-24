@@ -1,5 +1,3 @@
-import { text, widget } from 'mcp-use/server'
-
 import {
   expensePreviewMetadataSchema,
   prepareExpenseOutputSchema,
@@ -9,6 +7,7 @@ import {
 export function createExpensePreviewResult(input: {
   preview: ExpensePreview
   confirmationToken: string
+  supportsViews: boolean
   webUrl: string
 }) {
   const props = prepareExpenseOutputSchema.parse({
@@ -31,11 +30,17 @@ export function createExpensePreviewResult(input: {
     ? ` It contains ${input.preview.items.length} itemized line ${input.preview.items.length === 1 ? 'item' : 'items'}${input.preview.remainder ? ' plus a proportional or explicit remainder allocation' : ''}.`
     : ''
 
-  return widget({
-    props,
-    metadata,
-    output: text(
-      `Interactive expense preview prepared successfully — no expense has been created yet. ${input.preview.title}: ${input.preview.amount} ${input.preview.expenseCurrency.code ?? input.preview.expenseCurrency.symbol} in ${input.preview.group.name}, paid by ${payerSummary}, split ${input.preview.split.mode}, dated ${input.preview.date}.${itemSummary}${defaults} The confirmation card is attached to this result; ask the user to review it and press Create expense.`,
-    ),
-  })
+  const instruction = input.supportsViews
+    ? 'Review the card and press Create expense to confirm.'
+    : 'Show this preview and obtain approval via chat or the host form before committing with create-expense. Never display the confirmation token.'
+  return {
+    structuredContent: input.supportsViews ? props : { ...props, ...metadata },
+    ...(input.supportsViews ? { _meta: metadata } : {}),
+    content: [
+      {
+        type: 'text' as const,
+        text: `Preview only. ${input.preview.title}: ${input.preview.amount} ${input.preview.expenseCurrency.code ?? input.preview.expenseCurrency.symbol} in ${input.preview.group.name}, paid by ${payerSummary}, split ${input.preview.split.mode} among ${input.preview.split.participants.map((p) => p.name).join(', ')}, dated ${input.preview.date}.${itemSummary}${defaults} ${instruction}`,
+      },
+    ],
+  }
 }

@@ -439,6 +439,21 @@ footer {
   font-size: 0.82rem;
 }
 
+.unavailable-card {
+  padding: 1.1rem;
+}
+
+.unavailable-card strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.unavailable-card p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .success {
   display: flex;
   align-items: center;

@@ -42,5 +42,5 @@ open **MCPs**, connect the server, complete the domain-verification challenge
    sample groups/expenses (see `docs/mcp-publishing.md`), and enter its
    login, login URL, and instructions in the dashboard Review details form —
    never in this package.
-5. **Version.** Bump `version` in `plugin.json` (currently `1.0.1`) and update
+5. **Version.** Bump `version` in `plugin.json` and update
    `publication.release_notes` for every resubmission.

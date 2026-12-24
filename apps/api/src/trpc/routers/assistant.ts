@@ -23,6 +23,28 @@ import { assistantProcedure, createTRPCRouter } from '../init'
 
 const readProcedure = assistantProcedure('spliit:groups:read')
 const writeProcedure = assistantProcedure('spliit:expenses:write')
+const confirmationTokenInputSchema = z.object({
+  confirmationToken: z.string().min(20),
+})
+
+async function openAccountConfirmation(token: string, accountId: string) {
+  let confirmation: Awaited<ReturnType<typeof openConfirmation>>
+  try {
+    confirmation = await openConfirmation(token)
+  } catch {
+    throw new TRPCError({
+      code: 'PRECONDITION_FAILED',
+      message: 'This preview expired or is invalid. Ask for a fresh preview.',
+    })
+  }
+  if (confirmation.accountId !== accountId) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'This preview belongs to another account',
+    })
+  }
+  return confirmation
+}
 
 /**
  * Maximum number of groups returned in one `listGroups` response. Large
@@ -291,25 +313,30 @@ export const assistantRouter = createTRPCRouter({
       }
     }),
 
-  createExpense: writeProcedure
-    .input(z.object({ confirmationToken: z.string().min(20) }))
+  reviewExpense: writeProcedure
+    .input(confirmationTokenInputSchema)
     .mutation(async ({ input, ctx }) => {
-      let confirmation: Awaited<ReturnType<typeof openConfirmation>>
-      try {
-        confirmation = await openConfirmation(input.confirmationToken)
-      } catch {
+      const confirmation = await openAccountConfirmation(
+        input.confirmationToken,
+        ctx.auth.user.id,
+      )
+      if (!confirmation.summary) {
         throw new TRPCError({
           code: 'PRECONDITION_FAILED',
           message:
-            'This preview expired or is invalid. Ask for a fresh preview.',
+            'This preview has no review details. Ask for a fresh preview.',
         })
       }
-      if (confirmation.accountId !== ctx.auth.user.id) {
-        throw new TRPCError({
-          code: 'FORBIDDEN',
-          message: 'This preview belongs to another account',
-        })
-      }
+      return { summary: confirmation.summary }
+    }),
+
+  createExpense: writeProcedure
+    .input(confirmationTokenInputSchema)
+    .mutation(async ({ input, ctx }) => {
+      const confirmation = await openAccountConfirmation(
+        input.confirmationToken,
+        ctx.auth.user.id,
+      )
 
       const existing = await prisma.expense.findUnique({
         where: { assistantRequestId: confirmation.requestId },

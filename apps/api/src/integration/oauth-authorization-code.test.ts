@@ -343,6 +343,7 @@ describe('OAuth authorization code + PKCE + refresh', () => {
       authorization_endpoint: string
       token_endpoint: string
       code_challenge_methods_supported: string[]
+      client_id_metadata_document_supported: boolean
       agent_auth: {
         skill: string
         register_uri: string
@@ -354,6 +355,7 @@ describe('OAuth authorization code + PKCE + refresh', () => {
       authorization_endpoint: `${ISSUER}/oauth2/authorize`,
       token_endpoint: `${ISSUER}/oauth2/token`,
       code_challenge_methods_supported: ['S256'],
+      client_id_metadata_document_supported: true,
       agent_auth: {
         skill: `${getWebBaseUrl()}/auth.md`,
         register_uri: `${ISSUER}/oauth2/register`,

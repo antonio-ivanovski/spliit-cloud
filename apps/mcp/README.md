@@ -1,13 +1,11 @@
 # Spliit Cloud Assistant MCP App
 
-Portable MCP Apps server for ChatGPT and Claude. It authenticates against
+Streamable HTTP MCP server for raw clients, ChatGPT, Claude and other hosts. It authenticates against
 Spliit Cloud's Better Auth OAuth 2.1 provider, forwards the user's access token
 to the scoped assistant tRPC router, and renders a non-editable expense preview.
 
 For production deployment, ChatGPT publication, and Claude publication, see
 [`docs/mcp-publishing.md`](../../docs/mcp-publishing.md).
-The post-implementation findings and follow-up recommendations are in
-[`docs/mcp-implementation-review.md`](../../docs/mcp-implementation-review.md).
 
 ## Expense workflow
 
@@ -20,10 +18,16 @@ The model-facing workflow is intentionally short:
 2. Resolve group and participant names case-insensitively from that response.
    Use `get-group-summary` only for balances, recent expenses, or deeper group
    context.
-3. `prepare-expense` validates the request and returns the interactive,
-   non-editable confirmation card. It does not write anything.
-4. The card's **Create expense** button calls the app-only `create-expense`
-   tool. The model cannot call that tool directly or modify the sealed payload.
+3. `prepare-expense` validates the request and returns a sealed preview. It does not write anything.
+4. `create-expense` commits that exact preview once. To change any field, start a fresh preview.
+
+Approval depends on the capabilities declared on each request:
+
+- **MCP Apps:** advertise `io.modelcontextprotocol/ui` with `mimeTypes: ["text/html;profile=mcp-app"]` under `clientCapabilities.extensions`. The card reads `confirmationToken` from result `_meta` and calls `create-expense` when pressed.
+- **Form elicitation without a card:** pass `structuredContent.confirmationToken` to `create-expense`. With `elicitation.form: {}` the server responds with `resultType: "input_required"`. Show the returned form and retry the same call with `params.inputResponses` keyed by the returned request ID. Only `{"action":"accept","content":{"confirm":true}}` commits.
+- **Plain clients:** show `structuredContent.preview` and obtain explicit user approval before passing `structuredContent.confirmationToken` to `create-expense`. The client enforces human approval. The server cannot verify a conversation or trust capability declarations as proof of a click.
+
+Keep capabilities consistent across requests. Treat the token as sensitive: never print it in chat or logs. Clients without Apps support can expose it to their model. Grant `spliit:expenses:write` only to trusted hosts.
 
 The assistant should call `get-expense-context` and `prepare-expense` in the
 same turn whenever the request is unambiguous. It selects the closest valid category when
@@ -64,6 +68,7 @@ between ChatGPT and Claude.
 - `MCP_PUBLIC_URL`: public origin of this service, for example `https://mcp.example.com`
 - `MCP_API_URL`: public Spliit Cloud API origin used by the MCP server
 - `MCP_WEB_URL`: public Spliit Cloud web origin used by expense links
+- `MCP_BROWSER_ORIGINS`: optional comma-separated origins for additional browser clients. Origin checks use hostnames, independent of port. Localhost, the configured web and MCP hosts, `chatgpt.com` and `claude.ai` are allowed by default. Server-to-server requests without an `Origin` header need no entry.
 - `OPENAI_APPS_CHALLENGE`: OpenAI plugin domain-verification token (optional).
   The Platform dashboard issues a fresh token per submission; set it before
   submitting and redeploy. When empty, the previous submission's token is
@@ -84,10 +89,7 @@ configures `BETTER_AUTH_URL`, `WEB_ORIGINS`, and a dedicated
 `ASSISTANT_CONFIRMATION_SECRET` of at least 32 bytes. The confirmation secret
 is API-only; it is deliberately not passed to the MCP service.
 
-The expense widget reuses `MCP_PUBLIC_URL` as its unique submitted widget
-domain. Production startup writes that origin into the built widget manifest
-before mcp-use mounts the resources, so no separate widget-domain environment
-variable or deployment is required.
+The MCP Apps view uses `MCP_PUBLIC_URL` at runtime for its domain and assets.
 
 For a remote assistant host, these origins must be public HTTPS URLs:
 
@@ -109,8 +111,9 @@ bun --cwd apps/mcp run build
 ```
 
 For local interactive validation, start the existing API and web app separately,
-then run `bun --filter @spliit/mcp dev:mcp`. The development server listens on port 3002,
-and MCP clients connect to `/mcp`. Do not point a public assistant host at
+then run `bun --filter @spliit/mcp dev:mcp` for `https://mcp.spliit.localhost/mcp`.
+Use `PORTLESS=0` and matching localhost origins for direct access on port 3002.
+Do not point a public assistant host at
 localhost; use HTTPS deployments or secure development tunnels for the MCP,
 API, and web origins used during OAuth.
 
@@ -127,20 +130,17 @@ After starting the web app, API, and MCP server, open:
 http://localhost:3002/inspector
 ```
 
-Connect to `http://localhost:3002/mcp`. The first initialization request returns
+Connect to `http://localhost:3002/mcp`. The first unauthenticated request returns
 401 by design; use the Inspector's authentication action to complete the Spliit Cloud
 login and consent flow. If OAuth metadata or URLs changed, restart the MCP
 server and clear the Inspector's saved connection before reconnecting.
 
 To verify the UI:
 
-1. List tools and confirm `prepare-expense` contains both
-   `_meta.ui.resourceUri` and `openai/outputTemplate`.
+1. List tools and confirm `prepare-expense` contains `_meta.ui.resourceUri`.
 2. Call `get-expense-context`, copy one returned group ID, and call
    `prepare-expense` with `groupId`, `amount`, and `title`.
-3. The result should render the expense card. `create-expense` is app-only, so
-   it is intentionally absent from the model-facing tool list while remaining
-   callable by the card.
+3. Confirm the card renders and the button calls `create-expense` exactly once.
 
 If a host responds with prose instead of calling `prepare-expense`, remove and
 re-add the connector after deploying the latest MCP build; ChatGPT and Claude

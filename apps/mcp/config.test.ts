@@ -20,6 +20,7 @@ describe('parseMcpEnv', () => {
       apiUrl: 'https://api.spliit.example',
       mcpUrl: 'https://mcp.spliit.example',
       webUrl: 'https://spliit.example',
+      browserHosts: [],
       openaiAppsChallenge: undefined,
     })
   })

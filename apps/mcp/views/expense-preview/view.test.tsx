@@ -3,32 +3,40 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { ReactNode } from 'react'
+import type * as McpUseReact from 'mcp-use/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ExpensePreviewMetadata, ExpensePreviewProps } from './types'
+import type { ExpensePreviewProps } from '../../schemas'
 
 const state = vi.hoisted(() => ({
-  widget: {
-    props: {} as ExpensePreviewProps,
-    metadata: {} as ExpensePreviewMetadata,
-    isPending: false,
-    openExternal: vi.fn(),
+  toolContext: {
+    status: 'ready' as 'pending' | 'ready' | 'error',
+    toolInput: undefined as unknown,
+    toolOutput: undefined as unknown,
+    content: undefined as unknown,
+    meta: undefined as Record<string, unknown> | undefined,
+    error: undefined as Error | undefined,
   },
-  tool: {
-    callToolAsync: vi.fn(),
+  createTool: {
+    callTool: vi.fn(),
+    data: undefined as unknown,
+    error: undefined as Error | undefined,
     isPending: false,
-    error: null as Error | null,
   },
+  openExternal: vi.fn(),
 }))
 
-vi.mock('mcp-use/react', () => ({
-  McpUseProvider: ({ children }: { children: ReactNode }) => children,
-  useWidget: () => state.widget,
-  useCallTool: () => state.tool,
-}))
+vi.mock('mcp-use/react', async (importOriginal) => {
+  const actual = await importOriginal<typeof McpUseReact>()
+  return {
+    ...actual,
+    useToolContext: () => state.toolContext,
+    useCallTool: () => state.createTool,
+    useOpenExternal: () => state.openExternal,
+  }
+})
 
-import { ExpensePreview } from './widget'
+import { ExpensePreview } from './view'
 
 const props: ExpensePreviewProps = {
   preview: {
@@ -71,7 +79,7 @@ const props: ExpensePreviewProps = {
   },
   expenseUrlBase: 'https://spliit.example/groups/group-1/expenses',
 }
-const metadata: ExpensePreviewMetadata = {
+const metadata = {
   confirmationToken: 'encrypted-widget-only-token',
 }
 
@@ -79,13 +87,17 @@ describe('ExpensePreview', () => {
   afterEach(cleanup)
 
   beforeEach(() => {
-    state.widget.props = props
-    state.widget.metadata = metadata
-    state.widget.isPending = false
-    state.widget.openExternal.mockReset()
-    state.tool.callToolAsync.mockReset()
-    state.tool.isPending = false
-    state.tool.error = null
+    state.toolContext.status = 'ready'
+    state.toolContext.toolInput = undefined
+    state.toolContext.toolOutput = props
+    state.toolContext.content = undefined
+    state.toolContext.meta = metadata
+    state.toolContext.error = undefined
+    state.createTool.callTool.mockReset()
+    state.createTool.data = undefined
+    state.createTool.error = undefined
+    state.createTool.isPending = false
+    state.openExternal.mockReset()
   })
 
   it('renders an accessible, non-editable narrow-friendly preview', () => {
@@ -109,10 +121,12 @@ describe('ExpensePreview', () => {
     expect(screen.getByRole('button', { name: 'Create expense' })).toBeEnabled()
   })
 
-  it('sends only the confirmation token and transitions to success', async () => {
-    state.tool.callToolAsync.mockResolvedValue({
+  it('sends only the confirmation token from meta and transitions to success', async () => {
+    state.createTool.callTool.mockResolvedValue({
       structuredContent: {
         expenseId: 'expense-1',
+        groupId: 'group-1',
+        alreadyCreated: false,
         expenseUrl: 'https://spliit.example/groups/group-1/expenses/expense-1',
       },
     })
@@ -121,7 +135,7 @@ describe('ExpensePreview', () => {
 
     await user.click(screen.getByRole('button', { name: 'Create expense' }))
 
-    expect(state.tool.callToolAsync).toHaveBeenCalledWith({
+    expect(state.createTool.callTool).toHaveBeenCalledWith({
       confirmationToken: metadata.confirmationToken,
     })
     await waitFor(() =>
@@ -130,13 +144,13 @@ describe('ExpensePreview', () => {
     await user.click(
       screen.getByRole('button', { name: 'Open in Spliit Cloud' }),
     )
-    expect(state.widget.openExternal).toHaveBeenCalledWith(
-      'https://spliit.example/groups/group-1/expenses/expense-1',
-    )
+    expect(state.openExternal).toHaveBeenCalledWith({
+      url: 'https://spliit.example/groups/group-1/expenses/expense-1',
+    })
   })
 
   it('shows the entered currency and sealed group-currency conversion', () => {
-    state.widget.props = {
+    state.toolContext.toolOutput = {
       ...props,
       preview: {
         ...props.preview,
@@ -164,7 +178,7 @@ describe('ExpensePreview', () => {
   })
 
   it('renders item allocations, remainder and aggregate participant totals', () => {
-    state.widget.props = {
+    state.toolContext.toolOutput = {
       ...props,
       preview: {
         ...props.preview,
@@ -232,7 +246,7 @@ describe('ExpensePreview', () => {
   })
 
   it('renders BY_SHARES splits as display shares across flat, item, and remainder routes', () => {
-    state.widget.props = {
+    state.toolContext.toolOutput = {
       ...props,
       preview: {
         ...props.preview,
@@ -291,7 +305,7 @@ describe('ExpensePreview', () => {
   })
 
   it('keeps the preview visible after a retryable failure', () => {
-    state.tool.error = new Error('Temporary failure')
+    state.createTool.error = new Error('Temporary failure')
     render(<ExpensePreview />)
     expect(screen.getByText('Dinner')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('preview is unchanged')
@@ -299,15 +313,30 @@ describe('ExpensePreview', () => {
   })
 
   it('shows an expired-preview recovery message', () => {
-    state.tool.error = new Error('Preview expired')
+    state.createTool.error = new Error('Preview expired')
     render(<ExpensePreview />)
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Ask the assistant for a fresh one',
     )
   })
 
-  it('disables confirmation when widget-only metadata is missing', () => {
-    state.widget.metadata = {} as ExpensePreviewMetadata
+  it('shows a recovery message when the preview tool fails', () => {
+    state.toolContext.status = 'error'
+    state.toolContext.toolOutput = undefined
+    state.toolContext.meta = undefined
+    state.toolContext.error = new Error('Preview failed')
+    render(<ExpensePreview />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Ask the assistant for a fresh one',
+    )
+    expect(
+      screen.queryByRole('button', { name: 'Create expense' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('disables confirmation when widget-only meta is missing', () => {
+    state.toolContext.meta = {}
     render(<ExpensePreview />)
 
     expect(screen.getByRole('alert')).toHaveTextContent(
@@ -319,12 +348,16 @@ describe('ExpensePreview', () => {
   })
 
   it('renders a loading state and disables the action while creating', () => {
-    state.widget.isPending = true
+    state.toolContext.status = 'pending'
+    state.toolContext.toolOutput = undefined
+    state.toolContext.meta = undefined
     const { rerender } = render(<ExpensePreview />)
     expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true')
 
-    state.widget.isPending = false
-    state.tool.isPending = true
+    state.toolContext.status = 'ready'
+    state.toolContext.toolOutput = props
+    state.toolContext.meta = metadata
+    state.createTool.isPending = true
     rerender(<ExpensePreview />)
     expect(screen.getByRole('button', { name: 'Creating…' })).toBeDisabled()
   })

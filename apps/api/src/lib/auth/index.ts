@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
+import { cimd } from '@better-auth/cimd'
+import { fetchClientMetadataResource } from '@better-auth/cimd/node'
 import { oauthProvider } from '@better-auth/oauth-provider'
 import { getAuthenticatorName, passkey } from '@better-auth/passkey'
 import { betterAuth } from 'better-auth'
@@ -945,6 +947,14 @@ export const auth = betterAuth({
       customAccessTokenClaims: ({ user }) => ({
         account_id: user?.id,
       }),
+    }),
+    // MCP 2026-07-28 prefers URL-based Client ID Metadata Documents over
+    // dynamic client registration; the registration endpoint stays enabled
+    // above as the fallback for clients that do not host a metadata document.
+    cimd({
+      // Resolve once and pin validated public addresses for client-supplied URLs.
+      fetchClientMetadataResource,
+      metadataProfile: 'mcp-2026-07-28',
     }),
     jwt({
       // OAuth access tokens are minted by the OAuth Provider flow. Adding a

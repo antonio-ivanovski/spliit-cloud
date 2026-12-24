@@ -10,6 +10,8 @@ node_modules
 # build outputs
 dist
 **/dist
+**/.mcp-use
+**/mcp-env.d.ts
 coverage
 **/coverage
 .vitest

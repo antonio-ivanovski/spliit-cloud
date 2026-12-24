@@ -20,6 +20,16 @@ const mcpEnvSchema = z.object({
   MCP_PUBLIC_URL: serviceOrigin,
   MCP_API_URL: serviceUrl,
   MCP_WEB_URL: serviceUrl,
+  MCP_BROWSER_ORIGINS: z
+    .string()
+    .default('')
+    .transform((list) =>
+      list
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+    )
+    .pipe(z.array(serviceOrigin)),
   // Fresh token per OpenAI plugin submission (Platform dashboard →
   // MCPs → domain verification). Falls back to the previous token so
   // existing deployments keep verifying until the new value is set.
@@ -40,6 +50,9 @@ export function parseMcpEnv(source: Record<string, string | undefined>) {
     apiUrl: stripTrailingSlash(parsed.MCP_API_URL),
     mcpUrl: stripTrailingSlash(parsed.MCP_PUBLIC_URL),
     webUrl: stripTrailingSlash(parsed.MCP_WEB_URL),
+    browserHosts: parsed.MCP_BROWSER_ORIGINS.map(
+      (origin) => new URL(origin).hostname,
+    ),
     openaiAppsChallenge: parsed.OPENAI_APPS_CHALLENGE,
   }
 }

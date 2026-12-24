@@ -202,6 +202,48 @@ type ConfirmationClaims = {
   requestId: string
   expense: Expense
   conversion: ConversionResolution
+  summary?: string
+}
+
+const MAX_CONFIRMATION_SUMMARY_LENGTH = 500
+
+function summaryText(value: string, maxLength = 120) {
+  const normalized = value.replace(/[\p{Cc}\s]+/gu, ' ').trim()
+  return normalized.length > maxLength
+    ? `${normalized.slice(0, maxLength - 1).trimEnd()}…`
+    : normalized
+}
+
+function summaryList(values: string[]) {
+  const names = values.map((value) => summaryText(value, 80)).filter(Boolean)
+  return names.length > 0 ? names.join(', ') : 'None'
+}
+
+function clampSummary(summary: string) {
+  return summary.length > MAX_CONFIRMATION_SUMMARY_LENGTH
+    ? `${summary.slice(0, MAX_CONFIRMATION_SUMMARY_LENGTH - 1).trimEnd()}…`
+    : summary
+}
+
+type ConfirmationSummaryPreview = {
+  title: string
+  group: { name: string }
+  amount: string
+  expenseCurrency: { code: string | null; symbol: string }
+  date: string
+  paidBy: Array<{ name: string }>
+  split: {
+    mode: string
+    participants: Array<{ name: string }>
+  }
+}
+
+function previewSummary(preview: ConfirmationSummaryPreview) {
+  const currency =
+    preview.expenseCurrency.code ?? preview.expenseCurrency.symbol
+  return clampSummary(
+    `${summaryText(preview.title)}: ${summaryText(preview.amount, 40)} ${summaryText(currency, 40)} in ${summaryText(preview.group.name)}, dated ${preview.date}, paid by ${summaryList(preview.paidBy.map((row) => row.name))}, split ${preview.split.mode} among ${summaryList(preview.split.participants.map((row) => row.name))}.`,
+  )
 }
 
 export async function sealConfirmation(claims: ConfirmationClaims) {
@@ -215,6 +257,7 @@ export async function sealConfirmation(claims: ConfirmationClaims) {
       ...claims.expense,
       expenseDate: claims.expense.expenseDate.toISOString(),
     },
+    ...(claims.summary === undefined ? {} : { summary: claims.summary }),
   })
     .setProtectedHeader({ alg: 'dir', enc: 'A256GCM', typ: 'JWT' })
     .setIssuedAt()
@@ -243,6 +286,7 @@ export async function openConfirmation(
         ledgerAmountMinor: z.number().int(),
         inputAmountMinor: z.number().int(),
       }),
+      summary: z.string().min(1).max(1000).optional(),
     })
     .parse(payload)
   return parsed
@@ -733,6 +777,7 @@ export async function prepareAssistantExpense(
     requestId,
     expense,
     conversion,
+    summary: previewSummary(preview),
   })
   return { preview, expense, requestId, confirmationToken }
 }
