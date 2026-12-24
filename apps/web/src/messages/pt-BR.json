@@ -2483,7 +2483,8 @@
         "tip": "Até 10.000 linhas e 16 MB. Se os acentos saírem errados, mude a codificação depois de enviar o arquivo.",
         "title": "Como obter sua exportação bancária",
         "trigger": "Como deve ser meu CSV do banco?"
-      }
+      },
+      "otherAppImporterNote": "Importando despesas do Splitwise ou de outro aplicativo? Use o <importer>importador de grupos</importer> e selecione um grupo existente para manter a divisão original de cada despesa."
     },
     "parseErrors": {
       "CSV_MISSING_PARTICIPANT_COLUMNS": "Faltam colunas de participantes no CSV",

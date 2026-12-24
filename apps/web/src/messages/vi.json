@@ -4741,7 +4741,8 @@
         "tip": "Tối đa 10.000 hàng và 16 MB. Ký tự lỗi có thể sửa bằng cách đổi bảng mã sau khi tải lên.",
         "title": "Cách lấy dữ liệu xuất ngân hàng",
         "trigger": "CSV ngân hàng của tôi nên trông như thế nào?"
-      }
+      },
+      "otherAppImporterNote": "Đang nhập chi phí từ Splitwise hoặc ứng dụng khác? Hãy dùng <importer>trình nhập nhóm</importer> và chọn nhóm hiện có để giữ cách chia ban đầu của từng khoản chi."
     }
   },
   "Sponsor": {

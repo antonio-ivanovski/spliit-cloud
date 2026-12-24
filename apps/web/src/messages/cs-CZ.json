@@ -4732,7 +4732,8 @@
         "tip": "Až 10 000 řádků a 16 MB. Rozsypané znaky opravíte změnou kódování po nahrání.",
         "title": "Jak získat bankovní export",
         "trigger": "Jak má vypadat můj bankovní CSV?"
-      }
+      },
+      "otherAppImporterNote": "Importujete výdaje ze Splitwise nebo jiné aplikace? Použijte <importer>importér skupin</importer> a vyberte existující skupinu, aby si každý výdaj zachoval původní rozdělení."
     }
   },
   "Sponsor": {

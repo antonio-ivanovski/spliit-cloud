@@ -4708,7 +4708,8 @@
         "tip": "Fins a 10.000 files i 16 MB. Si els accents surten malament, canvia la codificació després de pujar el fitxer.",
         "title": "Com obtenir l'exportació del banc",
         "trigger": "Com ha de ser el meu CSV bancari?"
-      }
+      },
+      "otherAppImporterNote": "Importes despeses de Splitwise o d’una altra aplicació? Fes servir l’<importer>importador de grups</importer> i selecciona un grup existent per mantenir la divisió original de cada despesa."
     }
   },
   "Sponsor": {

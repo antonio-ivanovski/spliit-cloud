@@ -4732,7 +4732,8 @@
         "tip": "Do 10 000 wierszy i 16 MB. Zniekształcone znaki poprawisz, zmieniając kodowanie po przesłaniu.",
         "title": "Jak pobrać eksport bankowy",
         "trigger": "Jak powinien wyglądać mój bankowy plik CSV?"
-      }
+      },
+      "otherAppImporterNote": "Importujesz wydatki z Splitwise lub innej aplikacji? Użyj <importer>importera grup</importer> i wybierz istniejącą grupę, aby zachować pierwotny podział każdego wydatku."
     }
   },
   "Sponsor": {

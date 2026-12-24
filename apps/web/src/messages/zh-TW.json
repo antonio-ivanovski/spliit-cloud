@@ -4659,7 +4659,8 @@
         "tip": "最多 10,000 列、16 MB。上傳後若重音符號亂碼，可切換編碼修復。",
         "title": "如何取得銀行匯出檔",
         "trigger": "銀行 CSV 檔案應該是什麼樣子？"
-      }
+      },
+      "otherAppImporterNote": "要從 Splitwise 或其他應用程式匯入支出嗎？使用<importer>群組匯入器</importer>並選擇現有群組，以保留每筆支出原有的分攤方式。"
     }
   },
   "Sponsor": {

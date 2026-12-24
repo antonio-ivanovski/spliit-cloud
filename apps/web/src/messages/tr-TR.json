@@ -4686,7 +4686,8 @@
         "tip": "En fazla 10.000 satır ve 16 MB. Bozuk karakterler, yüklemeden sonra kodlamayı değiştirerek düzeltilebilir.",
         "title": "Banka dışa aktarımını alma",
         "trigger": "Banka CSV dosyası nasıl olmalı?"
-      }
+      },
+      "otherAppImporterNote": "Splitwise’tan veya başka bir uygulamadan gider mi aktarıyorsunuz? Her giderin orijinal bölüşümünü korumak için <importer>grup içe aktarıcısını</importer> kullanın ve mevcut bir grup seçin."
     }
   },
   "Sponsor": {

@@ -4706,7 +4706,8 @@
         "tip": "Gehienez 10.000 errenkada eta 16 MB. Azentuak gaizki agertzen badira, aldatu kodetzea igo ondoren.",
         "title": "Nola lortu banku-esportazioa",
         "trigger": "Nolakoa izan behar du nire bankuko CSVak?"
-      }
+      },
+      "otherAppImporterNote": "Splitwise edo beste aplikazio batetik gastuak inportatzen ari zara? Erabili <importer>taldeen inportatzailea</importer> eta hautatu lehendik dagoen talde bat gastu bakoitzaren jatorrizko banaketa mantentzeko."
     }
   },
   "Sponsor": {

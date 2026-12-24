@@ -4655,7 +4655,8 @@
         "tip": "Fino a 10.000 righe e 16 MB. Se gli accenti risultano alterati, cambia la codifica dopo il caricamento.",
         "title": "Come ottenere l'esportazione bancaria",
         "trigger": "Che aspetto deve avere il mio CSV bancario?"
-      }
+      },
+      "otherAppImporterNote": "Importi spese da Splitwise o da un’altra app? Usa l’<importer>importatore di gruppi</importer> e seleziona un gruppo esistente per mantenere la suddivisione originale di ogni spesa."
     },
     "apiErrors": {
       "IMPORT_DUPLICATE_CONFLICT": "Alcune righe selezionate hanno nuove corrispondenze duplicate o non approvate (righe {rows}). Controllale e riprova.",

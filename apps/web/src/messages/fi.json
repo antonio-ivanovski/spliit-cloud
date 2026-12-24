@@ -4678,7 +4678,8 @@
         "tip": "Enintään 10 000 riviä ja 16 Mt. Väärin näkyvät erikoismerkit voi korjata vaihtamalla koodausta lataamisen jälkeen.",
         "title": "Näin saat pankkivientisi",
         "trigger": "Miltä pankki-CSV:ni tulisi näyttää?"
-      }
+      },
+      "otherAppImporterNote": "Tuotatko kuluja Splitwisesta tai muusta sovelluksesta? Käytä <importer>ryhmien tuontia</importer> ja valitse olemassa oleva ryhmä, jotta kunkin kulun alkuperäinen jako säilyy."
     }
   },
   "Sponsor": {

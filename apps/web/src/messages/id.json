@@ -4658,7 +4658,8 @@
         "tip": "Maksimal 10.000 baris dan 16 MB. Karakter rusak dapat diperbaiki dengan mengganti pengodean setelah diunggah.",
         "title": "Cara mendapatkan ekspor bank Anda",
         "trigger": "Seperti apa seharusnya CSV bank saya?"
-      }
+      },
+      "otherAppImporterNote": "Mengimpor pengeluaran dari Splitwise atau aplikasi lain? Gunakan <importer>pengimpor grup</importer> dan pilih grup yang ada agar pembagian setiap pengeluaran tetap sama."
     }
   },
   "Sponsor": {

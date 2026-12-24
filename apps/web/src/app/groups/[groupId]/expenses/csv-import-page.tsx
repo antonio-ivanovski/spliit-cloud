@@ -6,7 +6,7 @@ import {
 } from '@tanstack/react-router'
 import { AlertCircle, Check, ChevronDown, Loader2, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 import { ExportGuideTrigger } from '@/app/groups/import/export-guide'
 import { FileUploadCard } from '@/app/groups/import/file-upload-card'
@@ -1621,6 +1621,19 @@ export function ExpenseFileImportPage({
                   ),
                 }}
               />
+              <p className="text-sm text-muted-foreground">
+                <Trans
+                  i18nKey="ExpenseImport.wizard.otherAppImporterNote"
+                  components={{
+                    importer: (
+                      <Link
+                        to="/groups/import"
+                        className="font-medium text-foreground underline underline-offset-4"
+                      />
+                    ),
+                  }}
+                />
+              </p>
               {isParsing ? (
                 <output className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Loader2 className="size-4 animate-spin" />

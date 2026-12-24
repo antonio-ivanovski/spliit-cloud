@@ -4674,7 +4674,8 @@
         "tip": "Upp till 10 000 rader och 16 MB. Felaktiga specialtecken kan åtgärdas genom att byta kodning efter uppladdningen.",
         "title": "Så här skaffar du din bankexport",
         "trigger": "Hur ska min bank-CSV se ut?"
-      }
+      },
+      "otherAppImporterNote": "Importerar du utgifter från Splitwise eller en annan app? Använd <importer>gruppimporten</importer> och välj en befintlig grupp för att behålla varje utgifts ursprungliga fördelning."
     }
   },
   "Sponsor": {

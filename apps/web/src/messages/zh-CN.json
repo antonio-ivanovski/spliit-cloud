@@ -4659,7 +4659,8 @@
         "tip": "最多 10,000 行、16 MB。上传后若重音符号乱码，可切换编码修复。",
         "title": "如何获取银行导出文件",
         "trigger": "银行 CSV 文件应该是什么样的？"
-      }
+      },
+      "otherAppImporterNote": "要从 Splitwise 或其他应用导入支出吗？使用<importer>群组导入器</importer>并选择现有群组，以保留每笔支出原有的分摊方式。"
     }
   },
   "Sponsor": {

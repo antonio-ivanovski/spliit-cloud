@@ -4750,7 +4750,8 @@
         "tip": "Maximaal 10.000 rijen en 16 MB. Verkeerd weergegeven accenten herstel je door na het uploaden de codering te wisselen.",
         "title": "Zo kom je aan je bankexport",
         "trigger": "Hoe moet mijn bank-CSV eruitzien?"
-      }
+      },
+      "otherAppImporterNote": "Importeer je uitgaven uit Splitwise of een andere app? Gebruik de <importer>groepsimporter</importer> en kies een bestaande groep om de oorspronkelijke verdeling van elke uitgave te behouden."
     }
   },
   "Sponsor": {

@@ -4713,7 +4713,8 @@
         "tip": "Până la 10.000 de rânduri și 16 MB. Dacă diacriticele apar greșit, schimbă codificarea după încărcare.",
         "title": "Cum obții exportul bancar",
         "trigger": "Cum ar trebui să arate CSV-ul meu bancar?"
-      }
+      },
+      "otherAppImporterNote": "Imporți cheltuieli din Splitwise sau din altă aplicație? Folosește <importer>importatorul de grupuri</importer> și selectează un grup existent pentru a păstra împărțirea originală a fiecărei cheltuieli."
     }
   },
   "Sponsor": {

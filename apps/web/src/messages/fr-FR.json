@@ -4708,7 +4708,8 @@
         "tip": "Jusqu'à 10 000 lignes et 16 Mo. Si les accents s'affichent mal, changez l'encodage après l'envoi.",
         "title": "Comment obtenir votre export bancaire",
         "trigger": "À quoi doit ressembler mon CSV bancaire ?"
-      }
+      },
+      "otherAppImporterNote": "Vous importez des dépenses depuis Splitwise ou une autre application ? Utilisez l’<importer>importateur de groupes</importer> et sélectionnez un groupe existant pour conserver la répartition d’origine de chaque dépense."
     }
   },
   "Sponsor": {

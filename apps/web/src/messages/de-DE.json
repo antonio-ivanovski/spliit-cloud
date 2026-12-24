@@ -4750,7 +4750,8 @@
         "tip": "Bis zu 10.000 Zeilen und 16 MB. Falsch dargestellte Umlaute korrigierst du nach dem Hochladen über die Kodierung.",
         "title": "So kommst du an deinen Bankexport",
         "trigger": "Wie sollte meine Bank-CSV aussehen?"
-      }
+      },
+      "otherAppImporterNote": "Importierst du Ausgaben aus Splitwise oder einer anderen App? Nutze den <importer>Gruppenimport</importer> und wähle eine bestehende Gruppe, damit die ursprüngliche Aufteilung jeder Ausgabe erhalten bleibt."
     }
   },
   "Sponsor": {

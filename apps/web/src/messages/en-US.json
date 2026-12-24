@@ -4356,7 +4356,8 @@
         "tip": "Up to 10,000 rows and 16 MB. Garbled accents can be fixed by switching encoding after upload.",
         "title": "How to get your bank export",
         "trigger": "What should my bank CSV look like?"
-      }
+      },
+      "otherAppImporterNote": "Importing expenses from Splitwise or another app? Use the <importer>group importer</importer> and select an existing group to keep each expense’s original split."
     },
     "mapping": {
       "addFallbackColumn": "Add fallback column",
