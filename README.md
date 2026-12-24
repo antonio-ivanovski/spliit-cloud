@@ -450,6 +450,18 @@ See [docs/api-access.md](./docs/api-access.md) for registering a client,
 obtaining a token, and the full scope list. The interactive reference lives at
 [api.spliit.cloud/docs](https://api.spliit.cloud/docs).
 
+## Connect an AI assistant with MCP
+
+Use ChatGPT, Claude, or another client that supports remote MCP over Streamable HTTP and OAuth.
+
+1. Add a custom connector using `https://mcp.spliit.cloud/mcp` (hosted availability is [pending verification](https://github.com/antonio-ivanovski/spliit-cloud/issues/179)). For a self-hosted instance, use the MCP server’s public URL followed by `/mcp`.
+2. Sign in to Spliit Cloud. Grant group read access to check balances and recent expenses. Grant expense write access only to trusted clients if you want to add expenses.
+3. Try “What are the balances in our Lisbon group?” or “I paid €24 for lunch in Lisbon. Split it equally.” Review the group, amount, payer, and split before approving.
+
+Depending on your client, you can approve an expense on a preview card, in a confirmation form, or in chat. For chat-only approval, the client is responsible for waiting for your confirmation. You can revoke access in account settings.
+
+See the [MCP server guide](./apps/mcp/README.md) for the tool and approval workflows, or the [deployment guide](./docs/mcp-publishing.md) to run your own server.
+
 ## Import and export
 
 Spliit Cloud can import and export group and account data so you keep ownership of it.
