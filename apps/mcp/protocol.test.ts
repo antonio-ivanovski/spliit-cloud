@@ -177,7 +177,11 @@ it('challenges unauthenticated requests and rejects API-audience tokens', async 
   expect(await metadata.json()).toMatchObject({
     resource: endpoint,
     authorization_servers: [`${api}/auth`],
-    scopes_supported: ['spliit:groups:read', 'spliit:expenses:write'],
+    scopes_supported: [
+      'spliit:groups:read',
+      'spliit:expenses:write',
+      'offline_access',
+    ],
   })
 })
 it('rejects requests from an untrusted browser origin', async () => {

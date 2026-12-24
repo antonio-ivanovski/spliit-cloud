@@ -205,7 +205,7 @@ type ConfirmationClaims = {
   summary?: string
 }
 
-const MAX_CONFIRMATION_SUMMARY_LENGTH = 500
+const MAX_CONFIRMATION_SUMMARY_LENGTH = 4096
 
 function summaryText(value: string, maxLength = 120) {
   const normalized = value.replace(/[\p{Cc}\s]+/gu, ' ').trim()
@@ -214,36 +214,59 @@ function summaryText(value: string, maxLength = 120) {
     : normalized
 }
 
-function summaryList(values: string[]) {
-  const names = values.map((value) => summaryText(value, 80)).filter(Boolean)
-  return names.length > 0 ? names.join(', ') : 'None'
-}
+type ConfirmationSummaryPreview = Awaited<
+  ReturnType<typeof prepareAssistantExpense>
+>['preview']
 
-function clampSummary(summary: string) {
-  return summary.length > MAX_CONFIRMATION_SUMMARY_LENGTH
-    ? `${summary.slice(0, MAX_CONFIRMATION_SUMMARY_LENGTH - 1).trimEnd()}…`
-    : summary
-}
-
-type ConfirmationSummaryPreview = {
-  title: string
-  group: { name: string }
-  amount: string
-  expenseCurrency: { code: string | null; symbol: string }
-  date: string
-  paidBy: Array<{ name: string }>
-  split: {
-    mode: string
-    participants: Array<{ name: string }>
-  }
-}
-
-function previewSummary(preview: ConfirmationSummaryPreview) {
-  const currency =
-    preview.expenseCurrency.code ?? preview.expenseCurrency.symbol
-  return clampSummary(
-    `${summaryText(preview.title)}: ${summaryText(preview.amount, 40)} ${summaryText(currency, 40)} in ${summaryText(preview.group.name)}, dated ${preview.date}, paid by ${summaryList(preview.paidBy.map((row) => row.name))}, split ${preview.split.mode} among ${summaryList(preview.split.participants.map((row) => row.name))}.`,
+function previewSummary(preview: ConfirmationSummaryPreview): string {
+  const { expenseCurrency, conversion, items, remainder } = preview
+  const currency = summaryText(
+    expenseCurrency.code ?? expenseCurrency.symbol,
+    40,
   )
+  const money = (
+    minor: number,
+    digits = expenseCurrency.decimalDigits,
+    unit = currency,
+  ) => `${(minor / 10 ** digits).toFixed(digits)} ${unit}`
+  const allocations = ({
+    mode,
+    participants,
+  }: ConfirmationSummaryPreview['split']) =>
+    participants
+      .map(({ name, shares }) => {
+        const person = summaryText(name, 80)
+        if (mode === 'EVENLY') return person
+        if (mode === 'BY_PERCENTAGE') return `${person} ${shares / 100}%`
+        if (mode === 'BY_SHARES') return `${person} ${shares / 100} shares`
+        return `${person} ${money(shares)}`
+      })
+      .join(', ')
+  const fx = conversion
+    ? ` (${money(conversion.ledgerAmountMinor, conversion.ledgerDecimalDigits, summaryText(conversion.ledgerCurrencyCode ?? conversion.ledgerCurrencySymbol))} at rate ${conversion.rate})`
+    : ''
+  const payers = preview.paidBy
+    .map(({ name, shares }) => `${summaryText(name, 80)} ${money(shares)}`)
+    .join(', ')
+  const lines = [
+    `${summaryText(preview.title)}: ${summaryText(preview.amount, 40)} ${currency}${fx} in ${summaryText(preview.group.name)}, dated ${preview.date}, paid by ${payers}, split ${preview.split.mode} among ${allocations(preview.split)}.`,
+  ]
+  if (items.length) lines.push(`${items.length} items:`)
+  for (const item of items) {
+    lines.push(
+      `${item.quantity} × ${summaryText(item.title)}: ${money(item.amountMinor)}, ${item.split.mode}: ${allocations(item.split)}`,
+    )
+  }
+  if (remainder)
+    lines.push(
+      `Remainder: ${money(remainder.amountMinor)}, ${remainder.split.mode}: ${allocations(remainder.split)}`,
+    )
+  const summary = lines.join('\n')
+  const warning = '… Details omitted. Review the full preview before approving.'
+  return summary.length > MAX_CONFIRMATION_SUMMARY_LENGTH
+    ? summary.slice(0, MAX_CONFIRMATION_SUMMARY_LENGTH - warning.length) +
+        warning
+    : summary
 }
 
 export async function sealConfirmation(claims: ConfirmationClaims) {
@@ -286,7 +309,11 @@ export async function openConfirmation(
         ledgerAmountMinor: z.number().int(),
         inputAmountMinor: z.number().int(),
       }),
-      summary: z.string().min(1).max(1000).optional(),
+      summary: z
+        .string()
+        .min(1)
+        .max(MAX_CONFIRMATION_SUMMARY_LENGTH)
+        .optional(),
     })
     .parse(payload)
   return parsed

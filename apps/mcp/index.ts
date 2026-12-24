@@ -44,7 +44,7 @@ const writeScope = 'spliit:expenses:write'
 const oauth = oauthBetterAuthProvider({
   authURL: `${apiUrl}/auth`,
   resource: `${mcpUrl}/mcp`,
-  scopesSupported: [readScope, writeScope],
+  scopesSupported: [readScope, writeScope, 'offline_access'],
 })
 const approvalInstructions =
   'prepare-expense never writes. If a card is available ask the user to review it and press Create expense. Otherwise show the preview including payer and split. Use create-expense with the unchanged confirmationToken only after explicit user approval in chat or through the host confirmation form. Never print the token. For changes prepare a new preview. Only report success after creation succeeds.'

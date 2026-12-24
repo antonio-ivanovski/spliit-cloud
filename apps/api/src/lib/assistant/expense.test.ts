@@ -286,6 +286,11 @@ describe('assistant expense normalization', () => {
     ])
     expect(prepared.expense.itemizedRemainder).toBeUndefined()
     expect(prepared.preview.items).toHaveLength(4)
+    const { summary } = await openConfirmation(prepared.confirmationToken)
+    expect(summary).toContain('Dessert: 8.00 USD')
+    expect(summary).toContain('Alice 25%')
+    expect(summary).toContain('Alex 2 shares')
+    expect(summary).toContain('Alex 3.00 USD')
     expect(
       prepared.expense.paidFor.reduce((sum, row) => sum + row.shares, 0),
     ).toBe(3400)
@@ -617,7 +622,7 @@ describe('assistant expense normalization', () => {
     const opened = await openConfirmation(prepared.confirmationToken)
 
     expect(opened.summary).toBe(
-      'Dinner: 10 USD in Portugal, dated 2026-07-29, paid by Alice, split EVENLY among Alice, Alex.',
+      'Dinner: 10 USD in Portugal, dated 2026-07-29, paid by Alice 10.00 USD, split EVENLY among Alice, Alex.',
     )
   })
 
@@ -723,9 +728,11 @@ describe('assistant expense normalization', () => {
       ledgerCurrencyCode: 'MKD',
       rate: 61.5,
     })
-    expect(
-      (await openConfirmation(prepared.confirmationToken)).conversion,
-    ).toEqual(expect.objectContaining({ conversionRate: 61.5 }))
+    const opened = await openConfirmation(prepared.confirmationToken)
+    expect(opened.conversion).toEqual(
+      expect.objectContaining({ conversionRate: 61.5 }),
+    )
+    expect(opened.summary).toContain('922.50 MKD at rate 61.5')
   })
 })
 

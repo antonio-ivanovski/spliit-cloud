@@ -105,7 +105,7 @@ It must advertise:
 
 - `resource`: `https://mcp.spliit.example/mcp`
 - `authorization_servers`: `https://api.spliit.example/auth`
-- both Spliit Cloud scopes
+- `scopes_supported`: `spliit:groups:read`, `spliit:expenses:write`, and `offline_access` for refresh
 
 Check OAuth discovery and dynamic client registration:
 
