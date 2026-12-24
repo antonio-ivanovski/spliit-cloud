@@ -75,8 +75,10 @@ export const getGroupProcedure = scopedGroupReadProcedure('spliit:groups:read')
         linkInviteState,
         viewer: {
           source: 'MEMBER' as const,
-          access: 'READ_WRITE' as const,
-          canMutate: true,
+          access: group.scheduledDeletionAt
+            ? ('READ_ONLY' as const)
+            : ('READ_WRITE' as const),
+          canMutate: !group.scheduledDeletionAt,
           canAcceptInvitation: false,
         },
         hasSavedView,
@@ -105,7 +107,8 @@ export const getGroupProcedure = scopedGroupReadProcedure('spliit:groups:read')
             : ('PENDING_INVITATION' as const),
         access: 'READ_ONLY' as const,
         canMutate: false,
-        canAcceptInvitation: invitation != null && !isOAuth,
+        canAcceptInvitation:
+          invitation != null && !isOAuth && !group.scheduledDeletionAt,
       },
       hasSavedView,
     }

@@ -20,13 +20,16 @@ import {
 export function DeleteGroupDialog({
   open,
   groupName,
-  deleting,
+  scheduling,
+  showDebtWarning,
   onOpenChange,
   onConfirm,
 }: {
   open: boolean
   groupName: string
-  deleting: boolean
+  scheduling: boolean
+  /** Show the outstanding-debt warning when balances are non-zero or unknown. */
+  showDebtWarning: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
 }) {
@@ -41,7 +44,7 @@ export function DeleteGroupDialog({
     <ResponsiveDialog
       open={open}
       onOpenChange={(next) => {
-        if (!next && deleting) return
+        if (!next && scheduling) return
         onOpenChange(next)
       }}
     >
@@ -70,13 +73,22 @@ export function DeleteGroupDialog({
               <li>{t('delete.dialog.warningList.invitations')}</li>
               <li>{t('delete.dialog.warningList.receipts')}</li>
             </ul>
+            {showDebtWarning ? (
+              <p className="rounded-md border border-destructive/30 bg-background/60 px-3 py-2 text-sm font-medium text-destructive">
+                {t('delete.dialog.outstandingDebts')}
+              </p>
+            ) : null}
+          </div>
+          <div className="flex flex-col gap-2 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
+            <p>{t('delete.dialog.notificationInfo')}</p>
+            <p>{t('delete.dialog.exportInfo')}</p>
           </div>
           <TypedDestructiveConfirmation
             kind="deleteGroup"
             targetName={groupName}
             value={confirmationValue}
             onValueChange={setConfirmationValue}
-            disabled={deleting}
+            disabled={scheduling}
             onConfirm={onConfirm}
           />
         </ResponsiveDialogBody>
@@ -85,17 +97,17 @@ export function DeleteGroupDialog({
           <Button
             variant="ghost"
             onClick={() => onOpenChange(false)}
-            disabled={deleting}
+            disabled={scheduling}
           >
             {t('delete.dialog.cancel')}
           </Button>
           <Button
             variant="destructive"
             onClick={onConfirm}
-            disabled={!canConfirm || deleting}
+            disabled={!canConfirm || scheduling}
           >
-            {deleting
-              ? t('delete.dialog.deleting')
+            {scheduling
+              ? t('delete.dialog.scheduling')
               : t('delete.dialog.confirm')}
           </Button>
         </ResponsiveDialogFooter>

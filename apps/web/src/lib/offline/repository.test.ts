@@ -7,7 +7,12 @@ import 'fake-indexeddb/auto'
 import { Dexie } from 'dexie'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { OFFLINE_DB_NAME, OFFLINE_DB_VERSION, buildNamespace } from './contract'
+import {
+  OFFLINE_CONTRACT_VERSION,
+  OFFLINE_DB_NAME,
+  OFFLINE_DB_VERSION,
+  buildNamespace,
+} from './contract'
 import { OFFLINE_DB_STORES } from './database'
 import { isQuotaError, toStatusErrorCode } from './errors'
 import { OfflineRepository } from './repository'
@@ -69,7 +74,7 @@ function makeCatalog(
   capturedAt = new Date(),
 ) {
   return {
-    schemaVersion: 3 as const,
+    schemaVersion: OFFLINE_CONTRACT_VERSION,
     accountId,
     capturedAt,
     groups: groupIds.map((groupId) => overviewEntry(groupId)),
@@ -165,7 +170,7 @@ function makeSnapshot(
   const expenses = opts?.expenses ?? []
   const stamp = new Date(capturedAt)
   return {
-    schemaVersion: 3 as const,
+    schemaVersion: OFFLINE_CONTRACT_VERSION,
     accountId,
     groupId,
     capturedAt,
@@ -543,7 +548,7 @@ describe('offline repository', () => {
       namespace,
       capturedAt: new Date(),
       groups: [{ bogus: true }],
-      schemaVersion: 3,
+      schemaVersion: OFFLINE_CONTRACT_VERSION,
     } as never)
 
     const catalog = await repo.readCatalog(namespace)

@@ -4,7 +4,10 @@ import { archiveGroupProcedure } from './archive.procedure'
 import { groupBalancesRouter } from './balances'
 import { groupBudgetsRouter } from './budgets'
 import { createGroupProcedure } from './create.procedure'
-import { deleteGroupProcedure } from './delete.procedure'
+import {
+  cancelGroupDeletionProcedure,
+  deleteGroupProcedure,
+} from './delete.procedure'
 import { dismissGroupEmojiIntroProcedure } from './dismissEmojiIntro.procedure'
 import { groupExpensesRouter } from './expenses'
 import { getGroupProcedure } from './get.procedure'
@@ -120,8 +123,14 @@ export const groupsRouter = createTRPCRouter({
    */
   archive: archiveGroupProcedure,
 
-  /** Permanently delete a group and all its expenses. Irreversible. */
+  /**
+   * Schedule permanent deletion in seven days. Reversible by admins until the
+   * deadline; group becomes read-only immediately. Covers friend ledgers too.
+   */
   delete: deleteGroupProcedure,
+
+  /** Cancel a scheduled group deletion before its deadline (ADMIN-only). */
+  cancelDeletion: cancelGroupDeletionProcedure,
 
   /**
    * Leave a group. Requires `force` if you're the last admin or have non-zero

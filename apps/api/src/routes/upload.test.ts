@@ -299,6 +299,35 @@ describe('createUploadUrl', () => {
     expect(body.key).toMatch(/^tmp\/document-/)
   })
 
+  it('rejects uploads when group deletion is pending', async () => {
+    authState.session = {
+      user: { id: 'acct-1' },
+      session: { id: 'sess-1' },
+    }
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: 'acct-1',
+      email: 'alice@example.com',
+    })
+    prismaMock.ledger.findUnique.mockResolvedValue({
+      id: 'ledger-1',
+      group: {
+        scheduledDeletionAt: new Date('2026-08-01T00:00:00.000Z'),
+        members: [{ accountId: 'acct-1', status: 'ACTIVE' }],
+      },
+    } as never)
+
+    const response = await createUploadUrl(
+      makeRequest(),
+      'ledger-1',
+      'receipt.pdf',
+      'application/pdf',
+    )
+
+    expect(response.status).toBe(403)
+    const body = await response.json()
+    expect(body.error).toMatch(/pending deletion/i)
+  })
+
   it('uses S3_UPLOAD_PUBLIC_URL for browser-readable file URLs when configured', async () => {
     env.S3_UPLOAD_PUBLIC_URL = 'https://uploads.spliit.cloud/'
     authState.session = {

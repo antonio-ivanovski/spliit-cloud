@@ -17,6 +17,7 @@ import {
   apiProcedure,
   assertOAuthScope,
   loadGroupMutationContext,
+  loadGroupWriteContext,
 } from '../../../init'
 import {
   participantRemovalOutputSchema,
@@ -161,7 +162,7 @@ export const removeParticipantProcedure = apiProcedure('spliit:groups:delete', {
   )
   .output(participantRemovalOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

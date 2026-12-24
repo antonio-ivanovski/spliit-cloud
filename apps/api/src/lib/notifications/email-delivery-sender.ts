@@ -8,6 +8,7 @@ import { renderBudgetAlertEmail } from '../mail/templates/budget-alert'
 import { renderExpenseActivityEmail } from '../mail/templates/expense-activity'
 import { renderFriendLedgerEmail } from '../mail/templates/friend-ledger'
 import { renderGroupActivityEmail } from '../mail/templates/group-activity'
+import { renderGroupDeletionEmail } from '../mail/templates/group-deletion'
 import { allowUserGeneratedEmail } from '../outbound-email-rate-limit'
 import {
   PermanentDeliveryError,
@@ -18,6 +19,7 @@ import type { DeliverySnapshotV1 } from './delivery-snapshot'
 import {
   formatNotificationAmount,
   formatNotificationDate,
+  formatNotificationDateTime,
   formatNotificationNumber,
   formatNotificationPercent,
 } from './format'
@@ -525,6 +527,106 @@ function renderSnapshotEmail(args: {
         groupUrl: link,
         unsubscribeUrl,
       })
+    case 'group_deletion': {
+      const scheduleLabel = snapshot.scheduledDeletionAt
+        ? formatNotificationDateTime(
+            snapshot.scheduledDeletionAt,
+            locale,
+            snapshot.recipient.timeZone,
+          )
+        : null
+      const deletedAtLabel = formatNotificationDateTime(
+        snapshot.occurredAt,
+        locale,
+        snapshot.recipient.timeZone,
+      )
+      const formatBalanceLines = (section: {
+        currencyCode: string | null
+        currency?: string | null
+        participants: Array<{
+          name: string
+          netBalance: number
+          isSelf?: boolean
+        }>
+      }) =>
+        section.participants.map((participant) => {
+          const amount =
+            formatNotificationAmount(
+              Math.abs(participant.netBalance),
+              section.currencyCode,
+              locale,
+              section.currency,
+            ) ?? String(Math.abs(participant.netBalance))
+          if (participant.netBalance > 0) {
+            return `${participant.isSelf ? 'You are' : `${participant.name} is`} owed ${amount}`
+          }
+          if (participant.netBalance < 0) {
+            return `${participant.isSelf ? 'You owe' : `${participant.name} owes`} ${amount}`
+          }
+          return `${participant.isSelf ? 'You are' : `${participant.name} is`} settled up`
+        })
+      const currencyLabelFor = (section: {
+        currencyCode: string | null
+        currency?: string | null
+      }) => section.currencyCode || section.currency?.trim() || null
+      const balanceSections: Array<{ heading: string; lines: string[] }> = []
+      const currencyBuckets = snapshot.currencyBalances ?? []
+      // Converted base totals can show everyone settled up while original
+      // currency debts offset: omit that contradictory section. Keep it when
+      // it carries a real converted debt (for example conversion-rate
+      // differences that per-currency buckets cannot express).
+      const convertedHasDebt = snapshot.balances?.participants.some(
+        (participant) => participant.netBalance !== 0,
+      )
+      if (
+        snapshot.balances &&
+        (currencyBuckets.length === 0 || convertedHasDebt)
+      ) {
+        const currencyLabel = currencyLabelFor(snapshot.balances)
+        const suffix = currencyBuckets.length > 0 ? ', converted' : ''
+        balanceSections.push({
+          heading: currencyLabel
+            ? `Balances (${currencyLabel}${suffix})`
+            : `Balances${suffix ? ` (${suffix.slice(2)})` : ''}`,
+          lines: formatBalanceLines(snapshot.balances),
+        })
+      }
+      for (const bucket of currencyBuckets) {
+        const currencyLabel = currencyLabelFor(bucket)
+        balanceSections.push({
+          heading: currencyLabel ? `Balances in ${currencyLabel}` : 'Balances',
+          lines: formatBalanceLines(bucket),
+        })
+      }
+      const hasUnsettledBalances = [
+        snapshot.balances,
+        ...(snapshot.currencyBalances ?? []),
+      ].some((section) =>
+        section?.participants.some(
+          (participant) => participant.netBalance !== 0,
+        ),
+      )
+      const groupUrl = snapshot.link
+      const exportUrl =
+        snapshot.event === 'scheduled'
+          ? `${brandBaseUrl}/groups/${snapshot.group.id}/edit`
+          : null
+      const actorLabel = snapshot.actor?.name
+        ? displayActorName(snapshot)
+        : null
+      return renderGroupDeletionEmail({
+        event: snapshot.event,
+        brandBaseUrl,
+        groupDisplayName,
+        actorName: actorLabel,
+        scheduledDeletionAtLabel: scheduleLabel,
+        deletedAtLabel,
+        balanceSections,
+        hasUnsettledBalances,
+        groupUrl,
+        exportUrl,
+      })
+    }
     case 'settlement': {
       const paidByLine = expensePaidByLine(snapshot.expense, locale)
       return renderExpenseActivityEmail({

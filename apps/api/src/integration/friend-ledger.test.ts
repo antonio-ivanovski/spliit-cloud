@@ -725,10 +725,44 @@ describe('Friend ledger — real DB', () => {
       ).rejects.toMatchObject({ code: 'FORBIDDEN' })
     })
 
-    it('groups.delete is rejected (FORBIDDEN)', async () => {
+    it('groups.delete schedules deletion and groups.cancelDeletion cancels it', async () => {
+      const before = Date.now()
+      const scheduled = await makeGroupsCaller().delete({ groupId })
+      const group = await prisma.group.findUnique({ where: { id: groupId } })
+
+      expect(group?.scheduledDeletionAt).toBeInstanceOf(Date)
+      expect(group?.deletionRequestedAt).toBeInstanceOf(Date)
+      expect(group?.deletionRequestedById).toBe(callerId)
+      expect(scheduled.scheduledDeletionAt.getTime()).toBe(
+        group!.scheduledDeletionAt!.getTime(),
+      )
+      expect(scheduled.scheduledDeletionAt.getTime()).toBeGreaterThanOrEqual(
+        before + 7 * 24 * 60 * 60 * 1000,
+      )
+      expect(scheduled.scheduledDeletionAt.getTime()).toBeLessThanOrEqual(
+        Date.now() + 7 * 24 * 60 * 60 * 1000,
+      )
+
+      // Detail reads expose the pending deletion for the web banner while
+      // idempotent repeats return the same deadline.
+      const details = await makeGroupsCaller().get({ groupId })
+      expect(details.group.scheduledDeletionAt).toEqual(
+        scheduled.scheduledDeletionAt,
+      )
+      expect(details.group.deletionRequestedById).toBe(callerId)
+      await expect(makeGroupsCaller().delete({ groupId })).resolves.toEqual(
+        scheduled,
+      )
+
       await expect(
-        makeGroupsCaller().delete({ groupId }),
-      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+        makeGroupsCaller().cancelDeletion({ groupId }),
+      ).resolves.toEqual({ cancelled: true })
+      const cancelled = await prisma.group.findUnique({
+        where: { id: groupId },
+      })
+      expect(cancelled?.scheduledDeletionAt).toBeNull()
+      expect(cancelled?.deletionRequestedAt).toBeNull()
+      expect(cancelled?.deletionRequestedById).toBeNull()
     })
 
     it('groups.leave is rejected (FORBIDDEN)', async () => {

@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/use-toast'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { isFocusedMobilePath, isMobileGroupTabPath } from '@/lib/mobile-nav'
 import {
   isOfflineWriteError,
@@ -144,6 +145,7 @@ export const GroupHeader = ({
   // member" banner, where the viewer can stay on the group page.
 
   const isLinkBanner = currentInvitation?.type === 'LINK'
+  const isPendingDeletion = isGroupDeletionScheduled(group)
   const hasMobileBanner = Boolean(
     currentInvitation ||
     showLinkAlreadyMember ||
@@ -253,6 +255,7 @@ export const GroupHeader = ({
                         )
                         return
                       }
+                      if (isPendingDeletion) return
                       if (isLinkBanner) {
                         if (inviteToken) {
                           acceptLinkMutation.mutate({
@@ -271,6 +274,7 @@ export const GroupHeader = ({
                       declineMutation.isPending ||
                       acceptLinkMutation.isPending ||
                       (isLinkBanner && !inviteToken) ||
+                      isPendingDeletion ||
                       !isOnline
                     }
                   >

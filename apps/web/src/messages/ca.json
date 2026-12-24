@@ -676,28 +676,33 @@
     },
     "delete": {
       "sectionTitle": "Suprimeix el grup",
-      "sectionDescription": "Suprimeix permanentment aquest grup, totes les despeses i tot l'historial. No es pot desfer — feu-ho només si esteu segur que ningú no necessita aquestes dades.",
+      "sectionDescription": "El grup esdevé només de lectura durant set dies abans de la supressió definitiva. Qualsevol administrador pot cancel·lar durant aquest temps.",
       "button": "Suprimeix el grup",
       "dialog": {
-        "title": "Suprimir aquest grup?",
-        "description": "Se suprimiran totes les despeses, els rebuts, les invitacions i les entrades d’activitat d’aquest grup i no es podran recuperar.",
-        "warningTitle": "Aquesta acció és irreversible",
-        "warningDescription": "Les dades següents se suprimiran immediatament:",
+        "title": "Vols programar la supressió d'aquest grup?",
+        "description": "«{name}» passarà a ser només de lectura i se suprimirà definitivament d'aquí a set dies. Pots cancel·lar la supressió abans d'aleshores.",
         "cancel": "Cancel·la",
-        "confirm": "Suprimeix el grup",
+        "confirm": "Programa la supressió",
         "deleting": "Suprimint…",
+        "warningTitle": "La supressió es farà d'aquí a set dies",
+        "warningDescription": "Si no cancel·les, els elements següents se suprimiran definitivament:",
         "warningList": {
           "expenses": "Totes les despeses i saldos",
           "activity": "L'historial complet d'activitat",
           "invitations": "Invitacions pendents",
           "receipts": "Fitxers de rebuts pujats"
-        }
+        },
+        "outstandingDebts": "Suprimir aquest grup no liquida els deutes pendents.",
+        "notificationInfo": "Els membres amb un correu verificat rebran una notificació per correu electrònic.",
+        "exportInfo": "Fins aleshores, els membres poden exportar les dades del grup des de Configuració.",
+        "scheduling": "Programant…"
       },
       "error": {
-        "generic": "No s'ha pogut suprimir el grup. Torneu-ho a provar."
+        "generic": "No s'ha pogut programar la supressió. Torna-ho a provar."
       },
       "toast": {
-        "deleted": "Grup suprimit."
+        "deleted": "Grup suprimit.",
+        "scheduled": "S'ha programat la supressió del grup d'aquí a set dies."
       }
     },
     "createGroupCard": {
@@ -748,7 +753,19 @@
     "groupTabsHintLink": "Personalitza les pestanyes a la configuració del compte",
     "linkInvitationFullTitle": "Aquest enllaç d'invitació és ple",
     "linkInvitationFullDescription": "Totes les places d'aquest enllaç ja s'han fet servir. Demana a un membre del grup que en comparteixi un de nou.",
-    "linkInvitationSharedUse": "Aquest enllaç el poden fer servir diverses persones, dins del límit d'unions i la caducitat."
+    "linkInvitationSharedUse": "Aquest enllaç el poden fer servir diverses persones, dins del límit d'unions i la caducitat.",
+    "deletionCancelled": "S'ha cancel·lat la supressió de «{name}».",
+    "deletionCompleted": "«{name}» s'ha suprimit definitivament.",
+    "deletion": {
+      "bannerTitle": "Aquest grup està programat per a la supressió",
+      "bannerDescription": "{requester} ha programat la supressió d'aquest grup per al {date}. Fins aleshores, els membres poden veure i exportar les dades del grup.",
+      "unknownRequester": "Un administrador",
+      "cancel": "Cancel·la la supressió",
+      "cancelling": "Cancel·lant…",
+      "cancelSuccess": "S'ha cancel·lat la supressió del grup.",
+      "scheduledBadge": "Se suprimeix el {date}",
+      "readOnlyNotice": "Aquest grup és només de lectura perquè està programat per a la supressió."
+    }
   },
   "GroupForm": {
     "title": "Informació del grup",
@@ -852,7 +869,8 @@
       "label": "Moneda d'entrada per defecte",
       "preview": "Els rebuts en {entry} es liquiden com a {settlement}.",
       "showOption": "Introdueixes despeses en una altra moneda?"
-    }
+    },
+    "pendingDeletionNotice": "La configuració és només de lectura perquè aquest grup està programat per a la supressió."
   },
   "ExpenseForm": {
     "Income": {
@@ -3665,7 +3683,8 @@
       "participantScopeHint": "Només compten les parts degudes pels participants seleccionats.",
       "overlapHint": "Una despesa pot comptar en més d'un pressupost si els àmbits se superposen.",
       "notificationRecipients": "Les alertes arriben als membres del compte inclosos en l'àmbit de participants amb les notificacions activades.",
-      "allSubcategories": "totes les subcategories"
+      "allSubcategories": "totes les subcategories",
+      "pendingDeletion": "Els pressupostos són només de lectura perquè aquest grup està programat per a la supressió."
     },
     "empty": {
       "title": "Encara no hi ha pressupostos",

@@ -609,7 +609,7 @@ describe('groups.offlineSnapshot content', () => {
     expect(result.groupId).toBe('grp-1')
     // Same RepeatableRead inputs as the catalog entry: content revision 7,
     // no preference row, so the snapshot token matches the catalog token.
-    expect(result.revision).toBe('o3.c7.v0')
+    expect(result.revision).toBe(`o${OFFLINE_CONTRACT_VERSION}.c7.v0`)
     expect(result.capturedAt).toBeInstanceOf(Date)
     expect(result.totalCount).toBe(0)
     expect(result.downloadedCount).toBe(0)

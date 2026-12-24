@@ -2228,7 +2228,8 @@
       "label": "Standardvaluta för inmatning",
       "preview": "Kvitton i {entry} regleras som {settlement}.",
       "showOption": "Matar du in utgifter i en annan valuta?"
-    }
+    },
+    "pendingDeletionNotice": "Inställningar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning."
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} bjöd in dig att gå med i {groupName} på Spliit Cloud.",
@@ -2668,28 +2669,33 @@
     },
     "delete": {
       "sectionTitle": "Ta bort grupp",
-      "sectionDescription": "Ta bort denna grupp, alla utgifter och hela historiken permanent. Detta går inte att ångra — gör detta bara om du är säker på att ingen behöver dessa data längre.",
+      "sectionDescription": "Gruppen blir skrivskyddad i sju dagar innan den tas bort permanent. Alla administratörer kan avbryta borttagningen under den tiden.",
       "button": "Ta bort grupp",
       "dialog": {
-        "title": "Ta bort denna grupp?",
-        "description": "Alla utgifter, kvitton, inbjudningar och aktivitetsposter i gruppen tas bort och kan inte återställas.",
-        "warningTitle": "Denna åtgärd går inte att ångra",
-        "warningDescription": "Följande data tas bort omedelbart:",
+        "title": "Schemalägga borttagning av gruppen?",
+        "description": "“{name}” blir skrivskyddad och tas bort permanent om sju dagar. Du kan avbryta borttagningen innan dess.",
         "cancel": "Avbryt",
-        "confirm": "Ta bort grupp",
+        "confirm": "Schemalägg borttagning",
         "deleting": "Tar bort…",
+        "warningTitle": "Borttagningen sker om sju dagar",
+        "warningDescription": "Om du inte avbryter tas följande bort permanent:",
         "warningList": {
           "expenses": "Alla utgifter och balanser",
           "activity": "Hela aktivitetshistoriken",
           "invitations": "Väntande inbjudningar",
           "receipts": "Uppladdade kvittofiler"
-        }
+        },
+        "outstandingDebts": "Att ta bort den här gruppen reglerar inte utestående skulder.",
+        "notificationInfo": "Medlemmar med en verifierad e-postadress meddelas via e-post.",
+        "exportInfo": "Medlemmar kan exportera gruppens data från Inställningar fram till dess.",
+        "scheduling": "Schemalägger…"
       },
       "error": {
-        "generic": "Kunde inte ta bort gruppen. Försök igen."
+        "generic": "Det gick inte att schemalägga borttagningen. Försök igen."
       },
       "toast": {
-        "deleted": "Grupp borttagen."
+        "deleted": "Grupp borttagen.",
+        "scheduled": "Gruppen är schemalagd för borttagning om sju dagar."
       }
     },
     "importGroup": "Importera grupp",
@@ -2738,7 +2744,19 @@
     "groupTabsHintLink": "Anpassa flikar i dina kontoinställningar",
     "linkInvitationFullTitle": "Den här inbjudningslänken är full",
     "linkInvitationFullDescription": "Alla platser på den här länken är använda. Be en gruppmedlem dela en ny länk.",
-    "linkInvitationSharedUse": "Den här länken kan användas av flera personer, inom dess gräns och giltighetstid."
+    "linkInvitationSharedUse": "Den här länken kan användas av flera personer, inom dess gräns och giltighetstid.",
+    "deletionCancelled": "Borttagningen av “{name}” har avbrutits.",
+    "deletionCompleted": "“{name}” har tagits bort permanent.",
+    "deletion": {
+      "bannerTitle": "Den här gruppen är schemalagd för borttagning",
+      "bannerDescription": "{requester} har schemalagt den här gruppen för borttagning {date}. Fram till dess kan medlemmar visa och exportera gruppens data.",
+      "unknownRequester": "En administratör",
+      "cancel": "Avbryt borttagning",
+      "cancelling": "Avbryter…",
+      "cancelSuccess": "Borttagningen av gruppen har avbrutits.",
+      "scheduledBadge": "Tas bort {date}",
+      "readOnlyNotice": "Den här gruppen är skrivskyddad eftersom den är schemalagd för borttagning."
+    }
   },
   "Header": {
     "signIn": "Logga in",
@@ -3636,7 +3654,8 @@
       "participantScopeHint": "Endast valda deltagares andelar räknas med.",
       "overlapHint": "En utgift kan räknas i flera budgetar när deras omfång överlappar.",
       "notificationRecipients": "Aviseringar skickas till kontomedlemmar i deltagarurvalet som har aktiverat budgetaviseringar.",
-      "allSubcategories": "alla underkategorier"
+      "allSubcategories": "alla underkategorier",
+      "pendingDeletion": "Budgetar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning."
     },
     "period": {
       "weekly": "Veckovis",

@@ -464,6 +464,7 @@ describe('overview financial summaries', () => {
 
 describe('overviewRouter.get', () => {
   it('returns an empty authenticated overview without querying unrelated ledgers', async () => {
+    prismaMock.notificationDelivery.findMany.mockResolvedValue([])
     prismaMock.groupMember.findMany.mockResolvedValue([] as never)
     prismaMock.accountGroupPreference.findMany.mockResolvedValue([] as never)
 
@@ -493,6 +494,11 @@ describe('overviewRouter.get', () => {
   })
 
   it('mixes saved view-only groups into the list without affecting balances', async () => {
+    const latest = { groupId: 'gone', groupName: 'Trip', event: 'deleted' }
+    prismaMock.notificationDelivery.findMany.mockResolvedValue([
+      { snapshot: latest },
+      { snapshot: { ...latest, event: 'cancelled' } },
+    ] as never)
     prismaMock.groupMember.findMany.mockResolvedValue([] as never)
     prismaMock.accountGroupPreference.findMany.mockResolvedValue([
       { groupId: 'view-group', starred: true, hidden: false },
@@ -535,6 +541,7 @@ describe('overviewRouter.get', () => {
     const result = await caller.get()
 
     expect(result.stats.balanceSummaries).toEqual([])
+    expect(result.deletionNotices).toEqual([latest])
     expect(result.groups).toEqual([
       expect.objectContaining({
         id: 'view-group',

@@ -8,7 +8,7 @@ import {
   expenseOwnerAccountId,
 } from '../../../../lib/api/resource-permissions'
 import { enqueueBudgetEvaluation } from '../../../../lib/budgets/enqueue'
-import { loadGroupMutationContext, apiProcedure } from '../../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../../init'
 import { deleteExpenseOutputSchema } from '../../../outputs/expenses'
 
 export const deleteGroupExpenseProcedure = apiProcedure(
@@ -38,7 +38,7 @@ export const deleteGroupExpenseProcedure = apiProcedure(
   .output(deleteExpenseOutputSchema)
   .mutation(
     async ({ input: { expenseId, groupId, scope, stopRecurrence }, ctx }) => {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId,
         accountId: ctx.auth.user.id,
       })

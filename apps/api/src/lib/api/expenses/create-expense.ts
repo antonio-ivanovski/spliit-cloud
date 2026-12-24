@@ -16,6 +16,7 @@ import {
   resolveConversion,
   type ConversionResolution,
 } from '../../expense-conversion'
+import { assertGroupNotPendingDeletion } from '../../group-write-lock'
 import {
   buildExpenseActivityData,
   logActivity,
@@ -58,6 +59,7 @@ export async function prepareExpenseCreate(
     include: { ledger: true },
   })
   if (!group?.ledgerId) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupNotPendingDeletion(group)
 
   const rawExpenseDate = new Date(expense.expenseDate)
   const wallForFx0 = utcToWallTime(
@@ -138,6 +140,7 @@ export async function createExpense(
     include: { ledger: true },
   })
   if (!group || !group.ledgerId) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupNotPendingDeletion(group)
 
   const ledgerId = group.ledgerId
 
@@ -299,8 +302,9 @@ export async function createExpense(
     }
     const lockedGroup = await tx.group.findUnique({
       where: { id: groupId },
-      select: { archived: true },
+      select: { archived: true, scheduledDeletionAt: true },
     })
+    assertGroupNotPendingDeletion(lockedGroup)
     if (lockedGroup?.archived)
       throw new Error('This group is archived and no new expenses can be added')
     const activity = await logActivity(

@@ -54,6 +54,38 @@ function activeMember() {
 }
 
 describe('groups.expenses.comments', () => {
+  it('disables comment deletion while group deletion is pending', async () => {
+    activeMember()
+    prismaMock.group.findUnique.mockResolvedValue({
+      id: groupId,
+      name: 'Trip',
+      groupType: 'GROUP',
+      archived: false,
+      scheduledDeletionAt: new Date('2026-08-01T00:00:00.000Z'),
+      ledgerId: 'ledger-1',
+      ledger: { id: 'ledger-1', currencyCode: null },
+    } as never)
+    prismaMock.expense.findFirst.mockResolvedValue({ id: expenseId } as never)
+    prismaMock.expenseComment.findMany.mockResolvedValue([
+      {
+        id: 'comment-1',
+        expenseId,
+        authorAccountId: accountId,
+        authorName: 'Alice',
+        authorAccount: { image: 'alice.png' },
+        text: 'First',
+        createdAt: new Date('2026-01-01T00:00:00Z'),
+      },
+    ] as never)
+
+    const result = await caller().expenses.comments.list({
+      groupId,
+      expenseId,
+    })
+
+    expect(result.comments[0]).toMatchObject({ canDelete: false })
+  })
+
   it('lists oldest-first comments using the public DTO', async () => {
     activeMember()
     prismaMock.expense.findFirst.mockResolvedValue({ id: expenseId } as never)

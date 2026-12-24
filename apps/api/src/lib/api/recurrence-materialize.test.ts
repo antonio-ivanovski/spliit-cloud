@@ -135,6 +135,20 @@ describe('recurring expense materialization', () => {
     expect(result).toEqual({ created: false })
     expect(prismaMock.expense.create).not.toHaveBeenCalled()
   })
+  it('does nothing for a group pending deletion', async () => {
+    const result = await run({
+      ledger: {
+        currencyCode: 'USD',
+        group: {
+          id: 'group-1',
+          archived: false,
+          scheduledDeletionAt: date('2026-07-27'),
+        },
+      },
+    })
+    expect(result).toEqual({ created: false })
+    expect(prismaMock.expense.create).not.toHaveBeenCalled()
+  })
   it('reschedules an already-active job that fires before its updated wall time', async () => {
     vi.setSystemTime(new Date('2030-07-20T10:00:00.000Z'))
     const snapshot = series({

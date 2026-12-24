@@ -18,6 +18,7 @@ import {
 import { getApiBoss } from '../api/boss'
 import { randomId } from '../api/shared'
 import { getWebBaseUrl } from '../auth/urls'
+import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
 import { FixedWindowLimiter, logRateLimitExceeded } from '../rate-limit'
 import {
   buildLinkPlaceholderEmail,
@@ -32,6 +33,7 @@ import {
   InvitationError,
   InviteAlreadyMemberError,
   InviteConflictError,
+  InviteForbiddenError,
   InviteLinkEndedError,
   InviteNotFoundError,
   InviteRejoinBlockedError,
@@ -170,6 +172,15 @@ export async function createLinkInvitation(
       : await getApiBoss()
 
   const run = async (tx: PrismaTypes.TransactionClient) => {
+    const group = await tx.group.findUnique({
+      where: { id: input.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     // Shared links and QR sessions have no named invitee, so there is nothing
     // to attribute pre-accept expenses to — each accepter gets a fresh
     // participant at accept time instead.
@@ -564,6 +575,7 @@ export async function acceptLinkInvitation(
           group: {
             select: {
               groupType: true,
+              scheduledDeletionAt: true,
               ledger: { select: { id: true } },
             },
           },
@@ -572,6 +584,11 @@ export async function acceptLinkInvitation(
       if (!invitation || !invitation.group.ledger) {
         throw new InviteNotFoundError({
           message: 'Invitation is missing its group ledger.',
+        })
+      }
+      if (invitation.group.scheduledDeletionAt) {
+        throw new InviteForbiddenError({
+          message: GROUP_PENDING_DELETION_MESSAGE,
         })
       }
 
@@ -807,6 +824,7 @@ async function acceptMultiUseLinkInvitation(
         group: {
           select: {
             groupType: true,
+            scheduledDeletionAt: true,
             ledger: { select: { id: true } },
           },
         },
@@ -814,6 +832,11 @@ async function acceptMultiUseLinkInvitation(
     })
     if (!invitation || !invitation.group.ledger) {
       throw new InvitationError('Invitation is missing its group ledger.')
+    }
+    if (invitation.group.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
     }
     if (invitation.expiresAt && invitation.expiresAt <= now()) {
       throw new InviteLinkEndedError({

@@ -16,11 +16,12 @@ import {
 import { getApiBoss } from '../../../lib/api/boss'
 import { resumeRecurringExpenseSeries } from '../../../lib/api/recurrence-series'
 import { SPLIIT_SCOPES } from '../../../lib/auth/scopes'
+import { assertGroupNotPendingDeletion } from '../../../lib/group-write-lock'
 import { planSettlementWebhookBatch } from '../../../lib/webhooks/planner'
 import {
   apiProcedure,
   assertOAuthScope,
-  loadGroupMutationContext,
+  loadGroupWriteContext,
 } from '../../init'
 import { archiveGroupOutputSchema } from '../../outputs/groups'
 
@@ -56,7 +57,7 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
   )
   .output(archiveGroupOutputSchema)
   .mutation(async ({ input: { groupId, archived, force = false }, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })
@@ -82,11 +83,18 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
       await tx.$queryRaw`SELECT "id" FROM "Group" WHERE "id" = ${groupId} FOR UPDATE`
       const lockedGroup = await tx.group.findUnique({
         where: { id: groupId },
-        select: { id: true, name: true, ledgerId: true, archived: true },
+        select: {
+          id: true,
+          name: true,
+          ledgerId: true,
+          archived: true,
+          scheduledDeletionAt: true,
+        },
       })
       if (!lockedGroup) {
         throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found' })
       }
+      assertGroupNotPendingDeletion(lockedGroup)
 
       const wasAlreadyArchived = lockedGroup.archived
       const willArchive = archived && !wasAlreadyArchived

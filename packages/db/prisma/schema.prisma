@@ -641,6 +641,11 @@ model Group {
   // distinct from the per-account `AccountGroupPreference.archived` column
   // — see that model for the rename history.
   archived    Boolean   @default(false)
+  // A non-null deadline freezes the group until cancellation or removal.
+  // The requester can erase their account during the grace period.
+  deletionRequestedAt   DateTime?
+  deletionRequestedById String?
+  scheduledDeletionAt   DateTime?
   createdAt   DateTime  @default(now())
   // Discriminates regular multi-member groups (`GROUP`) from two-person
   // friend ledgers (`FRIEND`). Friend ledgers carry additional server-side
@@ -694,6 +699,8 @@ model Group {
   friendPairKey      String?
   webhookEvents      WebhookEvent[]
   bulkCategorizationRun BulkCategorizationRun?
+
+  @@index([scheduledDeletionAt])
 }
 
 model BulkCategorizationRun {

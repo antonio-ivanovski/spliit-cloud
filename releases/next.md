@@ -14,11 +14,11 @@ A short paragraph per headline, with a screenshot where it helps.
 
 ### 🚨 Breaking Changes
 
-Omit this section when there are none. Each entry names what breaks,
-who is affected, and the exact migration steps.
+- API clients calling `groups.delete` should read `scheduledDeletionAt` instead of `deleted: true` and keep the group available for export until deletion. (`TBD` by @antonio-ivanovski)
 
 ### 🚀 Features
 
+- Either friend can now schedule deletion of one-to-one expenses. All groups stay read-only for seven days so members can export their records and admins can cancel deletion, even with outstanding balances. Thanks @hundertzwoelf for opening [#152](https://github.com/antonio-ivanovski/spliit-cloud/issues/152). (`TBD` by @antonio-ivanovski)
 - MCP clients without an interactive card can now create expenses after approval in chat or a confirmation form. Reconnect to refresh the tools ([#176](https://github.com/antonio-ivanovski/spliit-cloud/issues/176), thanks @yhterrance). (`TBD` by @TBD)
 - New expenses now open with the title field focused, and Enter in the title moves to the amount for faster manual entry, while copies, settlements, imports, and other prefilled flows keep their existing focus behavior ([#171](https://github.com/antonio-ivanovski/spliit-cloud/issues/171), thanks @eikaramba). (`TBD` by @TBD)
 - Apps connected through OAuth can now work with budgets, invite links, expense document uploads and receipt or voice scanning. Each has its own scope on the consent screen, and email invitations stay browser-only ([#174](https://github.com/antonio-ivanovski/spliit-cloud/issues/174), thanks @sundowndev). (`TBD` by @TBD)

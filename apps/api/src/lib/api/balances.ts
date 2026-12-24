@@ -9,6 +9,7 @@ import {
   type SuggestedSettlement,
 } from '@spliit/domain'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { buildExpenseActivityData, logActivity } from './activities'
 import { getGroupBalanceExpenses } from './expenses'
 import { toBalanceExpense } from './selects/balance-expense'
@@ -75,11 +76,16 @@ export async function createSettlementExpensesForArchive(
 
   const group = await client.group.findUnique({
     where: { id: groupId },
-    select: { ledgerId: true, ledger: { select: { currencyCode: true } } },
+    select: {
+      ledgerId: true,
+      scheduledDeletionAt: true,
+      ledger: { select: { currencyCode: true } },
+    },
   })
   if (!group?.ledgerId) {
     throw new Error('Cannot settle balances: group has no ledger')
   }
+  assertGroupNotPendingDeletion(group)
 
   const legs = buildSettlementLegs(balances)
   if (legs.length === 0) {
@@ -179,11 +185,16 @@ export async function createSettlementExpensesForLeave(
 
   const group = await client.group.findUnique({
     where: { id: groupId },
-    select: { ledgerId: true, ledger: { select: { currencyCode: true } } },
+    select: {
+      ledgerId: true,
+      scheduledDeletionAt: true,
+      ledger: { select: { currencyCode: true } },
+    },
   })
   if (!group?.ledgerId) {
     throw new Error('Cannot settle balances: group has no ledger')
   }
+  assertGroupNotPendingDeletion(group)
 
   const now = new Date()
   const activities: SettlementActivityMeta[] = []

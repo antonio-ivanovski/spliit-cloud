@@ -1069,6 +1069,12 @@ export function buildOfflineOverview(
       // (last-known per group, not a single account transaction).
       preference: entry.overview.preference,
       archived: entry.overview.archived,
+      // Lifecycle state from the fresher catalog still wins while the group
+      // snapshot awaits refresh, so the pending-deletion badge cannot vanish.
+      scheduledDeletionAt:
+        entry.overview.scheduledDeletionAt === undefined
+          ? record.payload.overview.scheduledDeletionAt
+          : entry.overview.scheduledDeletionAt,
       availability: 'ready',
       capturedAt: record.capturedAt,
       dirtySince: record.dirtySince,

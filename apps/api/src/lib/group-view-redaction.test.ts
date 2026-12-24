@@ -10,6 +10,7 @@ describe('public group redaction', () => {
     const group = {
       id: 'group-1',
       friendPairKey: 'pair-secret',
+      deletionRequestedById: 'account-1',
       invitations: [{ id: 'invite-1', email: 'pending@example.com' }],
       members: [
         {
@@ -48,6 +49,7 @@ describe('public group redaction', () => {
     const redacted = redactGroupForViewer(group as never)
 
     expect(redacted.friendPairKey).toBeNull()
+    expect(redacted.deletionRequestedById).toBeNull()
     expect(redacted.invitations).toEqual([])
     expect(redacted.members[0]?.account).toEqual({
       id: expect.stringMatching(/^public_/),

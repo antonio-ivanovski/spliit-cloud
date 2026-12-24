@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react'
 import { createContext, useContext } from 'react'
 
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import {
   useOfflineWriteEligibility,
   useRevalidateVisiblePermissions,
@@ -83,10 +84,16 @@ export const useCurrentGroup = () => {
  */
 export const useCurrentGroupOrNull = () => useContext(CurrentGroupContext)
 
-/** True for every group access source that must not expose mutations. */
+/**
+ * True for every group state/access source that must not expose mutations:
+ * read-only viewers (pending invitees, public links) and active members while a
+ * seven-day group deletion is pending. Pending deletion keeps the viewer as an
+ * active MEMBER on the server, so it is gated independently from `access`.
+ */
 // react-doctor-disable-next-line react-doctor/only-export-components -- hook export (use[A-Z]) allowed per rule docs
 export function useIsReadOnlyGroupViewer() {
-  const { viewer, currentInvitation } = useCurrentGroup()
+  const { group, viewer, currentInvitation } = useCurrentGroup()
+  if (isGroupDeletionScheduled(group)) return true
   return viewer ? viewer.access === 'READ_ONLY' : currentInvitation != null
 }
 

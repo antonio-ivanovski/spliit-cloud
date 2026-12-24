@@ -10,6 +10,7 @@ import {
   type GroupUpdateFormValues,
 } from '@spliit/domain'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { resolveParticipantDisplayName } from '../invitations/display'
 import {
   buildGroupActivityData,
@@ -101,6 +102,7 @@ export async function updateGroup(
     if (!existingGroup) throw new Error('Invalid group ID')
     if (!existingGroup.ledgerId || !existingGroup.ledger)
       throw new Error('Group has no ledger')
+    assertGroupNotPendingDeletion(existingGroup)
     if (existingGroup.archived) {
       throw new Error('Cannot modify settings of an archived group')
     }
@@ -226,8 +228,13 @@ export async function updateGroup(
  * can still set an emoji later.
  */
 export async function dismissGroupEmojiIntro(groupId: string) {
+  const group = await prisma.group.findUnique({
+    where: { id: groupId },
+    select: { scheduledDeletionAt: true },
+  })
+  assertGroupNotPendingDeletion(group)
   await prisma.group.updateMany({
-    where: { id: groupId, emoji: null },
+    where: { id: groupId, emoji: null, scheduledDeletionAt: null },
     data: { emoji: '' },
   })
 }

@@ -358,23 +358,28 @@
     },
     "delete": {
       "sectionTitle": "Excluir grupo",
-      "sectionDescription": "Exclui permanentemente este grupo, todas as despesas e todo o histórico. Não dá para desfazer — só faça isto se tiver certeza de que ninguém mais precisa desses dados.",
+      "sectionDescription": "O grupo fica somente leitura por sete dias antes da exclusão permanente. Qualquer administrador pode cancelar durante esse período.",
       "button": "Excluir grupo",
       "dialog": {
-        "title": "Excluir este grupo?",
-        "description": "Todas as despesas, recibos, convites e entradas de atividade deste grupo serão excluídos e não poderão ser recuperados.",
-        "warningDescription": "Os seguintes dados serão excluídos imediatamente:",
-        "confirm": "Excluir grupo",
+        "title": "Agendar a exclusão deste grupo?",
+        "description": "“{name}” ficará somente leitura e será excluído permanentemente em sete dias. Você pode cancelar a exclusão antes disso.",
+        "confirm": "Agendar exclusão",
         "deleting": "Excluindo…",
+        "warningTitle": "A exclusão acontece em sete dias",
+        "warningDescription": "Se você não cancelar, os itens a seguir serão removidos permanentemente:",
         "warningList": {
           "receipts": "Arquivos de recibos enviados"
-        }
+        },
+        "outstandingDebts": "Excluir este grupo não acerta as dívidas em aberto.",
+        "exportInfo": "Até lá, os membros podem exportar os dados do grupo em Configurações.",
+        "scheduling": "Agendando…"
       },
       "error": {
-        "generic": "Não foi possível excluir o grupo. Tente novamente."
+        "generic": "Não foi possível agendar a exclusão. Tente novamente."
       },
       "toast": {
-        "deleted": "Grupo excluído."
+        "deleted": "Grupo excluído.",
+        "scheduled": "Grupo agendado para exclusão em sete dias."
       }
     },
     "createGroupCard": {
@@ -409,7 +414,18 @@
     "groupTabsHintLink": "Personalizar as abas nas configurações da sua conta",
     "linkInvitationFullTitle": "Este link de convite está cheio",
     "linkInvitationFullDescription": "Todas as vagas deste link foram usadas. Peça a um membro do grupo para compartilhar um novo.",
-    "linkInvitationSharedUse": "Este link pode ser usado por várias pessoas, dentro do limite de entradas e da validade."
+    "linkInvitationSharedUse": "Este link pode ser usado por várias pessoas, dentro do limite de entradas e da validade.",
+    "deletionCancelled": "A exclusão de “{name}” foi cancelada.",
+    "deletionCompleted": "“{name}” foi excluído permanentemente.",
+    "deletion": {
+      "bannerTitle": "Este grupo está agendado para exclusão",
+      "bannerDescription": "{requester} agendou a exclusão deste grupo para {date}. Até lá, os membros podem ver e exportar os dados do grupo.",
+      "cancel": "Cancelar exclusão",
+      "cancelling": "Cancelando…",
+      "cancelSuccess": "Exclusão do grupo cancelada.",
+      "scheduledBadge": "Exclusão em {date}",
+      "readOnlyNotice": "Este grupo está somente leitura porque está agendado para exclusão."
+    }
   },
   "GroupForm": {
     "NameField": {
@@ -463,7 +479,8 @@
       "label": "Moeda de lançamento padrão",
       "preview": "Recibos em {entry} são acertados como {settlement}.",
       "showOption": "Lançando despesas em outra moeda?"
-    }
+    },
+    "pendingDeletionNotice": "As configurações são somente leitura porque este grupo está agendado para exclusão."
   },
   "ExpenseForm": {
     "Income": {
@@ -1991,7 +2008,8 @@
       "notifyTrendingDescription": "Alerte os membros selecionados quando os gastos projetados ultrapassarem o limite após 20% do período.",
       "notifyOverDescription": "Alerte os membros selecionados quando os gastos reais ultrapassarem o limite pela primeira vez.",
       "overlapHint": "Uma despesa pode contar para vários orçamentos quando os escopos se sobrepõem.",
-      "notificationRecipients": "Os alertas vão para membros com conta incluídos no escopo de participantes que ativaram as notificações de orçamento."
+      "notificationRecipients": "Os alertas vão para membros com conta incluídos no escopo de participantes que ativaram as notificações de orçamento.",
+      "pendingDeletion": "Os orçamentos são somente leitura porque este grupo está agendado para exclusão."
     },
     "status": {
       "trending": "Tendência de estouro"

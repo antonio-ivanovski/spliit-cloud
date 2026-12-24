@@ -52,6 +52,11 @@ export {
   type GroupActivityEmailInput,
 } from './group-activity'
 export {
+  GroupDeletionEmail,
+  renderGroupDeletionEmail,
+  type GroupDeletionEmailInput,
+} from './group-deletion'
+export {
   InvitationEmail,
   renderInvitationEmail,
   type InvitationEmailInput,

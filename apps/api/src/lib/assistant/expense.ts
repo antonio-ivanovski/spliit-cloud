@@ -359,6 +359,9 @@ export async function getAssistantGroup(groupId: string, accountId: string) {
     inputError('You are not an active member of this group')
   }
   if (member.group.archived) inputError('This group is archived')
+  if (member.group.scheduledDeletionAt) {
+    inputError('This group is pending deletion')
+  }
   return member
 }
 

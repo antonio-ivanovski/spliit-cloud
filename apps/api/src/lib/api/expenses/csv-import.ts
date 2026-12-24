@@ -26,6 +26,7 @@ import {
   resolveConversion,
   type ConversionResolution,
 } from '../../expense-conversion'
+import { assertGroupNotPendingDeletion } from '../../group-write-lock'
 import { logServerInfo, logServerWarn } from '../../logging'
 import {
   hasEligibleWebhookEndpoints,
@@ -977,6 +978,7 @@ export async function prepareExpenseFileImport(
       message: 'This group is archived',
       cause: { code: 'IMPORT_GROUP_ARCHIVED', params: {} },
     })
+  assertGroupNotPendingDeletion(group)
   if (rows.length === 0)
     throw new TRPCError({
       code: 'BAD_REQUEST',
@@ -1438,6 +1440,7 @@ export async function importExpenseFile(
         message: 'This group is archived',
       })
     }
+    assertGroupNotPendingDeletion(lockedGroup)
     if (lockedGroup.ledgerId !== prepared.ledgerId) {
       // Invariant, not a user error: groups never move between ledgers, so a
       // mismatch means the caller paired a prepared snapshot with the wrong

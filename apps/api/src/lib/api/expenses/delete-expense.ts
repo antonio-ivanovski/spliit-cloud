@@ -2,6 +2,7 @@ import { prisma } from '@spliit/db'
 import { utcToWallTime } from '@spliit/domain'
 
 import { deleteS3Object } from '../../../routes/upload'
+import { assertGroupNotPendingDeletion } from '../../group-write-lock'
 import {
   hasEligibleWebhookEndpoints,
   planExpenseBatchWebhook,
@@ -32,8 +33,12 @@ export async function deleteExpense(
 
   const group = await prisma.group.findUnique({
     where: { id: groupId },
-    select: { ledger: { select: { currencyCode: true } } },
+    select: {
+      scheduledDeletionAt: true,
+      ledger: { select: { currencyCode: true } },
+    },
   })
+  assertGroupNotPendingDeletion(group)
 
   const affectedParticipantIds = [
     ...getAffectedParticipantIds({

@@ -675,28 +675,33 @@
     },
     "delete": {
       "sectionTitle": "Ezabatu taldea",
-      "sectionDescription": "Ezabatu betiko talde hau, gastu guztiak eta historia osoa. Ezin da desegin — egin ezazu soilik inor ez dela datu hauek behar ziur bazaude.",
+      "sectionDescription": "Taldea irakurtzeko soilik izango da zazpi egunez, behin betiko ezabatu aurretik. Edozein administratzailek bertan behera utzi dezake bitarte horretan.",
       "button": "Ezabatu taldea",
       "dialog": {
-        "title": "Ezabatu talde hau?",
-        "description": "Talde honetako gastu, ordainagiri, gonbidapen eta jarduera-sarrera guztiak ezabatuko dira, eta ezin izango dira berreskuratu.",
-        "warningTitle": "Ekintza hau atzeraezina da",
-        "warningDescription": "Datu hauek berehala ezabatuko dira:",
+        "title": "Talde hau ezabatzeko programatu?",
+        "description": "“{name}” irakurtzeko soilik izango da, eta zazpi egun barru behin betiko ezabatuko da. Hori gertatu aurretik, ezabaketa bertan behera utzi dezakezu.",
         "cancel": "Ezeztatu",
-        "confirm": "Ezabatu taldea",
+        "confirm": "Programatu ezabaketa",
         "deleting": "Ezabatzen…",
+        "warningTitle": "Ezabaketa zazpi egun barru gertatuko da",
+        "warningDescription": "Bertan behera uzten ez baduzu, honako hau behin betiko ezabatuko da:",
         "warningList": {
           "expenses": "Gastu eta saldo guztiak",
           "activity": "Jarduera-historia osoa",
           "invitations": "Zain dauden gonbidapenak",
           "receipts": "Igotako ordainagiri-fitxategiak"
-        }
+        },
+        "outstandingDebts": "Talde hau ezabatzeak ez ditu zor pendienteak kitatzen.",
+        "notificationInfo": "Egiaztatutako helbide elektronikoa duten kideei helbide elektronikoz jakinaraziko zaie.",
+        "exportInfo": "Bitartean, kideek taldearen datuak esportatu ditzakete Ezarpenetatik.",
+        "scheduling": "Programatzen…"
       },
       "error": {
-        "generic": "Ezin izan da taldea ezabatu. Saiatu berriro."
+        "generic": "Ezin izan da ezabaketa programatu. Saiatu berriro."
       },
       "toast": {
-        "deleted": "Taldea ezabatu da."
+        "deleted": "Taldea ezabatu da.",
+        "scheduled": "Taldea zazpi egun barru ezabatzeko programatu da."
       }
     },
     "createGroupCard": {
@@ -747,7 +752,19 @@
     "groupTabsHintLink": "Pertsonalizatu fitxak kontuaren ezarpenetan",
     "linkInvitationFullTitle": "Gonbidapen-esteka hau beteta dago",
     "linkInvitationFullDescription": "Esteka honetako leku guztiak erabili dira. Eskatu taldeko kide bati berri bat partekatzeko.",
-    "linkInvitationSharedUse": "Esteka hau hainbat lagunek erabili dezakete, bat-egiteen mugapean eta iraungitze-epean."
+    "linkInvitationSharedUse": "Esteka hau hainbat lagunek erabili dezakete, bat-egiteen mugapean eta iraungitze-epean.",
+    "deletionCancelled": "“{name}” ezabatzea bertan behera utzi da.",
+    "deletionCompleted": "“{name}” behin betiko ezabatu da.",
+    "deletion": {
+      "bannerTitle": "Talde hau ezabatzeko programatuta dago",
+      "bannerDescription": "Talde hau {date} ezabatzeko programatuta dago. Eskatzailea: {requester}. Bitartean, kideek taldearen datuak ikusi eta esportatu ditzakete.",
+      "unknownRequester": "Administratzaile bat",
+      "cancel": "Utzi bertan behera ezabaketa",
+      "cancelling": "Bertan behera uzten…",
+      "cancelSuccess": "Taldearen ezabaketa bertan behera utzi da.",
+      "scheduledBadge": "Ezabaketa: {date}",
+      "readOnlyNotice": "Talde hau irakurtzeko soilik dago ezabatzeko programatuta dagoelako."
+    }
   },
   "GroupForm": {
     "title": "Taldeko informazioa",
@@ -851,7 +868,8 @@
       "label": "Sarrerako lehenetsitako moneta",
       "preview": "Ordainagiriak {entry} monetan sartzen dira eta {settlement} monetan kitatzen dira.",
       "showOption": "Gastuak beste moneta batean sartzen?"
-    }
+    },
+    "pendingDeletionNotice": "Ezarpenak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako."
   },
   "ExpenseForm": {
     "Income": {
@@ -3663,7 +3681,8 @@
       "participantScopeHint": "Hautatutako parte-hartzaileek zor dituzten zatiak bakarrik zenbatzen dira.",
       "overlapHint": "Gastu bat aurrekontu batean baino gehiagotan sar daiteke esparruak gainjartzen badira.",
       "notificationRecipients": "Alertak parte-hartzaileen esparruan dauden eta aurrekontu-jakinarazpenak gaituta dituzten kontuko kideei iristen zaizkie.",
-      "allSubcategories": "azpikategoria guztiak"
+      "allSubcategories": "azpikategoria guztiak",
+      "pendingDeletion": "Aurrekontuak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako."
     },
     "period": {
       "weekly": "Astero",

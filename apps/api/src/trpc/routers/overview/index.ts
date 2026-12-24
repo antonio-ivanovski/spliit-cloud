@@ -21,7 +21,10 @@ import {
 } from '../../../lib/invitations'
 import { createTRPCRouter, protectedProcedure } from '../../init'
 import type { OverviewFinancialState } from '../../outputs/overview'
-import { overviewOutputSchema } from '../../outputs/overview'
+import {
+  deletionNoticeSchema,
+  overviewOutputSchema,
+} from '../../outputs/overview'
 
 const overviewExpenseSelect = {
   ledgerId: true,
@@ -404,6 +407,7 @@ export const overviewRouter = createTRPCRouter({
               name: true,
               information: true,
               archived: true,
+              scheduledDeletionAt: true,
               createdAt: true,
               groupType: true,
               emoji: true,
@@ -539,6 +543,7 @@ export const overviewRouter = createTRPCRouter({
           name: group.name,
           information: group.information,
           archived: group.archived,
+          scheduledDeletionAt: group.scheduledDeletionAt,
           createdAt: group.createdAt.toISOString(),
           groupType: group.groupType,
           emoji: group.emoji,
@@ -569,6 +574,7 @@ export const overviewRouter = createTRPCRouter({
           group: {
             select: {
               name: true,
+              scheduledDeletionAt: true,
               emoji: true,
               color: true,
               ledger: {
@@ -594,6 +600,7 @@ export const overviewRouter = createTRPCRouter({
         name: row.group.name,
         information: null,
         archived: false,
+        scheduledDeletionAt: row.group.scheduledDeletionAt,
         createdAt: row.createdAt.toISOString(),
         groupType: GroupType.GROUP,
         emoji: row.group.emoji,
@@ -699,7 +706,31 @@ export const overviewRouter = createTRPCRouter({
         emailToAccount,
       )
 
+      // The pending card is the live notice. Once it goes away, show the
+      // latest outcome for a day, including to accounts without an email.
+      const notices = await prisma.notificationDelivery.findMany({
+        where: {
+          recipientAccountId: accountId,
+          category: 'GROUP_DELETION',
+          channel: 'IN_APP',
+          sentAt: { gte: new Date(Date.now() - 86_400_000) },
+        },
+        select: { snapshot: true },
+        orderBy: { sentAt: 'desc' },
+        take: 20,
+      })
+      const seen = new Set(
+        groups.filter((g) => g.scheduledDeletionAt).map((g) => g.id),
+      )
+      const deletionNotices = notices.flatMap(({ snapshot }) => {
+        const parsed = deletionNoticeSchema.safeParse(snapshot)
+        if (!parsed.success || seen.has(parsed.data.groupId)) return []
+        seen.add(parsed.data.groupId)
+        return [parsed.data]
+      })
+
       return {
+        ...(deletionNotices.length ? { deletionNotices } : {}),
         stats: {
           balanceSummaries: summarizeBalances(groups),
           peopleBalances,

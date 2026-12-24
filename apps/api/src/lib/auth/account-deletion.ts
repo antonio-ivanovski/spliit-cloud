@@ -747,7 +747,7 @@ async function exitGroups(
     if (!membership || membership.status !== GroupMemberStatus.ACTIVE) continue
     const group = await prisma.group.findUnique({
       where: { id: membership.group.id },
-      select: { id: true },
+      select: { id: true, scheduledDeletionAt: true },
     })
     if (!group) continue
 
@@ -783,7 +783,8 @@ async function exitGroups(
         groupId: membership.group.id,
         actor: { accountId },
         force: true,
-        settle: settleBalances,
+        // Erasure may anonymize a participant, but must not change a frozen balance.
+        settle: settleBalances && !group.scheduledDeletionAt,
         allowArchived: true,
         promoteMemberId,
       })

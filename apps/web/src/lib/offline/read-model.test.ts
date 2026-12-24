@@ -762,6 +762,24 @@ describe('overview aggregates', () => {
     expect(buildOfflineOverview(catalog, dirtyById).totalsAvailable).toBe(false)
   })
 
+  it('lets an explicit null catalog deadline clear a stale pending snapshot', () => {
+    const catalog = catalogWith([{ id: 'g1' }])
+    const entry = catalog.groups[0]!.overview as {
+      scheduledDeletionAt?: Date | string | null
+    }
+    entry.scheduledDeletionAt = null
+    const stale = snapshot('g1', [record('a')]) as unknown as {
+      overview: { scheduledDeletionAt?: Date | null }
+    }
+    stale.overview.scheduledDeletionAt = new Date('2026-12-31T12:00:00.000Z')
+
+    const overview = buildOfflineOverview(
+      catalog,
+      new Map([['g1', groupRecord('g1', stale as never)]]),
+    )
+    expect(overview.groups[0]?.scheduledDeletionAt).toBeNull()
+  })
+
   it('treats empty complete groups as normal empty, not missing', () => {
     const catalog = catalogWith([{ id: 'g1' }])
     const empty = snapshot('g1', [], { totalCount: 0, downloadedCount: 0 })

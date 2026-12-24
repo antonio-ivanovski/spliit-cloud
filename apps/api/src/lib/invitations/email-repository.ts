@@ -9,9 +9,10 @@ import { getApiBoss } from '../api/boss'
 import { randomId } from '../api/shared'
 import { adjustSplitPresetsForRemovedParticipant } from '../api/split-presets'
 import { removeParticipantFromSubgroup } from '../api/subgroups'
+import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
 import { getInvitationDisplayName } from './display'
 import type { InvitationClock } from './effects/dependencies'
-import { InvitationError } from './effects/errors'
+import { InvitationError, InviteForbiddenError } from './effects/errors'
 import { reconcileMemberLedgerParticipant } from './ledger-reconciliation'
 
 /** Email match guard for accepting an email-targeted invitation. */
@@ -59,12 +60,18 @@ export async function declineEmailInvitation(opts: {
     await tx.$queryRaw`SELECT "id" FROM "GroupInvitation" WHERE "id" = ${opts.invitationId} FOR UPDATE`
     const invitation = await tx.groupInvitation.findUnique({
       where: { id: opts.invitationId },
+      include: { group: { select: { scheduledDeletionAt: true } } },
     })
     if (!invitation) throw new InvitationError('Invitation not found.')
     if (invitation.status !== GroupInvitationStatus.PENDING) {
       throw new InvitationError('Invitation is no longer pending.')
     }
     assertCanDeclineEmailInvitation(invitation, opts.accountEmail)
+    if (invitation.group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     const updated = await tx.groupInvitation.update({
       where: { id: opts.invitationId },
       data: {
@@ -125,6 +132,11 @@ export async function acceptEmailInvitation(
       throw new InvitationError('Invitation is no longer pending')
     }
     assertCanAcceptEmailInvitation(invitation, opts.accountEmail)
+    if (invitation.group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     if (!invitation.group.ledger) {
       throw new Error('Group has no ledger')
     }

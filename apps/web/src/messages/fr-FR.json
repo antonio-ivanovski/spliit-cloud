@@ -676,28 +676,33 @@
     },
     "delete": {
       "sectionTitle": "Supprimer le groupe",
-      "sectionDescription": "Supprime définitivement ce groupe, toutes les dépenses et tout l'historique. Cette action est irréversible — faites-le uniquement si vous êtes sûr que personne n'a plus besoin de ces données.",
+      "sectionDescription": "Le groupe passe en lecture seule pendant sept jours avant sa suppression définitive. Tout administrateur peut annuler pendant ce délai.",
       "button": "Supprimer le groupe",
       "dialog": {
-        "title": "Supprimer ce groupe ?",
-        "description": "Toutes les dépenses, tous les reçus, toutes les invitations et toutes les entrées d’activité de ce groupe seront supprimés et ne pourront pas être récupérés.",
-        "warningTitle": "Cette action est irréversible",
-        "warningDescription": "Les données suivantes seront supprimées immédiatement :",
+        "title": "Programmer la suppression de ce groupe ?",
+        "description": "« {name} » passera en lecture seule et sera définitivement supprimé dans sept jours. Vous pouvez annuler la suppression avant cette échéance.",
         "cancel": "Annuler",
-        "confirm": "Supprimer le groupe",
+        "confirm": "Programmer la suppression",
         "deleting": "Suppression…",
+        "warningTitle": "La suppression aura lieu dans sept jours",
+        "warningDescription": "Si vous n’annulez pas, les éléments suivants seront définitivement supprimés :",
         "warningList": {
           "expenses": "Toutes les dépenses et soldes",
           "activity": "L'historique complet d'activité",
           "invitations": "Les invitations en attente",
           "receipts": "Les fichiers de justificatifs téléversés"
-        }
+        },
+        "outstandingDebts": "Supprimer ce groupe ne règle pas les dettes restantes.",
+        "notificationInfo": "Les membres ayant un e-mail vérifié seront notifiés par e-mail.",
+        "exportInfo": "D’ici là, les membres peuvent exporter les données du groupe depuis les Paramètres.",
+        "scheduling": "Programmation…"
       },
       "error": {
-        "generic": "Impossible de supprimer le groupe. Veuillez réessayer."
+        "generic": "Impossible de programmer la suppression. Veuillez réessayer."
       },
       "toast": {
-        "deleted": "Groupe supprimé."
+        "deleted": "Groupe supprimé.",
+        "scheduled": "Suppression du groupe programmée dans sept jours."
       }
     },
     "createGroupCard": {
@@ -748,7 +753,19 @@
     "groupTabsHintLink": "Personnaliser les onglets dans les paramètres de votre compte",
     "linkInvitationFullTitle": "Ce lien d'invitation est complet",
     "linkInvitationFullDescription": "Toutes les places de ce lien ont été utilisées. Demandez à un membre du groupe d'en partager un nouveau.",
-    "linkInvitationSharedUse": "Ce lien peut être utilisé par plusieurs personnes, dans la limite de ses places et de sa validité."
+    "linkInvitationSharedUse": "Ce lien peut être utilisé par plusieurs personnes, dans la limite de ses places et de sa validité.",
+    "deletionCancelled": "La suppression de « {name} » a été annulée.",
+    "deletionCompleted": "« {name} » a été définitivement supprimé.",
+    "deletion": {
+      "bannerTitle": "La suppression de ce groupe est programmée",
+      "bannerDescription": "{requester} a programmé la suppression de ce groupe pour le {date}. D’ici là, les membres peuvent consulter et exporter les données du groupe.",
+      "unknownRequester": "Un administrateur",
+      "cancel": "Annuler la suppression",
+      "cancelling": "Annulation…",
+      "cancelSuccess": "Suppression du groupe annulée.",
+      "scheduledBadge": "Suppression le {date}",
+      "readOnlyNotice": "Ce groupe est en lecture seule car sa suppression est programmée."
+    }
   },
   "GroupForm": {
     "title": "Informations sur le groupe",
@@ -852,7 +869,8 @@
       "label": "Devise de saisie par défaut",
       "preview": "Les reçus en {entry} sont réglés en {settlement}.",
       "showOption": "Vous saisissez des dépenses dans une autre devise ?"
-    }
+    },
+    "pendingDeletionNotice": "Les paramètres sont en lecture seule car la suppression de ce groupe est programmée."
   },
   "ExpenseForm": {
     "Income": {
@@ -3665,7 +3683,8 @@
       "participantScopeHint": "Seules les parts dues par les participants sélectionnés sont comptées.",
       "overlapHint": "Une dépense peut compter dans plusieurs budgets lorsque leurs périmètres se chevauchent.",
       "notificationRecipients": "Les alertes sont envoyées aux membres du compte inclus dans le périmètre des participants et ayant activé les notifications de budget.",
-      "allSubcategories": "toutes les sous-catégories"
+      "allSubcategories": "toutes les sous-catégories",
+      "pendingDeletion": "Les budgets sont en lecture seule car la suppression de ce groupe est programmée."
     },
     "empty": {
       "title": "Aucun budget pour le moment",

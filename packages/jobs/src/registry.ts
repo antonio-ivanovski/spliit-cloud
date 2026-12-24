@@ -39,6 +39,8 @@ export const jobPayloadSchemas = {
     accountId: z.string().min(1),
     generation: z.string().min(1).optional(),
   }),
+  'group-deletion.sweep': z.object({}),
+  'group-document.delete': z.object({ url: z.string().min(1) }),
 } as const
 
 export type JobName = keyof typeof jobPayloadSchemas
@@ -61,6 +63,8 @@ export const JOB_NAMES = {
   EVALUATE_BUDGETS: 'budget.evaluate',
   BULK_CATEGORIZE: 'bulk-categorize.run',
   EXECUTE_ACCOUNT_DELETION: 'account-deletion.execute',
+  GROUP_DELETION_SWEEP: 'group-deletion.sweep',
+  GROUP_DOCUMENT_DELETE: 'group-document.delete',
 } as const satisfies Record<string, JobName>
 
 export const RECURRING_MATERIALIZATION_QUEUE =
@@ -93,6 +97,10 @@ export const BULK_CATEGORIZE_QUEUE = JOB_NAMES.BULK_CATEGORIZE
 export const BULK_CATEGORIZE_DLQ = `${BULK_CATEGORIZE_QUEUE}.dead-letter`
 export const ACCOUNT_DELETION_EXECUTE_QUEUE = JOB_NAMES.EXECUTE_ACCOUNT_DELETION
 export const ACCOUNT_DELETION_EXECUTE_DLQ = `${ACCOUNT_DELETION_EXECUTE_QUEUE}.dead-letter`
+export const GROUP_DELETION_SWEEP_QUEUE = JOB_NAMES.GROUP_DELETION_SWEEP
+export const GROUP_DELETION_SWEEP_DLQ = `${GROUP_DELETION_SWEEP_QUEUE}.dead-letter`
+export const GROUP_DOCUMENT_DELETE_QUEUE = JOB_NAMES.GROUP_DOCUMENT_DELETE
+export const GROUP_DOCUMENT_DELETE_DLQ = `${GROUP_DOCUMENT_DELETE_QUEUE}.dead-letter`
 
 export const DEAD_LETTER_QUEUE_BY_SOURCE = {
   [RECURRING_MATERIALIZATION_QUEUE]: RECURRING_MATERIALIZATION_DLQ,
@@ -108,6 +116,8 @@ export const DEAD_LETTER_QUEUE_BY_SOURCE = {
   [BUDGET_EVALUATE_QUEUE]: BUDGET_EVALUATE_DLQ,
   [BULK_CATEGORIZE_QUEUE]: BULK_CATEGORIZE_DLQ,
   [ACCOUNT_DELETION_EXECUTE_QUEUE]: ACCOUNT_DELETION_EXECUTE_DLQ,
+  [GROUP_DELETION_SWEEP_QUEUE]: GROUP_DELETION_SWEEP_DLQ,
+  [GROUP_DOCUMENT_DELETE_QUEUE]: GROUP_DOCUMENT_DELETE_DLQ,
 } as const satisfies Record<JobName, string>
 
 export function deadLetterQueueFor(sourceQueue: string): string | null {

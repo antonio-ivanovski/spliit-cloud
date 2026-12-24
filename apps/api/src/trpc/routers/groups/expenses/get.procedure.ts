@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import { getExpense } from '../../../../lib/api'
 import { expensePermissions } from '../../../../lib/api/resource-permissions'
+import { isGroupReadOnly } from '../../../../lib/group-write-lock'
 import {
   groupAccessFields,
   scopedGroupReadProcedure,
@@ -45,7 +46,7 @@ export const getGroupExpenseProcedure = scopedGroupReadProcedure(
                 accountId: ctx.auth?.user.id ?? '',
                 createdByAccountId,
                 recurringSeries: expense.recurringSeries,
-                archived: group.archived,
+                archived: isGroupReadOnly(group),
               })
             : {
                 canEdit: false,

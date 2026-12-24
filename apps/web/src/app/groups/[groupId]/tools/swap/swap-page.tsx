@@ -46,6 +46,7 @@ import { useLocale } from '@/i18n/react'
 import type { AccountPreferences } from '@/lib/account-preferences'
 import { useCurrencies } from '@/lib/currency'
 import { useDeploymentConfig } from '@/lib/deployment-config'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { useCurrencyRates } from '@/lib/hooks'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { formatCurrency } from '@/lib/utils'
@@ -125,9 +126,11 @@ export function CurrencySwapPage() {
     entryTargetCode.length > 0 &&
     entryTargetCode !== oldCode &&
     currencies.some((c) => c.code === entryTargetCode)
+  const isPendingDeletion = isGroupDeletionScheduled(group)
   const canMutate =
     Boolean(group) &&
     !group?.archived &&
+    !isPendingDeletion &&
     isOnline &&
     oldCode != null &&
     currentMember?.role === 'ADMIN'
@@ -616,9 +619,11 @@ export function CurrencySwapPage() {
               <p className="text-xs text-muted-foreground">
                 {!isOnline
                   ? t('offlineNotice')
-                  : group.archived
-                    ? t('archivedNotice')
-                    : t('customLedgerNotice')}
+                  : isPendingDeletion
+                    ? tTools('Groups.deletion.readOnlyNotice')
+                    : group.archived
+                      ? t('archivedNotice')
+                      : t('customLedgerNotice')}
               </p>
             ) : null}
           </CardContent>

@@ -20,7 +20,11 @@ export async function evaluateBudgets(
   boss: SpliitBoss | null = null,
 ) {
   const budgets = await prisma.groupBudget.findMany({
-    where: { archived: false, ...(groupId ? { groupId } : {}) },
+    where: {
+      archived: false,
+      group: { scheduledDeletionAt: null },
+      ...(groupId ? { groupId } : {}),
+    },
   })
   const results = []
   for (const budget of budgets) {

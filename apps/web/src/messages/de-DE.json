@@ -687,13 +687,13 @@
     "backToGroups": "Zurück zu den Gruppen",
     "delete": {
       "sectionTitle": "Gruppe löschen",
-      "sectionDescription": "Lösche diese Gruppe, alle Ausgaben und die gesamte Historie dauerhaft. Dies kann nicht rückgängig gemacht werden — tue dies nur, wenn du sicher bist, dass niemand diese Daten mehr benötigt.",
+      "sectionDescription": "Die Gruppe wird sieben Tage lang schreibgeschützt, bevor sie dauerhaft gelöscht wird. Jeder Administrator kann die Löschung in dieser Zeit abbrechen.",
       "button": "Gruppe löschen",
       "dialog": {
-        "title": "Diese Gruppe löschen?",
-        "description": "Alle Ausgaben, Belege, Einladungen und Aktivitätseinträge in dieser Gruppe werden entfernt und können nicht wiederhergestellt werden.",
-        "warningTitle": "Diese Aktion ist nicht umkehrbar",
-        "warningDescription": "Die folgenden Daten werden sofort gelöscht:",
+        "title": "Löschung dieser Gruppe planen?",
+        "description": "„{name}“ wird schreibgeschützt und in sieben Tagen dauerhaft gelöscht. Du kannst die Löschung bis dahin abbrechen.",
+        "warningTitle": "Die Löschung findet in sieben Tagen statt",
+        "warningDescription": "Wenn du nicht abbrichst, wird Folgendes dauerhaft entfernt:",
         "warningList": {
           "expenses": "Alle Ausgaben und Salden",
           "activity": "Die gesamte Aktivitätshistorie",
@@ -701,14 +701,19 @@
           "receipts": "Hochgeladene Belegdateien"
         },
         "cancel": "Abbrechen",
-        "confirm": "Gruppe löschen",
-        "deleting": "Wird gelöscht …"
+        "confirm": "Löschung planen",
+        "deleting": "Wird gelöscht …",
+        "outstandingDebts": "Das Löschen dieser Gruppe gleicht offene Schulden nicht aus.",
+        "notificationInfo": "Mitglieder mit einer bestätigten E-Mail werden per E-Mail benachrichtigt.",
+        "exportInfo": "Mitglieder können die Daten der Gruppe bis dahin in den Einstellungen exportieren.",
+        "scheduling": "Wird geplant…"
       },
       "toast": {
-        "deleted": "Gruppe gelöscht."
+        "deleted": "Gruppe gelöscht.",
+        "scheduled": "Die Löschung der Gruppe ist in sieben Tagen geplant."
       },
       "error": {
-        "generic": "Die Gruppe konnte nicht gelöscht werden. Bitte versuche es erneut."
+        "generic": "Die Löschung konnte nicht geplant werden. Versuch es erneut."
       }
     },
     "createGroupCard": {
@@ -762,7 +767,19 @@
     "groupTabsHintLink": "Reiter in den Kontoeinstellungen anpassen",
     "linkInvitationFullTitle": "Dieser Einladungslink ist voll",
     "linkInvitationFullDescription": "Alle Beitrittsplätze dieses Links sind vergeben. Bitte ein Gruppenmitglied, einen neuen Link zu teilen.",
-    "linkInvitationSharedUse": "Dieser Link kann von mehreren Personen verwendet werden, im Rahmen seines Beitrittslimits und seiner Gültigkeit."
+    "linkInvitationSharedUse": "Dieser Link kann von mehreren Personen verwendet werden, im Rahmen seines Beitrittslimits und seiner Gültigkeit.",
+    "deletionCancelled": "Die Löschung von „{name}“ wurde abgebrochen.",
+    "deletionCompleted": "„{name}“ wurde dauerhaft gelöscht.",
+    "deletion": {
+      "bannerTitle": "Die Löschung dieser Gruppe ist geplant",
+      "bannerDescription": "{requester} hat die Löschung dieser Gruppe für {date} geplant. Bis dahin können Mitglieder die Daten der Gruppe ansehen und exportieren.",
+      "unknownRequester": "Ein Administrator",
+      "cancel": "Löschung abbrechen",
+      "cancelling": "Wird abgebrochen…",
+      "cancelSuccess": "Die Löschung der Gruppe wurde abgebrochen.",
+      "scheduledBadge": "Löschung am {date}",
+      "readOnlyNotice": "Diese Gruppe ist schreibgeschützt, weil ihre Löschung geplant ist."
+    }
   },
   "GroupForm": {
     "title": "Gruppeninformationen",
@@ -866,7 +883,8 @@
       "label": "Standard-Eingabewährung",
       "preview": "Belege in {entry} werden als {settlement} ausgeglichen.",
       "showOption": "Ausgaben in einer anderen Währung eingeben?"
-    }
+    },
+    "pendingDeletionNotice": "Einstellungen sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist."
   },
   "ExpenseForm": {
     "Income": {
@@ -3712,7 +3730,8 @@
       "participantScopeHint": "Nur die von ausgewählten Teilnehmern geschuldeten Anteile zählen.",
       "overlapHint": "Eine Ausgabe kann bei überschneidenden Bereichen in mehrere Budgets einfließen.",
       "notificationRecipients": "Benachrichtigungen erhalten Kontomitglieder im Teilnehmerbereich, die Budgetbenachrichtigungen aktiviert haben.",
-      "allSubcategories": "alle Unterkategorien"
+      "allSubcategories": "alle Unterkategorien",
+      "pendingDeletion": "Budgets sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist."
     },
     "period": {
       "weekly": "Wöchentlich",

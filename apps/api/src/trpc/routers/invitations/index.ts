@@ -21,6 +21,7 @@ import {
   canRevokeInvitation,
 } from '../../../lib/api/resource-permissions'
 import { SPLIIT_SCOPES, type SpliitScope } from '../../../lib/auth/scopes'
+import { isGroupReadOnly } from '../../../lib/group-write-lock'
 import {
   getPlaceholderEmailDisplayName,
   isPlaceholderEmail,
@@ -70,6 +71,7 @@ import {
   assertOAuthScope,
   createTRPCRouter,
   loadGroupMutationContext,
+  loadGroupWriteContext,
   protectedProcedure,
   publicProcedure,
   type ConditionalScope,
@@ -287,8 +289,8 @@ export const invitationsRouter = createTRPCRouter({
           .filter((invitation) => invitation.isMultiUse)
           .map((i) => i.id),
       )
-      const canManageGroup =
-        !group.archived && group.groupType !== GroupType.FRIEND
+      const readOnly = isGroupReadOnly(group)
+      const canManageGroup = !readOnly && group.groupType !== GroupType.FRIEND
       return {
         invitations: invitations.map((invitation) => {
           const shared = isSharedLinkRow(invitation)
@@ -307,7 +309,7 @@ export const invitationsRouter = createTRPCRouter({
             endedReason,
             recentJoiners: joinersByInvitation.get(invitation.id) ?? [],
             canRevoke:
-              !group.archived &&
+              !readOnly &&
               canRevokeInvitation({
                 role: member.role,
                 accountId: ctx.auth.user.id,
@@ -325,7 +327,7 @@ export const invitationsRouter = createTRPCRouter({
             canManage: canManageInvitation,
             // Any active member may copy a live shared link; editing stays
             // creator/admin-gated via canManage.
-            canCopyLink: shared && endedReason === null && !group.archived,
+            canCopyLink: shared && endedReason === null && !readOnly,
             recipientProfile:
               recipientProfiles.get(invitation.email.toLowerCase()) ?? null,
           }
@@ -363,7 +365,7 @@ export const invitationsRouter = createTRPCRouter({
     )
     .output(createLinkInvitationOutputSchema)
     .mutation(async ({ input, ctx }) => {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: input.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -491,7 +493,7 @@ export const invitationsRouter = createTRPCRouter({
     )
     .output(createLinkInvitationOutputSchema)
     .mutation(async ({ input, ctx }) => {
-      const { group } = await loadGroupMutationContext({
+      const { group } = await loadGroupWriteContext({
         groupId: input.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -669,7 +671,7 @@ export const invitationsRouter = createTRPCRouter({
     )
     .output(createLinkInvitationOutputSchema)
     .mutation(async ({ input, ctx }) => {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: input.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -876,7 +878,7 @@ export const invitationsRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: input.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -1081,7 +1083,7 @@ export const invitationsRouter = createTRPCRouter({
           message: 'friendLedgerNotRevocable',
         })
       }
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: existing.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -1188,7 +1190,7 @@ export const invitationsRouter = createTRPCRouter({
     .output(updatePendingInvitationOutputSchema)
     .mutation(async ({ input, ctx }) => {
       const invitation = await loadInvitationWithGroup(input.invitationId)
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: invitation.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -1238,7 +1240,7 @@ export const invitationsRouter = createTRPCRouter({
           endedReason: endedReasonOfRow(result.invitation),
           canCopyLink: canCopyLinkRow({
             invitation: result.invitation,
-            archived: group.archived,
+            archived: isGroupReadOnly(group),
           }),
           canRevoke: await resolveCanRevoke({
             group,
@@ -1268,7 +1270,7 @@ export const invitationsRouter = createTRPCRouter({
     .output(regenerateLinkInvitationOutputSchema)
     .mutation(async ({ input, ctx }) => {
       const invitation = await loadInvitationWithGroup(input.invitationId)
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: invitation.groupId,
         accountId: ctx.auth.user.id,
       })
@@ -1292,7 +1294,7 @@ export const invitationsRouter = createTRPCRouter({
           endedReason: endedReasonOfRow(result.invitation),
           canCopyLink: canCopyLinkRow({
             invitation: result.invitation,
-            archived: group.archived,
+            archived: isGroupReadOnly(group),
           }),
           canRevoke: await resolveCanRevoke({
             group,
@@ -1471,7 +1473,7 @@ async function resolveSingleRecipientProfile(args: {
  * participant to protect.
  */
 async function resolveCanRevoke(args: {
-  group: { archived: boolean }
+  group: { archived: boolean; scheduledDeletionAt?: Date | null }
   memberRole: GroupRole
   accountId: string
   invitedById: string | null
@@ -1479,7 +1481,7 @@ async function resolveCanRevoke(args: {
   ledgerParticipantId: string | null
   isShared?: boolean
 }): Promise<boolean> {
-  if (args.group.archived) return false
+  if (isGroupReadOnly(args.group)) return false
   return canRevokeInvitation({
     role: args.memberRole,
     accountId: args.accountId,

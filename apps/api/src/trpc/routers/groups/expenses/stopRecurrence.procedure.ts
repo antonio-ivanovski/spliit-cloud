@@ -7,7 +7,7 @@ import {
   assertCanManageOwnedResource,
   expenseOwnerAccountId,
 } from '../../../../lib/api/resource-permissions'
-import { loadGroupMutationContext, apiProcedure } from '../../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../../init'
 import { deleteExpenseOutputSchema } from '../../../outputs/expenses'
 
 export const stopRecurrenceProcedure = apiProcedure('spliit:expenses:manage')
@@ -19,7 +19,7 @@ export const stopRecurrenceProcedure = apiProcedure('spliit:expenses:manage')
   )
   .output(deleteExpenseOutputSchema)
   .mutation(async ({ input: { expenseId, groupId }, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })

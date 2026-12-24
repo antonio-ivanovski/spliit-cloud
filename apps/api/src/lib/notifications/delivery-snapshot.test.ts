@@ -135,6 +135,30 @@ function emailSnapshotForKind(kind: string): Record<string, unknown> {
         action: 'archived',
         summary: 'Group was archived',
       }
+    case 'group_deletion':
+      return {
+        ...base,
+        kind,
+        category: 'GROUP_DELETION',
+        event: 'scheduled',
+        scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+        balances: {
+          currencyCode: 'EUR',
+          participants: [
+            { name: 'Alice', netBalance: 2500 },
+            { name: 'Bob', netBalance: -2500, isSelf: true },
+          ],
+        },
+        currencyBalances: [
+          {
+            currencyCode: 'USD',
+            participants: [
+              { name: 'Alice', netBalance: -600 },
+              { name: 'Bob', netBalance: 600, isSelf: true },
+            ],
+          },
+        ],
+      }
     case 'settlement':
       return {
         ...base,

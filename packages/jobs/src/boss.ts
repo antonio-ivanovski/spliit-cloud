@@ -21,6 +21,10 @@ import {
   BUDGET_EVALUATE_DLQ,
   BULK_CATEGORIZE_QUEUE,
   BULK_CATEGORIZE_DLQ,
+  GROUP_DELETION_SWEEP_DLQ,
+  GROUP_DELETION_SWEEP_QUEUE,
+  GROUP_DOCUMENT_DELETE_DLQ,
+  GROUP_DOCUMENT_DELETE_QUEUE,
   NOTIFICATION_DELIVER_DLQ,
   NOTIFICATION_DELIVER_QUEUE,
   NOTIFICATION_RECONCILE_DLQ,
@@ -43,6 +47,7 @@ export const MATERIALIZATION_EXPIRE_SECONDS = 300
 export const NOTIFICATION_DELIVER_EXPIRE_SECONDS = 300
 export const NOTIFICATION_MAINTENANCE_EXPIRE_SECONDS = 300
 export const WEBHOOK_DELIVER_EXPIRE_SECONDS = 60
+export const GROUP_DOCUMENT_DELETE_EXPIRE_SECONDS = 300
 
 export const JOB_SEND_OPTIONS = {
   [RECURRING_MATERIALIZATION_QUEUE]: {
@@ -136,6 +141,20 @@ export const JOB_SEND_OPTIONS = {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
     deadLetter: ACCOUNT_DELETION_EXECUTE_DLQ,
   },
+  [GROUP_DELETION_SWEEP_QUEUE]: {
+    retryLimit: 0,
+    expireInSeconds: NOTIFICATION_MAINTENANCE_EXPIRE_SECONDS,
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+    deadLetter: GROUP_DELETION_SWEEP_DLQ,
+  },
+  [GROUP_DOCUMENT_DELETE_QUEUE]: {
+    retryLimit: env.JOBS_RETRY_LIMIT,
+    retryDelay: env.JOBS_RETRY_BACKOFF_SECONDS,
+    retryBackoff: true,
+    expireInSeconds: GROUP_DOCUMENT_DELETE_EXPIRE_SECONDS,
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+    deadLetter: GROUP_DOCUMENT_DELETE_DLQ,
+  },
 } as const satisfies Record<JobName, SendOptions>
 
 export const JOB_QUEUE_OPTIONS = {
@@ -196,6 +215,14 @@ export const JOB_QUEUE_OPTIONS = {
   [ACCOUNT_DELETION_EXECUTE_QUEUE]: {
     ...JOB_SEND_OPTIONS[ACCOUNT_DELETION_EXECUTE_QUEUE],
     policy: 'exclusive',
+    notify: true,
+  },
+  [GROUP_DELETION_SWEEP_QUEUE]: {
+    ...JOB_SEND_OPTIONS[GROUP_DELETION_SWEEP_QUEUE],
+    notify: true,
+  },
+  [GROUP_DOCUMENT_DELETE_QUEUE]: {
+    ...JOB_SEND_OPTIONS[GROUP_DOCUMENT_DELETE_QUEUE],
     notify: true,
   },
 } as const satisfies Record<JobName, Omit<Queue, 'name'>>
@@ -261,6 +288,14 @@ export const JOB_WORK_OPTIONS = {
   },
   [ACCOUNT_DELETION_EXECUTE_QUEUE]: {
     localConcurrency: 1,
+    pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
+  },
+  [GROUP_DELETION_SWEEP_QUEUE]: {
+    localConcurrency: 1,
+    pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
+  },
+  [GROUP_DOCUMENT_DELETE_QUEUE]: {
+    localConcurrency: env.JOBS_MAX_CONCURRENCY,
     pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
   },
 } as const satisfies Record<JobName, JobWorkOptions>
@@ -392,6 +427,12 @@ export async function ensureQueues(boss: SpliitBoss): Promise<void> {
   await createOrConvergeQueue(boss, ACCOUNT_DELETION_EXECUTE_DLQ, {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
   })
+  await createOrConvergeQueue(boss, GROUP_DELETION_SWEEP_DLQ, {
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+  })
+  await createOrConvergeQueue(boss, GROUP_DOCUMENT_DELETE_DLQ, {
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+  })
   await createOrConvergeQueue(boss, WEBHOOK_DELIVER_DLQ, {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
   })
@@ -465,6 +506,16 @@ export async function ensureQueues(boss: SpliitBoss): Promise<void> {
     boss,
     ACCOUNT_DELETION_EXECUTE_QUEUE,
     JOB_QUEUE_OPTIONS[ACCOUNT_DELETION_EXECUTE_QUEUE],
+  )
+  await createOrConvergeQueue(
+    boss,
+    GROUP_DELETION_SWEEP_QUEUE,
+    JOB_QUEUE_OPTIONS[GROUP_DELETION_SWEEP_QUEUE],
+  )
+  await createOrConvergeQueue(
+    boss,
+    GROUP_DOCUMENT_DELETE_QUEUE,
+    JOB_QUEUE_OPTIONS[GROUP_DOCUMENT_DELETE_QUEUE],
   )
 }
 

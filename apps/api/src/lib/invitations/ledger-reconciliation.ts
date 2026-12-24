@@ -2,6 +2,8 @@ import { type Prisma } from '@spliit/db'
 
 import { mergeLedgerParticipantReferences } from '../api/ledger-participants'
 import { randomId } from '../api/shared'
+import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
+import { InviteForbiddenError } from './effects/errors'
 
 export async function materializePendingInvitationParticipant(
   tx: Prisma.TransactionClient,
@@ -15,10 +17,15 @@ export async function materializePendingInvitationParticipant(
 
   const group = await tx.group.findUnique({
     where: { id: groupId },
-    select: { ledgerId: true },
+    select: { ledgerId: true, scheduledDeletionAt: true },
   })
   if (!group?.ledgerId) {
     throw new Error('Cannot materialize participant: group has no ledger')
+  }
+  if (group.scheduledDeletionAt) {
+    throw new InviteForbiddenError({
+      message: GROUP_PENDING_DELETION_MESSAGE,
+    })
   }
 
   if (suppliedParticipantId) {

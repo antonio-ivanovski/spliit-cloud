@@ -9,7 +9,7 @@ import {
   getLeavePreview,
   leaveGroup,
 } from '../../../lib/api'
-import { loadGroupMutationContext, protectedProcedure } from '../../init'
+import { loadGroupWriteContext, protectedProcedure } from '../../init'
 import {
   archiveForSelfOutputSchema,
   leaveOutputSchema,
@@ -87,7 +87,7 @@ export const leaveGroupProcedure = protectedProcedure
     // counting admins / checking balances. `loadGroupMutationContext` already
     // throws `FORBIDDEN` for non-members, but the call also guarantees
     // `group` is non-null so downstream helpers don't have to re-check.
-    const { group } = await loadGroupMutationContext({
+    const { group } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     }).catch((err) => {
@@ -169,6 +169,7 @@ export const archiveGroupForSelfProcedure = protectedProcedure
   .input(z.object({ groupId: z.string().min(1) }))
   .output(archiveForSelfOutputSchema)
   .mutation(async ({ input: { groupId }, ctx }) => {
+    await loadGroupWriteContext({ groupId, accountId: ctx.auth.user.id })
     try {
       const result = await archiveGroupForSelf({
         groupId,

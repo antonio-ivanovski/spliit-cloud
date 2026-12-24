@@ -187,10 +187,10 @@ describe('groups.offlineCatalog', () => {
     const tokens = new Map(
       result.groups.map((g) => [g.overview.id, g.revision]),
     )
-    expect(tokens.get('grp-a')).toBe('o3.c7.v3')
-    expect(tokens.get('grp-b')).toBe('o3.c7.v3')
+    expect(tokens.get('grp-a')).toBe(`o${OFFLINE_CONTRACT_VERSION}.c7.v3`)
+    expect(tokens.get('grp-b')).toBe(`o${OFFLINE_CONTRACT_VERSION}.c7.v3`)
     // No preference row: viewer part falls back to 0, content part matches.
-    expect(tokens.get('grp-friend')).toBe('o3.c7.v0')
+    expect(tokens.get('grp-friend')).toBe(`o${OFFLINE_CONTRACT_VERSION}.c7.v0`)
 
     const hidden = result.groups.find((g) => g.overview.id === 'grp-a')!
     expect(hidden.overview.preference.hidden).toBe(true)

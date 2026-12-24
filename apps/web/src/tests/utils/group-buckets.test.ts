@@ -41,6 +41,26 @@ describe('bucketFor', () => {
     expect(bucketFor(group)).toBe('hidden')
   })
 
+  it('keeps a hidden group visible while deletion is pending', () => {
+    expect(
+      bucketFor(
+        makeGroup({
+          scheduledDeletionAt: '2026-12-31T12:00:00.000Z',
+          preference: { starred: false, hidden: true },
+        }),
+      ),
+    ).toBe('groups')
+    expect(
+      bucketFor(
+        makeGroup({
+          groupType: 'FRIEND',
+          scheduledDeletionAt: '2026-12-31T12:00:00.000Z',
+          preference: { starred: false, hidden: true },
+        }),
+      ),
+    ).toBe('friends')
+  })
+
   it('puts a starred FRIEND group in starred (not friends)', () => {
     const group = makeGroup({
       groupType: 'FRIEND',

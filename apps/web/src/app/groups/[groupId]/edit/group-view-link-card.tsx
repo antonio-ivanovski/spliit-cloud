@@ -34,7 +34,13 @@ import {
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { trpc } from '@/trpc/client'
 
-export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
+export function PublicViewOnlyLinkSection({
+  groupId,
+  readOnly = false,
+}: {
+  groupId: string
+  readOnly?: boolean
+}) {
   const { t } = useTranslation(undefined, { keyPrefix: 'GroupViewLink' })
   const { t: tOffline } = useTranslation()
   const { toast } = useToast()
@@ -86,7 +92,7 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
   const url = publicView.data?.url ?? null
   const canManage = publicView.data?.canManage === true
   const pending = enable.isPending || replace.isPending || remove.isPending
-  const manageDisabled = pending || !isOnline
+  const manageDisabled = pending || !isOnline || readOnly
 
   return (
     <>
@@ -133,7 +139,9 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
                       disabled={manageDisabled}
                       aria-label={t('replace')}
                       onClick={() =>
-                        isOnline ? setConfirmation('replace') : undefined
+                        isOnline && !readOnly
+                          ? setConfirmation('replace')
+                          : undefined
                       }
                     >
                       <RotateCw className="size-4" aria-hidden="true" />
@@ -146,7 +154,9 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
                       disabled={manageDisabled}
                       aria-label={t('remove')}
                       onClick={() =>
-                        isOnline ? setConfirmation('remove') : undefined
+                        isOnline && !readOnly
+                          ? setConfirmation('remove')
+                          : undefined
                       }
                     >
                       <Trash className="size-4" aria-hidden="true" />
@@ -171,7 +181,7 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
                           <DropdownMenuItem
                             disabled={manageDisabled}
                             onClick={() => {
-                              if (!isOnline) return
+                              if (!isOnline || readOnly) return
                               setConfirmation('replace')
                             }}
                           >
@@ -185,7 +195,7 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
                             className="text-destructive focus:text-destructive"
                             disabled={manageDisabled}
                             onClick={() => {
-                              if (!isOnline) return
+                              if (!isOnline || readOnly) return
                               setConfirmation('remove')
                             }}
                           >
@@ -207,7 +217,7 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
                 variant="secondary"
                 disabled={manageDisabled || publicView.isLoading}
                 onClick={() => {
-                  if (!isOnline) return
+                  if (!isOnline || readOnly) return
                   enable.mutate({ groupId })
                 }}
               >
@@ -252,7 +262,7 @@ export function PublicViewOnlyLinkSection({ groupId }: { groupId: string }) {
               variant={confirmation === 'remove' ? 'destructive' : 'default'}
               disabled={manageDisabled}
               onClick={() => {
-                if (!isOnline) return
+                if (!isOnline || readOnly) return
                 if (confirmation === 'replace') {
                   replace.mutate({ groupId, confirmed: true })
                 } else if (confirmation === 'remove') {

@@ -10,6 +10,7 @@ import {
 } from '@spliit/db'
 
 import { randomId } from '../../../../lib/api'
+import { isGroupPendingDeletion } from '../../../../lib/group-write-lock'
 import { getInvitationDisplayName } from '../../../../lib/invitations'
 import { loadGroupMutationContext, protectedProcedure } from '../../../init'
 import { importLinkCandidatesOutputSchema } from '../../../outputs/import-links'
@@ -85,7 +86,7 @@ export const candidatesProcedure = protectedProcedure
     // filter below would silently drop freshly-created EMAIL and
     // LINK-type invitations, hiding them from the picker. Failures
     // here are non-fatal — the candidates response still resolves.
-    if (group.ledgerId) {
+    if (group.ledgerId && !isGroupPendingDeletion(group)) {
       try {
         await prisma.$transaction(async (tx) => {
           const unMaterialized = await tx.groupInvitation.findMany({

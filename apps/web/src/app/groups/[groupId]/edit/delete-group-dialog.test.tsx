@@ -19,20 +19,33 @@ function mockDesktopMediaQuery() {
 describe('DeleteGroupDialog', () => {
   afterEach(() => vi.restoreAllMocks())
 
-  it('requires the exact group name and removes the old checkbox confirmation', async () => {
+  it('schedules deletion in seven days and explains debts, notifications, and exports', async () => {
     mockDesktopMediaQuery()
     const onConfirm = vi.fn()
     const { user } = render(
       <DeleteGroupDialog
         open
         groupName="Weekend trip"
-        deleting={false}
+        scheduling={false}
+        showDebtWarning
         onOpenChange={vi.fn()}
         onConfirm={onConfirm}
       />,
     )
 
-    const confirmButton = screen.getByRole('button', { name: /delete group/i })
+    expect(
+      screen.getByRole('heading', {
+        name: /schedule this group for deletion/i,
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText(/seven days/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(/outstanding debts/i)).toBeVisible()
+    expect(screen.getByText(/notified/i)).toBeVisible()
+    expect(screen.getByText(/export/i)).toBeVisible()
+
+    const confirmButton = screen.getByRole('button', {
+      name: /schedule deletion/i,
+    })
     expect(confirmButton).toBeDisabled()
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
     expect(
@@ -51,5 +64,22 @@ describe('DeleteGroupDialog', () => {
     await user.click(confirmButton)
 
     expect(onConfirm).toHaveBeenCalledTimes(1)
+  })
+
+  it('hides the outstanding-debt warning when group balances are settled', () => {
+    mockDesktopMediaQuery()
+    render(
+      <DeleteGroupDialog
+        open
+        groupName="Weekend trip"
+        scheduling={false}
+        showDebtWarning={false}
+        onOpenChange={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
+    )
+
+    expect(screen.queryByText(/outstanding debts/i)).not.toBeInTheDocument()
+    expect(screen.getByText(/notified/i)).toBeVisible()
   })
 })

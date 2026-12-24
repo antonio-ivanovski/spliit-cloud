@@ -13,7 +13,7 @@ import {
   runIdempotentCreate,
 } from '../../../../lib/api/idempotency'
 import { randomId } from '../../../../lib/api/shared'
-import { loadGroupMutationContext, apiProcedure } from '../../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../../init'
 import { createParticipantOutputSchema } from '../../../outputs/members'
 
 /**
@@ -30,7 +30,7 @@ export const createParticipantProcedure = apiProcedure('spliit:groups:manage')
   )
   .output(createParticipantOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group } = await loadGroupMutationContext({
+    const { group } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

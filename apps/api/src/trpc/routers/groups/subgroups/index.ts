@@ -24,8 +24,8 @@ import {
   groupAccessFields,
   groupReadProcedure,
   groupViewerArgs,
-  loadGroupMutationContext,
   loadGroupViewer,
+  loadGroupWriteContext,
   protectedProcedure,
 } from '../../../init'
 import {
@@ -43,7 +43,7 @@ const subgroupFields = z.object({
 })
 
 async function requireAdmin(groupId: string, accountId: string) {
-  const context = await loadGroupMutationContext({ groupId, accountId })
+  const context = await loadGroupWriteContext({ groupId, accountId })
   if (context.group.groupType === GroupType.FRIEND) {
     throw new TRPCError({
       code: 'FORBIDDEN',

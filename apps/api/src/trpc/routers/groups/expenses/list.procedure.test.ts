@@ -252,6 +252,27 @@ const h = (id: string, date: string, createdAt?: string): Fixture => ({
 })
 
 describe('groupsRouter.expenses.list with hideNotInvolving', () => {
+  it('disables mutation permissions while group deletion is pending', async () => {
+    await setup(ME, [v('e1', '2026-09-10T12:00:00.000Z')])
+    prismaMock.group.findUnique.mockResolvedValue({
+      id: 'grp-1',
+      ledgerId: 'ledger-1',
+      groupType: 'GROUP',
+      archived: false,
+      scheduledDeletionAt: new Date('2026-09-17T12:00:00.000Z'),
+      ledger: { id: 'ledger-1', currencyCode: 'USD' },
+    } as never)
+
+    const page = await makeCaller().expenses.list({ groupId: 'grp-1' })
+
+    expect(page.expenses).toHaveLength(1)
+    expect(page.expenses[0]?.permissions).toEqual({
+      canEdit: false,
+      canDelete: false,
+      canManageRecurrence: false,
+    })
+  })
+
   it('pages involving expenses with hidden context between them', async () => {
     await setup(ME, [
       v('e1', '2026-09-10T12:00:00.000Z'),

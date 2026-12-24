@@ -26,7 +26,14 @@ export const overviewGroupSchema = accountGroupSchema.extend({
   lastOpenedAt: z.string().nullable().default(null),
 })
 
+export const deletionNoticeSchema = z.object({
+  groupId: z.string(),
+  groupName: z.string(),
+  event: z.enum(['cancelled', 'deleted']),
+})
+
 export const overviewOutputSchema = z.object({
+  deletionNotices: z.array(deletionNoticeSchema).optional(),
   stats: z.object({
     balanceSummaries: z.array(
       z.object({

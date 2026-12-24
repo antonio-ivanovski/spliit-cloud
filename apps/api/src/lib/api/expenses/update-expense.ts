@@ -17,6 +17,7 @@ import {
   preservedExchangeFromStored,
   resolveConversion,
 } from '../../expense-conversion'
+import { assertGroupNotPendingDeletion } from '../../group-write-lock'
 import { resolveParticipantDisplayName } from '../../invitations'
 import {
   hasEligibleWebhookEndpoints,
@@ -80,6 +81,7 @@ export async function updateExpense(
     include: { ledger: true },
   })
   if (!group || !group.ledgerId) throw new Error(`Invalid group ID: ${groupId}`)
+  assertGroupNotPendingDeletion(group)
 
   const existingExpense = await getExpense(groupId, expenseId)
   if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)

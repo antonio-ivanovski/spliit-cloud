@@ -111,6 +111,27 @@ describe('Offline catalog/snapshot — real DB', () => {
     expect(catalog.schemaVersion).toBe(OFFLINE_CONTRACT_VERSION)
   })
 
+  it('invalidates cached permissions when deletion is scheduled and cancelled', async () => {
+    const caller = makeCaller()
+    const { groupId } = await createGroupWithExpense(`Pending ${runId}`)
+    const before = await caller.offlineSnapshot({ groupId })
+    const { scheduledDeletionAt } = await caller.delete({ groupId })
+    const entry = (await caller.offlineCatalog()).groups.find(
+      (row) => row.overview.id === groupId,
+    )!
+    expect(entry.revision).not.toBe(before.revision)
+    expect(entry.overview.scheduledDeletionAt).toEqual(scheduledDeletionAt)
+    const pending = await caller.offlineSnapshot({ groupId })
+    expect(pending.group.viewer.canMutate).toBe(false)
+    expect(pending.group.group.deletionRequestedById).toBe(adminId)
+    expect(pending.expenses[0]!.detail.permissions.canEdit).toBe(false)
+
+    await caller.cancelDeletion({ groupId })
+    const restored = await caller.offlineSnapshot({ groupId })
+    expect(restored.revision).not.toBe(pending.revision)
+    expect(restored.expenses[0]!.detail.permissions.canEdit).toBe(true)
+  })
+
   it('returns a coherent snapshot with matching list/detail ids and no URLs', async () => {
     const { groupId } = await createGroupWithExpense(`Snapshot ${runId}`)
     const snapshot = await makeCaller().offlineSnapshot({ groupId })

@@ -8,6 +8,7 @@ import {
 } from '../../../../lib/api'
 import { expensePermissions } from '../../../../lib/api/resource-permissions'
 import { redactExpenseListShares } from '../../../../lib/group-view-redaction'
+import { isGroupReadOnly } from '../../../../lib/group-write-lock'
 import {
   groupAccessFields,
   scopedGroupReadProcedure,
@@ -117,7 +118,7 @@ export const listGroupExpensesProcedure = scopedGroupReadProcedure(
                       creatorAccountId: recurringSeriesCreatorAccountId,
                     }
                   : null,
-                archived: group.archived,
+                archived: isGroupReadOnly(group),
               })
             : {
                 canEdit: false,

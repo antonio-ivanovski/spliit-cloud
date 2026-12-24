@@ -192,6 +192,27 @@ describe('GroupCard view-only', () => {
   })
 })
 
+describe('GroupCard pending deletion', () => {
+  it('shows a deletion indicator on cards, including hidden groups', () => {
+    render(
+      <ul>
+        <GroupCard
+          group={viewOnlyGroup({
+            access: 'MEMBER',
+            viewKey: null,
+            preference: { starred: false, hidden: true },
+            scheduledDeletionAt: new Date('2026-12-31T12:00:00.000Z'),
+          })}
+        />
+      </ul>,
+    )
+
+    const indicator = screen.getByTestId('group-card-deletion-group-1')
+    expect(indicator).toBeVisible()
+    expect(indicator).toHaveTextContent(/^Deleting /)
+  })
+})
+
 /** Shape returned by `account.groups`, without summary or access grant. */
 type AccountGroupsItem = AppRouterOutput['account']['groups']['groups'][number]
 

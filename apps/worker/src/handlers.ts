@@ -1,5 +1,6 @@
 import { processAnnouncementCampaigns } from '@spliit/api/lib/announcements/process'
 import { processCategorizationJob } from '@spliit/api/lib/api/bulk-categorization-run'
+import { processDueGroupDeletions } from '@spliit/api/lib/api/group-deletion'
 import {
   materializeRecurringExpense,
   reconcileDueRecurringExpenses,
@@ -14,6 +15,7 @@ import {
   cleanupWebhookDeliveries,
   reconcileWebhookDeliveries,
 } from '@spliit/api/lib/webhooks/maintenance'
+import { deleteS3ObjectStrict } from '@spliit/api/routes/upload'
 import { JOB_NAMES, sendJob, type JobHandlers } from '@spliit/jobs'
 
 import { handleNotificationDelivery } from './notification-delivery'
@@ -90,6 +92,21 @@ export const handlers: JobHandlers = {
         deleted: result.deleted,
       }),
     )
+  },
+  [JOB_NAMES.GROUP_DELETION_SWEEP]: async (_payload, context) => {
+    const result = await processDueGroupDeletions({ boss: context.boss })
+    console.log(
+      JSON.stringify({
+        component: 'group-deletion-sweep',
+        due: result.due,
+        finalized: result.finalized,
+        skipped: result.skipped,
+        failed: result.failed,
+      }),
+    )
+  },
+  [JOB_NAMES.GROUP_DOCUMENT_DELETE]: async (payload) => {
+    await deleteS3ObjectStrict(payload.url)
   },
   [JOB_NAMES.EVALUATE_BUDGETS]: async (payload, context) => {
     const results = await evaluateBudgets(payload.groupId, context.boss)

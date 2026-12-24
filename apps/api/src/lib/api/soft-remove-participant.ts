@@ -6,6 +6,7 @@ import {
   prisma,
 } from '@spliit/db'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { resolveParticipantDisplayName } from '../invitations/display'
 import {
   RevokeInvitationPreconditionError,
@@ -191,6 +192,11 @@ export async function softRemoveParticipant(opts: {
   if (opts.groupType === GroupType.FRIEND) {
     throw new Error('Friend ledger participant management is not allowed')
   }
+  const group = await prisma.group.findUnique({
+    where: { id: groupId },
+    select: { scheduledDeletionAt: true },
+  })
+  assertGroupNotPendingDeletion(group)
 
   const participant = await loadSoftRemoveParticipant(
     ledgerId,

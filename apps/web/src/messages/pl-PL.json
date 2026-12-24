@@ -681,28 +681,33 @@
     },
     "delete": {
       "sectionTitle": "Usuń grupę",
-      "sectionDescription": "Trwale usuń tę grupę, wszystkie wydatki i całą historię. Nie można tego cofnąć — zrób to tylko wtedy, gdy masz pewność, że nikt już nie potrzebuje tych danych.",
+      "sectionDescription": "Grupa staje się tylko do odczytu na siedem dni przed trwałym usunięciem. Każdy administrator może w tym czasie anulować usunięcie.",
       "button": "Usuń grupę",
       "dialog": {
-        "title": "Usunąć tę grupę?",
-        "description": "Wszystkie wydatki, paragony, zaproszenia i wpisy aktywności w tej grupie zostaną usunięte bez możliwości odzyskania.",
-        "warningTitle": "Tej operacji nie można cofnąć",
-        "warningDescription": "Następujące dane zostaną natychmiast usunięte:",
+        "title": "Zaplanować usunięcie tej grupy?",
+        "description": "„{name}” stanie się tylko do odczytu i zostanie trwale usunięta za siedem dni. Do tego czasu możesz anulować usunięcie.",
         "cancel": "Anuluj",
-        "confirm": "Usuń grupę",
+        "confirm": "Zaplanuj usunięcie",
         "deleting": "Usuwanie…",
+        "warningTitle": "Usunięcie nastąpi za siedem dni",
+        "warningDescription": "Jeśli nie anulujesz, następujące elementy zostaną trwale usunięte:",
         "warningList": {
           "expenses": "Wszystkie wydatki i salda",
           "activity": "Pełna historia aktywności",
           "invitations": "Oczekujące zaproszenia",
           "receipts": "Przesłane pliki paragonów"
-        }
+        },
+        "outstandingDebts": "Usunięcie tej grupy nie rozlicza nieuregulowanych długów.",
+        "notificationInfo": "Członkowie ze zweryfikowanym e-mailem otrzymają powiadomienie e-mailem.",
+        "exportInfo": "Do tego czasu członkowie mogą eksportować dane grupy w Ustawieniach.",
+        "scheduling": "Planowanie…"
       },
       "toast": {
-        "deleted": "Grupa została usunięta."
+        "deleted": "Grupa została usunięta.",
+        "scheduled": "Zaplanowano usunięcie grupy za siedem dni."
       },
       "error": {
-        "generic": "Nie udało się usunąć grupy. Spróbuj ponownie."
+        "generic": "Nie udało się zaplanować usunięcia. Spróbuj ponownie."
       }
     },
     "createGroupCard": {
@@ -754,7 +759,19 @@
     "groupTabsHintLink": "Dostosuj zakładki w ustawieniach konta",
     "linkInvitationFullTitle": "Ten link zaproszenia jest pełny",
     "linkInvitationFullDescription": "Wszystkie miejsca w tym linku zostały wykorzystane. Poproś członka grupy o udostępnienie nowego.",
-    "linkInvitationSharedUse": "Z tego linku może skorzystać kilka osób, w ramach limitu dołączeń i ważności."
+    "linkInvitationSharedUse": "Z tego linku może skorzystać kilka osób, w ramach limitu dołączeń i ważności.",
+    "deletionCancelled": "Usunięcie grupy „{name}” zostało anulowane.",
+    "deletionCompleted": "Grupa „{name}” została trwale usunięta.",
+    "deletion": {
+      "bannerTitle": "Ta grupa jest zaplanowana do usunięcia",
+      "bannerDescription": "Usunięcie tej grupy zaplanowano na {date} (zgłaszający: {requester}). Do tego czasu członkowie mogą wyświetlać i eksportować dane grupy.",
+      "unknownRequester": "Administrator",
+      "cancel": "Anuluj usunięcie",
+      "cancelling": "Anulowanie…",
+      "cancelSuccess": "Usunięcie grupy zostało anulowane.",
+      "scheduledBadge": "Usunięcie {date}",
+      "readOnlyNotice": "Ta grupa jest tylko do odczytu, ponieważ jest zaplanowana do usunięcia."
+    }
   },
   "GroupForm": {
     "title": "Informacje o grupie",
@@ -858,7 +875,8 @@
       "label": "Domyślna waluta wprowadzania",
       "preview": "Paragony w {entry} rozliczane są jako {settlement}.",
       "showOption": "Wprowadzasz wydatki w innej walucie?"
-    }
+    },
+    "pendingDeletionNotice": "Ustawienia są tylko do odczytu, ponieważ ta grupa jest zaplanowana do usunięcia."
   },
   "ExpenseForm": {
     "Income": {
@@ -3686,7 +3704,8 @@
       "participantScopeHint": "Liczą się tylko udziały należne od wybranych uczestników.",
       "overlapHint": "Wydatek może być liczony w kilku budżetach, gdy ich zakresy się nakładają.",
       "notificationRecipients": "Alerty otrzymują członkowie konta objęci zakresem uczestników, którzy mają włączone powiadomienia budżetowe.",
-      "allSubcategories": "wszystkie podkategorie"
+      "allSubcategories": "wszystkie podkategorie",
+      "pendingDeletion": "Budżety są tylko do odczytu, ponieważ ta grupa jest zaplanowana do usunięcia."
     },
     "period": {
       "weekly": "Co tydzień",

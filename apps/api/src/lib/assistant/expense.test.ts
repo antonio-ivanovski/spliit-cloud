@@ -9,6 +9,7 @@ import {
   prepareAssistantExpense,
   prepareExpenseInputSchema,
   sealConfirmation,
+  getAssistantGroup,
 } from './expense'
 
 const baseExpense = {
@@ -76,6 +77,26 @@ function mockAssistantGroup() {
 }
 
 describe('assistant expense normalization', () => {
+  it('rejects assistant access while group deletion is pending', async () => {
+    prismaMock.groupMember.findUnique.mockResolvedValue({
+      status: 'ACTIVE',
+      ledgerParticipant: { id: 'alice' },
+      group: {
+        id: 'group-a',
+        name: 'Portugal',
+        archived: false,
+        scheduledDeletionAt: new Date('2026-08-01T00:00:00.000Z'),
+        groupType: 'GROUP',
+        ledger: { currency: '$', currencyCode: 'USD', participants: [] },
+        members: [],
+      },
+    } as never)
+
+    await expect(getAssistantGroup('group-a', 'account-a')).rejects.toThrow(
+      /pending deletion/i,
+    )
+  })
+
   it('converts decimal strings without floating point rounding', () => {
     expect(decimalToMinorUnits('12.50', 2)).toBe(1250)
     expect(decimalToMinorUnits('12.5', 2)).toBe(1250)

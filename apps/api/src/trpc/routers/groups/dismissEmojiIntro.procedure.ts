@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { GroupType } from '@spliit/db'
 
 import { dismissGroupEmojiIntro } from '../../../lib/api'
-import { loadGroupMutationContext, apiProcedure } from '../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../init'
 
 /**
  * Dismiss the "groups can have an emoji" intro for an existing group. Only
@@ -18,7 +18,7 @@ export const dismissGroupEmojiIntroProcedure = apiProcedure(
   .input(z.object({ groupId: z.string().min(1) }))
   .output(z.void())
   .mutation(async ({ input: { groupId }, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })

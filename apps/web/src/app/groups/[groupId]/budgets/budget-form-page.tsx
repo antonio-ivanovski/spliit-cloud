@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/use-toast'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { useIdempotentCreate } from '@/lib/use-idempotent-create'
 import { trpc } from '@/trpc/client'
 
@@ -92,7 +93,11 @@ export function BudgetFormPage({ groupId, budgetId }: Props) {
         </CardHeader>
         <CardContent spacing="standalone" className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
-            {t('form.notAllowed')}
+            {t(
+              isGroupDeletionScheduled(group)
+                ? 'form.pendingDeletion'
+                : 'form.notAllowed',
+            )}
           </p>
           <div>
             <Button

@@ -51,6 +51,13 @@ group with open balances and removing a participant with `settleBalances=true`.
 OAuth callers need both `spliit:groups:delete` and
 `spliit:expenses:manage` for those combined operations.
 
+`groups.delete` schedules permanent deletion seven days later and returns
+`scheduledDeletionAt` instead of `deleted: true`. During that window members
+can still read and export the group, but cannot change its expenses or settle
+balances. An active admin can call `groups.cancelDeletion` with the same
+`groupId` and `spliit:groups:delete` scope before the deadline. Both people
+are admins for one-to-one expenses. Deletion never settles a debt.
+
 There is one older scope, `spliit:expenses:write`. It predates direct access and
 belongs to the assistant, where creating an expense means calling
 `assistant.prepareExpense` for a preview and then `assistant.createExpense` with

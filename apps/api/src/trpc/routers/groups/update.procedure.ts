@@ -5,7 +5,7 @@ import { GroupType } from '@spliit/db'
 import { groupUpdateFormSchema } from '@spliit/domain'
 
 import { updateGroup } from '../../../lib/api'
-import { loadGroupMutationContext, apiProcedure } from '../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../init'
 
 export const updateGroupProcedure = apiProcedure('spliit:groups:manage')
   .input(
@@ -16,7 +16,7 @@ export const updateGroupProcedure = apiProcedure('spliit:groups:manage')
   )
   .output(z.void())
   .mutation(async ({ input: { groupId, groupFormValues }, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })

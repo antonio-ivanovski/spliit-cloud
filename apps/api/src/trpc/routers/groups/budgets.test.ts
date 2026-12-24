@@ -27,6 +27,7 @@ const lastMonth = new Date(
 type SeedOptions = {
   role?: 'ADMIN' | 'MEMBER'
   archived?: boolean
+  scheduledDeletionAt?: Date | null
   groupType?: 'GROUP' | 'FRIEND'
   memberStatus?: 'ACTIVE' | 'LEFT'
 }
@@ -41,6 +42,7 @@ function baseData(options: SeedOptions = {}) {
         name: 'Test',
         ledgerId: 'ledger-1',
         archived: options.archived ?? false,
+        scheduledDeletionAt: options.scheduledDeletionAt ?? null,
         groupType: options.groupType ?? 'GROUP',
       },
     ],
@@ -217,6 +219,34 @@ describe('groupsRouter.budgets authorization', () => {
       includeArchived: true,
     })
     expect(list.budgets).toHaveLength(1)
+  })
+
+  it('rejects mutations and disables permissions while deletion is pending', async () => {
+    usePrismaMemoryStore({
+      ...baseData({
+        role: 'ADMIN',
+        scheduledDeletionAt: new Date('2026-08-01T00:00:00.000Z'),
+      }),
+      groupBudget: [budgetRow()],
+    })
+    await expect(
+      makeCaller('acct-self').budgets.create({
+        requestId: crypto.randomUUID(),
+        groupId: 'grp-1',
+        name: 'Groceries',
+        amount: 1000,
+        periodType: 'MONTHLY',
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    const list = await makeCaller('acct-self').budgets.list({
+      groupId: 'grp-1',
+    })
+    expect(list.budgets).toHaveLength(1)
+    expect(list.budgets[0]?.permissions).toEqual({
+      canEdit: false,
+      canArchive: false,
+      canDelete: false,
+    })
   })
 
   it('rejects a non-active member with FORBIDDEN', async () => {

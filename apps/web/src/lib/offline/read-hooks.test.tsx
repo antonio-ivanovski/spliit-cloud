@@ -4,7 +4,11 @@ import React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import 'fake-indexeddb/auto'
 
-import type { CatalogRecord, GroupRecord } from './contract'
+import {
+  OFFLINE_DB_VERSION,
+  type CatalogRecord,
+  type GroupRecord,
+} from './contract'
 import * as queryWorkerModule from './query-worker'
 import {
   createInlineOfflineWorkerForTests,
@@ -449,7 +453,7 @@ async function seedEngine(
       await db.groupMeta.put({
         namespace: NAMESPACE,
         groupId,
-        schemaVersion: 3,
+        schemaVersion: OFFLINE_DB_VERSION,
         serverRevision: revision,
         capturedAt: record.capturedAt,
         storedAt: record.storedAt,

@@ -13,6 +13,14 @@ export type RateLimitDecision = {
   retryAfterSeconds: number
 }
 
+export type RateLimitReservation = RateLimitDecision & {
+  /**
+   * Undo this reservation when guarded work failed before committing. Safe to
+   * call more than once and scoped to the reservation's original window.
+   */
+  refund(): void
+}
+
 /**
  * Process-local fixed-window rate limiter. Counters are intentionally kept in
  * memory: they are a best-effort abuse brake for a single replica, not a
@@ -36,6 +44,15 @@ export class FixedWindowLimiter {
     now: number = Date.now(),
     cost: number = 1,
   ): RateLimitDecision {
+    const { allowed, retryAfterSeconds } = this.reserve(key, now, cost)
+    return { allowed, retryAfterSeconds }
+  }
+
+  reserve(
+    key: string,
+    now: number = Date.now(),
+    cost: number = 1,
+  ): RateLimitReservation {
     if (!Number.isSafeInteger(cost) || cost <= 0) {
       throw new RangeError('Rate-limit cost must be a positive safe integer')
     }
@@ -47,16 +64,23 @@ export class FixedWindowLimiter {
         : existing
     bucket.count += cost
     this.buckets.set(key, bucket)
-    if (bucket.count > this.options.limit) {
-      return {
-        allowed: false,
-        retryAfterSeconds: Math.max(
-          1,
-          Math.ceil((bucket.resetAt - now) / 1000),
-        ),
-      }
+    const allowed = bucket.count <= this.options.limit
+    let refunded = false
+    return {
+      allowed,
+      retryAfterSeconds: allowed
+        ? 0
+        : Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)),
+      refund: () => {
+        if (refunded) return
+        refunded = true
+        // Only undo within the exact bucket/window that was reserved; a later
+        // window's count must never be reduced by a stale refund.
+        if (this.buckets.get(key) !== bucket) return
+        bucket.count = Math.max(0, bucket.count - cost)
+        if (bucket.count === 0) this.buckets.delete(key)
+      },
     }
-    return { allowed: true, retryAfterSeconds: 0 }
   }
 
   get size(): number {

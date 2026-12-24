@@ -1,10 +1,12 @@
-import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { useMascotController } from '@/components/mascot/mascot-context'
 import { useToast } from '@/components/ui/use-toast'
 import { invalidateAccountGroupLists } from '@/lib/invalidate-account-groups'
-import { useOptionalOfflineSync } from '@/lib/offline/provider'
+import {
+  isOfflineWriteError,
+  notifyOfflineWriteBlocked,
+} from '@/lib/offline/write-guard'
 import { trpc } from '@/trpc/client'
 
 function useArchiveTranslations() {
@@ -18,8 +20,20 @@ function useArchiveTranslations() {
 function useDeleteTranslations() {
   const { t } = useTranslation(undefined, { keyPrefix: 'Groups' })
   return {
-    deletedToast: t('delete.toast.deleted'),
+    scheduledToast: t('delete.toast.scheduled'),
+    cancelSuccess: t('deletion.cancelSuccess'),
   }
+}
+
+async function invalidateGroupDeletionQueries(
+  utils: ReturnType<typeof trpc.useUtils>,
+  groupId: string,
+) {
+  await Promise.all([
+    invalidateAccountGroupLists(utils),
+    utils.groups.get.invalidate({ groupId }),
+    utils.groups.getDetails.invalidate({ groupId }),
+  ])
 }
 
 export function useUpdateGroupMutation() {
@@ -64,22 +78,54 @@ export function useArchiveGroupMutation({
 }
 
 export function useDeleteGroupMutation() {
-  const offlineSync = useOptionalOfflineSync()
   const utils = trpc.useUtils()
-  const navigate = useNavigate()
   const { toast } = useToast()
   const labels = useDeleteTranslations()
   const mascot = useMascotController()
 
   return trpc.groups.delete.useMutation({
     onSuccess: async (_data, variables) => {
-      await offlineSync?.handleGroupRemoved({ groupId: variables.groupId })
+      // Deletion is scheduled seven days out: the group, its offline snapshot,
+      // and its member data stay available (read-only) until then. The global
+      // offline mutation hook stamps the snapshot dirty for a targeted refresh.
       mascot.react('acknowledge')
-      toast({ description: labels.deletedToast })
-      await invalidateAccountGroupLists(utils)
-      await navigate({ to: '/', replace: true })
+      toast({ description: labels.scheduledToast })
+      await invalidateGroupDeletionQueries(utils, variables.groupId)
     },
     onError: (error) => {
+      if (isOfflineWriteError(error)) {
+        notifyOfflineWriteBlocked((message) =>
+          toast({ description: message, variant: 'destructive' }),
+        )
+        return
+      }
+      toast({ description: error.message, variant: 'destructive' })
+    },
+  })
+}
+
+export function useCancelGroupDeletionMutation({
+  onCancelled,
+}: {
+  onCancelled?: () => void
+} = {}) {
+  const utils = trpc.useUtils()
+  const { toast } = useToast()
+  const labels = useDeleteTranslations()
+
+  return trpc.groups.cancelDeletion.useMutation({
+    onSuccess: async (_data, variables) => {
+      onCancelled?.()
+      toast({ description: labels.cancelSuccess })
+      await invalidateGroupDeletionQueries(utils, variables.groupId)
+    },
+    onError: (error) => {
+      if (isOfflineWriteError(error)) {
+        notifyOfflineWriteBlocked((message) =>
+          toast({ description: message, variant: 'destructive' }),
+        )
+        return
+      }
       toast({ description: error.message, variant: 'destructive' })
     },
   })

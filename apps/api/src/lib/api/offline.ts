@@ -288,6 +288,7 @@ type MembershipWithGroup = {
     name: string
     information: string | null
     archived: boolean
+    scheduledDeletionAt: Date | null
     createdAt: Date
     groupType: GroupType
     friendPairKey: string | null
@@ -385,6 +386,7 @@ function buildOfflineCatalogEntries(args: {
       name: group.name,
       information: group.information,
       archived: group.archived,
+      scheduledDeletionAt: group.scheduledDeletionAt,
       createdAt: group.createdAt.toISOString(),
       groupType: group.groupType,
       ledger: {
@@ -434,6 +436,7 @@ const catalogMembershipSelect = {
       name: true,
       information: true,
       archived: true,
+      scheduledDeletionAt: true,
       createdAt: true,
       groupType: true,
       friendPairKey: true,
@@ -1045,6 +1048,7 @@ export async function loadOfflineSnapshot(
   }
 
   const displayName = resolveSnapshotDisplayName(fullGroup, accountId)
+  const readOnly = groupRow.archived || !!groupRow.scheduledDeletionAt
 
   const groupOutput = {
     group: fullGroup,
@@ -1059,8 +1063,10 @@ export async function loadOfflineSnapshot(
     linkInviteState: null,
     viewer: {
       source: 'MEMBER' as const,
-      access: 'READ_WRITE' as const,
-      canMutate: true,
+      access: groupRow.scheduledDeletionAt
+        ? ('READ_ONLY' as const)
+        : ('READ_WRITE' as const),
+      canMutate: !groupRow.scheduledDeletionAt,
       canAcceptInvitation: false,
     },
     hasSavedView: false,
@@ -1202,7 +1208,7 @@ export async function loadOfflineSnapshot(
         name: comment.authorName,
         image: comment.authorAccount?.image ?? null,
       },
-      canDelete: !groupRow.archived && comment.authorAccountId === accountId,
+      canDelete: !readOnly && comment.authorAccountId === accountId,
     })
     commentsByExpenseId.set(comment.expenseId, list)
   }
@@ -1219,17 +1225,12 @@ export async function loadOfflineSnapshot(
       nextExpenseId: null,
     }
     return {
-      list: toOfflineListItem(
-        row,
-        { role: member.role },
-        accountId,
-        groupRow.archived,
-      ),
+      list: toOfflineListItem(row, { role: member.role }, accountId, readOnly),
       detail: toOfflineDetail(
         row,
         { role: member.role },
         accountId,
-        groupRow.archived,
+        readOnly,
         neighbors,
         commentsByExpenseId.get(row.id) ?? [],
       ),
@@ -1295,7 +1296,7 @@ export async function loadOfflineSnapshot(
         {
           role: member.role,
           accountId,
-          groupArchived: groupRow.archived,
+          groupArchived: readOnly,
         },
       )
     }),
@@ -1343,8 +1344,8 @@ export async function loadOfflineSnapshot(
     .map(mapPreset)
   const splitPresets = {
     presets: orderedPresets,
-    canManageShared: member.role === 'ADMIN' && !groupRow.archived,
-    canManagePersonal: !groupRow.archived,
+    canManageShared: member.role === 'ADMIN' && !readOnly,
+    canManagePersonal: !readOnly,
     groupDefaults: {
       paidByPresetId: groupPaidBy,
       paidForPresetId: groupPaidFor,

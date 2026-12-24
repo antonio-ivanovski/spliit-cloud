@@ -10,6 +10,7 @@ import { CurrentGroupProvider } from '@/app/groups/[groupId]/current-group-conte
 import { ExpensePreviewModal } from '@/app/groups/[groupId]/expenses/expense-preview-modal'
 import { Card, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { trpc } from '@/trpc/client'
 
 const routeApi = getRouteApi('/groups/bulk-categorize/$groupId')
@@ -46,8 +47,9 @@ function BulkCategorizeRoute() {
   }
 
   const role = groupData?.currentMember?.role
-  let blockedReason: 'admin' | 'archived' | null = null
+  let blockedReason: 'admin' | 'archived' | 'pendingDeletion' | null = null
   if (role !== 'ADMIN') blockedReason = 'admin'
+  else if (isGroupDeletionScheduled(group)) blockedReason = 'pendingDeletion'
   else if (group.archived) blockedReason = 'archived'
 
   return (

@@ -129,12 +129,13 @@ export async function materializeRecurringExpense(
       ledger: {
         select: {
           currencyCode: true,
-          group: { select: { id: true } },
+          group: { select: { id: true, scheduledDeletionAt: true } },
         },
       },
     },
   })
   if (!snapshot || !snapshot.ledger.group) return { created: false }
+  if (snapshot.ledger.group.scheduledDeletionAt) return { created: false }
   if (snapshot.status !== RecurringExpenseSeriesStatus.ACTIVE)
     return { created: false }
   if (snapshot.occurrencesCreated + 1 !== payload.sequence)
@@ -224,12 +225,15 @@ export async function materializeRecurringExpense(
         ledger: {
           select: {
             currencyCode: true,
-            group: { select: { id: true, archived: true } },
+            group: {
+              select: { id: true, archived: true, scheduledDeletionAt: true },
+            },
           },
         },
       },
     })
     if (!series || !series.ledger.group) return { created: false }
+    if (series.ledger.group.scheduledDeletionAt) return { created: false }
     if (series.version !== snapshot.version) return { created: false }
     const existing = await tx.expense.findUnique({
       where: {

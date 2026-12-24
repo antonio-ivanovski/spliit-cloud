@@ -14,6 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import {
+  hasAnyOutstandingGroupBalance,
+  isGroupDeletionScheduled,
+} from '@/lib/group-deletion'
 import { useCurrentAccount } from '@/lib/use-current-account'
 import { useOfflineWithoutData, useOnlineStatus } from '@/lib/use-online-status'
 import { trpc } from '@/trpc/client'
@@ -35,7 +39,7 @@ import {
 import { PublicViewOnlyLinkSection } from './group-view-link-card'
 
 export const EditGroup = () => {
-  const { groupId, group, currentMember } = useCurrentGroup()
+  const { groupId, group, displayName, currentMember } = useCurrentGroup()
   const isReadOnlyViewer = useIsReadOnlyGroupViewer()
   const { data: account } = useCurrentAccount()
   const { linkInviteToken, viewKey } = useGroupAccessSearch()
@@ -55,6 +59,21 @@ export const EditGroup = () => {
   const { t: tExpenses } = useTranslation(undefined, { keyPrefix: 'Expenses' })
   const [forceArchiveOpen, setForceArchiveOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const deletionBalancesQuery = trpc.groups.balances.list.useQuery(
+    { groupId, linkInviteToken, viewKey },
+    {
+      // Fetch group-wide balances only for admins about to confirm deletion;
+      // while loading/unknown the dialog shows the debt warning.
+      enabled:
+        isOnline &&
+        deleteDialogOpen &&
+        currentMember?.role === 'ADMIN' &&
+        !!group &&
+        !group.archived &&
+        !isGroupDeletionScheduled(group),
+      staleTime: 0,
+    },
+  )
 
   const archiveMutation = useArchiveGroupMutation({
     onUnsettledBalances: () => setForceArchiveOpen(true),
@@ -73,9 +92,21 @@ export const EditGroup = () => {
   if (!group) return null
 
   const isFriendLedger = group?.groupType === 'FRIEND'
-  const canArchive = currentMember?.role === 'ADMIN' && !isFriendLedger
-  const canDelete = canArchive && !group?.archived && !isFriendLedger
+  const isAdmin = currentMember?.role === 'ADMIN'
   const isArchived = !!group?.archived
+  const isPendingDeletion = isGroupDeletionScheduled(group)
+  // Treat loading/failed balance reads as unknown (show warning); only hide
+  // the warning once a fresh, fully loaded balance snapshot shows no debt.
+  const outstandingBalanceState =
+    deletionBalancesQuery.isError || deletionBalancesQuery.isFetching
+      ? null
+      : hasAnyOutstandingGroupBalance(deletionBalancesQuery.data)
+  const canArchive = isAdmin && !isFriendLedger && !isPendingDeletion
+  // Seven-day deletion applies to every group type (friend ledgers included).
+  const canDelete = isAdmin && !isArchived && !isPendingDeletion
+  // Pending deletion freezes the group, but active members keep access to
+  // exports for the whole grace period.
+  const canExport = !isReadOnlyViewer || (!!currentMember && isPendingDeletion)
 
   return (
     <div className="flex flex-col gap-3">
@@ -109,16 +140,19 @@ export const EditGroup = () => {
         <SplitPresetsCard
           groupId={groupId}
           group={group}
-          canManage={currentMember.role === 'ADMIN'}
-          isArchived={isArchived}
+          canManage={isAdmin && !isPendingDeletion}
+          isArchived={isArchived || isPendingDeletion}
         />
       ) : null}
 
       {currentMember && !isFriendLedger ? (
-        <PublicViewOnlyLinkSection groupId={groupId} />
+        <PublicViewOnlyLinkSection
+          groupId={groupId}
+          readOnly={isPendingDeletion}
+        />
       ) : null}
 
-      {!isReadOnlyViewer ? (
+      {canExport ? (
         <Card className="mb-4">
           <CardHeader>
             <CardTitle>{tExpenses('export')}</CardTitle>
@@ -197,10 +231,16 @@ export const EditGroup = () => {
 
       <DeleteGroupDialog
         open={deleteDialogOpen}
-        groupName={group?.name ?? ''}
-        deleting={deleteMutation.isPending}
+        groupName={displayName || group?.name || ''}
+        scheduling={deleteMutation.isPending}
+        showDebtWarning={outstandingBalanceState !== false}
         onOpenChange={setDeleteDialogOpen}
-        onConfirm={() => deleteMutation.mutate({ groupId })}
+        onConfirm={() =>
+          deleteMutation.mutate(
+            { groupId },
+            { onSuccess: () => setDeleteDialogOpen(false) },
+          )
+        }
       />
     </div>
   )
@@ -226,6 +266,7 @@ function OfflineGroupSettings({ groupId }: { groupId: string }) {
     )
   }
   const { group, displayName } = context
+  const isPendingDeletion = isGroupDeletionScheduled(group)
   return (
     <div className="flex flex-col gap-3">
       <Card>
@@ -246,6 +287,11 @@ function OfflineGroupSettings({ groupId }: { groupId: string }) {
           {group.archived ? (
             <p className="text-muted-foreground">{tGroups('archivedBadge')}</p>
           ) : null}
+          {isPendingDeletion ? (
+            <p className="text-destructive">
+              {tGroups('deletion.readOnlyNotice')}
+            </p>
+          ) : null}
         </CardContent>
       </Card>
       {context.currentMember ? (
@@ -253,7 +299,7 @@ function OfflineGroupSettings({ groupId }: { groupId: string }) {
           groupId={groupId}
           group={group}
           canManage={false}
-          isArchived={!!group.archived}
+          isArchived={!!group.archived || isPendingDeletion}
         />
       ) : null}
     </div>

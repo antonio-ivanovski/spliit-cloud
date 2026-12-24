@@ -1,5 +1,6 @@
 import { prisma } from '@spliit/db'
 
+import { assertGroupNotPendingDeletion } from '../../group-write-lock'
 import { planExpenseWebhook } from '../../webhooks/planner'
 import { logActivity, planNotificationForActivity } from '../activities'
 import { getApiBoss } from '../boss'
@@ -18,6 +19,11 @@ export async function stopRecurrence(
 ): Promise<void> {
   const existingExpense = await getExpense(groupId, expenseId)
   if (!existingExpense) throw new Error(`Invalid expense ID: ${expenseId}`)
+  const group = await prisma.group.findUnique({
+    where: { id: groupId },
+    select: { scheduledDeletionAt: true },
+  })
+  assertGroupNotPendingDeletion(group)
   if (!existingExpense.recurringSeriesId) {
     throw new Error('Expense is not part of a recurring series')
   }

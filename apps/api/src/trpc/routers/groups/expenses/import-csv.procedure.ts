@@ -21,7 +21,7 @@ import {
 } from '../../../../lib/api/idempotency'
 import { enqueueBudgetEvaluation } from '../../../../lib/budgets/enqueue'
 import { ConversionError } from '../../../../lib/expense-conversion'
-import { loadGroupMutationContext, protectedProcedure } from '../../../init'
+import { loadGroupWriteContext, protectedProcedure } from '../../../init'
 import {
   expenseFileImportDuplicatesOutputSchema,
   expenseFileImportOutputSchema,
@@ -201,7 +201,7 @@ export const previewExpenseFileImportDuplicatesProcedure = protectedProcedure
   .input(expenseFileImportInputSchema)
   .output(expenseFileImportDuplicatesOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, ledger } = await loadGroupMutationContext({
+    const { group, ledger } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })
@@ -239,7 +239,7 @@ export const importExpenseFileProcedure = protectedProcedure
   )
   .output(expenseFileImportOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, ledger } = await loadGroupMutationContext({
+    const { group, ledger } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

@@ -18,7 +18,11 @@ import {
   startCategorizationRun,
   updateRunSuggestions,
 } from '../../../../lib/api/bulk-categorization-run'
-import { loadGroupMutationContext, protectedProcedure } from '../../../init'
+import {
+  loadGroupMutationContext,
+  loadGroupWriteContext,
+  protectedProcedure,
+} from '../../../init'
 
 const groupInput = z.object({ groupId: z.string().min(1) })
 const runInput = groupInput.extend({ runId: z.string().min(1) })
@@ -29,11 +33,14 @@ const assignableCategorySchema = categoryIdSchema.refine(
   (id) => id !== SETTLEMENT_CATEGORY_ID,
 )
 
-async function requireAdmin(groupId: string, accountId: string) {
-  const { member, group } = await loadGroupMutationContext({
-    groupId,
-    accountId,
-  })
+async function requireAdmin(
+  groupId: string,
+  accountId: string,
+  options: { write?: boolean } = {},
+) {
+  const { member, group } = options.write
+    ? await loadGroupWriteContext({ groupId, accountId })
+    : await loadGroupMutationContext({ groupId, accountId })
   if (member.role !== 'ADMIN' || group.archived) {
     throw new TRPCError({
       code: 'FORBIDDEN',
@@ -105,7 +112,7 @@ export const bulkCategorizeStartProcedure = protectedProcedure
     }),
   )
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     if (!jobsEnv.JOBS_ENABLED)
       throw new TRPCError({
         code: 'BAD_REQUEST',
@@ -133,7 +140,7 @@ export const bulkCategorizeEditProcedure = protectedProcedure
     }),
   )
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     return updateRunSuggestions(input.runId, input.revision, input.changes)
   })
@@ -151,7 +158,7 @@ export const bulkCategorizeApplyProcedure = protectedProcedure
     }),
   )
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     return applyCategorizationRun(
       input.runId,
@@ -165,7 +172,7 @@ export const bulkCategorizeApplyProcedure = protectedProcedure
 export const bulkCategorizeConfirmProcedure = protectedProcedure
   .input(revisionInput)
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     await confirmCalibrationRound(input.runId, input.revision)
     return { confirmed: true }
@@ -174,7 +181,7 @@ export const bulkCategorizeConfirmProcedure = protectedProcedure
 export const bulkCategorizeRerunProcedure = protectedProcedure
   .input(revisionInput)
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     await rerunCategorizationRun(input.runId, input.revision)
     return { queued: true }
@@ -183,7 +190,7 @@ export const bulkCategorizeRerunProcedure = protectedProcedure
 export const bulkCategorizeRetryProcedure = protectedProcedure
   .input(revisionInput)
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     await retryCategorizationRun(input.runId, input.revision)
     return { queued: true }
@@ -192,7 +199,7 @@ export const bulkCategorizeRetryProcedure = protectedProcedure
 export const bulkCategorizeDiscardProcedure = protectedProcedure
   .input(revisionInput)
   .mutation(async ({ ctx, input }) => {
-    await requireAdmin(input.groupId, ctx.auth.user.id)
+    await requireAdmin(input.groupId, ctx.auth.user.id, { write: true })
     await requireRun(input.groupId, input.runId)
     await discardCategorizationRun(input.runId, input.revision)
     return { discarded: true }

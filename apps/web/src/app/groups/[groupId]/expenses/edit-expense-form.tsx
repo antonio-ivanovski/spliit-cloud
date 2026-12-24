@@ -15,6 +15,7 @@ import {
   expenseEditPreviewLink,
 } from '@/lib/expense-navigation'
 import type { RuntimeFeatureFlags } from '@/lib/featureFlags'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { OfflineWriteError } from '@/lib/offline/write-guard'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import { useExpenseUpdateRecoveryIdentity } from '@/lib/use-expense-update-recovery'
@@ -187,7 +188,11 @@ export function EditExpenseForm({
         </CardHeader>
         <CardContent spacing="standalone" className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
-            {t('pendingInviteeExpenseDescription')}
+            {t(
+              isGroupDeletionScheduled(group)
+                ? 'deletion.readOnlyNotice'
+                : 'pendingInviteeExpenseDescription',
+            )}
           </p>
           <div>
             <Button

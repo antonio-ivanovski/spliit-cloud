@@ -14,7 +14,7 @@ import {
 } from '../../../../lib/api/idempotency'
 import { enqueueBudgetEvaluation } from '../../../../lib/budgets/enqueue'
 import { ConversionError } from '../../../../lib/expense-conversion'
-import { loadGroupMutationContext, apiProcedure } from '../../../init'
+import { loadGroupWriteContext, apiProcedure } from '../../../init'
 import { createExpenseOutputSchema } from '../../../outputs/expenses'
 
 export const createGroupExpenseProcedure = apiProcedure(
@@ -29,7 +29,7 @@ export const createGroupExpenseProcedure = apiProcedure(
   )
   .output(createExpenseOutputSchema)
   .mutation(async ({ input: { groupId, requestId, expense }, ctx }) => {
-    const { group } = await loadGroupMutationContext({
+    const { group } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })

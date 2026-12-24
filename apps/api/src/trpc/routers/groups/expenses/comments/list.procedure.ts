@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import { getExpenseComments } from '../../../../../lib/api'
 import { redactViewerDisplayName } from '../../../../../lib/group-view'
+import { isGroupReadOnly } from '../../../../../lib/group-write-lock'
 import {
   groupAccessFields,
   groupReadProcedure,
@@ -41,7 +42,7 @@ export const listExpenseCommentsProcedure = groupReadProcedure
           image: comment.authorImage,
         },
         canDelete:
-          !group.archived &&
+          !isGroupReadOnly(group) &&
           viewer.kind === 'ACTIVE' &&
           comment.authorAccountId === ctx.auth?.user.id,
       })),

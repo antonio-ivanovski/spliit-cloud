@@ -5,6 +5,7 @@ import {
   BanknoteArrowDown,
   BanknoteArrowUp,
   BanknoteCheck,
+  Clock,
   Eye,
   EyeOff,
   MoreHorizontal,
@@ -26,6 +27,10 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { getCurrencyFromGroup } from '@/lib/currency'
 import { GROUP_CARD_NEUTRAL, groupAccentStyle } from '@/lib/group-appearance'
+import {
+  formatGroupDeletionDate,
+  getGroupScheduledDeletionAt,
+} from '@/lib/group-deletion'
 import type { AppRouterOutput } from '@spliit/api/router'
 import { displayEmoji } from '@spliit/domain'
 
@@ -82,7 +87,7 @@ export function GroupCard({
   /** Offline dirty flag: last-known balances may be out of date. */
   stale?: boolean
 }) {
-  const { t } = useTranslation(undefined, { keyPrefix: 'Groups' })
+  const { t, i18n } = useTranslation(undefined, { keyPrefix: 'Groups' })
   const { t: tOverview } = useTranslation(undefined, {
     keyPrefix: 'Homepage.overview',
   })
@@ -95,6 +100,7 @@ export function GroupCard({
   const isArchived = group.archived
   const isFriend = group.groupType === 'FRIEND'
   const isPending = isFriend && group.memberCount === 1
+  const scheduledDeletionAt = getGroupScheduledDeletionAt(group)
   // Only home-listed groups carry an access grant; account-groups items never
   // do, so the `in` narrow keeps this false for them without a cast.
   const isViewOnly = 'access' in group && isViewOnlyGroup(group)
@@ -226,6 +232,22 @@ export function GroupCard({
             {isPending && (
               <span className="ms-1 inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground opacity-70">
                 {t('pending')}
+              </span>
+            )}
+            {scheduledDeletionAt && (
+              <span
+                data-testid={`group-card-deletion-${group.id}`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+              >
+                <Clock className="size-3" aria-hidden="true" />
+                <span>
+                  {t('deletion.scheduledBadge', {
+                    date: formatGroupDeletionDate(
+                      scheduledDeletionAt,
+                      i18n.language,
+                    ),
+                  })}
+                </span>
               </span>
             )}
           </span>

@@ -22,7 +22,7 @@ import type { ReceiptExtractedResult } from '../../../lib/scan/types'
 import {
   apiProcedure,
   enforceAiRequestLimit,
-  loadGroupMutationContext,
+  loadGroupWriteContext,
 } from '../../init'
 import { extractExpenseInformationOutputSchema } from '../../outputs/ai'
 
@@ -70,7 +70,7 @@ export const extractExpenseInformationFromImageProcedure = apiProcedure(
         message: 'Receipt extraction is disabled',
       })
     }
-    await loadGroupMutationContext({
+    await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

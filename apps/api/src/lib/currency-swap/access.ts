@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server'
 import { getCurrency } from '@spliit/domain/currency'
 
 import { loadGroupMutationContext } from '../../trpc/init'
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { SwapRateError, SwapValidationError } from './errors'
 
 type SwapAction = 'preview' | 'execute'
@@ -41,6 +42,9 @@ export async function authorizeSwapAccess({
       code: 'FORBIDDEN',
       message: 'This group is archived and its currency cannot be changed',
     })
+  }
+  if (action === 'execute') {
+    assertGroupNotPendingDeletion(group)
   }
   const oldCode = (ledger.currencyCode ?? '').toUpperCase()
   const newCode = targetCurrencyCode.toUpperCase()

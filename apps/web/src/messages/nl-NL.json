@@ -687,13 +687,13 @@
     },
     "delete": {
       "sectionTitle": "Groep verwijderen",
-      "sectionDescription": "Verwijder deze groep, alle uitgaven en de volledige geschiedenis permanent. Dit kan niet ongedaan worden gemaakt — doe dit alleen als je zeker weet dat niemand deze gegevens meer nodig heeft.",
+      "sectionDescription": "De groep wordt zeven dagen alleen-lezen voordat deze permanent wordt verwijderd. Elke beheerder kan de verwijdering in die tijd annuleren.",
       "button": "Groep verwijderen",
       "dialog": {
-        "title": "Deze groep verwijderen?",
-        "description": "Alle uitgaven, bonnen, uitnodigingen en activiteitsvermeldingen in deze groep worden verwijderd en kunnen niet worden hersteld.",
-        "warningTitle": "Deze actie is onomkeerbaar",
-        "warningDescription": "De volgende gegevens worden onmiddellijk verwijderd:",
+        "title": "Verwijdering van deze groep plannen?",
+        "description": "“{name}” wordt alleen-lezen en over zeven dagen permanent verwijderd. Je kunt de verwijdering tot dan annuleren.",
+        "warningTitle": "Verwijdering vindt over zeven dagen plaats",
+        "warningDescription": "Als je niet annuleert, wordt het volgende permanent verwijderd:",
         "warningList": {
           "expenses": "Alle uitgaven en saldi",
           "activity": "De volledige activiteitengeschiedenis",
@@ -701,14 +701,19 @@
           "receipts": "Geüploade bonbestanden"
         },
         "cancel": "Annuleren",
-        "confirm": "Groep verwijderen",
-        "deleting": "Verwijderen …"
+        "confirm": "Verwijdering plannen",
+        "deleting": "Verwijderen …",
+        "outstandingDebts": "Het verwijderen van deze groep verrekent openstaande schulden niet.",
+        "notificationInfo": "Leden met een geverifieerd e-mailadres worden per e-mail op de hoogte gebracht.",
+        "exportInfo": "Leden kunnen de gegevens van de groep tot dan exporteren vanuit Instellingen.",
+        "scheduling": "Plannen…"
       },
       "toast": {
-        "deleted": "Groep verwijderd."
+        "deleted": "Groep verwijderd.",
+        "scheduled": "De groep staat over zeven dagen gepland voor verwijdering."
       },
       "error": {
-        "generic": "De groep kon niet worden verwijderd. Probeer het opnieuw."
+        "generic": "De verwijdering kon niet worden gepland. Probeer het opnieuw."
       }
     },
     "createGroupCard": {
@@ -762,7 +767,19 @@
     "groupTabsHintLink": "Tabbladen aanpassen in je accountinstellingen",
     "linkInvitationFullTitle": "Deze uitnodigingslink is vol",
     "linkInvitationFullDescription": "Alle plekken van deze link zijn gebruikt. Vraag een groepslid om een nieuwe te delen.",
-    "linkInvitationSharedUse": "Deze link kan door meerdere mensen gebruikt worden, binnen de limiet en geldigheid."
+    "linkInvitationSharedUse": "Deze link kan door meerdere mensen gebruikt worden, binnen de limiet en geldigheid.",
+    "deletionCancelled": "Verwijdering van “{name}” is geannuleerd.",
+    "deletionCompleted": "“{name}” is permanent verwijderd.",
+    "deletion": {
+      "bannerTitle": "Deze groep staat gepland voor verwijdering",
+      "bannerDescription": "{requester} heeft het verwijderen van deze groep gepland voor {date}. Tot dan kunnen leden de gegevens van de groep bekijken en exporteren.",
+      "unknownRequester": "Een beheerder",
+      "cancel": "Verwijdering annuleren",
+      "cancelling": "Annuleren…",
+      "cancelSuccess": "Verwijdering van de groep geannuleerd.",
+      "scheduledBadge": "Verwijdering op {date}",
+      "readOnlyNotice": "Deze groep is alleen-lezen omdat deze gepland staat voor verwijdering."
+    }
   },
   "GroupForm": {
     "title": "Groepsinformatie",
@@ -866,7 +883,8 @@
       "label": "Standaardinvoervaluta",
       "preview": "Bonnetjes in {entry} worden verrekend als {settlement}.",
       "showOption": "Uitgaven in een andere valuta invoeren?"
-    }
+    },
+    "pendingDeletionNotice": "Instellingen zijn alleen-lezen omdat deze groep gepland staat voor verwijdering."
   },
   "ExpenseForm": {
     "Income": {
@@ -3712,7 +3730,8 @@
       "participantScopeHint": "Alleen verschuldigde delen van geselecteerde deelnemers tellen mee.",
       "overlapHint": "Een uitgave kan meetellen voor meerdere budgetten als de bereiken overlappen.",
       "notificationRecipients": "Meldingen gaan naar accountleden binnen de deelnemersselectie die budgetmeldingen hebben ingeschakeld.",
-      "allSubcategories": "alle subcategorieën"
+      "allSubcategories": "alle subcategorieën",
+      "pendingDeletion": "Budgetten zijn alleen-lezen omdat deze groep gepland staat voor verwijdering."
     },
     "period": {
       "weekly": "Wekelijks",

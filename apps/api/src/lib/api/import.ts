@@ -40,6 +40,7 @@ import {
   resolveConversion,
   type ConversionResolution,
 } from '../expense-conversion'
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { openStagedDocumentClaims } from '../import-documents'
 import { getPlaceholderEmailDisplayName } from '../invitations/display'
 import {
@@ -241,6 +242,7 @@ export async function prepareImportGroup(
         id: true,
         ledgerId: true,
         archived: true,
+        scheduledDeletionAt: true,
         groupType: true,
         ledger: { select: { currencyCode: true } },
       },
@@ -251,6 +253,7 @@ export async function prepareImportGroup(
     if (existing.archived) {
       throw new Error('Cannot import into an archived group')
     }
+    assertGroupNotPendingDeletion(existing)
     if (existing.groupType === GroupType.FRIEND) {
       throw new Error('Cannot import into a friend ledger')
     }
@@ -492,11 +495,12 @@ export async function importGroup(
           id: string
           ledgerId: string | null
           archived: boolean
+          scheduledDeletionAt: Date | null
           groupType: string
           currencyCode: string | null
         }>
       >`
-        SELECT g.id, g."ledgerId", g.archived, g."groupType"::text AS "groupType", l."currencyCode"
+        SELECT g.id, g."ledgerId", g.archived, g."scheduledDeletionAt", g."groupType"::text AS "groupType", l."currencyCode"
         FROM "Group" g
         INNER JOIN "Ledger" l ON l.id = g."ledgerId"
         WHERE g.id = ${input.targetGroupId}
@@ -509,6 +513,7 @@ export async function importGroup(
       if (existing.archived) {
         throw new Error('Cannot import into an archived group')
       }
+      assertGroupNotPendingDeletion(existing)
       if (existing.groupType === GroupType.FRIEND) {
         throw new Error('Cannot import into a friend ledger')
       }

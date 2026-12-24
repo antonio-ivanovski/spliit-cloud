@@ -671,13 +671,13 @@
     },
     "delete": {
       "sectionTitle": "Poista ryhmä",
-      "sectionDescription": "Poista tämä ryhmä, kaikki kulut ja koko historia pysyvästi. Tätä ei voi peruuttaa — tee tämä vain, jos olet varma, ettei kukaan tarvitse näitä tietoja enää.",
+      "sectionDescription": "Ryhmä on seitsemän päivää vain luku -tilassa ennen pysyvää poistamista. Kuka tahansa ylläpitäjä voi perua poistamisen sinä aikana.",
       "button": "Poista ryhmä",
       "dialog": {
-        "title": "Poistetaanko tämä ryhmä?",
-        "description": "Kaikki tämän ryhmän kulut, kuitit, kutsut ja aktiviteettimerkinnät poistetaan, eikä niitä voi palauttaa.",
-        "warningTitle": "Tätä toimintoa ei voi peruuttaa",
-        "warningDescription": "Seuraavat tiedot poistetaan välittömästi:",
+        "title": "Ajastetaanko tämän ryhmän poistaminen?",
+        "description": "“{name}” muuttuu vain luku -tilaan ja poistetaan pysyvästi seitsemän päivän kuluttua. Voit peruuttaa poistamisen sitä ennen.",
+        "warningTitle": "Poistaminen tapahtuu seitsemän päivän kuluttua",
+        "warningDescription": "Jos et peru sitä, seuraavat poistetaan pysyvästi:",
         "warningList": {
           "expenses": "Kaikki kulut ja saldot",
           "activity": "Koko toimintahistoria",
@@ -685,14 +685,19 @@
           "receipts": "Ladatut kuittitiedostot"
         },
         "cancel": "Peruuta",
-        "confirm": "Poista ryhmä",
-        "deleting": "Poistetaan …"
+        "confirm": "Ajasta poisto",
+        "deleting": "Poistetaan …",
+        "outstandingDebts": "Tämän ryhmän poistaminen ei tasaa avoimia velkoja.",
+        "notificationInfo": "Jäsenille, joilla on vahvistettu sähköposti, ilmoitetaan sähköpostitse.",
+        "exportInfo": "Jäsenet voivat viedä ryhmän tiedot Asetuksista siihen asti.",
+        "scheduling": "Ajastetaan…"
       },
       "toast": {
-        "deleted": "Ryhmä poistettu."
+        "deleted": "Ryhmä poistettu.",
+        "scheduled": "Ryhmän poisto on ajastettu seitsemän päivän kuluttua."
       },
       "error": {
-        "generic": "Ryhmän poistaminen epäonnistui. Yritä uudelleen."
+        "generic": "Ryhmän poistamista ei voitu ajastaa. Yritä uudelleen."
       }
     },
     "createGroupCard": {
@@ -742,7 +747,19 @@
     "groupTabsHintLink": "Mukauta välilehtiä tilisi asetuksissa",
     "linkInvitationFullTitle": "Tämä kutsulinkki on täynnä",
     "linkInvitationFullDescription": "Tämän linkin kaikki paikat on käytetty. Pyydä ryhmän jäsentä jakamaan uusi linkki.",
-    "linkInvitationSharedUse": "Tätä linkkiä voivat käyttää useat henkilöt liittymisrajan ja voimassaolon puitteissa."
+    "linkInvitationSharedUse": "Tätä linkkiä voivat käyttää useat henkilöt liittymisrajan ja voimassaolon puitteissa.",
+    "deletionCancelled": "Ryhmän “{name}” poisto peruttiin.",
+    "deletionCompleted": "“{name}” poistettiin pysyvästi.",
+    "deletion": {
+      "bannerTitle": "Tämä ryhmä on ajastettu poistettavaksi",
+      "bannerDescription": "{requester} ajasti tämän ryhmän poistettavaksi ajankohtaan {date}. Siihen asti jäsenet voivat tarkastella ja viedä ryhmän tietoja.",
+      "unknownRequester": "Ylläpitäjä",
+      "cancel": "Peru poisto",
+      "cancelling": "Perutaan…",
+      "cancelSuccess": "Ryhmän poisto peruttiin.",
+      "scheduledBadge": "Poistetaan {date}",
+      "readOnlyNotice": "Tämä ryhmä on vain luku -tilassa, koska se on ajastettu poistettavaksi."
+    }
   },
   "GroupForm": {
     "title": "Ryhmän tiedot",
@@ -846,7 +863,8 @@
       "label": "Oletuskirjausvaluutta",
       "preview": "Kuitit valuutassa {entry} tasataan valuuttana {settlement}.",
       "showOption": "Kirjaatko kuluja toisessa valuutassa?"
-    }
+    },
+    "pendingDeletionNotice": "Asetukset ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu."
   },
   "ExpenseForm": {
     "Income": {
@@ -3640,7 +3658,8 @@
       "participantScopeHint": "Vain valittujen osallistujien maksettavat osuudet lasketaan.",
       "overlapHint": "Kulu voi kuulua useaan budjettiin, jos niiden rajaukset ovat päällekkäisiä.",
       "notificationRecipients": "Ilmoitukset lähetetään osallistujien piiriin kuuluville tilijäsenille, jotka ovat ottaneet budjetti-ilmoitukset käyttöön.",
-      "allSubcategories": "kaikki alakategoriat"
+      "allSubcategories": "kaikki alakategoriat",
+      "pendingDeletion": "Budjetit ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu."
     },
     "period": {
       "weekly": "Viikoittain",

@@ -22,6 +22,7 @@ export const accountGroupSchema = z.object({
   name: z.string(),
   information: z.string().nullable(),
   archived: z.boolean(),
+  scheduledDeletionAt: z.date().nullish(),
   createdAt: z.string(),
   groupType: groupTypeSchema.default('GROUP'),
   // null = undecided, '' = explicitly none picked, else the emoji.

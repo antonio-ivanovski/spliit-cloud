@@ -8,6 +8,7 @@ import {
 import {
   formatNotificationAmount,
   formatNotificationDate,
+  formatNotificationDateTime,
   formatNotificationNumber,
   formatNotificationPercent,
 } from './format'
@@ -26,6 +27,26 @@ describe('notification formatting', () => {
     )
     expect(formatNotificationNumber(1234567, 'ar-SA')).not.toBe('1234567')
     expect(formatNotificationPercent(45, 'de-DE')).toContain('%')
+  })
+
+  it('formats custom currency symbols and deadline datetimes with a UTC fallback', () => {
+    expect(formatNotificationAmount(2500, null, 'en-US', 'US$')).toBe(
+      'US$25.00',
+    )
+    const deadline = formatNotificationDateTime(
+      '2026-07-09T12:00:00.000Z',
+      'en-US',
+      'UTC',
+    )
+    expect(deadline).toContain('Jul 9, 2026')
+    expect(deadline).toContain('UTC')
+    expect(
+      formatNotificationDateTime(
+        '2026-07-09T12:00:00.000Z',
+        'en-US',
+        'Not/AZone',
+      ),
+    ).toContain('UTC')
   })
 
   it('falls back safely for malformed locale metadata', () => {

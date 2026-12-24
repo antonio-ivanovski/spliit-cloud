@@ -676,28 +676,33 @@
     },
     "delete": {
       "sectionTitle": "Eliminar grupo",
-      "sectionDescription": "Elimina permanentemente este grupo, todas as despesas e todo o histórico. Não é possível desfazer — faz isto só se tiveres a certeza de que ninguém precisa destes dados.",
+      "sectionDescription": "O grupo fica apenas de leitura durante sete dias antes da eliminação permanente. Qualquer administrador pode cancelar durante esse período.",
       "button": "Eliminar grupo",
       "dialog": {
-        "title": "Eliminar este grupo?",
-        "description": "Todas as despesas, recibos, convites e entradas de atividade deste grupo serão eliminados e não poderão ser recuperados.",
-        "warningTitle": "Esta ação é irreversível",
-        "warningDescription": "Os seguintes dados serão eliminados de imediato:",
+        "title": "Programar a eliminação deste grupo?",
+        "description": "“{name}” ficará apenas de leitura e será eliminado permanentemente dentro de sete dias. Podes cancelar a eliminação antes disso.",
         "cancel": "Cancelar",
-        "confirm": "Eliminar grupo",
+        "confirm": "Programar eliminação",
         "deleting": "A eliminar…",
+        "warningTitle": "A eliminação acontece dentro de sete dias",
+        "warningDescription": "Se não cancelares, os seguintes elementos serão eliminados permanentemente:",
         "warningList": {
           "expenses": "Todas as despesas e saldos",
           "activity": "O histórico completo de atividade",
           "invitations": "Convites pendentes",
           "receipts": "Ficheiros de recibos carregados"
-        }
+        },
+        "outstandingDebts": "Eliminar este grupo não liquida as dívidas pendentes.",
+        "notificationInfo": "Os membros com um e-mail verificado serão notificados por e-mail.",
+        "exportInfo": "Até lá, os membros podem exportar os dados do grupo nas Definições.",
+        "scheduling": "A programar…"
       },
       "error": {
-        "generic": "Não foi possível eliminar o grupo. Tente novamente."
+        "generic": "Não foi possível programar a eliminação. Tenta novamente."
       },
       "toast": {
-        "deleted": "Grupo eliminado."
+        "deleted": "Grupo eliminado.",
+        "scheduled": "Eliminação do grupo programada para daqui a sete dias."
       }
     },
     "createGroupCard": {
@@ -748,7 +753,19 @@
     "groupTabsHintLink": "Personalizar os separadores nas definições da tua conta",
     "linkInvitationFullTitle": "Este link de convite está cheio",
     "linkInvitationFullDescription": "Todos os lugares deste link foram usados. Pede a um membro do grupo para partilhar um novo.",
-    "linkInvitationSharedUse": "Este link pode ser usado por várias pessoas, dentro do limite de adesões e da validade."
+    "linkInvitationSharedUse": "Este link pode ser usado por várias pessoas, dentro do limite de adesões e da validade.",
+    "deletionCancelled": "A eliminação de “{name}” foi cancelada.",
+    "deletionCompleted": "“{name}” foi eliminado permanentemente.",
+    "deletion": {
+      "bannerTitle": "Este grupo está programado para eliminação",
+      "bannerDescription": "{requester} programou a eliminação deste grupo para {date}. Até lá, os membros podem ver e exportar os dados do grupo.",
+      "unknownRequester": "Um administrador",
+      "cancel": "Cancelar eliminação",
+      "cancelling": "A cancelar…",
+      "cancelSuccess": "Eliminação do grupo cancelada.",
+      "scheduledBadge": "Eliminação em {date}",
+      "readOnlyNotice": "Este grupo está apenas de leitura porque está programado para eliminação."
+    }
   },
   "GroupForm": {
     "title": "Informações do grupo",
@@ -852,7 +869,8 @@
       "label": "Moeda de entrada predefinida",
       "preview": "Os recibos em {entry} são liquidados como {settlement}.",
       "showOption": "Introduzes despesas noutra moeda?"
-    }
+    },
+    "pendingDeletionNotice": "As definições são apenas de leitura porque este grupo está programado para eliminação."
   },
   "Auth": {
     "title": "Iniciar sessão no Spliit Cloud",
@@ -3665,7 +3683,8 @@
       "participantScopeHint": "Apenas as partes devidas pelos participantes selecionados são contabilizadas.",
       "overlapHint": "Uma despesa pode contar para vários orçamentos quando os âmbitos se sobrepõem.",
       "notificationRecipients": "Os alertas vão para membros com conta incluídos no âmbito de participantes que ativaram as notificações de orçamento.",
-      "allSubcategories": "todas as subcategorias"
+      "allSubcategories": "todas as subcategorias",
+      "pendingDeletion": "Os orçamentos são apenas de leitura porque este grupo está programado para eliminação."
     },
     "period": {
       "weekly": "Semanal",

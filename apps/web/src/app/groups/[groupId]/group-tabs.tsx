@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useToast } from '@/components/ui/use-toast'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { getVisibleGroupTabs } from '@/lib/group-tabs'
 import { invalidateAccountGroupLists } from '@/lib/invalidate-account-groups'
 import { shouldHideMobileGroupTabs } from '@/lib/mobile-nav'
@@ -19,6 +20,7 @@ import { useOnlineStatus } from '@/lib/use-online-status'
 import { trpc } from '@/trpc/client'
 
 import { useCurrentGroup } from './current-group-context'
+import { GroupDeletionBanner } from './group-deletion-banner'
 
 const GROUP_TAB_TO = {
   expenses: '/groups/$groupId/expenses',
@@ -63,7 +65,9 @@ export function GroupTabs({ groupId }: Props) {
   // Members see a read-only settings view; admins additionally see the
   // group editing and lifecycle controls.
   const canViewSettings = !!viewer
-  const canUnarchive = !!group?.archived && currentMember?.role === 'ADMIN'
+  const isPendingDeletion = isGroupDeletionScheduled(group)
+  const canUnarchive =
+    !!group?.archived && currentMember?.role === 'ADMIN' && !isPendingDeletion
   const isArchived = !!group?.archived
   // FRIEND-typed ledgers are strictly 2 people, so the Members tab is
   // redundant (the peer is shown on the card already) and is hidden.
@@ -112,6 +116,7 @@ export function GroupTabs({ groupId }: Props) {
 
   return (
     <>
+      {isPendingDeletion && <GroupDeletionBanner />}
       {isArchived && (
         <Alert>
           <ArchiveIcon className="h-4 w-4" />

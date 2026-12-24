@@ -12,6 +12,7 @@ import {
 } from '@spliit/domain'
 import type { BulkUpdateExpenseCategoriesInput } from '@spliit/domain/schemas'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import {
   hasEligibleWebhookEndpoints,
   planExpenseBatchWebhook,
@@ -142,6 +143,7 @@ export async function bulkUpdateExpenseCategories(args: {
   if (!group) {
     throw new Error(`Group not found: ${groupId}`)
   }
+  assertGroupNotPendingDeletion(group)
   if (group.archived) {
     throw new Error('Cannot bulk-update categories on an archived group')
   }

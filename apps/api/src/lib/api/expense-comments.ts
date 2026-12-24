@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server'
 import { prisma, type Prisma } from '@spliit/db'
 import type { SpliitBoss } from '@spliit/jobs'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { planActivityNotificationDeliveries } from '../notifications/delivery-planner'
 import { getDefaultActivityNotificationDispatcher } from '../notifications/dispatcher'
 import { buildExpenseCommentActivityData } from './activities'
@@ -76,9 +77,10 @@ export async function createExpenseComment(args: {
   const run = async (tx: Prisma.TransactionClient) => {
     const group = await tx.group.findUnique({
       where: { id: args.groupId },
-      select: { ledgerId: true },
+      select: { ledgerId: true, scheduledDeletionAt: true },
     })
     if (!group?.ledgerId) return null
+    assertGroupNotPendingDeletion(group)
     const expense = await tx.expense.findFirst({
       where: { id: args.expenseId, ledgerId: group.ledgerId },
       select: { id: true, title: true },
@@ -173,5 +175,18 @@ export async function findExpenseComment(args: {
 }
 
 export async function deleteExpenseComment(commentId: string): Promise<void> {
+  const comment = await prisma.expenseComment.findUnique({
+    where: { id: commentId },
+    select: {
+      expense: {
+        select: {
+          ledger: {
+            select: { group: { select: { scheduledDeletionAt: true } } },
+          },
+        },
+      },
+    },
+  })
+  assertGroupNotPendingDeletion(comment?.expense.ledger.group)
   await prisma.expenseComment.delete({ where: { id: commentId } })
 }

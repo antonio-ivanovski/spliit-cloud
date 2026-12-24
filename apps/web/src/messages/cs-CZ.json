@@ -681,28 +681,33 @@
     },
     "delete": {
       "sectionTitle": "Smazat skupinu",
-      "sectionDescription": "Trvale smažte tuto skupinu, všechny výdaje a celou historii. Toto nelze vrátit zpět — udělejte to pouze tehdy, pokud jste si jisti, že tato data už nikdo nepotřebuje.",
+      "sectionDescription": "Skupina bude po dobu sedmi dnů jen pro čtení, než bude trvale smazána. Během této doby může smazání zrušit kterýkoli správce.",
       "button": "Smazat skupinu",
       "dialog": {
-        "title": "Smazat tuto skupinu?",
-        "description": "Všechny výdaje, účtenky, pozvánky a záznamy aktivit v této skupině budou odstraněny a nebude možné je obnovit.",
-        "warningTitle": "Tato akce je nevratná",
-        "warningDescription": "Následující data budou okamžitě smazána:",
+        "title": "Naplánovat smazání této skupiny?",
+        "description": "Skupina „{name}“ bude jen pro čtení a za sedm dní bude trvale smazána. Do té doby můžete smazání zrušit.",
         "cancel": "Zrušit",
-        "confirm": "Smazat skupinu",
+        "confirm": "Naplánovat smazání",
         "deleting": "Mazání…",
+        "warningTitle": "Smazání proběhne za sedm dní",
+        "warningDescription": "Pokud smazání nezrušíte, budou trvale odstraněny následující položky:",
         "warningList": {
           "expenses": "Všechny výdaje a zůstatky",
           "activity": "Kompletní historie aktivity",
           "invitations": "Čekající pozvánky",
           "receipts": "Nahrané soubory účtenek"
-        }
+        },
+        "outstandingDebts": "Smazání této skupiny nevyrovná nezaplacené dluhy.",
+        "notificationInfo": "Členové s ověřeným e-mailem dostanou oznámení e-mailem.",
+        "exportInfo": "Do té doby mohou členové exportovat data skupiny v Nastavení.",
+        "scheduling": "Plánování…"
       },
       "toast": {
-        "deleted": "Skupina byla smazána."
+        "deleted": "Skupina byla smazána.",
+        "scheduled": "Smazání skupiny bylo naplánováno za sedm dní."
       },
       "error": {
-        "generic": "Skupinu se nepodařilo smazat. Zkuste to prosím znovu."
+        "generic": "Smazání se nepodařilo naplánovat. Zkuste to prosím znovu."
       }
     },
     "createGroupCard": {
@@ -754,7 +759,19 @@
     "groupTabsHintLink": "Přizpůsobit karty v nastavení účtu",
     "linkInvitationFullTitle": "Tento odkaz pozvánky je plný",
     "linkInvitationFullDescription": "Všechna místa tohoto odkazu jsou obsazena. Požádejte člena skupiny o sdílení nového.",
-    "linkInvitationSharedUse": "Tento odkaz může použít několik lidí v rámci limitu připojení a platnosti."
+    "linkInvitationSharedUse": "Tento odkaz může použít několik lidí v rámci limitu připojení a platnosti.",
+    "deletionCancelled": "Smazání skupiny „{name}“ bylo zrušeno.",
+    "deletionCompleted": "Skupina „{name}“ byla trvale smazána.",
+    "deletion": {
+      "bannerTitle": "Tato skupina je naplánována ke smazání",
+      "bannerDescription": "Smazání této skupiny bylo naplánováno na {date} (žadatel: {requester}). Do té doby mohou členové zobrazit a exportovat data skupiny.",
+      "unknownRequester": "Správce",
+      "cancel": "Zrušit smazání",
+      "cancelling": "Rušení…",
+      "cancelSuccess": "Smazání skupiny bylo zrušeno.",
+      "scheduledBadge": "Smazání {date}",
+      "readOnlyNotice": "Tato skupina je jen pro čtení, protože je naplánována ke smazání."
+    }
   },
   "GroupForm": {
     "title": "Informace o skupině",
@@ -858,7 +875,8 @@
       "label": "Výchozí měna zadávání",
       "preview": "Účtenky v {entry} se vyrovnají jako {settlement}.",
       "showOption": "Zadáváte výdaje v jiné měně?"
-    }
+    },
+    "pendingDeletionNotice": "Nastavení je jen pro čtení, protože tato skupina je naplánována ke smazání."
   },
   "ExpenseForm": {
     "Income": {
@@ -3686,7 +3704,8 @@
       "participantScopeHint": "Počítají se pouze podíly dlužné vybranými účastníky.",
       "overlapHint": "Výdaj může být započítán do více rozpočtů s překrývajícím se rozsahem.",
       "notificationRecipients": "Upozornění dostanou členové účtu zahrnutí do rozsahu účastníků, kteří mají upozornění rozpočtu zapnutá.",
-      "allSubcategories": "všechny podkategorie"
+      "allSubcategories": "všechny podkategorie",
+      "pendingDeletion": "Rozpočty jsou jen pro čtení, protože tato skupina je naplánována ke smazání."
     },
     "period": {
       "weekly": "Týdně",

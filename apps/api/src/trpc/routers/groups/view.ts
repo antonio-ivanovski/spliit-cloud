@@ -9,9 +9,11 @@ import {
 } from '../../../lib/api/activities'
 import { getWebBaseUrl } from '../../../lib/auth/urls'
 import { generateGroupViewKey } from '../../../lib/group-view'
+import { isGroupReadOnly } from '../../../lib/group-write-lock'
 import {
   createTRPCRouter,
   loadGroupMutationContext,
+  loadGroupWriteContext,
   protectedProcedure,
 } from '../../init'
 
@@ -27,7 +29,13 @@ async function requireRegularGroupMember(groupId: string, accountId: string) {
 }
 
 async function requireRegularGroupAdmin(groupId: string, accountId: string) {
-  const context = await requireRegularGroupMember(groupId, accountId)
+  const context = await loadGroupWriteContext({ groupId, accountId })
+  if (context.group.groupType !== 'GROUP') {
+    throw new TRPCError({
+      code: 'BAD_REQUEST',
+      message: 'Friend ledgers cannot be shared publicly',
+    })
+  }
   if (context.member.role !== 'ADMIN') {
     throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' })
   }
@@ -86,7 +94,7 @@ export const groupViewRouter = createTRPCRouter({
         url: group.publicViewKey
           ? viewUrl(input.groupId, group.publicViewKey)
           : null,
-        canManage: member.role === 'ADMIN',
+        canManage: member.role === 'ADMIN' && !isGroupReadOnly(group),
       }
     }),
 

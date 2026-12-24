@@ -89,6 +89,12 @@ async function main() {
     {},
     { retryLimit: 0, key: 'budget-evaluation' },
   )
+  await boss.schedule(
+    JOB_NAMES.GROUP_DELETION_SWEEP,
+    '*/5 * * * *',
+    {},
+    { retryLimit: 0, key: 'group-deletion-sweep' },
+  )
 
   const admin = Bun.serve({
     hostname: env.JOBS_ADMIN_HOST,

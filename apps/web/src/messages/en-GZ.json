@@ -893,7 +893,8 @@
       "participantScopeHint": "only shares owed by selected participants count toward this budget.",
       "overlapHint": "one expense can count toward multiple budgets when their scopes overlap.",
       "notificationRecipients": "alerts go to included account members who have budget notifications switched on.",
-      "allSubcategories": "all the subcategories"
+      "allSubcategories": "all the subcategories",
+      "pendingDeletion": "budgets are read-only because this group is scheduled for deletion."
     },
     "validationName": "add a budget name.",
     "validationAmount": "enter an amount greater than zero.",
@@ -2462,7 +2463,8 @@
       "label": "default entry currency",
       "preview": "receipts in {entry} settle as {settlement}.",
       "showOption": "entering expenses in another currency?"
-    }
+    },
+    "pendingDeletionNotice": "settings are read-only because this group is scheduled for deletion."
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} just invited you to join {groupName} on Spliit Cloud.",
@@ -2905,28 +2907,33 @@
     },
     "delete": {
       "sectionTitle": "delete the group",
-      "sectionDescription": "permanently delete this group, every expense, and all history. this cannot be undone — only do it if nobody needs the data anymore.",
+      "sectionDescription": "the group goes read-only for seven days before permanent deletion. any admin can cancel during that time.",
       "button": "delete the group",
       "dialog": {
-        "title": "delete this group?",
-        "description": "every expense, receipt, invite, and activity entry in this group will be gone for good and can't be recovered.",
-        "warningTitle": "this action is irreversible, no cap",
-        "warningDescription": "the following data gets deleted immediately:",
+        "title": "schedule this group for deletion?",
+        "description": "“{name}” becomes read-only and gets permanently deleted in seven days. you can cancel the deletion before then.",
         "cancel": "cancel, never mind",
-        "confirm": "delete the group",
+        "confirm": "schedule deletion",
         "deleting": "deleting…",
+        "warningTitle": "deletion goes through in seven days",
+        "warningDescription": "if you don't cancel, the following gets permanently removed:",
         "warningList": {
           "expenses": "every expense and balance",
           "activity": "the full activity history",
           "invitations": "pending invites",
           "receipts": "uploaded receipt files"
-        }
+        },
+        "outstandingDebts": "deleting this group doesn't settle up any outstanding debts.",
+        "notificationInfo": "members with a verified email get notified by email.",
+        "exportInfo": "members can export the group's data from settings until then.",
+        "scheduling": "scheduling…"
       },
       "error": {
-        "generic": "could not delete the group. try again."
+        "generic": "couldn't schedule the deletion. try again."
       },
       "toast": {
-        "deleted": "group deleted."
+        "deleted": "group deleted.",
+        "scheduled": "group scheduled for deletion in seven days."
       }
     },
     "invitations": {
@@ -2972,7 +2979,19 @@
     "groupTabsHintLink": "customize tabs in your account settings",
     "linkInvitationFullTitle": "this invite link is full",
     "linkInvitationFullDescription": "this invite link is all used up. ask someone in the group to share a fresh one.",
-    "linkInvitationSharedUse": "a bunch of people can use this link, within its join limit and expiry."
+    "linkInvitationSharedUse": "a bunch of people can use this link, within its join limit and expiry.",
+    "deletionCancelled": "deletion of “{name}” was canceled.",
+    "deletionCompleted": "“{name}” got permanently deleted.",
+    "deletion": {
+      "bannerTitle": "this group is scheduled for deletion",
+      "bannerDescription": "{requester} scheduled this group for deletion on {date}. until then, members can view and export the group's data.",
+      "unknownRequester": "an admin",
+      "cancel": "cancel deletion",
+      "cancelling": "canceling…",
+      "cancelSuccess": "group deletion canceled.",
+      "scheduledBadge": "deleting {date}",
+      "readOnlyNotice": "this group is read-only because it's scheduled for deletion."
+    }
   },
   "Header": {
     "signIn": "sign in",

@@ -14,6 +14,7 @@ import {
 } from '../api/activities'
 import { getApiBoss } from '../api/boss'
 import { getWebBaseUrl } from '../auth/urls'
+import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
 import { buildLinkPlaceholderEmail, getInvitationDisplayName } from './display'
 import type { InvitationWriteContext } from './effects/dependencies'
 import {
@@ -113,7 +114,7 @@ export async function getSharedLinkUrl(
 ): Promise<GetSharedLinkUrlResult> {
   const group = await prisma.group.findUnique({
     where: { id: args.groupId },
-    select: { id: true, archived: true },
+    select: { id: true, archived: true, scheduledDeletionAt: true },
   })
   if (!group) {
     throw new InviteNotFoundError({
@@ -123,6 +124,11 @@ export async function getSharedLinkUrl(
   if (group.archived) {
     throw new InviteForbiddenError({
       message: 'Archived groups cannot share invitations',
+    })
+  }
+  if (group.scheduledDeletionAt) {
+    throw new InviteForbiddenError({
+      message: GROUP_PENDING_DELETION_MESSAGE,
     })
   }
   const membership = await prisma.groupMember.findUnique({
@@ -409,6 +415,15 @@ export async function updatePendingInvitation(
 
   const boss = await getApiBoss()
   const updated = await prisma.$transaction(async (tx) => {
+    const group = await tx.group.findUnique({
+      where: { id: opts.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     const data: Record<string, unknown> = {
       role: opts.role,
       temporaryName: effectiveTemporaryName,
@@ -606,6 +621,15 @@ export async function regenerateLinkInvitation(
 
   const boss = await getApiBoss()
   const updated = await prisma.$transaction(async (tx) => {
+    const group = await tx.group.findUnique({
+      where: { id: opts.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     // Rotating a QR session starts a fresh room: reset the join counter so
     // the new code does not inherit the old code's joins (joiner history
     // stays keyed by invitation id in the activity log). Single-use links

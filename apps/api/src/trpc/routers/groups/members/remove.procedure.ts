@@ -8,7 +8,11 @@ import {
   getRemoveMemberPreview,
   removeMember,
 } from '../../../../lib/api'
-import { loadGroupMutationContext, protectedProcedure } from '../../../init'
+import {
+  loadGroupMutationContext,
+  loadGroupWriteContext,
+  protectedProcedure,
+} from '../../../init'
 import {
   removeMemberOutputSchema,
   removeMemberPreviewOutputSchema,
@@ -86,7 +90,7 @@ export const removeMemberProcedure = protectedProcedure
   )
   .output(removeMemberOutputSchema)
   .mutation(async ({ input: { groupId, memberId, settleBalances }, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })

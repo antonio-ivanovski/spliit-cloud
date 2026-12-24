@@ -16,7 +16,7 @@ import { enqueueBudgetEvaluation } from '../../../lib/budgets/enqueue'
 import { ConversionError } from '../../../lib/expense-conversion'
 import { sendInvitationEmail } from '../../../lib/invitations'
 import { deleteS3Object } from '../../../routes/upload'
-import { importProcedure, loadGroupMutationContext } from '../../init'
+import { importProcedure, loadGroupWriteContext } from '../../init'
 import { importGroupOutputSchema } from '../../outputs/imports'
 
 // `sourceName` is the imported participant's display label. It is required for
@@ -191,7 +191,7 @@ export const importGroupProcedure = importProcedure
   .output(importGroupOutputSchema)
   .mutation(async ({ input, ctx }) => {
     if (input.targetGroupId) {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId: input.targetGroupId,
         accountId: ctx.auth.user.id,
       })

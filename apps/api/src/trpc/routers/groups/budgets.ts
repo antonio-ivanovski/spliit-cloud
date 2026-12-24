@@ -47,12 +47,13 @@ import { groupExpenseListCardSelect } from '../../../lib/api/selects/expense-lis
 import { SPLIIT_SCOPES } from '../../../lib/auth/scopes'
 import { budgetCategoryMatches } from '../../../lib/budgets/category-match'
 import { redactExpenseListShares } from '../../../lib/group-view-redaction'
+import { isGroupReadOnly } from '../../../lib/group-write-lock'
 import {
   apiProcedure,
   groupAccessFields,
   groupViewerArgs,
-  loadGroupMutationContext,
   loadGroupViewer,
+  loadGroupWriteContext,
   scopedGroupReadProcedure,
 } from '../../init'
 import { createTRPCRouter } from '../../init'
@@ -506,7 +507,7 @@ const list = scopedGroupReadProcedure(SPLIIT_SCOPES.budgetsRead)
             {
               role: member?.role ?? 'MEMBER',
               accountId: ctx.auth?.user.id ?? '',
-              groupArchived: group.archived,
+              groupArchived: isGroupReadOnly(group),
             },
           )
           return viewer.kind === 'ACTIVE'
@@ -538,7 +539,7 @@ const get = scopedGroupReadProcedure(SPLIIT_SCOPES.budgetsRead)
     const dto = output(budget, await summary(budget), {
       role: member?.role ?? 'MEMBER',
       accountId: ctx.auth?.user.id ?? '',
-      groupArchived: group.archived,
+      groupArchived: isGroupReadOnly(group),
     })
     return {
       budget: viewer.kind === 'ACTIVE' ? dto : redactBudgetForPublicViewer(dto),
@@ -549,7 +550,7 @@ const create = apiProcedure(SPLIIT_SCOPES.budgetsManage)
   .input(budgetInput.extend({ requestId: createRequestIdSchema }))
   .output(createBudgetOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })
@@ -623,7 +624,7 @@ const create = apiProcedure(SPLIIT_SCOPES.budgetsManage)
           budget: output(budget, currentSummary, {
             role: member.role,
             accountId: ctx.auth.user.id,
-            groupArchived: group.archived,
+            groupArchived: isGroupReadOnly(group),
           }),
         }
       },
@@ -635,7 +636,7 @@ const update = apiProcedure(SPLIIT_SCOPES.budgetsManage)
   .input(budgetInput.extend({ budgetId: z.string().min(1) }))
   .output(updateBudgetOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })
@@ -701,7 +702,7 @@ const update = apiProcedure(SPLIIT_SCOPES.budgetsManage)
       budget: output(budget, currentSummary, {
         role: member.role,
         accountId: ctx.auth.user.id,
-        groupArchived: group.archived,
+        groupArchived: isGroupReadOnly(group),
       }),
     }
   })
@@ -716,7 +717,7 @@ const archive = apiProcedure(SPLIIT_SCOPES.budgetsManage)
   )
   .output(archiveBudgetOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })
@@ -752,7 +753,7 @@ const remove = apiProcedure(SPLIIT_SCOPES.budgetsDelete)
   .input(z.object({ groupId: z.string().min(1), budgetId: z.string().min(1) }))
   .output(deleteBudgetOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    const { group, member } = await loadGroupMutationContext({
+    const { group, member } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

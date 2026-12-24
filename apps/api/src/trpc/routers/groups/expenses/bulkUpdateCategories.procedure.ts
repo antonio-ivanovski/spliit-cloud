@@ -4,14 +4,14 @@ import { bulkUpdateExpenseCategoriesInputSchema } from '@spliit/domain/schemas'
 
 import { bulkUpdateExpenseCategories } from '../../../../lib/api/category-bulk'
 import { enqueueBudgetEvaluation } from '../../../../lib/budgets/enqueue'
-import { loadGroupMutationContext, protectedProcedure } from '../../../init'
+import { loadGroupWriteContext, protectedProcedure } from '../../../init'
 import { bulkUpdateCategoriesOutputSchema } from '../../../outputs/expenses'
 
 export const bulkUpdateExpenseCategoriesProcedure = protectedProcedure
   .input(bulkUpdateExpenseCategoriesInputSchema)
   .output(bulkUpdateCategoriesOutputSchema)
   .mutation(async ({ ctx, input }) => {
-    const { member, group } = await loadGroupMutationContext({
+    const { member, group } = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

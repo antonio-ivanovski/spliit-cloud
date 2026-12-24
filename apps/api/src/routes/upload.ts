@@ -48,6 +48,13 @@ export async function deleteS3Object(fileUrl: string) {
   )
 }
 
+export async function deleteS3ObjectStrict(fileUrl: string) {
+  if (!uploadsConfigured()) {
+    throw new Error('Uploads are not configured')
+  }
+  await deleteS3Object(fileUrl)
+}
+
 const MAX_PROFILE_IMAGE_SIZE = 512 * 1024
 
 export function isProfileImageUrlForAccount(
@@ -628,6 +635,12 @@ async function mintUploadPresign({
   if (!isMember) {
     return Response.json(
       { error: 'Not authorized to upload to this ledger' },
+      { status: 403 },
+    )
+  }
+  if (ledger.group?.scheduledDeletionAt) {
+    return Response.json(
+      { error: 'This group is pending deletion and cannot accept uploads' },
       { status: 403 },
     )
   }

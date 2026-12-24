@@ -24,8 +24,13 @@ import {
   type SplitPresetTarget,
 } from '../../../../lib/api/split-presets'
 import {
+  assertGroupNotPendingDeletion,
+  isGroupReadOnly,
+} from '../../../../lib/group-write-lock'
+import {
   createTRPCRouter,
   loadGroupMutationContext,
+  loadGroupWriteContext,
   protectedProcedure,
 } from '../../../init'
 import {
@@ -137,7 +142,7 @@ function rowsCreate(preset: SavedSplitPreset) {
 }
 
 async function requireContext(groupId: string, accountId: string) {
-  const context = await loadGroupMutationContext({ groupId, accountId })
+  const context = await loadGroupWriteContext({ groupId, accountId })
   if (context.group.archived) {
     throw new TRPCError({
       code: 'FORBIDDEN',
@@ -168,9 +173,16 @@ async function assertGroupWritable(
 ) {
   const group = await client.group.findUnique({
     where: { id: groupId },
-    select: { archived: true },
+    select: { archived: true, scheduledDeletionAt: true },
   })
-  if (!group || group.archived) {
+  if (!group) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'This group is archived; split preset changes are disabled',
+    })
+  }
+  assertGroupNotPendingDeletion(group)
+  if (group.archived) {
     throw new TRPCError({
       code: 'FORBIDDEN',
       message: 'This group is archived; split preset changes are disabled',
@@ -330,8 +342,9 @@ async function listSplitPresets(
   )
   return {
     presets: ordered.map(mapPreset),
-    canManageShared: context.member.role === 'ADMIN' && !context.group.archived,
-    canManagePersonal: !context.group.archived,
+    canManageShared:
+      context.member.role === 'ADMIN' && !isGroupReadOnly(context.group),
+    canManagePersonal: !isGroupReadOnly(context.group),
     groupDefaults: {
       paidByPresetId: groupPaidBy,
       paidForPresetId: groupPaidFor,

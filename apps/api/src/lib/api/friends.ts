@@ -403,7 +403,7 @@ export async function autoAcceptPendingFriendInvitationsForAccount(opts: {
       type: GroupInvitationType.EMAIL,
       status: GroupInvitationStatus.PENDING,
       email: { equals: normalizedEmail, mode: 'insensitive' },
-      group: { groupType: GroupType.FRIEND },
+      group: { groupType: GroupType.FRIEND, scheduledDeletionAt: null },
     },
     select: {
       id: true,
@@ -428,6 +428,14 @@ export async function autoAcceptPendingFriendInvitationsForAccount(opts: {
     }
     await prisma
       .$transaction(async (tx) => {
+        // Re-check under the transaction in case deletion was scheduled after
+        // the pending list was read: auto-accept must never join a frozen group.
+        const group = await tx.group.findUnique({
+          where: { id: invitation.groupId },
+          select: { ledgerId: true, scheduledDeletionAt: true },
+        })
+        if (!group?.ledgerId || group.scheduledDeletionAt) return
+
         const flipped = await tx.groupInvitation.updateMany({
           where: {
             id: invitation.id,
@@ -440,12 +448,6 @@ export async function autoAcceptPendingFriendInvitationsForAccount(opts: {
           },
         })
         if (flipped.count === 0) return
-
-        const group = await tx.group.findUnique({
-          where: { id: invitation.groupId },
-          select: { ledgerId: true },
-        })
-        if (!group?.ledgerId) return
 
         const member = await tx.groupMember.upsert({
           where: {

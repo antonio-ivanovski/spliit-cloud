@@ -4,6 +4,7 @@ import { prisma } from '@spliit/db'
 
 import { app } from '../app'
 import { randomId } from '../lib/api'
+import { finalizeDueGroupDeletion } from '../lib/api/group-deletion'
 import { appRouter } from '../trpc/routers/_app'
 import { groupsRouter } from '../trpc/routers/groups'
 import { cleanupMaildevInbox } from './maildev-client'
@@ -280,9 +281,9 @@ describe.skipIf(!maxioReachable)('S3 expense documents — real MaxIO', () => {
   })
 
   // -------------------------------------------------------------------
-  // Group 2: Cascade delete of all group documents on deleteGroup
+  // Group 2: Scheduled deletion keeps documents until finalization
   // -------------------------------------------------------------------
-  it('2: cascade delete of all group documents on deleteGroup', async () => {
+  it('2: scheduled group deletion keeps documents until finalization', async () => {
     const runId = testRunId()
     const email = `s3-cascade-${runId}@test.example`
     trackedMailRecipients.push(email)
@@ -344,13 +345,30 @@ describe.skipIf(!maxioReachable)('S3 expense documents — real MaxIO', () => {
       expect(await objectExists(key)).toBe(true)
     }
 
-    // Delete the group — deleteGroup enumerates ledger documents and
-    // deletes each S3 object, then deletes the group row.
-    await caller.delete({ groupId })
+    // Scheduling deletion freezes the group but leaves its documents intact
+    // during the seven-day grace period.
+    const scheduled = await caller.delete({ groupId })
+    for (const key of promotedKeys) {
+      expect(await objectExists(key)).toBe(true)
+    }
+
+    // Finalization removes each S3 object and deletes the group + ledger.
+    await finalizeDueGroupDeletion(groupId, {
+      now: scheduled.scheduledDeletionAt,
+    })
 
     for (const key of promotedKeys) {
       expect(await objectExists(key)).toBe(false)
     }
+    await expect(
+      prisma.group.findUnique({
+        where: { id: groupId },
+        include: { ledger: true },
+      }),
+    ).resolves.toBeNull()
+    await expect(
+      prisma.ledger.findUnique({ where: { id: ledgerId } }),
+    ).resolves.toBeNull()
   })
 
   // -------------------------------------------------------------------

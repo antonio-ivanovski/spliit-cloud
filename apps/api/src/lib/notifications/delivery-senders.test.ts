@@ -361,6 +361,336 @@ describe('EmailDeliverySenderImpl', () => {
     expect(message.subject).not.toContain('abc123')
   })
 
+  it('renders a scheduled group deletion notice with deadline, frozen balances, export guidance, and no unsubscribe metadata', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-02T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+        memberCount: 2,
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'scheduled',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        participants: [
+          { name: 'Alice', netBalance: 2500 },
+          { name: 'Bob', netBalance: -2500, isSelf: true },
+        ],
+      },
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-scheduled',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    expect(prismaMock.group.findUnique).not.toHaveBeenCalled()
+    expect(buildEmailUnsubscribeMetadataMock).not.toHaveBeenCalled()
+    expect(allowUserGeneratedEmailMock).not.toHaveBeenCalled()
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] Deletion scheduled for your friend ledger with Alice',
+    )
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain('Alice scheduled your friend ledger with Alice')
+      expect(body).toContain('Jul 9, 2026')
+      expect(body).toContain('UTC')
+      expect(body).toContain('Alice is owed €25.00')
+      expect(body).toContain('You owe €25.00')
+      expect(body).toContain('does not settle these balances')
+      expect(body).toContain(
+        'admin must cancel the deletion to record payments',
+      )
+      expect(body).toContain('http://localhost:3000/groups/grp-1')
+      expect(body).toContain('http://localhost:3000/groups/grp-1/edit')
+    }
+    expect(message.headers?.['List-Unsubscribe']).toBeUndefined()
+  })
+
+  it('renders the final deletion notice with custom currency, balances, and a deleted actor', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-10T08:30:00.000Z',
+      actor: null,
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups',
+      event: 'deleted',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: null,
+        currency: 'US$',
+        participants: [
+          { name: 'Alice', netBalance: 2500 },
+          { name: 'Bob', netBalance: -2500, isSelf: true },
+        ],
+      },
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-final',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] your friend ledger with Alice was permanently deleted',
+    )
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain(
+        'your friend ledger with Alice was permanently deleted',
+      )
+      expect(body).not.toContain('Someone permanently deleted')
+      expect(body).toContain('Balances (US$)')
+      expect(body).toContain('Alice is owed US$25.00')
+      expect(body).toContain('You owe US$25.00')
+      expect(body).toContain('not settled automatically')
+      expect(body).toContain('http://localhost:3000/groups')
+    }
+  })
+
+  it('renders the cancelled deletion notice without balances', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-05T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'cancelled',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-cancelled',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] Deletion cancelled for your friend ledger with Alice',
+    )
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain(
+        'Alice cancelled the scheduled deletion of your friend ledger with Alice',
+      )
+      expect(body).toContain(
+        'The group is active again and nothing was deleted',
+      )
+      expect(body).toContain('http://localhost:3000/groups/grp-1')
+      expect(body).not.toContain('does not settle')
+    }
+  })
+
+  it('renders multi-currency balance sections and warns when converted totals are zero', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-02T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'scheduled',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        currency: '€',
+        participants: [
+          { name: 'Alice', netBalance: 0 },
+          { name: 'Bob', netBalance: 0, isSelf: true },
+        ],
+      },
+      currencyBalances: [
+        {
+          currencyCode: 'EUR',
+          currency: '€',
+          participants: [
+            { name: 'Alice', netBalance: 500 },
+            { name: 'Bob', netBalance: -500, isSelf: true },
+          ],
+        },
+        {
+          currencyCode: 'USD',
+          participants: [
+            { name: 'Alice', netBalance: -600 },
+            { name: 'Bob', netBalance: 600, isSelf: true },
+          ],
+        },
+      ],
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-multi-currency',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    for (const body of [message.text, message.html]) {
+      expect(body).not.toContain('Balances (EUR)')
+      expect(body).toContain('Balances in EUR')
+      expect(body).toContain('Balances in USD')
+      expect(body).not.toContain('You are settled up')
+      expect(body).toContain('Alice is owed €5.00')
+      expect(body).toContain('You owe €5.00')
+      expect(body).toContain('Alice owes $6.00')
+      expect(body).toContain('You are owed $6.00')
+      expect(body).toContain('does not settle these balances')
+    }
+  })
+
+  it('keeps converted base balances alongside currency buckets when conversion creates a real debt', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-02T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: 'Trip',
+        type: 'GROUP',
+        displayName: 'Trip',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'deleted',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        currency: '€',
+        participants: [
+          { name: 'Alice', netBalance: 3550 },
+          { name: 'Bob', netBalance: -3550, isSelf: true },
+        ],
+      },
+      currencyBalances: [
+        {
+          currencyCode: 'USD',
+          participants: [
+            { name: 'Alice', netBalance: -600 },
+            { name: 'Bob', netBalance: 600, isSelf: true },
+          ],
+        },
+      ],
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-converted-debt',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain('Balances (EUR, converted)')
+      expect(body).toContain('Alice is owed €35.50')
+      expect(body).toContain('You owe €35.50')
+      expect(body).toContain('Balances in USD')
+      expect(body).toContain('Alice owes $6.00')
+      expect(body).toContain('You are owed $6.00')
+      expect(body).toContain('not settled automatically')
+    }
+  })
+
+  it('does not show the not-settled warning when every balance is zero', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-02T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'scheduled',
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        currency: '€',
+        participants: [
+          { name: 'Alice', netBalance: 0 },
+          { name: 'Bob', netBalance: 0, isSelf: true },
+        ],
+      },
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-settled',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain('Alice is settled up')
+      expect(body).toContain('You are settled up')
+      expect(body).not.toContain('does not settle these balances')
+    }
+  })
+
   it('omits the category and payer rows when the snapshot carries none', async () => {
     prismaMock.user.findUnique.mockResolvedValue({
       email: 'bob@example.com',

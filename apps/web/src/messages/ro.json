@@ -676,28 +676,33 @@
     },
     "delete": {
       "sectionTitle": "Șterge grupul",
-      "sectionDescription": "Șterge definitiv acest grup, toate cheltuielile și întreaga istorie. Nu se poate anula — fă acest lucru doar dacă ești sigur că nimeni nu mai are nevoie de aceste date.",
+      "sectionDescription": "Grupul devine doar în citire timp de șapte zile înainte de ștergerea definitivă. Orice administrator poate anula în acest timp.",
       "button": "Șterge grupul",
       "dialog": {
-        "title": "Ștergi acest grup?",
-        "description": "Toate cheltuielile, bonurile, invitațiile și intrările de activitate din acest grup vor fi șterse și nu vor putea fi recuperate.",
-        "warningTitle": "Această acțiune este ireversibilă",
-        "warningDescription": "Următoarele date vor fi șterse imediat:",
+        "title": "Programezi ștergerea acestui grup?",
+        "description": "“{name}” va deveni doar în citire și va fi șters definitiv în șapte zile. Poți anula ștergerea înainte de atunci.",
         "cancel": "Anulează",
-        "confirm": "Șterge grupul",
+        "confirm": "Programează ștergerea",
         "deleting": "Se șterge…",
+        "warningTitle": "Ștergerea are loc în șapte zile",
+        "warningDescription": "Dacă nu anulezi, următoarele vor fi eliminate definitiv:",
         "warningList": {
           "expenses": "Toate cheltuielile și soldurile",
           "activity": "Istoria completă de activitate",
           "invitations": "Invitații în așteptare",
           "receipts": "Fișiere de bonuri încărcate"
-        }
+        },
+        "outstandingDebts": "Ștergerea acestui grup nu decontează datoriile restante.",
+        "notificationInfo": "Membrii cu un e-mail verificat vor fi notificați prin e-mail.",
+        "exportInfo": "Până atunci, membrii pot exporta datele grupului din Setări.",
+        "scheduling": "Se programează…"
       },
       "error": {
-        "generic": "Grupul nu a putut fi șters. Încearcă din nou."
+        "generic": "Nu s-a putut programa ștergerea. Încearcă din nou."
       },
       "toast": {
-        "deleted": "Grup șters."
+        "deleted": "Grup șters.",
+        "scheduled": "Grupul este programat pentru ștergere în șapte zile."
       }
     },
     "createGroupCard": {
@@ -748,7 +753,19 @@
     "groupTabsHintLink": "Personalizează filele în setările contului tău",
     "linkInvitationFullTitle": "Acest link de invitație este plin",
     "linkInvitationFullDescription": "Toate locurile acestui link au fost folosite. Roagă un membru al grupului să distribuie unul nou.",
-    "linkInvitationSharedUse": "Acest link poate fi folosit de mai multe persoane, în limita de alăturări și a valabilității."
+    "linkInvitationSharedUse": "Acest link poate fi folosit de mai multe persoane, în limita de alăturări și a valabilității.",
+    "deletionCancelled": "Ștergerea “{name}” a fost anulată.",
+    "deletionCompleted": "“{name}” a fost șters definitiv.",
+    "deletion": {
+      "bannerTitle": "Acest grup este programat pentru ștergere",
+      "bannerDescription": "{requester} a programat ștergerea acestui grup pe {date}. Până atunci, membrii pot vedea și exporta datele grupului.",
+      "unknownRequester": "Un administrator",
+      "cancel": "Anulează ștergerea",
+      "cancelling": "Se anulează…",
+      "cancelSuccess": "Ștergerea grupului a fost anulată.",
+      "scheduledBadge": "Se șterge pe {date}",
+      "readOnlyNotice": "Acest grup este doar în citire deoarece este programat pentru ștergere."
+    }
   },
   "GroupForm": {
     "title": "Informații despre grup",
@@ -852,7 +869,8 @@
       "label": "Monedă implicită de introducere",
       "preview": "Chitanțele în {entry} se decontează ca {settlement}.",
       "showOption": "Introduci cheltuieli în altă monedă?"
-    }
+    },
+    "pendingDeletionNotice": "Setările sunt doar în citire deoarece acest grup este programat pentru ștergere."
   },
   "ExpenseForm": {
     "Income": {
@@ -3665,7 +3683,8 @@
       "participantScopeHint": "Se iau în calcul doar părțile datorate de participanții selectați.",
       "overlapHint": "O cheltuială poate conta în mai multe bugete dacă domeniile se suprapun.",
       "notificationRecipients": "Alertele ajung la membrii contului incluși în lista participanților care au activat notificările pentru buget.",
-      "allSubcategories": "toate subcategoriile"
+      "allSubcategories": "toate subcategoriile",
+      "pendingDeletion": "Bugetele sunt doar în citire deoarece acest grup este programat pentru ștergere."
     },
     "period": {
       "weekly": "Săptămânal",

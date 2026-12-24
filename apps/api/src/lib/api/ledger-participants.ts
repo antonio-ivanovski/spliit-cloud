@@ -9,6 +9,7 @@ import {
 } from '@spliit/db'
 import type { GroupActivityChange } from '@spliit/domain/activities'
 
+import { assertGroupNotPendingDeletion } from '../group-write-lock'
 import { getInvitationDisplayName } from '../invitations/display'
 import {
   buildGroupActivityData,
@@ -39,7 +40,15 @@ export async function linkUnlinkedParticipantToAccount(opts: {
         groupMemberId: true,
         displayName: true,
         ledger: {
-          select: { group: { select: { id: true, groupType: true } } },
+          select: {
+            group: {
+              select: {
+                id: true,
+                groupType: true,
+                scheduledDeletionAt: true,
+              },
+            },
+          },
         },
       },
     })
@@ -49,6 +58,7 @@ export async function linkUnlinkedParticipantToAccount(opts: {
     if (participant.ledger.group?.id !== groupId) {
       throw new Error('Ledger participant does not belong to this group')
     }
+    assertGroupNotPendingDeletion(participant.ledger.group)
     if (participant.ledger.group?.groupType === GroupType.FRIEND) {
       throw new Error('Cannot add members to a friend ledger')
     }
@@ -371,7 +381,12 @@ export async function linkUnlinkedParticipantToPendingInvite(opts: {
         removedAt: true,
         groupMemberId: true,
         displayName: true,
-        ledger: { select: { id: true, group: { select: { id: true } } } },
+        ledger: {
+          select: {
+            id: true,
+            group: { select: { id: true, scheduledDeletionAt: true } },
+          },
+        },
       },
     })
     if (!participant) {
@@ -380,6 +395,7 @@ export async function linkUnlinkedParticipantToPendingInvite(opts: {
     if (participant.ledger.group?.id !== groupId) {
       throw new Error('Ledger participant does not belong to this group')
     }
+    assertGroupNotPendingDeletion(participant.ledger.group)
     if (participant.kind !== LedgerParticipantKind.UNLINKED_PARTICIPANT) {
       throw new Error('Ledger participant is not unlinked')
     }

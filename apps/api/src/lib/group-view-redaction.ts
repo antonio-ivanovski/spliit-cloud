@@ -60,6 +60,7 @@ export function redactGroupForViewer(
   return {
     ...group,
     friendPairKey: null,
+    deletionRequestedById: null,
     invitations: [],
     members: group.members.map((member) => ({
       ...member,

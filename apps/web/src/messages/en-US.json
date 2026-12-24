@@ -363,19 +363,20 @@
     "archiveSectionDescription": "Archiving freezes the group. No new expenses can be added or modified, but the existing data stays visible. You can unarchive the group at any time.",
     "delete": {
       "sectionTitle": "Delete group",
-      "sectionDescription": "Permanently delete this group, every expense, and all history. This cannot be undone — only do this if you are sure no one needs this data anymore.",
+      "sectionDescription": "The group becomes read-only for seven days before permanent deletion. Any admin can cancel during that time.",
       "button": "Delete group",
       "toast": {
-        "deleted": "Group deleted."
+        "deleted": "Group deleted.",
+        "scheduled": "Group scheduled for deletion in seven days."
       },
       "error": {
-        "generic": "Could not delete the group. Please try again."
+        "generic": "Could not schedule the deletion. Please try again."
       },
       "dialog": {
-        "title": "Delete this group?",
-        "description": "Every expense, receipt, invitation, and activity entry in this group will be removed and cannot be recovered.",
-        "warningTitle": "This action is irreversible",
-        "warningDescription": "The following data will be deleted immediately:",
+        "title": "Schedule this group for deletion?",
+        "description": "“{name}” will become read-only and be permanently deleted in seven days. You can cancel the deletion before then.",
+        "warningTitle": "Deletion happens in seven days",
+        "warningDescription": "If you don't cancel, the following will be permanently removed:",
         "warningList": {
           "expenses": "Every expense and balance",
           "activity": "The full activity history",
@@ -383,8 +384,12 @@
           "receipts": "Uploaded receipt files"
         },
         "cancel": "Cancel",
-        "confirm": "Delete group",
-        "deleting": "Deleting…"
+        "confirm": "Schedule deletion",
+        "deleting": "Deleting…",
+        "outstandingDebts": "Deleting this group does not settle outstanding debts.",
+        "notificationInfo": "Members with a verified email will be notified by email.",
+        "exportInfo": "Members can export the group’s data from Settings until then.",
+        "scheduling": "Scheduling…"
       }
     },
     "archivedBadge": "Archived",
@@ -849,7 +854,19 @@
     "groupTabsHintLink": "Customize tabs in your account settings",
     "linkInvitationFullTitle": "This invite link is full",
     "linkInvitationFullDescription": "All join spots on this link have been used. Ask a group member to share a new one.",
-    "linkInvitationSharedUse": "This link can be used by several people, within its join limit and expiry."
+    "linkInvitationSharedUse": "This link can be used by several people, within its join limit and expiry.",
+    "deletionCancelled": "Deletion of “{name}” was canceled.",
+    "deletionCompleted": "“{name}” was permanently deleted.",
+    "deletion": {
+      "bannerTitle": "This group is scheduled for deletion",
+      "bannerDescription": "{requester} scheduled this group for deletion on {date}. Until then, members can view and export the group’s data.",
+      "unknownRequester": "An admin",
+      "cancel": "Cancel deletion",
+      "cancelling": "Canceling…",
+      "cancelSuccess": "Group deletion canceled.",
+      "scheduledBadge": "Deleting {date}",
+      "readOnlyNotice": "This group is read-only because it’s scheduled for deletion."
+    }
   },
   "Auth": {
     "title": "Sign in to Spliit Cloud",
@@ -1590,7 +1607,8 @@
       "label": "Default entry currency",
       "preview": "Receipts in {entry} settle as {settlement}.",
       "showOption": "Entering expenses in another currency?"
-    }
+    },
+    "pendingDeletionNotice": "Settings are read-only because this group is scheduled for deletion."
   },
   "ExpenseForm": {
     "Income": {
@@ -3761,7 +3779,8 @@
       "participantScopeHint": "Only the shares owed by selected participants count toward this budget.",
       "overlapHint": "An expense can count toward more than one budget when their scopes overlap.",
       "notificationRecipients": "Alerts go to account members included in the participant scope who have budget notifications enabled.",
-      "allSubcategories": "all subcategories"
+      "allSubcategories": "all subcategories",
+      "pendingDeletion": "Budgets are read-only because this group is scheduled for deletion."
     },
     "period": {
       "weekly": "Weekly",

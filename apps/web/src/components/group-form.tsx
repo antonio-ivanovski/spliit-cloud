@@ -26,6 +26,7 @@ import type { getGroup } from '@/lib/api'
 import { getCurrency, useCurrencies } from '@/lib/currency'
 import { useDeploymentConfig } from '@/lib/deployment-config'
 import { resolveGroupColor } from '@/lib/group-appearance'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import type { GroupFormValues } from '@/lib/schemas'
 import { groupFormSchema } from '@/lib/schemas'
@@ -160,6 +161,7 @@ export function GroupForm({
   const readOnly =
     !!group && (explicitReadOnly ?? currentMemberRole === 'MEMBER')
   const isArchived = !!group && archived
+  const isPendingDeletion = isGroupDeletionScheduled(group)
   const accountPreferences =
     useSyncedAccountPreferences() as AccountPreferences | null
   const deploymentCurrencyCode = useDeploymentConfig().defaultCurrencyCode
@@ -461,7 +463,7 @@ export function GroupForm({
         )}
         {readOnly && !isArchived && (
           <p className="mb-4 text-sm text-muted-foreground">
-            {t('readOnlyNote')}
+            {t(isPendingDeletion ? 'pendingDeletionNotice' : 'readOnlyNote')}
           </p>
         )}
 

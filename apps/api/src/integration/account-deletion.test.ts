@@ -416,31 +416,48 @@ describe('Account deletion — real DB', () => {
     expect(comment!.authorName).toBe('Deleter Two')
   })
 
-  it('leaves balances unsettled when the request opts out of settling', async () => {
-    const deleter = await createDeleter('nosettle', 'Deleter Three')
-    const setup = await setupSharedGroup(deleter)
-    await prisma.accountDeletionRequest.update({
-      where: { accountId: deleter.id },
-      data: { settleBalances: false },
-    })
+  it.each(['opted out', 'group pending deletion'])(
+    'keeps balances frozen on erasure: %s',
+    async (reason) => {
+      const deleter = await createDeleter(
+        reason === 'opted out' ? 'nosettle' : 'frozen',
+        'Deleter Three',
+      )
+      const setup = await setupSharedGroup(deleter)
+      if (reason === 'opted out') {
+        await prisma.accountDeletionRequest.update({
+          where: { accountId: deleter.id },
+          data: { settleBalances: false },
+        })
+      } else {
+        await prisma.group.update({
+          where: { id: setup.groupId },
+          data: {
+            scheduledDeletionAt: new Date(Date.now() + 86_400_000),
+            deletionRequestedAt: new Date(),
+            deletionRequestedById: deleter.id,
+          },
+        })
+      }
 
-    const result = await executeAccountDeletion(deleter.id, null, new Date())
-    expect(result).toEqual({ executed: true })
+      const result = await executeAccountDeletion(deleter.id, null, new Date())
+      expect(result).toEqual({ executed: true })
 
-    // No settlement expense was created: the peer still owes the remnant.
-    const balances = await getGroupBalances(setup.groupId)
-    expect(hasUnsettledBalances(balances)).toBe(true)
-    expect(balances[setup.peerParticipantId]?.total).not.toBe(0)
-    await expect(
-      prisma.expense.count({ where: { ledgerId: setup.ledgerId } }),
-    ).resolves.toBe(1)
+      // No settlement expense was created: the peer still owes the remnant.
+      const balances = await getGroupBalances(setup.groupId)
+      expect(hasUnsettledBalances(balances)).toBe(true)
+      expect(balances[setup.peerParticipantId]?.total).not.toBe(0)
+      await expect(
+        prisma.expense.count({ where: { ledgerId: setup.ledgerId } }),
+      ).resolves.toBe(1)
 
-    const participant = await prisma.ledgerParticipant.findUnique({
-      where: { id: setup.deleterParticipantId },
-    })
-    expect(participant!.kind).toBe('UNLINKED_PARTICIPANT')
-    expect(participant!.displayName).toBe('Deleted member')
-  })
+      const participant = await prisma.ledgerParticipant.findUnique({
+        where: { id: setup.deleterParticipantId },
+      })
+      expect(participant!.kind).toBe('UNLINKED_PARTICIPANT')
+      expect(participant!.displayName).toBe('Deleted member')
+    },
+  )
 
   it('keeps the friend ledger visible to the peer with the remnant name and no settlement', async () => {
     const deleter = await createDeleter('friend', 'Deleter Friend')

@@ -39,6 +39,7 @@ vi.mock('@/trpc/client', () => ({
     useUtils: () => ({
       groups: {
         get: { invalidate: vi.fn(async () => undefined) },
+        getDetails: { invalidate: vi.fn(async () => undefined) },
         invalidate: vi.fn(async () => undefined),
       },
     }),
@@ -97,7 +98,12 @@ describe('group mutation mascot reactions', () => {
     expect(react).not.toHaveBeenCalled()
 
     react.mockClear()
-    await captured.remove?.onSuccess?.(undefined as never)
+    await captured.remove?.onSuccess?.(
+      undefined as never,
+      {
+        groupId: 'group-1',
+      } as never,
+    )
     expect(react).toHaveBeenCalledWith('acknowledge')
   })
 })

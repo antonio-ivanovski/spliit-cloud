@@ -666,28 +666,33 @@
     },
     "delete": {
       "sectionTitle": "删除群组",
-      "sectionDescription": "永久删除此群组、所有消费和所有历史记录。此操作无法撤销 — 仅在你确信不再需要这些数据时才执行。",
+      "sectionDescription": "群组在永久删除前将变为只读状态，为期 7 天。在此期间，任何管理员都可以取消删除。",
       "button": "删除群组",
       "dialog": {
-        "title": "删除此群组？",
-        "description": "此群组中的所有支出、收据、邀请和活动记录都将被删除，且无法恢复。",
-        "warningTitle": "此操作不可撤销",
-        "warningDescription": "以下数据将立即被删除：",
+        "title": "安排删除此群组？",
+        "description": "“{name}”将变为只读，并在 7 天后被永久删除。在此之前，您可以取消删除。",
         "cancel": "取消",
-        "confirm": "删除群组",
+        "confirm": "安排删除",
         "deleting": "删除中…",
+        "warningTitle": "将在 7 天后删除",
+        "warningDescription": "如果不取消，以下内容将被永久删除：",
         "warningList": {
           "expenses": "所有消费和余额",
           "activity": "所有活动记录",
           "invitations": "待处理的邀请",
           "receipts": "已上传的收据文件"
-        }
+        },
+        "outstandingDebts": "删除此群组不会结算未结清的欠款。",
+        "notificationInfo": "拥有已验证邮箱的成员将收到邮件通知。",
+        "exportInfo": "在此之前，成员可以从设置中导出群组数据。",
+        "scheduling": "安排中…"
       },
       "error": {
-        "generic": "无法删除群组。请重试。"
+        "generic": "无法安排删除。请重试。"
       },
       "toast": {
-        "deleted": "群组已删除。"
+        "deleted": "群组已删除。",
+        "scheduled": "群组已安排在 7 天后删除。"
       }
     },
     "createGroupCard": {
@@ -736,7 +741,19 @@
     "groupTabsHintLink": "在账户设置中自定义标签页",
     "linkInvitationFullTitle": "此邀请链接已满",
     "linkInvitationFullDescription": "此链接的加入名额已用完。请让群组成员分享新链接。",
-    "linkInvitationSharedUse": "此链接可在加入人数上限和有效期内供多人使用。"
+    "linkInvitationSharedUse": "此链接可在加入人数上限和有效期内供多人使用。",
+    "deletionCancelled": "已取消对“{name}”的删除。",
+    "deletionCompleted": "“{name}”已被永久删除。",
+    "deletion": {
+      "bannerTitle": "此群组已安排删除",
+      "bannerDescription": "{requester} 已安排于 {date} 删除此群组。在此之前，成员可以查看和导出群组数据。",
+      "unknownRequester": "管理员",
+      "cancel": "取消删除",
+      "cancelling": "取消中…",
+      "cancelSuccess": "已取消删除群组。",
+      "scheduledBadge": "将于 {date} 删除",
+      "readOnlyNotice": "此群组已安排删除，因此为只读状态。"
+    }
   },
   "GroupForm": {
     "title": "群组信息",
@@ -840,7 +857,8 @@
       "label": "默认录入货币",
       "preview": "{entry} 的小票将按 {settlement} 结算。",
       "showOption": "用其他货币录入支出？"
-    }
+    },
+    "pendingDeletionNotice": "此群组已安排删除，因此设置为只读状态。"
   },
   "ExpenseForm": {
     "Income": {
@@ -3626,7 +3644,8 @@
       "participantScopeHint": "只计算所选参与者应承担的份额。",
       "overlapHint": "当范围重叠时，一笔支出可能计入多个预算。",
       "notificationRecipients": "提醒会发送给参与者范围内且已开启预算通知的账户成员。",
-      "allSubcategories": "所有子类别"
+      "allSubcategories": "所有子类别",
+      "pendingDeletion": "此群组已安排删除，因此预算为只读状态。"
     },
     "period": {
       "weekly": "每周",

@@ -14,6 +14,7 @@ import {
   ResponsiveDialogTitle,
 } from '@/components/ui/responsive-dialog'
 import { shouldOfferGroupEmojiIntro } from '@/lib/group-appearance'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { trpc } from '@/trpc/client'
 import { detectEmojiInName } from '@spliit/domain'
 
@@ -44,15 +45,17 @@ export function GroupEmojiIntroDialog() {
   })
 
   const detectedEmoji = group ? detectEmojiInName(group.name) : null
-  const eligible = shouldOfferGroupEmojiIntro({
-    isLoading,
-    groupType: group?.groupType,
-    archived: group?.archived,
-    groupName: group?.name,
-    groupEmoji: group?.emoji,
-    currentMemberRole: currentMember?.role,
-    viewerAccess: viewer?.access,
-  })
+  const eligible =
+    !isGroupDeletionScheduled(group) &&
+    shouldOfferGroupEmojiIntro({
+      isLoading,
+      groupType: group?.groupType,
+      archived: group?.archived,
+      groupName: group?.name,
+      groupEmoji: group?.emoji,
+      currentMemberRole: currentMember?.role,
+      viewerAccess: viewer?.access,
+    })
   const open = eligible && !sessionDismissed
 
   if (!group || !detectedEmoji) return null

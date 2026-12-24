@@ -50,6 +50,7 @@ import {
   WizardStepHeader,
 } from '@/components/wizard'
 import type { RuntimeFeatureFlags } from '@/lib/featureFlags'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import { useIdempotentCreate } from '@/lib/use-idempotent-create'
 import { trpc } from '@/trpc/client'
@@ -1340,7 +1341,8 @@ export function ExpenseFileImportPage({
       </Alert>
     )
   }
-  if (!groupData.viewer?.canMutate || group.archived) {
+  const isPendingDeletion = isGroupDeletionScheduled(group)
+  if (!groupData.viewer?.canMutate || group.archived || isPendingDeletion) {
     return (
       <Alert>
         <AlertCircle className="size-4" />
@@ -1350,7 +1352,9 @@ export function ExpenseFileImportPage({
         <AlertDescription>
           {group.archived
             ? t('ExpenseImport.wizard.archivedMessage')
-            : t('ExpenseImport.wizard.notMemberMessage')}
+            : isPendingDeletion
+              ? t('Groups.deletion.readOnlyNotice')
+              : t('ExpenseImport.wizard.notMemberMessage')}
         </AlertDescription>
       </Alert>
     )

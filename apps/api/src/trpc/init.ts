@@ -19,6 +19,7 @@ import {
 import { getApiBaseUrl, getMcpAudience } from '../lib/auth/urls'
 import { env } from '../lib/env'
 import { groupViewKeysMatch } from '../lib/group-view'
+import { assertGroupNotPendingDeletion } from '../lib/group-write-lock'
 import { hashLinkToken } from '../lib/invitations'
 import { FixedWindowLimiter, logRateLimitExceeded } from '../lib/rate-limit'
 
@@ -673,6 +674,21 @@ export async function loadGroupMutationContext({
   }
 
   return { group, member, ledger: group.ledger }
+}
+
+/**
+ * Write counterpart of `loadGroupMutationContext`: resolves the same active
+ * membership context, then rejects writes while a deletion is scheduled. Reads
+ * keep using `loadGroupMutationContext` so pending-deletion groups stay
+ * viewable (including the cancellation flow).
+ */
+export async function loadGroupWriteContext(args: {
+  groupId: string
+  accountId: string
+}) {
+  const context = await loadGroupMutationContext(args)
+  assertGroupNotPendingDeletion(context.group)
+  return context
 }
 
 /** Shared input fields for bearer tokens carried in the group page URL. */

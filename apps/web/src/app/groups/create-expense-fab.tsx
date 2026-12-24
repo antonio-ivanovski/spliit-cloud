@@ -28,6 +28,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { cn } from '@/lib/utils'
 
@@ -67,6 +68,7 @@ export function CreateExpenseFab({
     currentGroup?.group &&
     (currentGroup.viewer?.canMutate ?? !currentGroup.currentInvitation) &&
     !currentGroup.group.archived &&
+    !isGroupDeletionScheduled(currentGroup.group) &&
     isOnline,
   )
   const actionFlowActive =

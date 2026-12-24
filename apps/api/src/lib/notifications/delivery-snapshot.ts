@@ -265,6 +265,54 @@ const groupActivitySnapshotSchema = z.object({
   summary: z.string().optional(),
 })
 
+const snapshotGroupDeletionBalanceParticipantSchema = z.object({
+  name: z.string(),
+  // Signed minor units in the ledger currency: positive means the participant
+  // is owed money, negative means they owe the group.
+  netBalance: z.number().int(),
+  // True only on the recipient's own row, so renderers can say "You".
+  isSelf: z.boolean().optional(),
+})
+
+const snapshotGroupDeletionBalancesSchema = z.object({
+  currencyCode: z.string().nullable(),
+  // Display symbol for custom ledgers without an ISO code.
+  currency: z.string().nullable().optional(),
+  participants: z.array(snapshotGroupDeletionBalanceParticipantSchema),
+})
+
+const snapshotGroupDeletionCurrencyBalancesSchema = z.object({
+  currencyCode: z.string().nullable(),
+  // Display symbol is only carried for the base-currency bucket.
+  currency: z.string().nullable().optional(),
+  participants: z.array(snapshotGroupDeletionBalanceParticipantSchema),
+})
+
+export const GROUP_DELETION_CATEGORY = 'GROUP_DELETION' as const
+
+const groupDeletionSnapshotSchema = z.object({
+  version: snapshotVersionSchema,
+  kind: z.literal('group_deletion'),
+  // Transactional lifecycle notice: not a user-configurable preference
+  // category (so it is deliberately not part of NotificationCategory).
+  category: z.literal(GROUP_DELETION_CATEGORY),
+  occurredAt: z.string(),
+  actor: snapshotActorSchema.nullable(),
+  recipient: snapshotRecipientSchema,
+  unsubscribeCategory: notificationCategorySchema.optional(),
+  push: snapshotPushFieldsSchema.optional(),
+  group: snapshotGroupSchema,
+  link: z.string(),
+  event: z.enum(['scheduled', 'cancelled', 'deleted']),
+  scheduledDeletionAt: z.string().optional(),
+  balances: snapshotGroupDeletionBalancesSchema.optional(),
+  // Original-currency buckets when multiple currencies (or a non-base bucket)
+  // carry non-zero balances that converted base totals can hide.
+  currencyBalances: z
+    .array(snapshotGroupDeletionCurrencyBalancesSchema)
+    .optional(),
+})
+
 const settlementSnapshotSchema = z.object({
   version: snapshotVersionSchema,
   kind: z.literal('settlement'),
@@ -350,6 +398,7 @@ export const deliverySnapshotV1Schema = z.discriminatedUnion('kind', [
   importSummarySnapshotSchema,
   categoryBulkSnapshotSchema,
   groupActivitySnapshotSchema,
+  groupDeletionSnapshotSchema,
   settlementSnapshotSchema,
   invitationSnapshotSchema,
   friendAddedSnapshotSchema,
@@ -370,6 +419,7 @@ export const DELIVERY_SNAPSHOT_KINDS = [
   'import_summary',
   'category_bulk',
   'group_activity',
+  'group_deletion',
   'settlement',
   'invitation',
   'friend_added',

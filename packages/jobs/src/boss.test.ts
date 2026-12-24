@@ -16,6 +16,10 @@ import {
 } from './boss'
 import { env } from './env'
 import {
+  GROUP_DELETION_SWEEP_DLQ,
+  GROUP_DELETION_SWEEP_QUEUE,
+  GROUP_DOCUMENT_DELETE_DLQ,
+  GROUP_DOCUMENT_DELETE_QUEUE,
   JOB_NAMES,
   NOTIFICATION_CLEANUP_DLQ,
   NOTIFICATION_CLEANUP_QUEUE,
@@ -164,6 +168,8 @@ describe('notification job queue configuration', () => {
       NOTIFICATION_DELIVER_DLQ,
       NOTIFICATION_RECONCILE_DLQ,
       NOTIFICATION_CLEANUP_DLQ,
+      GROUP_DELETION_SWEEP_DLQ,
+      GROUP_DOCUMENT_DELETE_DLQ,
     ] as const
     const sourceNames = [
       RECURRING_MATERIALIZATION_QUEUE,
@@ -171,6 +177,8 @@ describe('notification job queue configuration', () => {
       NOTIFICATION_DELIVER_QUEUE,
       NOTIFICATION_RECONCILE_QUEUE,
       NOTIFICATION_CLEANUP_QUEUE,
+      GROUP_DELETION_SWEEP_QUEUE,
+      GROUP_DOCUMENT_DELETE_QUEUE,
     ] as const
 
     for (let i = 0; i < dlqNames.length; i++) {

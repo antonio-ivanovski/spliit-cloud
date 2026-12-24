@@ -26,6 +26,11 @@
       "Confirm": {
         "categorizeWithSystemOne": "Suggest categories for uncategorised expenses with System One"
       }
+    },
+    "deletionCancelled": "Deletion of “{name}” was cancelled.",
+    "deletion": {
+      "cancelling": "Cancelling…",
+      "cancelSuccess": "Group deletion cancelled."
     }
   },
   "AccountSettings": {

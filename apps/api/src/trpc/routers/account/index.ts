@@ -900,6 +900,7 @@ export const accountRouter = createTRPCRouter({
       // on the /groups page). The FE sorts/groups them into the right
       // sections.
       const visible = entries.filter((entry) => {
+        if (entry.scheduledDeletionAt) return true
         if (entry.preference.hidden && !includeArchived) return false
         if (entry.archived && !includeArchived) return false
         return true

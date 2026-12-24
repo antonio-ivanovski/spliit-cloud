@@ -1,12 +1,6 @@
 import { GroupMemberStatus, GroupRole, prisma } from '@spliit/db'
 
-import { deleteS3Object } from '../../routes/upload'
-import {
-  hasEligibleWebhookEndpoints,
-  planExpenseBatchWebhook,
-  planSettlementWebhookBatch,
-} from '../webhooks/planner'
-import { loadExpenseSnapshotsChunked } from '../webhooks/snapshot'
+import { planSettlementWebhookBatch } from '../webhooks/planner'
 import {
   buildGroupActivityData,
   buildMemberActivityData,
@@ -259,92 +253,10 @@ export class LeaveGroupPreconditionError extends Error {
 
 /**
  * Permanently delete a group, its ledger, expenses, invitations, and attached
- * S3 documents. Used by the admin "Delete group" affordance surfaced on the
- * settings page. The caller must be an active member of the group; the
- * admin-only authorization is enforced by the surrounding tRPC procedure so
- * this helper stays reusable.
- *
- * The S3 cleanup mirrors `deleteExpense`: enumerate every document on the
- * group's ledger and delete the remote object before the cascade removes the
- * row, so we never leave orphans behind.
+ * S3 documents. Internal account-erasure uses this immediate path; the public
+ * `groups.delete` flow schedules deletion through a seven-day grace period.
  */
-export async function deleteGroup(opts: {
-  groupId: string
-  actor: { accountId: string }
-  onlyIfLastActiveMember?: boolean
-}): Promise<{ deleted: true }> {
-  const { groupId } = opts
-
-  const group = await prisma.group.findUnique({
-    where: { id: groupId },
-    select: { archived: true, ledgerId: true },
-  })
-  if (!group) throw new Error('Invalid group ID')
-
-  const documents = await prisma.expenseDocument.findMany({
-    where: { ledgerId: group.ledgerId },
-    select: { url: true },
-  })
-  if (!opts.onlyIfLastActiveMember) {
-    await Promise.all(documents.map((doc) => deleteS3Object(doc.url)))
-  }
-  await prisma.$transaction(async (tx) => {
-    if (opts.onlyIfLastActiveMember) {
-      // Lock the FK parent so a joining member cannot race the final count.
-      await tx.$queryRaw`SELECT "id" FROM "Group" WHERE "id" = ${groupId} FOR UPDATE`
-      const others = await tx.groupMember.count({
-        where: {
-          groupId,
-          status: GroupMemberStatus.ACTIVE,
-          accountId: { not: opts.actor.accountId },
-        },
-      })
-      const member = await tx.groupMember.findUnique({
-        where: {
-          groupId_accountId: { groupId, accountId: opts.actor.accountId },
-        },
-        select: { status: true },
-      })
-      if (others > 0 || member?.status !== GroupMemberStatus.ACTIVE) {
-        throw new Error(
-          'Group membership changed during account deletion; retry',
-        )
-      }
-      await Promise.all(documents.map((doc) => deleteS3Object(doc.url)))
-    }
-    if (await hasEligibleWebhookEndpoints(tx, groupId, 'deleted')) {
-      const expenseRows =
-        (await tx.expense.findMany({
-          where: { ledgerId: group.ledgerId },
-          select: { id: true },
-          orderBy: { createdAt: 'asc' },
-        })) ?? []
-      // Lazy boss: group deletion must not fail when pg-boss is down and
-      // nobody listens for webhooks. Planner persists without jobs otherwise.
-      const boss = await getApiBoss()
-      const snapshots = (
-        await loadExpenseSnapshotsChunked(
-          tx,
-          expenseRows.map(({ id }) => id),
-        )
-      ).map((expense) => ({ expense }))
-      await planExpenseBatchWebhook({
-        tx,
-        boss,
-        sourceKey: `group:${groupId}:deleted:webhook-v1`,
-        groupId,
-        actorAccountId: opts.actor.accountId,
-        operation: 'deleted',
-        source: 'group-deletion',
-        occurredAt: new Date(),
-        expenses: snapshots,
-        allowAfterDelete: true,
-      })
-    }
-    await tx.group.delete({ where: { id: groupId } })
-  })
-  return { deleted: true }
-}
+export { deleteGroup } from './group-deletion'
 
 export async function leaveGroup(opts: {
   groupId: string

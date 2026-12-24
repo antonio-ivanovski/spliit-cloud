@@ -666,28 +666,33 @@
     },
     "delete": {
       "sectionTitle": "Hapus grup",
-      "sectionDescription": "Hapus secara permanen grup ini, setiap pengeluaran, dan seluruh riwayatnya. Tindakan ini tidak dapat diurungkan — lakukan hanya jika Anda yakin tidak ada lagi yang memerlukan data ini.",
+      "sectionDescription": "Grup bersifat hanya-baca selama tujuh hari sebelum dihapus permanen. Admin mana pun dapat membatalkan selama waktu itu.",
       "button": "Hapus grup",
       "dialog": {
-        "title": "Hapus grup ini?",
-        "description": "Setiap pengeluaran, tanda terima, undangan, dan catatan aktivitas dalam grup ini akan dihapus dan tidak dapat dipulihkan.",
-        "warningTitle": "Tindakan ini tidak dapat dibatalkan",
-        "warningDescription": "Data berikut akan dihapus segera:",
+        "title": "Jadwalkan grup ini untuk dihapus?",
+        "description": "“{name}” akan bersifat hanya-baca dan dihapus permanen dalam tujuh hari. Anda dapat membatalkan penghapusan sebelum itu.",
         "cancel": "Batal",
-        "confirm": "Hapus grup",
+        "confirm": "Jadwalkan penghapusan",
         "deleting": "Menghapus…",
+        "warningTitle": "Akan dihapus dalam tujuh hari",
+        "warningDescription": "Jika Anda tidak membatalkan, berikut ini akan dihapus secara permanen:",
         "warningList": {
           "expenses": "Setiap pengeluaran dan saldo",
           "activity": "Seluruh riwayat aktivitas",
           "invitations": "Undangan yang belum direspons",
           "receipts": "Berkas tanda terima yang diunggah"
-        }
+        },
+        "outstandingDebts": "Menghapus grup ini tidak melunasi utang yang belum dilunasi.",
+        "notificationInfo": "Anggota dengan email terverifikasi akan menerima notifikasi melalui email.",
+        "exportInfo": "Anggota dapat mengekspor data grup dari Pengaturan sampai saat itu.",
+        "scheduling": "Menjadwalkan…"
       },
       "error": {
-        "generic": "Tidak dapat menghapus grup. Silakan coba lagi."
+        "generic": "Tidak dapat menjadwalkan penghapusan. Silakan coba lagi."
       },
       "toast": {
-        "deleted": "Grup dihapus."
+        "deleted": "Grup dihapus.",
+        "scheduled": "Grup dijadwalkan untuk dihapus dalam tujuh hari."
       }
     },
     "createGroupCard": {
@@ -736,7 +741,19 @@
     "groupTabsHintLink": "Sesuaikan tab di pengaturan akun",
     "linkInvitationFullTitle": "Tautan undangan ini sudah penuh",
     "linkInvitationFullDescription": "Semua slot di tautan ini sudah terpakai. Minta anggota grup untuk membagikan tautan baru.",
-    "linkInvitationSharedUse": "Tautan ini dapat digunakan oleh beberapa orang, dalam batas bergabung dan kedaluwarsa."
+    "linkInvitationSharedUse": "Tautan ini dapat digunakan oleh beberapa orang, dalam batas bergabung dan kedaluwarsa.",
+    "deletionCancelled": "Penghapusan “{name}” dibatalkan.",
+    "deletionCompleted": "“{name}” telah dihapus permanen.",
+    "deletion": {
+      "bannerTitle": "Grup ini dijadwalkan untuk dihapus",
+      "bannerDescription": "{requester} menjadwalkan grup ini untuk dihapus pada {date}. Sampai saat itu, anggota dapat melihat dan mengekspor data grup.",
+      "unknownRequester": "Seorang admin",
+      "cancel": "Batalkan penghapusan",
+      "cancelling": "Membatalkan…",
+      "cancelSuccess": "Penghapusan grup dibatalkan.",
+      "scheduledBadge": "Akan dihapus {date}",
+      "readOnlyNotice": "Grup ini bersifat hanya-baca karena dijadwalkan untuk dihapus."
+    }
   },
   "GroupForm": {
     "title": "Informasi grup",
@@ -840,7 +857,8 @@
       "label": "Mata uang entri bawaan",
       "preview": "Kuitansi dalam {entry} dilunasi sebagai {settlement}.",
       "showOption": "Memasukkan pengeluaran dalam mata uang lain?"
-    }
+    },
+    "pendingDeletionNotice": "Pengaturan bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus."
   },
   "ExpenseForm": {
     "Income": {
@@ -3629,7 +3647,8 @@
       "participantScopeHint": "Hanya bagian yang harus dibayar peserta terpilih yang dihitung.",
       "overlapHint": "Pengeluaran dapat dihitung dalam beberapa anggaran jika cakupannya tumpang tindih.",
       "notificationRecipients": "Peringatan dikirim kepada anggota akun dalam cakupan peserta yang mengaktifkan notifikasi anggaran.",
-      "allSubcategories": "semua subkategori"
+      "allSubcategories": "semua subkategori",
+      "pendingDeletion": "Anggaran bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus."
     },
     "period": {
       "weekly": "Mingguan",

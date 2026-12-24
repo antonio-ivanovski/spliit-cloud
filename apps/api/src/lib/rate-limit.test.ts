@@ -50,6 +50,36 @@ describe('FixedWindowLimiter', () => {
     expect(() => limiter.hit('sender', Date.now(), 0)).toThrow(RangeError)
   })
 
+  it('refunds a failed reservation without spending quota', () => {
+    const limiter = new FixedWindowLimiter({ limit: 1, windowMs: 60_000 })
+    const now = 1_000_000
+
+    const failed = limiter.reserve('schedule', now)
+    expect(failed.allowed).toBe(true)
+    failed.refund()
+    failed.refund() // idempotent
+
+    expect(limiter.hit('schedule', now).allowed).toBe(true)
+    expect(limiter.hit('schedule', now).allowed).toBe(false)
+  })
+
+  it('scopes refunds to the reservation window and keeps denied attempts blocked', () => {
+    const limiter = new FixedWindowLimiter({ limit: 1, windowMs: 60_000 })
+    const now = 1_000_000
+
+    const first = limiter.reserve('schedule', now)
+    expect(first.allowed).toBe(true)
+    const nextWindow = limiter.reserve('schedule', now + 60_001)
+    expect(nextWindow.allowed).toBe(true)
+    first.refund() // stale refund from the previous window
+    expect(limiter.hit('schedule', now + 60_002).allowed).toBe(false)
+
+    const blocked = limiter.reserve('schedule', now + 60_003)
+    expect(blocked.allowed).toBe(false)
+    blocked.refund()
+    expect(limiter.hit('schedule', now + 60_004).allowed).toBe(false)
+  })
+
   it('resets the window once it expires', () => {
     const limiter = new FixedWindowLimiter({ limit: 1, windowMs: 60_000 })
     const now = 1_000_000

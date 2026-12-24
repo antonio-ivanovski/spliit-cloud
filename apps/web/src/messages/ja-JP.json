@@ -666,28 +666,33 @@
     },
     "delete": {
       "sectionTitle": "グループの削除",
-      "sectionDescription": "このグループ、すべての支出、すべての履歴を完全に削除します。元に戻すことはできません。このデータが不要であると確信できる場合にのみ実行してください。",
+      "sectionDescription": "グループは完全に削除されるまでの7日間、読み取り専用になります。その間はどの管理者でも削除をキャンセルできます。",
       "button": "グループを削除",
       "dialog": {
-        "title": "このグループを削除しますか？",
-        "description": "このグループ内のすべての支出、レシート、招待、アクティビティ履歴が削除され、復元できません。",
-        "warningTitle": "この操作は元に戻せません",
-        "warningDescription": "以下のデータはすぐに削除されます:",
+        "title": "このグループの削除を予約しますか？",
+        "description": "「{name}」は読み取り専用になり、7日後に完全に削除されます。それまでは削除をキャンセルできます。",
         "cancel": "キャンセル",
-        "confirm": "グループを削除",
+        "confirm": "削除を予約",
         "deleting": "削除中…",
+        "warningTitle": "削除は7日後に実行されます",
+        "warningDescription": "キャンセルしない場合、以下が完全に削除されます：",
         "warningList": {
           "expenses": "すべての支出と残高",
           "activity": "すべてのアクティビティ履歴",
           "invitations": "保留中の招待",
           "receipts": "アップロード済みのレシートファイル"
-        }
+        },
+        "outstandingDebts": "このグループを削除しても、未精算の残高は精算されません。",
+        "notificationInfo": "確認済みのメールアドレスを持つメンバーには、メールで通知されます。",
+        "exportInfo": "それまでは、メンバーは設定からグループのデータをエクスポートできます。",
+        "scheduling": "予約中…"
       },
       "error": {
-        "generic": "グループを削除できませんでした。もう一度お試しください。"
+        "generic": "削除を予約できませんでした。もう一度お試しください。"
       },
       "toast": {
-        "deleted": "グループを削除しました。"
+        "deleted": "グループを削除しました。",
+        "scheduled": "グループの削除を7日後に予約しました。"
       }
     },
     "createGroupCard": {
@@ -736,7 +741,19 @@
     "groupTabsHintLink": "アカウント設定でタブをカスタマイズ",
     "linkInvitationFullTitle": "この招待リンクは満員です",
     "linkInvitationFullDescription": "このリンクの参加枠はすべて使用されました。グループのメンバーに新しいリンクの共有を依頼してください。",
-    "linkInvitationSharedUse": "このリンクは参加上限と有効期限の範囲内で複数人が使用できます。"
+    "linkInvitationSharedUse": "このリンクは参加上限と有効期限の範囲内で複数人が使用できます。",
+    "deletionCancelled": "「{name}」の削除をキャンセルしました。",
+    "deletionCompleted": "「{name}」は完全に削除されました。",
+    "deletion": {
+      "bannerTitle": "このグループは削除予定です",
+      "bannerDescription": "{requester} が {date} にこのグループの削除を予約しました。それまでは、メンバーはグループのデータを閲覧およびエクスポートできます。",
+      "unknownRequester": "管理者",
+      "cancel": "削除をキャンセル",
+      "cancelling": "キャンセル中…",
+      "cancelSuccess": "グループの削除をキャンセルしました。",
+      "scheduledBadge": "{date} に削除予定",
+      "readOnlyNotice": "このグループは削除予定のため、読み取り専用です。"
+    }
   },
   "GroupForm": {
     "title": "グループ情報",
@@ -840,7 +857,8 @@
       "label": "デフォルトの入力通貨",
       "preview": "{entry} のレシートは {settlement} として精算されます。",
       "showOption": "他の通貨で支出を入力しますか？"
-    }
+    },
+    "pendingDeletionNotice": "このグループは削除予定のため、設定は読み取り専用です。"
   },
   "ExpenseForm": {
     "Income": {
@@ -3626,7 +3644,8 @@
       "participantScopeHint": "選択した参加者が負担する分だけが計上されます。",
       "overlapHint": "範囲が重なる場合、支出は複数の予算に計上されます。",
       "notificationRecipients": "参加者の範囲に含まれ、予算通知を有効にしているアカウントメンバーに通知されます。",
-      "allSubcategories": "すべてのサブカテゴリ"
+      "allSubcategories": "すべてのサブカテゴリ",
+      "pendingDeletion": "このグループは削除予定のため、予算は読み取り専用です。"
     },
     "period": {
       "weekly": "毎週",

@@ -46,7 +46,7 @@ import { BulkCategorizeTable } from './bulk-categorize-table'
 export type BulkCategorizePageProps = {
   groupId: string
   groupName: string
-  blockedReason?: 'admin' | 'archived' | null
+  blockedReason?: 'admin' | 'archived' | 'pendingDeletion' | null
   onViewExpense?: (expenseId: string) => void
 }
 
@@ -57,6 +57,7 @@ export function BulkCategorizePage({
   onViewExpense,
 }: BulkCategorizePageProps) {
   const { t } = useTranslation(undefined, { keyPrefix: 'BulkCategorize' })
+  const { t: tRoot } = useTranslation()
   const locale = useLocale()
   const [mode, setMode] = useState<'local' | 'system-one'>('local')
   const [error, setError] = useState<string | null>(null)
@@ -342,7 +343,11 @@ export function BulkCategorizePage({
         <Card>
           <CardHeader>
             <CardTitle>
-              {blockedReason === 'admin' ? t('adminsOnly') : t('archived')}
+              {blockedReason === 'admin'
+                ? t('adminsOnly')
+                : blockedReason === 'pendingDeletion'
+                  ? tRoot('Groups.deletion.readOnlyNotice')
+                  : t('archived')}
             </CardTitle>
           </CardHeader>
         </Card>

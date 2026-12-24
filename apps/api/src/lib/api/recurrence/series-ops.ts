@@ -185,7 +185,9 @@ export async function reconcileDueRecurringExpenses(
   const pausedGroups = await prisma.recurringExpenseSeries.findMany({
     where: {
       status: RecurringExpenseSeriesStatus.PAUSED,
-      ledger: { group: { archived: false } },
+      ledger: {
+        group: { archived: false, scheduledDeletionAt: null },
+      },
     },
     select: { ledger: { select: { group: { select: { id: true } } } } },
   })
@@ -223,7 +225,9 @@ export async function reconcileDueRecurringExpenses(
     where: {
       status: RecurringExpenseSeriesStatus.ACTIVE,
       nextOccurrenceDate: { lte: safeDateHorizon },
-      ledger: { group: { archived: false } },
+      ledger: {
+        group: { archived: false, scheduledDeletionAt: null },
+      },
     },
     ...(options.cursor ? { cursor: { id: options.cursor }, skip: 1 } : {}),
     take: pageSize,
@@ -361,9 +365,11 @@ export async function resumeRecurringExpenseSeries(
       select: {
         ledgerId: true,
         archived: true,
+        scheduledDeletionAt: true,
       },
     })
-    if (!group?.ledgerId || group.archived) return 0
+    if (!group?.ledgerId || group.archived || group.scheduledDeletionAt)
+      return 0
 
     const pausedResult = await tx.recurringExpenseSeries.findMany({
       where: {

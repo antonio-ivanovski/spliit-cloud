@@ -22,7 +22,7 @@ import { ConversionError } from '../../../../lib/expense-conversion'
 import {
   apiProcedure,
   assertScopeForDestructiveEdit,
-  loadGroupMutationContext,
+  loadGroupWriteContext,
   type ConditionalScope,
 } from '../../../init'
 import { updateExpenseOutputSchema } from '../../../outputs/expenses'
@@ -53,7 +53,7 @@ export const updateGroupExpenseProcedure = apiProcedure(
       input: { expenseId, groupId, expectedVersion, expense, scope },
       ctx,
     }) => {
-      const { group, member } = await loadGroupMutationContext({
+      const { group, member } = await loadGroupWriteContext({
         groupId,
         accountId: ctx.auth.user.id,
       })

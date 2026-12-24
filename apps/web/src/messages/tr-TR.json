@@ -671,28 +671,33 @@
     },
     "delete": {
       "sectionTitle": "Grubu sil",
-      "sectionDescription": "Bu grubu, tüm harcamaları ve geçmişi kalıcı olarak siler. Bu işlem geri alınamaz — artık kimsenin bu verilere ihtiyacı olmadığından eminseniz yapın.",
+      "sectionDescription": "Grup, kalıcı olarak silinmeden önce yedi gün boyunca salt okunur hale gelir. Bu süre içinde herhangi bir yönetici silmeyi iptal edebilir.",
       "button": "Grubu sil",
       "dialog": {
-        "title": "Bu grup silinsin mi?",
-        "description": "Bu gruptaki tüm masraf, fiş, davet ve etkinlik kayıtları silinecek ve kurtarılamayacak.",
-        "warningTitle": "Bu işlem geri alınamaz",
-        "warningDescription": "Aşağıdaki veriler hemen silinecek:",
+        "title": "Bu grup silinmek üzere planlansın mı?",
+        "description": "“{name}” salt okunur olacak ve yedi gün sonra kalıcı olarak silinecek. Silme işlemini o zamana kadar iptal edebilirsiniz.",
         "cancel": "İptal",
-        "confirm": "Grubu sil",
+        "confirm": "Silmeyi planla",
         "deleting": "Siliniyor…",
+        "warningTitle": "Silme işlemi yedi gün sonra gerçekleşecek",
+        "warningDescription": "İptal etmezseniz aşağıdakiler kalıcı olarak kaldırılacak:",
         "warningList": {
           "expenses": "Tüm harcamalar ve bakiyeler",
           "activity": "Etkinlik geçmişinin tamamı",
           "invitations": "Bekleyen davetler",
           "receipts": "Yüklenen fiş dosyaları"
-        }
+        },
+        "outstandingDebts": "Bu grubu silmek, bekleyen borçları kapatmaz.",
+        "notificationInfo": "E-postası doğrulanmış üyelere e-posta ile bildirim gönderilecek.",
+        "exportInfo": "Üyeler o zamana kadar Ayarlar’dan grubun verilerini dışa aktarabilir.",
+        "scheduling": "Planlanıyor…"
       },
       "error": {
-        "generic": "Grup silinemedi. Lütfen tekrar deneyin."
+        "generic": "Silme işlemi planlanamadı. Lütfen tekrar deneyin."
       },
       "toast": {
-        "deleted": "Grup silindi."
+        "deleted": "Grup silindi.",
+        "scheduled": "Grup yedi gün sonra silinmek üzere planlandı."
       }
     },
     "createGroupCard": {
@@ -742,7 +747,19 @@
     "groupTabsHintLink": "Hesap ayarlarınızda sekmeleri özelleştirin",
     "linkInvitationFullTitle": "Bu davet bağlantısı dolu",
     "linkInvitationFullDescription": "Bu bağlantıdaki tüm yerler doldu. Grup üyesinden yeni bir bağlantı paylaşmasını isteyin.",
-    "linkInvitationSharedUse": "Bu bağlantı, katılım sınırı ve süresi içinde birden fazla kişi tarafından kullanılabilir."
+    "linkInvitationSharedUse": "Bu bağlantı, katılım sınırı ve süresi içinde birden fazla kişi tarafından kullanılabilir.",
+    "deletionCancelled": "“{name}” grubunun silinmesi iptal edildi.",
+    "deletionCompleted": "“{name}” kalıcı olarak silindi.",
+    "deletion": {
+      "bannerTitle": "Bu grup silinmek üzere planlandı",
+      "bannerDescription": "{requester}, bu grubu {date} tarihinde silinmek üzere planladı. O zamana kadar üyeler grubun verilerini görüntüleyebilir ve dışa aktarabilir.",
+      "unknownRequester": "Bir yönetici",
+      "cancel": "Silmeyi iptal et",
+      "cancelling": "İptal ediliyor…",
+      "cancelSuccess": "Grup silme işlemi iptal edildi.",
+      "scheduledBadge": "{date} tarihinde silinecek",
+      "readOnlyNotice": "Bu grup silinmek üzere planlandığı için salt okunurdur."
+    }
   },
   "GroupForm": {
     "title": "Grup bilgileri",
@@ -846,7 +863,8 @@
       "label": "Varsayılan giriş para birimi",
       "preview": "{entry} cinsinden fişler {settlement} olarak kapatılır.",
       "showOption": "Giderleri başka para biriminde mi giriyorsun?"
-    }
+    },
+    "pendingDeletionNotice": "Bu grup silinmek üzere planlandığı için ayarlar salt okunurdur."
   },
   "ExpenseForm": {
     "Income": {
@@ -3652,7 +3670,8 @@
       "participantScopeHint": "Yalnızca seçili katılımcıların borçlu olduğu paylar sayılır.",
       "overlapHint": "Kapsamlar çakıştığında bir harcama birden fazla bütçeye dahil olabilir.",
       "notificationRecipients": "Uyarılar, katılımcı kapsamına dahil olan ve bütçe bildirimlerini etkinleştiren hesap üyelerine gönderilir.",
-      "allSubcategories": "tüm alt kategoriler"
+      "allSubcategories": "tüm alt kategoriler",
+      "pendingDeletion": "Bu grup silinmek üzere planlandığı için bütçeler salt okunurdur."
     },
     "period": {
       "weekly": "Haftalık",

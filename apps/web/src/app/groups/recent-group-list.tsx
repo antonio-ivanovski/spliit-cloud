@@ -22,6 +22,7 @@ import { useMascotController } from '@/components/mascot/mascot-context'
 import { Money } from '@/components/money'
 import { OfflineEmptyState } from '@/components/offline-empty-state'
 import { ParticipantAvatar } from '@/components/participant-avatar'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
   Drawer,
@@ -202,12 +203,16 @@ export function RecentGroupList() {
                   starred: !group.preference.starred,
                 })
               }
-              onToggleHidden={() =>
-                updatePreference(group.id, {
-                  hidden: !group.preference.hidden,
-                })
+              onToggleHidden={
+                group.scheduledDeletionAt
+                  ? undefined
+                  : () =>
+                      updatePreference(group.id, {
+                        hidden: !group.preference.hidden,
+                      })
               }
               onToggleArchived={
+                !group.scheduledDeletionAt &&
                 variant !== 'friends' &&
                 variant !== 'hidden' &&
                 group.currentMemberRole === 'ADMIN' &&
@@ -449,6 +454,18 @@ export function RecentGroupList() {
   return (
     <>
       <WelcomeBar name={account?.name} />
+      {data?.deletionNotices?.map(({ groupId, groupName, event }) => (
+        <PageInset key={groupId}>
+          <Alert>
+            <AlertCircle aria-hidden="true" />
+            <AlertDescription className="wrap-anywhere">
+              {event === 'cancelled'
+                ? t('deletionCancelled', { name: groupName })
+                : t('deletionCompleted', { name: groupName })}
+            </AlertDescription>
+          </Alert>
+        </PageInset>
+      ))}
       <PendingInvitations />
       {body}
       {scanOpen ? (

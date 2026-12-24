@@ -19,6 +19,10 @@ import { getRecentExpenseContext } from '../ai/context'
 import { loadSystemOneDateNeighbors } from '../ai/system-one-neighbors'
 import { enqueueBudgetEvaluation } from '../budgets/enqueue'
 import { env } from '../env'
+import {
+  assertGroupNotPendingDeletion,
+  isGroupPendingDeletion,
+} from '../group-write-lock'
 import { getApiBossForWrite } from './boss'
 import { bulkUpdateExpenseCategories } from './category-bulk'
 import { randomId } from './shared'
@@ -786,6 +790,11 @@ export async function startCategorizationRun(args: {
 }) {
   if (args.mode === 'system-one' && !env.AI_SYSTEM_ONE_API_KEY)
     throw new Error('System One is unavailable')
+  const writableGroup = await prisma.group.findUnique({
+    where: { id: args.groupId },
+    select: { scheduledDeletionAt: true },
+  })
+  assertGroupNotPendingDeletion(writableGroup)
   const existing = await prisma.bulkCategorizationRun.findUnique({
     where: { groupId: args.groupId },
   })
@@ -912,6 +921,11 @@ export async function updateRunSuggestions(
     const run = await tx.bulkCategorizationRun.findUniqueOrThrow({
       where: { id: runId },
     })
+    const group = await tx.group.findUnique({
+      where: { id: run.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    assertGroupNotPendingDeletion(group)
     const allowedStage =
       run.status === 'CALIBRATION_REVIEW'
         ? 'SAMPLE'
@@ -984,6 +998,11 @@ export async function confirmCalibrationRound(runId: string, revision: number) {
     const run = await tx.bulkCategorizationRun.findUniqueOrThrow({
       where: { id: runId },
     })
+    const group = await tx.group.findUnique({
+      where: { id: run.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    assertGroupNotPendingDeletion(group)
     const calibration = calibrationOf(run.calibration)
     const sample = (
       await tx.bulkCategorizationRow.findMany({
@@ -1044,6 +1063,17 @@ async function setReviewOrder(tx: Prisma.TransactionClient, runId: string) {
 
 export async function rerunCategorizationRun(runId: string, revision: number) {
   const result = await prisma.$transaction(async (tx) => {
+    const run = await tx.bulkCategorizationRun.findUnique({
+      where: { id: runId },
+      select: { groupId: true },
+    })
+    if (run) {
+      const group = await tx.group.findUnique({
+        where: { id: run.groupId },
+        select: { scheduledDeletionAt: true },
+      })
+      assertGroupNotPendingDeletion(group)
+    }
     const claimed = await tx.bulkCategorizationRun.updateMany({
       where: { id: runId, revision, status: 'REVIEW' },
       data: { revision: { increment: 1 } },
@@ -1112,6 +1142,11 @@ export async function applyCategorizationRun(
       const run = await tx.bulkCategorizationRun.findUniqueOrThrow({
         where: { id: runId },
       })
+      const group = await tx.group.findUnique({
+        where: { id: run.groupId },
+        select: { scheduledDeletionAt: true },
+      })
+      assertGroupNotPendingDeletion(group)
       const selected = await tx.bulkCategorizationRow.findMany({
         where: { runId, categoryId: { not: DEFAULT_CATEGORY_ID } },
         orderBy: { position: 'asc' },
@@ -1304,6 +1339,11 @@ export async function retryCategorizationRun(runId: string, revision: number) {
     const run = await tx.bulkCategorizationRun.findUniqueOrThrow({
       where: { id: runId },
     })
+    const group = await tx.group.findUnique({
+      where: { id: run.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    assertGroupNotPendingDeletion(group)
     const stalled =
       busy.has(run.status) &&
       Date.now() - run.updatedAt.getTime() > LEASE_MS * 2
@@ -1342,6 +1382,17 @@ export async function discardCategorizationRun(
   runId: string,
   revision: number,
 ) {
+  const run = await prisma.bulkCategorizationRun.findUnique({
+    where: { id: runId },
+    select: { groupId: true },
+  })
+  if (run) {
+    const group = await prisma.group.findUnique({
+      where: { id: run.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    assertGroupNotPendingDeletion(group)
+  }
   const deleted = await prisma.bulkCategorizationRun.deleteMany({
     where: { id: runId, revision, status: { not: 'DONE' } },
   })
@@ -1419,6 +1470,17 @@ export async function processCategorizationJob(
   phase: Phase,
   attemptId: string,
 ) {
+  const run = await prisma.bulkCategorizationRun.findUnique({
+    where: { id: runId },
+    select: { groupId: true },
+  })
+  if (run) {
+    const group = await prisma.group.findUnique({
+      where: { id: run.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (isGroupPendingDeletion(group)) return
+  }
   const workerToken = await claimJob(runId, phase, attemptId)
   if (!workerToken) return
   const started = Date.now()

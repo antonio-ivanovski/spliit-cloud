@@ -68,6 +68,8 @@ export const groupSchema = z.object({
   name: z.string(),
   information: z.string().nullable(),
   archived: z.boolean(),
+  scheduledDeletionAt: z.date().nullish(),
+  deletionRequestedById: z.string().nullish(),
   createdAt: z.date(),
   groupType: groupTypeSchema,
   // null = undecided, '' = explicitly none picked, else the emoji.
@@ -91,6 +93,7 @@ export const groupListItemSchema = z.object({
   name: z.string(),
   information: z.string().nullable(),
   archived: z.boolean(),
+  scheduledDeletionAt: z.date().nullish(),
   createdAt: z.date(),
   groupType: groupTypeSchema,
   emoji: z.string().nullable().default(null),
@@ -149,7 +152,11 @@ export const createGroupOutputSchema = z.object({
 })
 
 export const deleteGroupOutputSchema = z.object({
-  deleted: z.literal(true),
+  scheduledDeletionAt: z.date(),
+})
+
+export const cancelGroupDeletionOutputSchema = z.object({
+  cancelled: z.literal(true),
 })
 
 export const archiveGroupOutputSchema = z.object({

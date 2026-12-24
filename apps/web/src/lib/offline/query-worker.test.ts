@@ -5,6 +5,7 @@ import type { OfflineSnapshotOutput } from '@spliit/api/offline-contract'
 
 import {
   OFFLINE_CONTRACT_VERSION,
+  OFFLINE_DB_VERSION,
   type CatalogRecord,
   type GroupRecord,
 } from './contract'
@@ -213,7 +214,7 @@ async function seedSnapshots(snaps: OfflineSnapshotOutput[]): Promise<void> {
       await db.groupMeta.put({
         namespace: 'ns',
         groupId,
-        schemaVersion: 3,
+        schemaVersion: OFFLINE_DB_VERSION,
         serverRevision: 'o2.c0.v0',
         capturedAt: snap.capturedAt,
         storedAt: new Date(),

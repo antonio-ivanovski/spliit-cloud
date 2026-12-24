@@ -11,6 +11,7 @@ import {
 import {
   createTRPCRouter,
   loadGroupMutationContext,
+  loadGroupWriteContext,
   protectedProcedure,
 } from '../../../init'
 import {
@@ -90,7 +91,7 @@ export const importLinksRouter = createTRPCRouter({
         },
         ctx,
       }) => {
-        const { group, member } = await loadGroupMutationContext({
+        const { group, member } = await loadGroupWriteContext({
           groupId,
           accountId: ctx.auth.user.id,
         })

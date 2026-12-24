@@ -23,12 +23,13 @@ import { randomId } from '../api/shared'
 import { adjustSplitPresetsForRemovedParticipant } from '../api/split-presets'
 import { removeParticipantFromSubgroup } from '../api/subgroups'
 import { isEmailDeliveryEnabled } from '../env'
+import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
 import { sendEmail } from '../mail/send'
 import { renderInvitationEmail } from '../mail/templates/invitation'
 import { allowUserGeneratedEmail } from '../outbound-email-rate-limit'
 import { planSettlementWebhookBatch } from '../webhooks/planner'
 import { getInvitationDisplayName } from './display'
-import { InvitationError } from './effects/errors'
+import { InvitationError, InviteForbiddenError } from './effects/errors'
 import { materializePendingInvitationParticipant } from './ledger-reconciliation'
 
 export { InvitationError } from './effects/errors'
@@ -161,6 +162,15 @@ export async function createEmailInvitation({
   const boss =
     notificationBoss !== undefined ? notificationBoss : await getApiBoss()
   const run = async (tx: Prisma.TransactionClient) => {
+    const group = await tx.group.findUnique({
+      where: { id: groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     const participantId = await materializePendingInvitationParticipant(tx, {
       groupId,
       suppliedParticipantId: ledgerParticipantId,
@@ -304,6 +314,15 @@ export async function revokeInvitation(opts: {
 
   const boss = await getApiBoss()
   const result = await prisma.$transaction(async (tx) => {
+    const group = await tx.group.findUnique({
+      where: { id: opts.groupId },
+      select: { scheduledDeletionAt: true },
+    })
+    if (group?.scheduledDeletionAt) {
+      throw new InviteForbiddenError({
+        message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
     let settlementActivities = undefined as
       | Awaited<
           ReturnType<typeof createSettlementExpensesForLeave>

@@ -88,6 +88,9 @@ vi.mock('@/trpc/client', () => ({
       update: { useMutation: vi.fn(() => ({ mutateAsync: vi.fn() })) },
       archive: { useMutation: vi.fn(() => ({ mutateAsync: vi.fn() })) },
       delete: { useMutation: vi.fn(() => ({ mutateAsync: vi.fn() })) },
+      balances: {
+        list: { useQuery: vi.fn(() => ({ data: undefined })) },
+      },
       reports: {
         bounds: {
           useQuery: vi.fn(() => ({ data: undefined })),
@@ -229,10 +232,12 @@ describe('EditGroup', () => {
     expect(screen.queryByText('Archive group')).not.toBeInTheDocument()
   })
 
-  it('does not render the delete section for FRIEND groups', () => {
+  it('renders the delete section for FRIEND groups', () => {
     render(<EditGroup />)
 
-    expect(screen.queryByText('Delete group')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Delete group' }),
+    ).toBeInTheDocument()
   })
 
   it('hides the group name field for FRIEND groups', () => {
@@ -506,6 +511,49 @@ describe('EditGroup', () => {
     expect(
       screen.getByRole('button', { name: 'Download CSV' }),
     ).toBeInTheDocument()
+  })
+
+  it('keeps export available to active members while deletion is pending', () => {
+    setGroupGroup()
+    mocks.mockUseIsReadOnlyGroupViewer.mockReturnValue(true)
+    const context = mocks.mockUseCurrentGroup()
+    mocks.mockUseCurrentGroup.mockReturnValue({
+      ...context,
+      group: {
+        ...context.group,
+        scheduledDeletionAt: new Date('2027-01-01T12:00:00.000Z'),
+      },
+      currentMember: { id: 'cm-1', role: 'MEMBER', status: 'ACTIVE' },
+    })
+    render(<EditGroup />)
+
+    expect(screen.getByTestId('group-form')).toHaveAttribute(
+      'data-read-only',
+      'true',
+    )
+    expect(
+      screen.getByRole('button', { name: 'Download CSV' }),
+    ).toBeInTheDocument()
+  })
+
+  it('hides lifecycle controls while deletion is pending for admins', () => {
+    setGroupGroup()
+    const context = mocks.mockUseCurrentGroup()
+    mocks.mockUseCurrentGroup.mockReturnValue({
+      ...context,
+      group: {
+        ...context.group,
+        scheduledDeletionAt: new Date('2027-01-01T12:00:00.000Z'),
+      },
+    })
+    render(<EditGroup />)
+
+    expect(
+      screen.queryByRole('heading', { name: 'Delete group' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Archive group' }),
+    ).not.toBeInTheDocument()
   })
 
   it('renders the regular Group information form read-only for invitees', () => {

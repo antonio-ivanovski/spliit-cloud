@@ -84,6 +84,13 @@ const bucketBySection = {
  * rather hide it from the archived section.
  */
 export function bucketFor(group: AccountGroup): GroupBucket {
+  // Pending deletion must stay visible even if the member had hidden the
+  // group, so the read-only banner/export and deletion deadline are not buried
+  // in the collapsed Hidden section.
+  if (group.scheduledDeletionAt) {
+    if (group.groupType === 'FRIEND') return 'friends'
+    return group.preference.starred ? 'starred' : 'groups'
+  }
   if (group.access === 'VIEW_ONLY') {
     if (group.preference.hidden) return 'hidden'
     if (group.preference.starred) return 'starred'

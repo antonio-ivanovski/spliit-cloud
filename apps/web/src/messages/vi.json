@@ -358,19 +358,20 @@
     "archiveSectionDescription": "Lưu trữ nhóm này.",
     "delete": {
       "sectionTitle": "Xóa nhóm",
-      "sectionDescription": "Xóa vĩnh viễn nhóm này, mọi chi phí và toàn bộ lịch sử. Hành động này không thể hoàn tác — chỉ thực hiện nếu bạn chắc chắn không ai cần dữ liệu này nữa.",
+      "sectionDescription": "Nhóm chuyển sang chế độ chỉ đọc trong bảy ngày trước khi bị xóa vĩnh viễn. Bất kỳ quản trị viên nào cũng có thể hủy trong thời gian đó.",
       "button": "Xóa nhóm",
       "toast": {
-        "deleted": "Đã xóa nhóm."
+        "deleted": "Đã xóa nhóm.",
+        "scheduled": "Nhóm đã được lên lịch xóa sau bảy ngày."
       },
       "error": {
-        "generic": "Lỗi xóa nhóm."
+        "generic": "Không thể lên lịch xóa. Vui lòng thử lại."
       },
       "dialog": {
-        "title": "Xóa nhóm này?",
-        "description": "Mọi khoản chi, biên lai, lời mời và mục hoạt động trong nhóm này sẽ bị xóa và không thể khôi phục.",
-        "warningTitle": "Hành động này không thể hoàn tác",
-        "warningDescription": "Hành động này sẽ xóa vĩnh viễn:",
+        "title": "Lên lịch xóa nhóm này?",
+        "description": "“{name}” sẽ chuyển sang chế độ chỉ đọc và bị xóa vĩnh viễn sau bảy ngày. Bạn có thể hủy việc xóa trước thời điểm đó.",
+        "warningTitle": "Việc xóa sẽ diễn ra sau bảy ngày",
+        "warningDescription": "Nếu bạn không hủy, những nội dung sau sẽ bị xóa vĩnh viễn:",
         "warningList": {
           "expenses": "Mọi chi phí và số dư",
           "activity": "Tất cả hoạt động",
@@ -378,8 +379,12 @@
           "receipts": "Tất cả biên lai"
         },
         "cancel": "Hủy",
-        "confirm": "Xóa",
-        "deleting": "Đang xóa…"
+        "confirm": "Lên lịch xóa",
+        "deleting": "Đang xóa…",
+        "outstandingDebts": "Việc xóa nhóm này không tất toán các khoản nợ còn tồn đọng.",
+        "notificationInfo": "Thành viên có email đã xác minh sẽ được thông báo qua email.",
+        "exportInfo": "Thành viên có thể xuất dữ liệu của nhóm từ Cài đặt cho đến lúc đó.",
+        "scheduling": "Đang lên lịch…"
       }
     },
     "archivedBadge": "Đã lưu trữ",
@@ -844,7 +849,19 @@
     "groupTabsHintLink": "Tùy chỉnh các tab trong cài đặt tài khoản",
     "linkInvitationFullTitle": "Liên kết mời này đã đầy",
     "linkInvitationFullDescription": "Liên kết này đã hết lượt tham gia. Hãy nhờ một thành viên trong nhóm chia sẻ liên kết mới.",
-    "linkInvitationSharedUse": "Liên kết này dùng được cho nhiều người, trong giới hạn lượt tham gia và thời hạn."
+    "linkInvitationSharedUse": "Liên kết này dùng được cho nhiều người, trong giới hạn lượt tham gia và thời hạn.",
+    "deletionCancelled": "Việc xóa “{name}” đã được hủy.",
+    "deletionCompleted": "“{name}” đã bị xóa vĩnh viễn.",
+    "deletion": {
+      "bannerTitle": "Nhóm này đã được lên lịch xóa",
+      "bannerDescription": "{requester} đã lên lịch xóa nhóm này vào {date}. Cho đến lúc đó, thành viên có thể xem và xuất dữ liệu nhóm.",
+      "unknownRequester": "Một quản trị viên",
+      "cancel": "Hủy việc xóa",
+      "cancelling": "Đang hủy…",
+      "cancelSuccess": "Đã hủy việc xóa nhóm.",
+      "scheduledBadge": "Sẽ xóa {date}",
+      "readOnlyNotice": "Nhóm này ở chế độ chỉ đọc vì đã được lên lịch xóa."
+    }
   },
   "Auth": {
     "title": "Đăng nhập",
@@ -1555,7 +1572,8 @@
       "label": "Loại tiền nhập mặc định",
       "preview": "Hóa đơn bằng {entry} được tất toán thành {settlement}.",
       "showOption": "Đang nhập chi phí bằng loại tiền khác?"
-    }
+    },
+    "pendingDeletionNotice": "Cài đặt chỉ đọc vì nhóm này đã được lên lịch xóa."
   },
   "ExpenseForm": {
     "Income": {
@@ -3712,7 +3730,8 @@
       "participantScopeHint": "Chỉ tính phần mà những người tham gia được chọn phải trả.",
       "overlapHint": "Một khoản chi có thể được tính vào nhiều ngân sách khi phạm vi chồng lấn.",
       "notificationRecipients": "Cảnh báo được gửi đến thành viên tài khoản trong phạm vi người tham gia đã bật thông báo ngân sách.",
-      "allSubcategories": "tất cả danh mục con"
+      "allSubcategories": "tất cả danh mục con",
+      "pendingDeletion": "Ngân sách chỉ đọc vì nhóm này đã được lên lịch xóa."
     },
     "period": {
       "weekly": "Hàng tuần",

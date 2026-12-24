@@ -11,7 +11,7 @@ import { resolveParticipantDisplayName } from '../../../lib/invitations/display'
 import {
   apiProcedure,
   enforceAiRequestLimit,
-  loadGroupMutationContext,
+  loadGroupWriteContext,
 } from '../../init'
 import { extractExpenseInformationFromAudioOutputSchema } from '../../outputs/ai'
 
@@ -38,7 +38,7 @@ export const extractExpenseInformationFromAudioProcedure = apiProcedure(
       })
     }
 
-    const group = await loadGroupMutationContext({
+    const group = await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })

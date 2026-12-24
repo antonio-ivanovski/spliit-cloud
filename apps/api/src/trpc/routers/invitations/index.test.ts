@@ -459,6 +459,45 @@ describe('invitationsRouter.accept', () => {
     expect(result.groupId).toBe('grp-1')
   })
 
+  it('rejects acceptance while group deletion is pending', async () => {
+    authState.session = {
+      user: { id: 'acct-bob' },
+      session: { id: 'sess-bob' },
+    }
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: 'acct-bob',
+      email: 'bob@example.com',
+      emailVerified: true,
+      name: 'Bob',
+    })
+    prismaMock.groupInvitation.findUnique.mockResolvedValue({
+      id: 'inv-1',
+      groupId: 'grp-1',
+      type: 'EMAIL',
+      email: 'alice@example.com',
+      status: 'PENDING',
+      role: 'MEMBER',
+      group: {
+        id: 'grp-1',
+        ledger: { id: 'ledger-1' },
+        scheduledDeletionAt: new Date('2026-08-01T00:00:00.000Z'),
+      },
+    } as never)
+    const txMock = prisma$Transaction
+    txMock.mockImplementation(async (input: unknown) => {
+      if (typeof input === 'function') {
+        return (input as (tx: unknown) => unknown)(prismaMock)
+      }
+      return undefined
+    })
+
+    const caller = makeCaller('acct-bob')
+    await expect(
+      caller.accept({ invitationId: 'inv-1' }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(prismaMock.groupMember.upsert).not.toHaveBeenCalled()
+  })
+
   it('rejects acceptance when the email does not match', async () => {
     authState.session = {
       user: { id: 'acct-eve' },

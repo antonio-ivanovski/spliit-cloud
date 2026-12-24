@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/card'
 import { useLocale } from '@/i18n/react'
 import { detectDeviceTimeZone } from '@/lib/account-preferences'
+import { isGroupDeletionScheduled } from '@/lib/group-deletion'
 import { useIdempotentCreate } from '@/lib/use-idempotent-create'
 import { useOfflineWithoutData } from '@/lib/use-online-status'
 
@@ -47,7 +48,9 @@ export default function GroupMembers() {
     )
   }
 
-  if (viewer && !viewer.canMutate) return <ReadOnlyMembers />
+  if (isGroupDeletionScheduled(group) || (viewer && !viewer.canMutate)) {
+    return <ReadOnlyMembers />
+  }
 
   return <GroupMembersBody />
 }

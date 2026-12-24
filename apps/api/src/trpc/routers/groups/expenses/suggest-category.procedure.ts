@@ -5,7 +5,7 @@ import { categoryIdSchema } from '@spliit/domain'
 import { suggestExpenseCategory } from '../../../../lib/api/expenses/suggest-category'
 import {
   enforceCategoryAiRequestLimit,
-  loadGroupMutationContext,
+  loadGroupWriteContext,
   protectedProcedure,
 } from '../../../init'
 
@@ -31,7 +31,7 @@ export const suggestCategoryProcedure = protectedProcedure
   )
   .output(suggestCategoryOutputSchema)
   .mutation(async ({ input, ctx }) => {
-    await loadGroupMutationContext({
+    await loadGroupWriteContext({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
     })
