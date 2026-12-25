@@ -1,28 +1,9 @@
-Welcome to `vNEXT`! One or two sentences on what this release is about.
-
-## Highlights
-
-- Headline one
-
-### Headline one
-
-A short paragraph per headline, with a screenshot where it helps.
-
-![caption](./assets/next/shot.webp)
+Welcome to `vNEXT`: a patch that keeps app updates moving when another Spliit Cloud tab or window has been unloaded by the browser.
 
 ## What's Changed
 
-### 🚨 Breaking Changes
-
-Omit this section when there are none. Each entry names what breaks,
-who is affected, and the exact migration steps.
-
-### 🚀 Features
-
-- Short entry per user-facing change (`TBD` by @TBD)
-
 ### 🐛 Bug fixes
 
-- Short entry per fix (`TBD` by @TBD)
+- App updates now finish automatically when another Spliit Cloud tab or window was unloaded by the browser and can no longer confirm it is safe to restart (`TBD` by @TBD)
 
 **Full Changelog**: TBD

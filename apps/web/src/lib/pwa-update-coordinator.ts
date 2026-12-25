@@ -54,6 +54,15 @@ export type CoordinatorHooks = {
 
 let activeAttemptId: string | null = null
 
+/**
+ * Prepare rounds a non-requester client may miss before the worker treats it as
+ * gone (for example a browser-unloaded background tab whose client entry
+ * lingers and can never answer again). Consecutive misses only: any response
+ * resets the count, and the requester is never dropped.
+ */
+const STALE_CLIENT_PREPARE_MISSES = 2
+const missedPrepareRounds = new Map<string, number>()
+
 /** Single-attempt lock. Returns false when another attempt is in flight. */
 export function coordinatorBeginAttempt(attemptId: string): boolean {
   if (activeAttemptId !== null) return false
@@ -68,6 +77,7 @@ export function coordinatorEndAttempt(attemptId: string): void {
 /** Test-only reset for the module-level attempt lock. */
 export function resetCoordinatorForTests(): void {
   activeAttemptId = null
+  missedPrepareRounds.clear()
 }
 
 /**
@@ -169,6 +179,10 @@ export async function runCoordinatedActivation(
     // Preparation failure aborts quietly: no watchdog, no activation.
     return { activated: false, reason: 'activation-failed', clientCount: 0 }
   }
+  const enumeratedIds = new Set(clients.map((client) => client.id))
+  for (const clientId of missedPrepareRounds.keys()) {
+    if (!enumeratedIds.has(clientId)) missedPrepareRounds.delete(clientId)
+  }
   if (
     options.requesterId &&
     !clients.some((client) => client.id === options.requesterId)
@@ -191,7 +205,9 @@ export async function runCoordinatedActivation(
 
   // Prepare round: every client must report clean. Anything else — a dirty
   // or unready report, a timeout, garbage, or a legacy client that never
-  // answers — aborts the attempt.
+  // answers — aborts the attempt. A non-requester client that misses several
+  // consecutive prepare rounds is treated as gone (browser-unloaded tab) so
+  // one dead client entry cannot block updates forever.
   const prepareInbox = await collectRound(
     hooks,
     clients,
@@ -216,23 +232,50 @@ export async function runCoordinatedActivation(
   const prepareMissing = clients.filter(
     (client) => prepareStatus(client) == null,
   )
+  for (const client of clients) {
+    if (prepareStatus(client) == null) {
+      missedPrepareRounds.set(
+        client.id,
+        (missedPrepareRounds.get(client.id) ?? 0) + 1,
+      )
+    } else {
+      missedPrepareRounds.delete(client.id)
+    }
+  }
+  const droppedClientIds = new Set(
+    prepareMissing
+      .filter(
+        (client) =>
+          options.requesterId !== undefined &&
+          client.id !== options.requesterId &&
+          (missedPrepareRounds.get(client.id) ?? 0) >=
+            STALE_CLIENT_PREPARE_MISSES,
+      )
+      .map((client) => client.id),
+  )
+  const blockingMissing = prepareMissing.filter(
+    (client) => !droppedClientIds.has(client.id),
+  )
   const prepareUnclean = clients.filter((client) => {
     const status = prepareStatus(client)
     return status !== null && status !== 'clean' && status !== 'recoverable'
   })
-  if (prepareMissing.length > 0 || prepareUnclean.length > 0) {
+  if (blockingMissing.length > 0 || prepareUnclean.length > 0) {
     return abort(
       clients,
-      prepareMissing.length > 0 ? 'peer-missing' : 'peer-blocked',
+      blockingMissing.length > 0 ? 'peer-missing' : 'peer-blocked',
       clients.length,
     )
   }
+  const activeClients = clients.filter(
+    (client) => !droppedClientIds.has(client.id),
+  )
 
   // Confirm round: every prepared client rechecks live and records its own
   // worker/attempt-specific reload authorization before acknowledging.
   const confirmInbox = await collectRound(
     hooks,
-    clients,
+    activeClients,
     {
       type: COORDINATION_CONFIRM,
       protocol: PWA_UPDATE_PROTOCOL_VERSION,
@@ -243,7 +286,7 @@ export async function runCoordinatedActivation(
     },
     attemptId,
     timeoutMs +
-      (clients.some((client) => prepareStatus(client) === 'recoverable')
+      (activeClients.some((client) => prepareStatus(client) === 'recoverable')
         ? PWA_UPDATE_COUNTDOWN_MS
         : 0),
   )
@@ -252,17 +295,17 @@ export async function runCoordinatedActivation(
       'confirmed',
       'rejected',
     ])
-  const confirmedClients = clients.filter(
+  const confirmedClients = activeClients.filter(
     (client) => confirmStatus(client) === 'confirmed',
   )
-  const confirmMissing = clients.filter(
+  const confirmMissing = activeClients.filter(
     (client) => confirmStatus(client) == null,
   )
-  if (confirmedClients.length !== clients.length) {
+  if (confirmedClients.length !== activeClients.length) {
     return abort(
-      clients,
+      activeClients,
       confirmMissing.length > 0 ? 'peer-missing' : 'peer-blocked',
-      clients.length,
+      activeClients.length,
     )
   }
 
@@ -272,32 +315,35 @@ export async function runCoordinatedActivation(
   try {
     current = await hooks.matchAllWindows()
   } catch {
-    return abort(clients, 'activation-failed', clients.length)
+    return abort(activeClients, 'activation-failed', activeClients.length)
   }
   const preparedIds = new Set(clients.map((client) => client.id))
   if (current.some((client) => !preparedIds.has(client.id))) {
-    return abort(clients, 'new-client', current.length)
+    return abort(activeClients, 'new-client', current.length)
   }
   if (
     options.requesterId &&
     !current.some((client) => client.id === options.requesterId)
   ) {
-    return abort(clients, 'requester-gone', current.length)
+    return abort(activeClients, 'requester-gone', current.length)
   }
+  const currentActive = current.filter(
+    (client) => !droppedClientIds.has(client.id),
+  )
   const confirmedIds = new Set(confirmedClients.map((client) => client.id))
-  const remaining = current.filter(
+  const remaining = currentActive.filter(
     (client) => preparedIds.has(client.id) && confirmedIds.has(client.id),
   )
-  if (remaining.length !== current.length) {
+  if (remaining.length !== currentActive.length) {
     // Defensive: every remaining client confirmed above, so any gap means
     // the set changed under us — abort rather than activate underneath it.
-    return abort(clients, 'peer-blocked', current.length)
+    return abort(activeClients, 'peer-blocked', currentActive.length)
   }
 
   try {
     await hooks.skipWaiting()
   } catch {
-    return abort(clients, 'activation-failed', current.length)
+    return abort(activeClients, 'activation-failed', currentActive.length)
   }
   return { activated: true }
 }

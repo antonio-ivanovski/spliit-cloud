@@ -206,6 +206,61 @@ describe('runCoordinatedActivation', () => {
     expect(skipWaiting).not.toHaveBeenCalled()
   })
 
+  it('drops a non-requester peer that misses consecutive prepare rounds', async () => {
+    vi.useFakeTimers()
+    const requester = cleanClient('a')
+    const gone = makeClient('b', () => {})
+    const clients = [requester, gone]
+    const { hooks, skipWaiting } = makeHooks({ enumerations: [clients] })
+
+    const first = run(hooks, clients, { timeoutMs: 50 })
+    await vi.advanceTimersByTimeAsync(200)
+    expect(await first).toEqual({
+      activated: false,
+      reason: 'peer-missing',
+      clientCount: 2,
+    })
+    expect(skipWaiting).not.toHaveBeenCalled()
+
+    const second = run(hooks, clients, { timeoutMs: 50 })
+    await vi.advanceTimersByTimeAsync(200)
+    expect(await second).toEqual({ activated: true })
+    expect(skipWaiting).toHaveBeenCalledOnce()
+    expect(messageTypes(requester)).toEqual([
+      'COORDINATION_PREPARE',
+      'COORDINATION_ABORTED',
+      'COORDINATION_PREPARE',
+      'COORDINATION_CONFIRM',
+    ])
+    expect(messageTypes(gone)).toEqual([
+      'COORDINATION_PREPARE',
+      'COORDINATION_ABORTED',
+      'COORDINATION_PREPARE',
+    ])
+  })
+
+  it('never drops a silent requesting client', async () => {
+    vi.useFakeTimers()
+    const silentRequester = makeClient('requester', () => {})
+    const peer = cleanClient('b')
+    const clients = [silentRequester, peer]
+    const { hooks, skipWaiting } = makeHooks({ enumerations: [clients] })
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const pending = run(hooks, clients, {
+        timeoutMs: 50,
+        requesterId: 'requester',
+      })
+      await vi.advanceTimersByTimeAsync(200)
+      expect(await pending).toEqual({
+        activated: false,
+        reason: 'peer-missing',
+        clientCount: 2,
+      })
+    }
+    expect(skipWaiting).not.toHaveBeenCalled()
+  })
+
   it('ignores garbage and stale-attempt responses', async () => {
     vi.useFakeTimers()
     const clients = [
