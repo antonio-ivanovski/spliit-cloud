@@ -15,6 +15,7 @@ import {
 import { getGroupBalanceExpenses } from '../../../../lib/api/expenses/queries'
 import { toBalanceExpense } from '../../../../lib/api/selects/balance-expense'
 import { participantDisplayNameSelect } from '../../../../lib/api/selects/participant-display-name'
+import { getFriendLedgerSharedBalanceExpenses } from '../../../../lib/api/shared-expenses/balances'
 import {
   mapSubgroup,
   subgroupWithMembersSelect,
@@ -43,8 +44,11 @@ export const listGroupBalancesProcedure = scopedGroupReadProcedure(
     const { group, ledger, viewer } = await loadGroupViewer(
       groupViewerArgs(input, ctx),
     )
-    const rows = await getGroupBalanceExpenses(group.id, ledger.id)
-    const expenses = rows.map(toBalanceExpense)
+    const [rows, sharedExpenses] = await Promise.all([
+      getGroupBalanceExpenses(group.id, ledger.id),
+      getFriendLedgerSharedBalanceExpenses(group.id, ledger.id),
+    ])
+    const expenses = [...rows.map(toBalanceExpense), ...sharedExpenses]
     const participantIds = Array.from(
       new Set(
         expenses.flatMap((expense) =>

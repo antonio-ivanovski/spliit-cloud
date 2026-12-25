@@ -765,6 +765,10 @@
       "cancelSuccess": "S'ha cancel·lat la supressió del grup.",
       "scheduledBadge": "Se suprimeix el {date}",
       "readOnlyNotice": "Aquest grup és només de lectura perquè està programat per a la supressió."
+    },
+    "sharedExpenseCard": {
+      "title": "Divideix despeses amb amics",
+      "description": "Divideix una despesa amb diversos amics."
     }
   },
   "GroupForm": {
@@ -1079,7 +1083,8 @@
       "via": "a través de {currencies}"
     },
     "participant": {
-      "pending": "(convidat)"
+      "pending": "(convidat)",
+      "removed": "(eliminat)"
     },
     "readOnlyNotice": "Aquest grup està arxivat. La despesa es mostra només de lectura.",
     "PaidBySplitModeField": {
@@ -1532,7 +1537,8 @@
     "invalidEmoji": "Introdueix un sol emoji.",
     "invalidColor": "Introdueix un color hexadecimal vàlid, com ara #1A2B3C.",
     "itemQuantityMaxDecimals": "La quantitat de l'element admet com a màxim tres decimals.",
-    "itemQuantityPositive": "La quantitat de l'element ha de ser superior a 0."
+    "itemQuantityPositive": "La quantitat de l'element ha de ser superior a 0.",
+    "amountPositive": "L'import ha de ser més gran que zero."
   },
   "Categories": {
     "search": "Cercar categoria...",
@@ -5223,5 +5229,57 @@
     "expenses": "Despeses",
     "settings": "Configuració",
     "continue_app": "Obre Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Qui deu a qui",
+      "owesYou": "{name} et deu {amount}",
+      "youOwe": "Deus {amount} a {name}",
+      "owesOther": "{from} deu {amount} a {to}",
+      "unknownParticipant": "Participant desconegut"
+    },
+    "detail": {
+      "notFoundTitle": "Despesa compartida no trobada",
+      "notFoundDescription": "És possible que aquesta despesa compartida s'hagi eliminat o que ja no hi tinguis accés.",
+      "loadError": "No s'ha pogut carregar aquesta despesa compartida.",
+      "deleted": "Despesa compartida eliminada.",
+      "deleteError": "No s'ha pogut eliminar la despesa compartida.",
+      "participants": "Els participants",
+      "removed": "Eliminat",
+      "backHome": "Tornar a l'inici",
+      "pageTitle": "Despesa compartida"
+    },
+    "form": {
+      "createTitle": "Nova despesa compartida",
+      "editTitle": "Edita: {title}",
+      "conflictError": "Aquesta despesa ha canviat mentre l'estaves editant. Carrega de nou i torna-ho a intentar.",
+      "saveError": "No s'ha pogut desar la despesa compartida.",
+      "editPageTitle": "Edita la despesa compartida",
+      "discardError": "No s'ha pogut descartar l'esborrany.",
+      "conflictDescription": "Aquesta despesa compartida ha canviat mentre l'estaves editant. Carrega l'última versió per descartar els canvis locals i carregar la versió actual, o continua editant l'esborrany."
+    },
+    "friendLedger": {
+      "title": "Despeses compartides",
+      "description": "Despeses puntuals dividides amb aquest amic. Els seus saldos s'inclouen en el registre de dalt.",
+      "splitWith": "Dividida amb {names}",
+      "yourShare": "La teva part: {amount}"
+    },
+    "new": {
+      "title": "Divideix despeses amb amics",
+      "description": "Tria amics amb qui ja tinguis un registre d'amistat en la mateixa divisa.",
+      "currencyLabel": "Divisa",
+      "friendsLabel": "Amics",
+      "selectedCount": "Amics seleccionats: {count}",
+      "clear": "Esborra",
+      "continue": "Continuar",
+      "creatingDraft": "Creant l'esborrany…",
+      "selectAtLeastOne": "Selecciona com a mínim un amic per continuar.",
+      "noFriendsTitle": "Encara no tens amics amb qui dividir despeses",
+      "noFriendsDescription": "Les despeses compartides utilitzen els registres d'amistat individuals que ja tens en la mateixa divisa. Crea primer un registre d'amistat i després torna per dividir una despesa.",
+      "createFriend": "Crea un registre d'amistat",
+      "loadError": "No s'han pogut carregar els teus amics.",
+      "retry": "Tornar-ho a intentar",
+      "draftError": "No s'ha pogut iniciar la despesa compartida."
+    }
   }
 }

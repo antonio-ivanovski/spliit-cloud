@@ -1,3 +1,5 @@
+import { TRPCError } from '@trpc/server'
+
 import {
   GroupMemberStatus,
   GroupRole,
@@ -22,6 +24,7 @@ import type { DiffableGroup } from './group-activity-diff'
 import { getGroupChangeSummary } from './group-activity-diff'
 import { accountSummarySelect } from './selects/account-summary'
 import { randomId } from './shared'
+import { friendGroupParticipatesInSharedExpense } from './shared-expenses/access'
 
 /**
  * Create a cloud group with its accounting Ledger. The current account is added
@@ -159,6 +162,16 @@ export async function updateGroup(
         throw new Error(
           'Cannot change the group currency after expenses exist. Ledger amounts would no longer match.',
         )
+      }
+      if (
+        existingGroup.groupType === GroupType.FRIEND &&
+        (await friendGroupParticipatesInSharedExpense(tx, groupId))
+      ) {
+        throw new TRPCError({
+          code: 'PRECONDITION_FAILED',
+          message:
+            'Cannot change the currency of a friend ledger with active shared expenses.',
+        })
       }
     }
     const summary = getGroupChangeSummary(oldGroup, newGroup, {})

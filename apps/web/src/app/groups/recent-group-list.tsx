@@ -6,6 +6,7 @@ import {
   BanknoteCheck,
   ChevronRight,
   Cloud,
+  HandCoins,
   ReceiptText,
   ArrowRight,
   Loader2,
@@ -354,6 +355,15 @@ export function RecentGroupList() {
               title={t('createFriendLedgerCard.title')}
               description={t('createFriendLedgerCard.description')}
               data-testid="create-friend-ledger-card"
+              disabled={isOfflineMode}
+              disabledReason={isOfflineMode ? offlineDisabledReason : undefined}
+            />
+            <CreateCard
+              to="/shared-expenses/new"
+              icon={<HandCoins className="h-4 w-4" />}
+              title={t('sharedExpenseCard.title')}
+              description={t('sharedExpenseCard.description')}
+              data-testid="create-shared-expense-card"
               disabled={isOfflineMode}
               disabledReason={isOfflineMode ? offlineDisabledReason : undefined}
             />

@@ -659,6 +659,10 @@
       "cancelSuccess": "그룹 삭제가 취소되었습니다.",
       "scheduledBadge": "{date} 삭제 예정",
       "readOnlyNotice": "이 그룹은 삭제 예정이므로 읽기 전용입니다."
+    },
+    "sharedExpenseCard": {
+      "title": "친구와 지출 나누기",
+      "description": "지출 한 건을 여러 친구와 함께 나눠요."
     }
   },
   "GroupForm": {
@@ -968,7 +972,8 @@
     "selectAll": "모두 선택",
     "shares": "몫",
     "participant": {
-      "pending": "(초대됨)"
+      "pending": "(초대됨)",
+      "removed": "(삭제됨)"
     },
     "attachDocuments": "첨부 파일",
     "create": "만들기",
@@ -1342,7 +1347,8 @@
     "invalidEmoji": "이모지 하나를 입력해 주세요.",
     "invalidColor": "유효한 16진수 색상을 입력해 주세요(예: #1A2B3C).",
     "itemQuantityMaxDecimals": "수량은 소수점 이하 3자리까지만 입력할 수 있어요.",
-    "itemQuantityPositive": "수량은 0보다 커야 해요."
+    "itemQuantityPositive": "수량은 0보다 커야 해요.",
+    "amountPositive": "금액은 0보다 커야 해요."
   },
   "Categories": {
     "search": "카테고리 선택...",
@@ -5258,5 +5264,57 @@
     "expenses": "지출",
     "settings": "설정",
     "continue_app": "Spliit Cloud 열기"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "누가 누구에게 갚아야 하는지",
+      "owesYou": "{name}님이 나에게 {amount}을(를) 갚아야 해요",
+      "youOwe": "{name}님에게 {amount}을(를) 갚아야 해요",
+      "owesOther": "{from}님이 {to}님에게 {amount}을(를) 갚아야 해요",
+      "unknownParticipant": "알 수 없는 참여자"
+    },
+    "detail": {
+      "notFoundTitle": "공유 지출을 찾을 수 없어요",
+      "notFoundDescription": "이 공유 지출은 삭제되었거나 더 이상 접근 권한이 없을 수 있어요.",
+      "loadError": "이 공유 지출을 불러오지 못했어요.",
+      "deleted": "공유 지출을 삭제했어요.",
+      "deleteError": "공유 지출을 삭제하지 못했어요.",
+      "participants": "참여자",
+      "removed": "삭제됨",
+      "backHome": "홈으로 돌아가기",
+      "pageTitle": "공유 지출"
+    },
+    "form": {
+      "createTitle": "새 공유 지출",
+      "editTitle": "수정: {title}",
+      "conflictError": "편집하는 동안 이 지출이 변경되었어요. 다시 불러오고 다시 시도해 주세요.",
+      "saveError": "공유 지출을 저장하지 못했어요.",
+      "editPageTitle": "공유 지출 수정",
+      "discardError": "초안을 버리지 못했어요.",
+      "conflictDescription": "편집하는 동안 이 공유 지출이 변경되었어요. 최신 버전을 다시 불러오면 로컬 편집 내용을 버리고 현재 버전을 불러와요. 또는 초안 편집을 계속할 수 있어요."
+    },
+    "friendLedger": {
+      "title": "공유 지출",
+      "description": "이 친구와 한 번만 나누는 지출이에요. 해당 잔액은 위 장부에 포함돼요.",
+      "splitWith": "{names}와(과) 함께 나눔",
+      "yourShare": "내 몫: {amount}"
+    },
+    "new": {
+      "title": "친구와 지출 나누기",
+      "description": "이미 나와 같은 통화로 친구와의 지출 기록이 있는 친구를 선택하세요.",
+      "currencyLabel": "통화",
+      "friendsLabel": "친구",
+      "selectedCount": "선택한 친구: {count}명",
+      "clear": "지우기",
+      "continue": "계속",
+      "creatingDraft": "초안 만드는 중…",
+      "selectAtLeastOne": "계속하려면 친구를 한 명 이상 선택하세요.",
+      "noFriendsTitle": "아직 함께 나눌 친구가 없어요",
+      "noFriendsDescription": "공유 지출은 같은 통화의 기존 1대1 친구와의 지출 기록을 사용해요. 먼저 친구와의 지출 기록을 만든 다음, 지출 하나를 나누러 다시 돌아오세요.",
+      "createFriend": "친구와의 지출 기록 만들기",
+      "loadError": "친구를 불러오지 못했어요.",
+      "retry": "다시 시도",
+      "draftError": "공유 지출을 시작하지 못했어요."
+    }
   }
 }

@@ -861,6 +861,10 @@
       "cancelSuccess": "Đã hủy việc xóa nhóm.",
       "scheduledBadge": "Sẽ xóa {date}",
       "readOnlyNotice": "Nhóm này ở chế độ chỉ đọc vì đã được lên lịch xóa."
+    },
+    "sharedExpenseCard": {
+      "title": "Chia chi phí với bạn bè",
+      "description": "Chia sẻ một khoản chi phí với nhiều bạn bè."
     }
   },
   "Auth": {
@@ -1760,7 +1764,8 @@
     "selectAll": "Chọn tất cả",
     "shares": "Phần",
     "participant": {
-      "pending": "Đang chờ"
+      "pending": "Đang chờ",
+      "removed": "(đã xóa)"
     },
     "SplitModeField": {
       "label": "Cách chia",
@@ -2241,7 +2246,8 @@
     "invalidEmoji": "Nhập một emoji duy nhất.",
     "invalidColor": "Nhập mã màu hex hợp lệ, ví dụ #1A2B3C.",
     "itemQuantityMaxDecimals": "Số lượng mục hỗ trợ tối đa 3 chữ số thập phân.",
-    "itemQuantityPositive": "Số lượng mục phải lớn hơn 0."
+    "itemQuantityPositive": "Số lượng mục phải lớn hơn 0.",
+    "amountPositive": "Số tiền phải lớn hơn 0."
   },
   "Categories": {
     "search": "Tìm danh mục…",
@@ -5256,5 +5262,57 @@
     "expenses": "Chi phí",
     "settings": "Cài đặt",
     "continue_app": "Mở Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Ai nợ ai",
+      "owesYou": "{name} nợ bạn {amount}",
+      "youOwe": "Bạn nợ {name} {amount}",
+      "owesOther": "{from} nợ {to} {amount}",
+      "unknownParticipant": "Thành viên không xác định"
+    },
+    "detail": {
+      "notFoundTitle": "Không tìm thấy chi phí chia sẻ",
+      "notFoundDescription": "Chi phí chia sẻ này có thể đã bị xóa hoặc bạn không còn quyền truy cập.",
+      "loadError": "Không thể tải chi phí chia sẻ này.",
+      "deleted": "Đã xóa chi phí chia sẻ.",
+      "deleteError": "Không thể xóa chi phí chia sẻ.",
+      "participants": "Thành viên",
+      "removed": "Đã xóa",
+      "backHome": "Về trang chủ",
+      "pageTitle": "Chi phí chia sẻ"
+    },
+    "form": {
+      "createTitle": "Chi phí chia sẻ mới",
+      "editTitle": "Chỉnh sửa: {title}",
+      "conflictError": "Chi phí này đã thay đổi trong khi bạn đang chỉnh sửa. Hãy tải lại và thử lại.",
+      "saveError": "Không thể lưu chi phí chia sẻ.",
+      "editPageTitle": "Chỉnh sửa chi phí chia sẻ",
+      "discardError": "Không thể bỏ bản nháp.",
+      "conflictDescription": "Chi phí chia sẻ này đã thay đổi trong khi bạn đang chỉnh sửa. Tải lại phiên bản mới nhất để bỏ các chỉnh sửa cục bộ và tải phiên bản hiện tại, hoặc tiếp tục chỉnh sửa bản nháp."
+    },
+    "friendLedger": {
+      "title": "Chi phí chia sẻ",
+      "description": "Chi phí phát sinh một lần được chia với người bạn này. Số dư của họ được tính trong sổ ghi chép ở trên.",
+      "splitWith": "Chia với {names}",
+      "yourShare": "Phần của bạn: {amount}"
+    },
+    "new": {
+      "title": "Chia chi phí với bạn bè",
+      "description": "Chọn những người bạn đã có sổ ghi chép một-một với bạn bằng cùng loại tiền tệ.",
+      "currencyLabel": "Tiền tệ",
+      "friendsLabel": "Bạn bè",
+      "selectedCount": "Bạn bè đã chọn: {count}",
+      "clear": "Bỏ chọn",
+      "continue": "Tiếp tục",
+      "creatingDraft": "Đang tạo bản nháp…",
+      "selectAtLeastOne": "Chọn ít nhất một người bạn để tiếp tục.",
+      "noFriendsTitle": "Chưa có bạn bè để chia chi phí",
+      "noFriendsDescription": "Chi phí chia sẻ sử dụng các sổ ghi chép một-một hiện có giữa bạn và bạn bè với cùng loại tiền tệ. Hãy tạo sổ ghi chép với bạn bè trước, rồi quay lại để chia một khoản chi phí.",
+      "createFriend": "Tạo sổ ghi chép với bạn bè",
+      "loadError": "Không thể tải danh sách bạn bè.",
+      "retry": "Thử lại",
+      "draftError": "Không thể bắt đầu chi phí chia sẻ."
+    }
   }
 }

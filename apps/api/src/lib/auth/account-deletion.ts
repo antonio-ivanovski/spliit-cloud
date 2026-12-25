@@ -829,9 +829,32 @@ async function migrateParticipants(
     where: { groupMember: { accountId } },
     select: { id: true },
   })
+  const sharedParticipants =
+    (await prisma.sharedExpenseParticipant.findMany({
+      where: { accountId },
+      select: { id: true, ledgerParticipantId: true },
+    })) ?? []
   for (const participant of participants) {
     await adjustSplitPresetsForRemovedParticipant(participant.id)
     await removeParticipantFromSubgroup(participant.id)
+  }
+  if (sharedParticipants.length > 0) {
+    const now = new Date()
+    await prisma.ledgerParticipant.updateMany({
+      where: {
+        id: { in: sharedParticipants.map((p) => p.ledgerParticipantId) },
+      },
+      data: {
+        kind: 'UNLINKED_PARTICIPANT',
+        displayName: replacementName,
+        groupMemberId: null,
+        removedAt: now,
+      },
+    })
+    await prisma.sharedExpenseParticipant.updateMany({
+      where: { accountId },
+      data: { accountId: null, removedAt: now },
+    })
   }
   if (participants.length > 0) {
     // Accepted invitations retain a participant link and otherwise take

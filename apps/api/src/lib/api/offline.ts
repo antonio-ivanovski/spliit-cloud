@@ -45,6 +45,7 @@ import {
   type BalanceExpenseRow,
 } from './selects/balance-expense'
 import { participantDisplayNameSelect } from './selects/participant-display-name'
+import { getFriendLedgerSharedBalanceExpenses } from './shared-expenses/balances'
 import { scopeKeyFor } from './split-presets'
 import { mapSubgroup, subgroupWithMembersSelect } from './subgroups'
 
@@ -223,10 +224,17 @@ function getOfflineFinancialSummary(
   }
 
   if (rows.length === 0) {
+    const balance = precomputedBalance?.[participantId]
+    const netBalance = balance?.total ?? 0
     return {
       expenseCount: 0,
-      netBalance: 0,
-      state: 'NO_EXPENSES',
+      netBalance,
+      state:
+        netBalance < 0
+          ? 'YOU_OWE'
+          : netBalance > 0
+            ? 'OWED_TO_YOU'
+            : 'NO_EXPENSES',
       latestExpenseCreatedAt: null,
     }
   }
@@ -546,12 +554,24 @@ async function loadCatalogBase(
   }
 
   const balancesByLedgerId = new Map<string, Balances>()
+  const membershipByLedgerId = new Map(
+    memberships.map((membership) => [membership.group.ledger.id, membership]),
+  )
   for (const ledgerId of ledgerIds) {
     const rows = rowsByLedgerId.get(ledgerId) ?? []
+    const membership = membershipByLedgerId.get(ledgerId)
+    const sharedExpenses =
+      membership?.group.groupType === GroupType.FRIEND
+        ? await getFriendLedgerSharedBalanceExpenses(
+            membership.group.id,
+            ledgerId,
+            tx,
+          )
+        : []
     balancesByLedgerId.set(
       ledgerId,
-      getBalances(
-        rows.map((row) => ({
+      getBalances([
+        ...rows.map((row) => ({
           amount: row.amount,
           splitMode: row.splitMode,
           paidBySplitMode: row.paidBySplitMode,
@@ -586,13 +606,11 @@ async function loadCatalogBase(
               }
             : null,
         })),
-      ),
+        ...sharedExpenses,
+      ]),
     )
   }
 
-  const membershipByLedgerId = new Map(
-    memberships.map((membership) => [membership.group.ledger.id, membership]),
-  )
   const financialByLedgerId = new Map<string, { summary: FinancialSummary }>()
   for (const ledgerId of ledgerIds) {
     const membership = membershipByLedgerId.get(ledgerId)
@@ -681,10 +699,19 @@ async function loadSingleGroupBase(
   const financialByLedgerId = new Map<string, { summary: FinancialSummary }>()
   const ledgerId = membership?.group.ledger.id
   if (membership && ledgerId) {
+    const sharedExpenses =
+      membership.group.groupType === GroupType.FRIEND
+        ? await getFriendLedgerSharedBalanceExpenses(groupId, ledgerId, tx)
+        : []
+    const balances = getBalances([
+      ...expenseRows.map(toBalanceExpense),
+      ...sharedExpenses,
+    ])
     financialByLedgerId.set(ledgerId, {
       summary: getOfflineFinancialSummary(
         expenseRows,
         membership.ledgerParticipant?.id ?? null,
+        balances,
       ),
     })
   }
@@ -921,7 +948,12 @@ async function loadOfflineBalances(
   ledger: { id: string; currencyCode: string | null },
   rows: BalanceExpenseRow[],
 ) {
-  const expenses = rows.map(toBalanceExpense)
+  const sharedExpenses = await getFriendLedgerSharedBalanceExpenses(
+    group.id,
+    ledger.id,
+    tx,
+  )
+  const expenses = [...rows.map(toBalanceExpense), ...sharedExpenses]
   const participantIds = Array.from(
     new Set(
       expenses.flatMap((expense) =>

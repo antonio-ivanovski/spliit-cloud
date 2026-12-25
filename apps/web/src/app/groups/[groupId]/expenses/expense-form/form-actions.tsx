@@ -21,6 +21,7 @@ export const FormActions = memo(function FormActions(props: {
   onDelete?: () => Promise<void>
   expenseTitle?: string
   cancelLink: ExpenseCancelLink
+  cancelDisabled?: boolean
   /**
    * Persisted terminal state: the expense already exists, so the submit action
    * must be disabled to prevent a duplicate save.
@@ -35,6 +36,7 @@ export const FormActions = memo(function FormActions(props: {
         <Button
           variant="ghost"
           nativeButton={false}
+          disabled={props.cancelDisabled}
           render={<Link {...props.cancelLink} />}
         >
           {t('cancel')}
@@ -56,6 +58,7 @@ export const FormActions = memo(function FormActions(props: {
         variant="ghost"
         className="hidden sm:inline-flex"
         nativeButton={false}
+        disabled={props.cancelDisabled}
         render={<Link {...props.cancelLink} />}
       >
         {t('cancel')}

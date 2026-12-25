@@ -20,7 +20,6 @@ import { useLocale } from '@/i18n/react'
 import { localizeCurrencyInput } from '@/lib/currency-input'
 import { calculateShare, percentageToBasisPoints } from '@/lib/totals'
 import { amountAsMinorUnits, cn } from '@/lib/utils'
-import type { AppRouterOutput } from '@spliit/api/router'
 import type {
   Currency,
   ExpenseFormInputValues,
@@ -37,6 +36,7 @@ import {
   safeSharesToFixedUnits,
   stepDisplayShares,
 } from './currency-utils'
+import { getAssignableParticipants, type GroupShape } from './default-values'
 import { ParticipantPendingLabel } from './participant-pending-label'
 import { ParticipantShareRow } from './participant-share-row'
 import { SplitDistributionEditor } from './split-distribution-editor'
@@ -52,8 +52,6 @@ import {
   sameParticipantDistribution,
   type SplitPreset,
 } from './split-presets'
-
-type GroupShape = NonNullable<AppRouterOutput['groups']['get']['group']>
 
 type ItemSplitMode = Exclude<SplitMode, 'ITEMIZED'>
 
@@ -89,6 +87,8 @@ export function ItemParticipantsModal(props: {
   canManage?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Shared expenses have no group split presets. */
+  hidePresets?: boolean
   /** @deprecated legacy prop accepted for old callers; presets replace it. */
   savedDefault?: unknown
   /**
@@ -125,6 +125,7 @@ export function ItemParticipantsModal(props: {
     canManage = false,
     canManageShared,
     canManagePersonal,
+    hidePresets,
     remainderAllocationMode,
     onSaveRemainder,
     proportionalPreview = [],
@@ -155,7 +156,7 @@ export function ItemParticipantsModal(props: {
     return {
       ...item,
       paidFor: shouldPopulate
-        ? group.participants.map((p) => ({
+        ? getAssignableParticipants(group).map((p) => ({
             participant: p.id,
             shares: 1,
           }))
@@ -288,12 +289,13 @@ export function ItemParticipantsModal(props: {
   }
 
   const handleSelectAll = () => {
+    const assignableParticipants = getAssignableParticipants(group)
     setDraft((prev) => {
-      if (prev.paidFor.length === group.participants.length) {
+      if (prev.paidFor.length === assignableParticipants.length) {
         return { ...prev, paidFor: [] }
       }
       const equalRows = buildEqualParticipantRows({
-        participantIds: group.participants.map((p) => p.id),
+        participantIds: assignableParticipants.map((p) => p.id),
         splitMode: prev.splitMode,
         targetAmount: itemTotal,
         currency: groupCurrency,
@@ -313,7 +315,7 @@ export function ItemParticipantsModal(props: {
     setDraft((prev) => ({
       ...prev,
       paidFor: buildEqualParticipantRows({
-        participantIds: group.participants.map((p) => p.id),
+        participantIds: getAssignableParticipants(group).map((p) => p.id),
         splitMode: prev.splitMode,
         targetAmount: itemTotal,
         currency: groupCurrency,
@@ -322,6 +324,10 @@ export function ItemParticipantsModal(props: {
   }
 
   const handleCheckedChange = (participantId: string, checked: boolean) => {
+    const participant = group.participants.find(
+      (candidate) => candidate.id === participantId,
+    )
+    if (participant?.canAssign === false) return
     setDraft((prev) => ({
       ...prev,
       paidFor: checked
@@ -331,6 +337,10 @@ export function ItemParticipantsModal(props: {
   }
 
   const handleShareChange = (participantId: string, rawValue: string) => {
+    const participant = group.participants.find(
+      (candidate) => candidate.id === participantId,
+    )
+    if (participant?.canAssign === false) return
     const mode = draft.splitMode
     const sanitizer = match(mode)
       .with(
@@ -411,6 +421,13 @@ export function ItemParticipantsModal(props: {
           const row = draft.paidFor.find(
             (p) => p.participant === participant.id,
           )
+          const assignable = participant.canAssign !== false
+          const rowReadOnly = !!readOnly || !assignable
+          const statusLabel = participant.removed ? (
+            <ParticipantPendingLabel text={t('participant.removed')} />
+          ) : participant.pending ? (
+            <ParticipantPendingLabel text={t('participant.pending')} />
+          ) : undefined
 
           const previewAmount =
             checked && mode !== 'BY_AMOUNT'
@@ -444,12 +461,8 @@ export function ItemParticipantsModal(props: {
               onCheckedChange={(next) =>
                 handleCheckedChange(participant.id, next)
               }
-              disabled={readOnly}
-              pendingLabel={
-                participant.pending ? (
-                  <ParticipantPendingLabel text={t('participant.pending')} />
-                ) : undefined
-              }
+              disabled={rowReadOnly}
+              pendingLabel={statusLabel}
               preview={
                 previewAmount != null ? (
                   <ParticipantRowAmountPreview
@@ -459,7 +472,7 @@ export function ItemParticipantsModal(props: {
                 ) : undefined
               }
               shareInput={
-                mode !== 'EVENLY' ? (
+                assignable && mode !== 'EVENLY' ? (
                   <div className="flex items-center justify-end gap-0.5">
                     {mode === 'BY_SHARES' && (
                       <Button
@@ -472,6 +485,7 @@ export function ItemParticipantsModal(props: {
                           name: participant.name,
                         })}
                         onClick={() => {
+                          if (!assignable) return
                           const nextValue = stepDisplayShares(row?.shares, -1)
                           setDraft((prev) => ({
                             ...prev,
@@ -505,7 +519,7 @@ export function ItemParticipantsModal(props: {
                           mode === 'BY_PERCENTAGE' && 'pe-5',
                         )}
                         type="text"
-                        disabled={readOnly}
+                        disabled={rowReadOnly}
                         value={localizeCurrencyInput(
                           String(row?.shares ?? ''),
                           locale,
@@ -539,13 +553,14 @@ export function ItemParticipantsModal(props: {
                         size="icon"
                         className="size-8 shrink-0"
                         disabled={
-                          readOnly ||
+                          rowReadOnly ||
                           Number(row?.shares ?? 0) >= MAX_DISPLAY_SHARES
                         }
                         aria-label={t('increaseShares', {
                           name: participant.name,
                         })}
                         onClick={() => {
+                          if (!assignable) return
                           const nextValue = stepDisplayShares(row?.shares, 1)
                           setDraft((prev) => ({
                             ...prev,
@@ -606,7 +621,7 @@ export function ItemParticipantsModal(props: {
               />
             ) : (
               <>
-                {!readOnly && !isProportional && (
+                {!readOnly && !isProportional && !hidePresets && (
                   <div className="mb-3 w-full">
                     <SplitPresetPicker
                       presets={presets}
@@ -719,6 +734,7 @@ function ProportionalRemainderPreview({
   tSchemaErrors: (key: string) => string
   pendingText: string
 }) {
+  const { t } = useTranslation(undefined, { keyPrefix: 'ExpenseForm' })
   const participantMap = new Map(group.participants.map((p) => [p.id, p]))
   if (errorKey) {
     return (
@@ -748,7 +764,9 @@ function ProportionalRemainderPreview({
             selectable={false}
             onCheckedChange={() => {}}
             pendingLabel={
-              participant.pending ? (
+              participant.removed ? (
+                <ParticipantPendingLabel text={t('participant.removed')} />
+              ) : participant.pending ? (
                 <ParticipantPendingLabel text={pendingText} />
               ) : undefined
             }

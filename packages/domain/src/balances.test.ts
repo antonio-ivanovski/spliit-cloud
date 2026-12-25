@@ -1,6 +1,7 @@
 import {
   getBalances,
   getCurrencyBalanceSummaries,
+  getExpenseObligations,
   getPublicBalances,
   getSuggestedSettlements,
 } from './balances'
@@ -1153,6 +1154,122 @@ describe('getCurrencyBalanceSummaries', () => {
     expect(summary.suggestedSettlements).toEqual([
       { from: 'p1', to: 'p0', amount: 1000 },
     ])
+  })
+})
+
+describe('getExpenseObligations', () => {
+  it('derives deterministic pairwise legs for an evenly split 3-way expense', () => {
+    const expense = makeExpense({
+      id: 'e-even',
+      amount: 100,
+      paidBySplitMode: 'BY_AMOUNT',
+      paidByList: [{ participant: { id: 'p0', name: 'P0' }, shares: 100 }],
+      paidFor: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 1 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 1 },
+        { participant: { id: 'p2', name: 'P2' }, shares: 1 },
+      ],
+    })
+
+    const obligations = getExpenseObligations(expense)
+
+    expect(obligations).toEqual([
+      { from: 'p2', to: 'p0', amount: 33 },
+      { from: 'p1', to: 'p0', amount: 33 },
+    ])
+    expect(obligations.reduce((sum, leg) => sum + leg.amount, 0)).toBe(66)
+  })
+
+  it('splits multi-payer obligations across each creditor', () => {
+    const expense = makeExpense({
+      id: 'e-multi',
+      amount: 200,
+      paidBySplitMode: 'EVENLY',
+      paidByList: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 1 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 1 },
+      ],
+      paidFor: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 1 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 1 },
+        { participant: { id: 'p2', name: 'P2' }, shares: 1 },
+      ],
+    })
+
+    expect(getExpenseObligations(expense)).toEqual([
+      { from: 'p2', to: 'p0', amount: 33 },
+      { from: 'p2', to: 'p1', amount: 33 },
+    ])
+  })
+
+  it('uses itemized item shares and remainder rules', () => {
+    const expense = makeExpense({
+      id: 'e-items',
+      amount: 1000,
+      splitMode: 'ITEMIZED',
+      paidBySplitMode: 'BY_AMOUNT',
+      paidByList: [{ participant: { id: 'p0', name: 'P0' }, shares: 1000 }],
+      paidFor: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 334 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 333 },
+        { participant: { id: 'p2', name: 'P2' }, shares: 333 },
+      ],
+      items: [
+        {
+          amount: 600,
+          splitMode: 'EVENLY',
+          paidFor: [
+            { participant: 'p0', shares: 1 },
+            { participant: 'p1', shares: 1 },
+          ],
+        },
+        {
+          amount: 400,
+          splitMode: 'EVENLY',
+          paidFor: [{ participant: 'p2', shares: 1 }],
+        },
+      ],
+    })
+
+    expect(getExpenseObligations(expense)).toEqual([
+      { from: 'p2', to: 'p0', amount: 400 },
+      { from: 'p1', to: 'p0', amount: 300 },
+    ])
+  })
+
+  it('rounds residual cents deterministically and omits zero legs', () => {
+    const evenly = makeExpense({
+      id: 'e-round',
+      amount: 10,
+      paidBySplitMode: 'BY_AMOUNT',
+      paidByList: [{ participant: { id: 'p0', name: 'P0' }, shares: 10 }],
+      paidFor: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 1 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 1 },
+        { participant: { id: 'p2', name: 'P2' }, shares: 1 },
+      ],
+    })
+    const roundingLegs = getExpenseObligations(evenly)
+    expect(roundingLegs).toHaveLength(2)
+    expect(roundingLegs).toEqual(
+      expect.arrayContaining([
+        { from: 'p1', to: 'p0', amount: 3 },
+        { from: 'p2', to: 'p0', amount: 3 },
+      ]),
+    )
+
+    const oneCent = makeExpense({
+      id: 'e-one-cent',
+      amount: 1,
+      paidBySplitMode: 'BY_AMOUNT',
+      paidByList: [{ participant: { id: 'p0', name: 'P0' }, shares: 1 }],
+      paidFor: [
+        { participant: { id: 'p0', name: 'P0' }, shares: 1 },
+        { participant: { id: 'p1', name: 'P1' }, shares: 1 },
+        { participant: { id: 'p2', name: 'P2' }, shares: 1 },
+      ],
+    })
+    expect(getExpenseObligations(oneCent)).toEqual([])
   })
 })
 

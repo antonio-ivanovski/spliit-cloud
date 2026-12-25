@@ -132,7 +132,9 @@ export async function removeMember(opts: {
 
   let hasUnsettledBalance = false
   if (target.ledgerParticipant?.id) {
-    const balances = await getGroupBalances(groupId)
+    const balances = await getGroupBalances(groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    })
     hasUnsettledBalance =
       (balances[target.ledgerParticipant.id]?.total ?? 0) !== 0
   }
@@ -359,7 +361,9 @@ export async function leaveGroup(opts: {
   const participantId = member.ledgerParticipant?.id ?? null
   let needsSettlement = false
   if (participantId) {
-    const balances = await getGroupBalances(groupId)
+    const balances = await getGroupBalances(groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    })
     const total = balances[participantId]?.total ?? 0
     needsSettlement = total !== 0
   }
@@ -566,7 +570,9 @@ export async function getLeavePreview(opts: {
   const participantId = member.ledgerParticipant?.id ?? null
   let hasUnsettledBalance = false
   if (participantId) {
-    const balances = await getGroupBalances(groupId)
+    const balances = await getGroupBalances(groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    })
     hasUnsettledBalance = (balances[participantId]?.total ?? 0) !== 0
   }
 
@@ -601,7 +607,9 @@ export async function getRemoveMemberPreview(opts: {
 
   let hasUnsettledBalance = false
   if (target.ledgerParticipant?.id) {
-    const balances = await getGroupBalances(groupId)
+    const balances = await getGroupBalances(groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    })
     hasUnsettledBalance =
       (balances[target.ledgerParticipant.id]?.total ?? 0) !== 0
   }

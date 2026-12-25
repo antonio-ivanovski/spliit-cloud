@@ -425,6 +425,10 @@
       "cancelSuccess": "Exclusão do grupo cancelada.",
       "scheduledBadge": "Exclusão em {date}",
       "readOnlyNotice": "Este grupo está somente leitura porque está agendado para exclusão."
+    },
+    "sharedExpenseCard": {
+      "title": "Divida despesas com amigos",
+      "description": "Divida uma despesa com vários amigos."
     }
   },
   "GroupForm": {
@@ -839,7 +843,8 @@
     "proportionalInvalidRatios": "Os subtotais de itens de alguns participantes têm sinais opostos, por isso o restante não pode ser dividido proporcionalmente. Corrija os itens ou use uma divisão personalizada.",
     "max32": "Digite no máximo 32 caracteres.",
     "invalidEmoji": "Digite um único emoji.",
-    "invalidColor": "Digite uma cor hexadecimal válida, como #1A2B3C."
+    "invalidColor": "Digite uma cor hexadecimal válida, como #1A2B3C.",
+    "amountPositive": "O valor deve ser maior que zero."
   },
   "Categories": {
     "Entertainment": {
@@ -2842,5 +2847,42 @@
     "connection_settings": "Configurações de conexão",
     "browser_settings": "Configurações do aplicativo",
     "settings": "Configurações"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "owesYou": "{name} te deve {amount}",
+      "youOwe": "Você deve {amount} a {name}"
+    },
+    "detail": {
+      "notFoundTitle": "Despesa compartilhada não encontrada",
+      "notFoundDescription": "Esta despesa compartilhada pode ter sido excluída ou você não tem mais acesso a ela.",
+      "loadError": "Não foi possível carregar esta despesa compartilhada.",
+      "deleted": "Despesa compartilhada excluída.",
+      "deleteError": "Não foi possível excluir a despesa compartilhada.",
+      "pageTitle": "Despesa compartilhada"
+    },
+    "form": {
+      "createTitle": "Nova despesa compartilhada",
+      "conflictError": "Esta despesa foi alterada enquanto você a estava editando. Recarregue e tente novamente.",
+      "saveError": "Não foi possível salvar a despesa compartilhada.",
+      "editPageTitle": "Editar despesa compartilhada",
+      "conflictDescription": "Esta despesa compartilhada foi alterada enquanto você a estava editando. Recarregue a versão mais recente para descartar suas alterações locais e carregar a versão atual, ou continue editando seu rascunho."
+    },
+    "friendLedger": {
+      "title": "Despesas compartilhadas",
+      "description": "Despesas avulsas divididas com este amigo. Os respectivos saldos estão incluídos no registro acima.",
+      "yourShare": "Sua parte: {amount}"
+    },
+    "new": {
+      "title": "Divida despesas com amigos",
+      "description": "Escolha amigos com quem você já tenha um registro na mesma moeda.",
+      "creatingDraft": "Criando o rascunho…",
+      "selectAtLeastOne": "Selecione pelo menos um amigo para continuar.",
+      "noFriendsTitle": "Você ainda não tem amigos com quem dividir",
+      "noFriendsDescription": "As despesas compartilhadas usam os registros individuais com um amigo que você já tem na mesma moeda. Crie primeiro um registro com um amigo e depois volte para dividir uma despesa.",
+      "createFriend": "Criar um registro com um amigo",
+      "loadError": "Não foi possível carregar seus amigos.",
+      "draftError": "Não foi possível iniciar a despesa compartilhada."
+    }
   }
 }

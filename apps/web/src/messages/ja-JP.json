@@ -753,6 +753,10 @@
       "cancelSuccess": "グループの削除をキャンセルしました。",
       "scheduledBadge": "{date} に削除予定",
       "readOnlyNotice": "このグループは削除予定のため、読み取り専用です。"
+    },
+    "sharedExpenseCard": {
+      "title": "友人と割り勘",
+      "description": "1件の支出を複数の友人と割り勘できます。"
     }
   },
   "GroupForm": {
@@ -1067,7 +1071,8 @@
       "via": "{currencies}経由"
     },
     "participant": {
-      "pending": "(招待済み)"
+      "pending": "(招待済み)",
+      "removed": "（削除済み）"
     },
     "readOnlyNotice": "このグループはアーカイブされています。この支出は読み取り専用で表示されています。",
     "PaidBySplitModeField": {
@@ -1517,7 +1522,8 @@
     "invalidEmoji": "絵文字を1つ入力してください。",
     "invalidColor": "有効な16進カラーを入力してください（例: #1A2B3C）。",
     "itemQuantityMaxDecimals": "数量は小数点以下3桁までです。",
-    "itemQuantityPositive": "数量は0より大きくなければなりません。"
+    "itemQuantityPositive": "数量は0より大きくなければなりません。",
+    "amountPositive": "金額は0より大きい値を入力してください。"
   },
   "Categories": {
     "search": "カテゴリーを検索...",
@@ -5174,5 +5180,57 @@
     "expenses": "支出",
     "settings": "設定",
     "continue_app": "Spliit Cloudを開く"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "誰が誰に支払うか",
+      "owesYou": "{name}はあなたに{amount}を支払う必要があります",
+      "youOwe": "あなたは{name}に{amount}を支払う必要があります",
+      "owesOther": "{from}は{to}に{amount}を支払う必要があります",
+      "unknownParticipant": "不明な参加者"
+    },
+    "detail": {
+      "notFoundTitle": "共有支出が見つかりません",
+      "notFoundDescription": "この共有支出は削除されたか、アクセス権がなくなった可能性があります。",
+      "loadError": "この共有支出を読み込めませんでした。",
+      "deleted": "共有支出を削除しました。",
+      "deleteError": "共有支出を削除できませんでした。",
+      "participants": "参加者",
+      "removed": "削除済み",
+      "backHome": "ホームに戻る",
+      "pageTitle": "共有支出"
+    },
+    "form": {
+      "createTitle": "新しい共有支出",
+      "editTitle": "編集: {title}",
+      "conflictError": "編集中にこの支出が更新されました。再読み込みして、もう一度お試しください。",
+      "saveError": "共有支出を保存できませんでした。",
+      "editPageTitle": "共有支出を編集",
+      "discardError": "下書きを破棄できませんでした。",
+      "conflictDescription": "編集中にこの共有支出が更新されました。最新を再読み込みするとローカルの編集を破棄して現在のバージョンを読み込みます。または、下書きの編集を続けることもできます。"
+    },
+    "friendLedger": {
+      "title": "共有支出",
+      "description": "この友人と1回限りの支出を割り勘できます。その残高は上記の台帳に含まれています。",
+      "splitWith": "{names}と割り勘",
+      "yourShare": "あなたの負担額: {amount}"
+    },
+    "new": {
+      "title": "友人と割り勘",
+      "description": "すでに同じ通貨で1対1の台帳がある友人を選択してください。",
+      "currencyLabel": "通貨",
+      "friendsLabel": "友人",
+      "selectedCount": "選択した友人: {count}人",
+      "clear": "クリア",
+      "continue": "続ける",
+      "creatingDraft": "下書きを作成中…",
+      "selectAtLeastOne": "続けるには、少なくとも1人の友人を選択してください。",
+      "noFriendsTitle": "まだ割り勘できる友人がいません",
+      "noFriendsDescription": "共有支出では、同じ通貨で既存の1対1の友人との台帳を使用します。先に友人との台帳を作成してから、1件の支出を割り勘しに戻ってください。",
+      "createFriend": "友人との支出を記録",
+      "loadError": "友人を読み込めませんでした。",
+      "retry": "再試行",
+      "draftError": "共有支出を開始できませんでした。"
+    }
   }
 }

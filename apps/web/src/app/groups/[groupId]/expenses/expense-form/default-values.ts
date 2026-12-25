@@ -78,10 +78,39 @@ const prefilledSettlementSchema = z.object({
     .min(1),
 })
 
-export type GroupShape = NonNullable<AppRouterOutput['groups']['get']['group']>
+type ApiGroupShape = NonNullable<AppRouterOutput['groups']['get']['group']>
+
+export type GroupParticipantShape = ApiGroupShape['participants'][number] & {
+  /** Shared-expense participant was removed from the ledger. */
+  removed?: boolean
+  /**
+   * Whether the participant can appear in share rows the user creates or
+   * changes. Shared expenses reject removed participants that are not already
+   * stored on the expense's rows server-side.
+   */
+  canAssign?: boolean
+}
+
+export type GroupShape = Omit<ApiGroupShape, 'participants'> & {
+  participants: GroupParticipantShape[]
+}
+
 export type LoadedExpense = NonNullable<
   AppRouterOutput['groups']['expenses']['get']['expense']
 >
+
+/** Participants that may be selected/assigned in this expense's form. */
+export function isParticipantAssignable(participant: {
+  canAssign?: boolean
+}): boolean {
+  return participant.canAssign !== false
+}
+
+export function getAssignableParticipants<
+  T extends { canAssign?: boolean },
+>(group: { participants: T[] }): T[] {
+  return group.participants.filter(isParticipantAssignable)
+}
 
 /** Adapt an in-memory import draft to the storage-shaped form input boundary. */
 export function importDraftAsLoadedExpense(expense: Expense): LoadedExpense {
@@ -203,7 +232,9 @@ const parsePrefilledItems = (
     const parsed = prefilledExpenseItemsSchema.safeParse(JSON.parse(rawItems))
     if (!parsed.success) return []
 
-    const validParticipantIds = new Set(group.participants.map((p) => p.id))
+    const validParticipantIds = new Set(
+      getAssignableParticipants(group).map((p) => p.id),
+    )
     return parsed.data.map((item) => {
       const seen = new Set<string>()
       const paidFor = (item.paidFor ?? []).flatMap(
@@ -240,7 +271,9 @@ function parsePrefilledSettlement(
   try {
     const parsed = prefilledSettlementSchema.safeParse(JSON.parse(raw))
     if (!parsed.success) return null
-    const validIds = new Set(group.participants.map(({ id }) => id))
+    const validIds = new Set(
+      getAssignableParticipants(group).map(({ id }) => id),
+    )
     const legs = parsed.data.legs.filter(
       ({ from, to }) => validIds.has(from) && validIds.has(to) && from !== to,
     )
@@ -259,7 +292,7 @@ export function getNeutralDefaultSplit(
 ): DefaultSplittingOptions {
   return {
     splitMode: 'EVENLY',
-    paidFor: group.participants.map(({ id }) => ({
+    paidFor: getAssignableParticipants(group).map(({ id }) => ({
       participant: id,
       shares: 1,
     })),
@@ -274,7 +307,7 @@ export function savedDefaultToFormValues(
 ): DefaultSplittingOptions | null {
   const parsed = savedDefaultSplitSchema.safeParse(raw)
   if (!parsed.success) return null
-  const validIds = new Set(group.participants.map((p) => p.id))
+  const validIds = new Set(getAssignableParticipants(group).map((p) => p.id))
   const paidFor = parsed.data.paidFor.flatMap(({ participant, shares }) =>
     validIds.has(participant)
       ? [
@@ -498,7 +531,7 @@ export function buildExpenseFormDefaults(args: {
       : {
           splitMode: 'EVENLY' as const,
           allocationMode: 'CUSTOM' as const,
-          paidFor: group.participants.map(({ id }) => ({
+          paidFor: getAssignableParticipants(group).map(({ id }) => ({
             participant: id,
             shares: 1,
           })),
@@ -576,7 +609,9 @@ export function buildExpenseFormDefaults(args: {
         },
       ]
     : []
-  const validParticipantIds = new Set(group.participants.map(({ id }) => id))
+  const validParticipantIds = new Set(
+    getAssignableParticipants(group).map(({ id }) => id),
+  )
   const prefilledPayer =
     searchParams.payer && validParticipantIds.has(searchParams.payer)
       ? searchParams.payer
@@ -665,7 +700,7 @@ export function buildExpenseFormDefaults(args: {
         itemizedRemainder: {
           splitMode: 'EVENLY' as const,
           allocationMode: 'CUSTOM' as const,
-          paidFor: group.participants.map(({ id }) => ({
+          paidFor: getAssignableParticipants(group).map(({ id }) => ({
             participant: id,
             shares: 1,
           })),
@@ -714,7 +749,7 @@ export function buildExpenseFormDefaults(args: {
       itemizedRemainder: {
         splitMode: 'EVENLY' as const,
         allocationMode: 'CUSTOM' as const,
-        paidFor: group.participants.map(({ id }) => ({
+        paidFor: getAssignableParticipants(group).map(({ id }) => ({
           participant: id,
           shares: 1,
         })),
@@ -801,7 +836,7 @@ export function buildExpenseFormDefaults(args: {
     itemizedRemainder: {
       splitMode: 'EVENLY' as const,
       allocationMode: 'CUSTOM' as const,
-      paidFor: group.participants.map(({ id }) => ({
+      paidFor: getAssignableParticipants(group).map(({ id }) => ({
         participant: id,
         shares: 1,
       })),

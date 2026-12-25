@@ -34,6 +34,8 @@ type Participant = {
   name: string
   account?: { id: string; name?: string | null; image?: string | null } | null
   pending?: boolean
+  removed?: boolean
+  canAssign?: boolean
 }
 
 type Props = {
@@ -106,6 +108,11 @@ export function ParticipantSelector({
           <ParticipantAvatar participant={selected} size="xs" />
         )}
         <span className="truncate">{triggerLabel}</span>
+        {mode === 'single' && selected?.removed && (
+          <span className="shrink-0 text-xs text-muted-foreground">
+            {t('ExpenseForm.participant.removed')}
+          </span>
+        )}
       </span>
       <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
     </Button>
@@ -196,7 +203,9 @@ function ParticipantCommand({
               <CommandItem
                 key={participant.id}
                 value={participant.name}
+                disabled={participant.canAssign === false}
                 onSelect={() => {
+                  if (participant.canAssign === false) return
                   if (mode === 'multi') {
                     onValueToggle?.(participant.id)
                     return
@@ -219,11 +228,15 @@ function ParticipantCommand({
                   className="me-2 shrink-0"
                 />
                 <span className="truncate">{participant.name}</span>
-                {participant.pending && (
+                {participant.removed ? (
+                  <span className="ms-auto text-xs text-muted-foreground">
+                    {t('ExpenseForm.participant.removed')}
+                  </span>
+                ) : participant.pending ? (
                   <span className="ms-auto text-xs text-muted-foreground">
                     {t('ExpenseForm.participant.pending')}
                   </span>
-                )}
+                ) : null}
               </CommandItem>
             )
           })}

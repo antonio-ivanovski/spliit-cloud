@@ -13,10 +13,10 @@ import {
 } from '@/components/ui/card'
 import { FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { amountAsDecimal, amountAsMinorUnits } from '@/lib/utils'
-import type { AppRouterOutput } from '@spliit/api/router'
 import type { Currency, ExpenseFormInputValues } from '@spliit/domain'
 import { type SplitMode } from '@spliit/domain'
 
+import { getAssignableParticipants, type GroupShape } from './default-values'
 import { expenseTabPriority } from './focus-navigation'
 import { getRowShareErrors } from './get-row-share-errors'
 import { PaidByRow } from './paid-by-row'
@@ -43,7 +43,7 @@ import {
 } from './split-presets'
 import { useShowRowErrors } from './use-show-row-errors'
 
-type Group = NonNullable<AppRouterOutput['groups']['get']['group']>
+type Group = GroupShape
 
 export function PaidByCard(props: {
   form: UseFormReturn<ExpenseFormInputValues>
@@ -57,6 +57,8 @@ export function PaidByCard(props: {
   presetsLoading?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Shared expenses have no group split presets. */
+  hidePresets?: boolean
   initialLoadedPreset?: SplitPreset | null
   initialLoadedSource?: LoadedPresetSource | null
   /** Participant-keyed share input registry, owned by the expense form. */
@@ -73,6 +75,7 @@ export function PaidByCard(props: {
     presetsLoading,
     canManageShared,
     canManagePersonal,
+    hidePresets,
     initialLoadedPreset,
     initialLoadedSource,
   } = props
@@ -219,17 +222,18 @@ export function PaidByCard(props: {
   // Select none clears every row.
   const handleSelectPaidByParticipants = () => {
     const currentPaidByList = form.getValues().paidByList
+    const assignableParticipants = getAssignableParticipants(group)
     const options = {
       shouldDirty: true,
       shouldTouch: true,
       shouldValidate: true,
     }
-    if (currentPaidByList.length === group.participants.length) {
+    if (currentPaidByList.length === assignableParticipants.length) {
       form.setValue('paidByList', [], options)
       return
     }
     const equalRows = buildEqualParticipantRows({
-      participantIds: group.participants.map((p) => p.id),
+      participantIds: assignableParticipants.map((p) => p.id),
       splitMode: paidBySplitMode as Exclude<SplitMode, 'ITEMIZED'>,
       targetAmount: Number(amount) || 0,
       currency: payerCurrency,
@@ -252,7 +256,7 @@ export function PaidByCard(props: {
     form.setValue(
       'paidByList',
       buildEqualParticipantRows({
-        participantIds: group.participants.map((p) => p.id),
+        participantIds: getAssignableParticipants(group).map((p) => p.id),
         splitMode: paidBySplitMode as Exclude<SplitMode, 'ITEMIZED'>,
         targetAmount: Number(amount) || 0,
         currency: payerCurrency,
@@ -394,7 +398,7 @@ export function PaidByCard(props: {
         <CardTitle className="flex justify-between">
           <span>{t(`${sExpense}.paidByField.label`)}</span>
         </CardTitle>
-        {!readOnly && (
+        {!readOnly && !hidePresets && (
           <div className="mt-2 w-full">
             <SplitPresetPicker
               presets={presets}
@@ -471,7 +475,7 @@ export function PaidByCard(props: {
                 const currentPaidByList = form.getValues('paidByList')
                 const firstSelected =
                   currentPaidByList[0]?.participant ??
-                  group.participants[0]?.id ??
+                  getAssignableParticipants(group)[0]?.id ??
                   ''
                 form.setValue(
                   'paidByList',
@@ -497,7 +501,8 @@ export function PaidByCard(props: {
               if (next.isMultiPayer && !currentIsMultiPayer) {
                 const currentList = form.getValues('paidByList')
                 const firstParticipant =
-                  currentList[0]?.participant ?? group.participants[0]?.id
+                  currentList[0]?.participant ??
+                  getAssignableParticipants(group)[0]?.id
                 if (firstParticipant) {
                   form.setValue(
                     'paidByList',

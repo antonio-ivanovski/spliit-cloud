@@ -780,6 +780,10 @@
       "cancelSuccess": "Se canceló la eliminación del grupo.",
       "scheduledBadge": "Se elimina el {date}",
       "readOnlyNotice": "Este grupo es de solo lectura porque está programado para su eliminación."
+    },
+    "sharedExpenseCard": {
+      "title": "Dividir gastos con amigos",
+      "description": "Divide un gasto con varios amigos."
     }
   },
   "GroupForm": {
@@ -1094,7 +1098,8 @@
       "via": "vía {currencies}"
     },
     "participant": {
-      "pending": "(invitado)"
+      "pending": "(invitado)",
+      "removed": "(eliminado)"
     },
     "readOnlyNotice": "Este grupo está archivado. El gasto se muestra en modo de solo lectura.",
     "PaidBySplitModeField": {
@@ -1553,7 +1558,8 @@
     "invalidEmoji": "Introduce un solo emoji.",
     "invalidColor": "Introduce un color hexadecimal válido, como #1A2B3C.",
     "itemQuantityMaxDecimals": "La cantidad del elemento admite un máximo de tres decimales.",
-    "itemQuantityPositive": "La cantidad del elemento debe ser mayor que 0."
+    "itemQuantityPositive": "La cantidad del elemento debe ser mayor que 0.",
+    "amountPositive": "El importe debe ser mayor que cero."
   },
   "Categories": {
     "search": "Buscar categoría...",
@@ -5274,5 +5280,57 @@
     "expenses": "Gastos",
     "settings": "Configuración",
     "continue_app": "Abrir Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Quién debe a quién",
+      "owesYou": "{name} te debe {amount}",
+      "youOwe": "Debes {amount} a {name}",
+      "owesOther": "{from} debe {amount} a {to}",
+      "unknownParticipant": "Participante desconocido"
+    },
+    "detail": {
+      "notFoundTitle": "Gasto compartido no encontrado",
+      "notFoundDescription": "Es posible que este gasto compartido se haya eliminado o que ya no tengas acceso a él.",
+      "loadError": "No se ha podido cargar este gasto compartido.",
+      "deleted": "Gasto compartido eliminado.",
+      "deleteError": "No se ha podido eliminar el gasto compartido.",
+      "participants": "Participantes",
+      "removed": "Eliminado",
+      "backHome": "Volver al inicio",
+      "pageTitle": "Gasto compartido"
+    },
+    "form": {
+      "createTitle": "Nuevo gasto compartido",
+      "editTitle": "Editar: {title}",
+      "conflictError": "Este gasto ha cambiado mientras lo editabas. Vuelve a cargar e inténtalo de nuevo.",
+      "saveError": "No se ha podido guardar el gasto compartido.",
+      "editPageTitle": "Editar gasto compartido",
+      "discardError": "No se ha podido descartar el borrador.",
+      "conflictDescription": "Este gasto compartido ha cambiado mientras lo editabas. Carga la última versión para descartar tus cambios locales y cargar la versión actual, o sigue editando tu borrador."
+    },
+    "friendLedger": {
+      "title": "Gastos compartidos",
+      "description": "Gastos puntuales divididos con este amigo. Sus saldos se incluyen en el registro de arriba.",
+      "splitWith": "Dividido con {names}",
+      "yourShare": "Tu parte: {amount}"
+    },
+    "new": {
+      "title": "Dividir gastos con amigos",
+      "description": "Elige amigos con los que ya tengas un registro en la misma moneda.",
+      "currencyLabel": "Moneda",
+      "friendsLabel": "Amigos",
+      "selectedCount": "Amigos seleccionados: {count}",
+      "clear": "Borrar",
+      "continue": "Continuar",
+      "creatingDraft": "Creando borrador…",
+      "selectAtLeastOne": "Selecciona al menos un amigo para continuar.",
+      "noFriendsTitle": "Aún no tienes amigos con los que dividir gastos",
+      "noFriendsDescription": "Los gastos compartidos usan los registros individuales con un amigo que ya tienes en la misma moneda. Crea primero un registro con un amigo y vuelve después para dividir un gasto.",
+      "createFriend": "Crear un registro con un amigo",
+      "loadError": "No se han podido cargar tus amigos.",
+      "retry": "Reintentar",
+      "draftError": "No se ha podido iniciar el gasto compartido."
+    }
   }
 }

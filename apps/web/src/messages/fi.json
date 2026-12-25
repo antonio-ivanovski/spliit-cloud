@@ -759,6 +759,10 @@
       "cancelSuccess": "Ryhmän poisto peruttiin.",
       "scheduledBadge": "Poistetaan {date}",
       "readOnlyNotice": "Tämä ryhmä on vain luku -tilassa, koska se on ajastettu poistettavaksi."
+    },
+    "sharedExpenseCard": {
+      "title": "Jaa ystävien kanssa",
+      "description": "Jaa yksi kulu useiden ystävien kesken."
     }
   },
   "GroupForm": {
@@ -1051,7 +1055,8 @@
     "selectAll": "Valitse kaikki",
     "shares": "osuutta",
     "participant": {
-      "pending": "(kutsuttu)"
+      "pending": "(kutsuttu)",
+      "removed": "(poistettu)"
     },
     "SplitModeField": {
       "label": "Jakamistapa",
@@ -1524,7 +1529,8 @@
     "invalidEmoji": "Syötä yksi emoji.",
     "invalidColor": "Syötä kelvollinen heksaväri, esimerkiksi #1A2B3C.",
     "itemQuantityMaxDecimals": "Kohteen määrässä saa olla enintään 3 desimaalia.",
-    "itemQuantityPositive": "Kohteen määrän on oltava suurempi kuin 0."
+    "itemQuantityPositive": "Kohteen määrän on oltava suurempi kuin 0.",
+    "amountPositive": "Summan on oltava suurempi kuin nolla."
   },
   "Categories": {
     "search": "Etsi kategoriaa...",
@@ -5193,5 +5199,57 @@
     "expenses": "Kulut",
     "settings": "Asetukset",
     "continue_app": "Avaa Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Kuka on kenelle velkaa",
+      "owesYou": "{name} on velkaa sinulle {amount}",
+      "youOwe": "Olet velkaa {amount} henkilölle {name}",
+      "owesOther": "{from} on velkaa {amount} henkilölle {to}",
+      "unknownParticipant": "Tuntematon osallistuja"
+    },
+    "detail": {
+      "notFoundTitle": "Jaettua kulua ei löytynyt",
+      "notFoundDescription": "Tämä jaettu kulu on saatettu poistaa, tai sinulla ei ole enää pääsyä siihen.",
+      "loadError": "Tätä jaettua kulua ei voitu ladata.",
+      "deleted": "Jaettu kulu poistettu.",
+      "deleteError": "Jaettua kulua ei voitu poistaa.",
+      "participants": "Osallistujat",
+      "removed": "Poistettu",
+      "backHome": "Takaisin etusivulle",
+      "pageTitle": "Jaettu kulu"
+    },
+    "form": {
+      "createTitle": "Uusi jaettu kulu",
+      "editTitle": "Muokkaa: {title}",
+      "conflictError": "Tätä kulua muutettiin, kun muokkasit sitä. Lataa uusin versio ja yritä uudelleen.",
+      "saveError": "Jaettua kulua ei voitu tallentaa.",
+      "editPageTitle": "Muokkaa jaettua kulua",
+      "discardError": "Luonnosta ei voitu hylätä.",
+      "conflictDescription": "Tätä jaettua kulua muutettiin, kun muokkasit sitä. Lataa uusin versio hylätäksesi paikalliset muutoksesi ja saadaksesi nykyisen version, tai jatka luonnoksesi muokkaamista."
+    },
+    "friendLedger": {
+      "title": "Jaetut kulut",
+      "description": "Tämän ystävän kanssa jaetut kertaluonteiset kulut. Niiden saldot sisältyvät yllä olevaan saldoon.",
+      "splitWith": "Jaettu: {names}",
+      "yourShare": "Osuutesi: {amount}"
+    },
+    "new": {
+      "title": "Jaa ystävien kanssa",
+      "description": "Valitse ystävät, joiden kanssa sinulla on jo kaverisaldo samassa valuutassa.",
+      "currencyLabel": "Valuutta",
+      "friendsLabel": "Ystävät",
+      "selectedCount": "Valitut ystävät: {count}",
+      "clear": "Tyhjennä valinnat",
+      "continue": "Jatka",
+      "creatingDraft": "Luodaan luonnosta…",
+      "selectAtLeastOne": "Valitse vähintään yksi ystävä jatkaaksesi.",
+      "noFriendsTitle": "Ei vielä ystäviä, joiden kanssa jakaa",
+      "noFriendsDescription": "Jaetut kulut käyttävät olemassa olevia kahdenkeskisiä kaverisaldojasi samassa valuutassa. Luo ensin kaverisaldo ja tule sitten takaisin jakamaan yksi kulu.",
+      "createFriend": "Luo kaverisaldo",
+      "loadError": "Ystäviäsi ei voitu ladata.",
+      "retry": "Yritä uudelleen",
+      "draftError": "Jaettua kulua ei voitu aloittaa."
+    }
   }
 }

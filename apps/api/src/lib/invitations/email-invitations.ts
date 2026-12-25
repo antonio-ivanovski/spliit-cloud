@@ -260,7 +260,9 @@ export async function getUnusedInvitationParticipantIds(args: {
         },
       },
     }),
-    getGroupBalances(args.groupId),
+    getGroupBalances(args.groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    }),
   ])
 
   const unused: string[] = []
@@ -301,7 +303,14 @@ export async function revokeInvitation(opts: {
 
   let hasUnsettledBalance = false
   if (invitation.ledgerParticipantId) {
-    const balances = await getGroupBalances(opts.groupId)
+    const balances = await getGroupBalances(
+      opts.groupId,
+      undefined,
+      undefined,
+      {
+        includeSharedExpenses: false,
+      },
+    )
     hasUnsettledBalance =
       (balances[invitation.ledgerParticipantId]?.total ?? 0) !== 0
   }
@@ -431,7 +440,14 @@ export async function getRevokeInvitationPreview(opts: {
 
   let hasUnsettledBalance = false
   if (invitation.ledgerParticipantId) {
-    const balances = await getGroupBalances(opts.groupId)
+    const balances = await getGroupBalances(
+      opts.groupId,
+      undefined,
+      undefined,
+      {
+        includeSharedExpenses: false,
+      },
+    )
     hasUnsettledBalance =
       (balances[invitation.ledgerParticipantId]?.total ?? 0) !== 0
   }

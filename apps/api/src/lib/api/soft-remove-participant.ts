@@ -128,7 +128,9 @@ export async function getSoftRemoveParticipantPreview(opts: {
   }
 
   const [balances, group] = await Promise.all([
-    getGroupBalances(opts.groupId),
+    getGroupBalances(opts.groupId, undefined, undefined, {
+      includeSharedExpenses: false,
+    }),
     prisma.group.findUnique({
       where: { id: opts.groupId },
       select: { ledger: { select: { currencyCode: true } } },
@@ -235,7 +237,9 @@ export async function softRemoveParticipant(opts: {
   }
 
   // Unlinked (or access-less) participant: settle optionally, then soft-hide.
-  const balances = await getGroupBalances(groupId)
+  const balances = await getGroupBalances(groupId, undefined, undefined, {
+    includeSharedExpenses: false,
+  })
   const hasUnsettledBalance = (balances[participant.id]?.total ?? 0) !== 0
   if (hasUnsettledBalance && settleBalances === undefined) {
     throw new SoftRemoveParticipantPreconditionError(

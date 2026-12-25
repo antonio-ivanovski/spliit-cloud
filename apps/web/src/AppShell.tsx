@@ -66,7 +66,8 @@ function Content() {
     pathname.startsWith('/expenses') ||
     pathname.startsWith('/groups') ||
     pathname.startsWith('/friends') ||
-    pathname.startsWith('/account')
+    pathname.startsWith('/account') ||
+    pathname.startsWith('/shared-expenses')
 
   return (
     <TRPCProvider>

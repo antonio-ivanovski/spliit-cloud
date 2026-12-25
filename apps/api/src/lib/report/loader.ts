@@ -1,9 +1,10 @@
 import type { Prisma } from '@spliit/db'
 import { prisma } from '@spliit/db'
-import { getCurrency } from '@spliit/domain'
+import { getCurrency, type BalanceExpense } from '@spliit/domain'
 
 import { balanceExpenseSelect } from '../api/selects/balance-expense'
 import { participantDisplayNameSelect } from '../api/selects/participant-display-name'
+import { getFriendLedgerSharedBalanceExpenses } from '../api/shared-expenses/balances'
 import { resolveParticipantDisplayName } from '../invitations/display'
 import { endOfReportDay, formatIsoDate } from './dates'
 import type { ReportExpenseRow, ReportParticipant } from './model'
@@ -34,6 +35,7 @@ export type ExpenseReportData = {
   to: string
   rows: ReportExpenseRow[]
   participants: ReportParticipant[]
+  balanceAdjustments: BalanceExpense[]
 }
 
 function mapReportRow(row: ReportExpenseRowRow): ReportExpenseRow {
@@ -117,14 +119,19 @@ export async function loadExpenseReportData(options: {
     decimalDigits: currency?.decimal_digits ?? 2,
   }
 
-  const rows = await prisma.expense.findMany({
-    select: reportExpenseSelect,
-    where: {
-      ledgerId: group.ledgerId,
-      expenseDate: { lte: endOfReportDay(to) },
-    },
-    orderBy: [{ expenseDate: 'asc' }, { createdAt: 'asc' }],
-  })
+  const [rows, balanceAdjustments] = await Promise.all([
+    prisma.expense.findMany({
+      select: reportExpenseSelect,
+      where: {
+        ledgerId: group.ledgerId,
+        expenseDate: { lte: endOfReportDay(to) },
+      },
+      orderBy: [{ expenseDate: 'asc' }, { createdAt: 'asc' }],
+    }),
+    getFriendLedgerSharedBalanceExpenses(groupId, group.ledgerId, prisma, {
+      asOf: endOfReportDay(to),
+    }),
+  ])
 
   const memberParticipantIds = group.members.flatMap((member) =>
     member.ledgerParticipant ? [member.ledgerParticipant.id] : [],
@@ -170,5 +177,6 @@ export async function loadExpenseReportData(options: {
     to: formatIsoDate(to),
     rows: rows.map(mapReportRow),
     participants,
+    balanceAdjustments,
   }
 }

@@ -1,4 +1,8 @@
-import type { ConversionSource, SplitMode } from '@spliit/domain'
+import type {
+  BalanceExpense,
+  ConversionSource,
+  SplitMode,
+} from '@spliit/domain'
 import {
   calculatePaidByShares,
   calculateShares,
@@ -164,6 +168,12 @@ export function buildExpenseReport(input: {
   /** All ledger entries dated on or before end of `to`, date-ordered. */
   rows: ReportExpenseRow[]
   participants: ReportParticipant[]
+  /**
+   * Derived balance-only entries (e.g. friend-ledger shared projections) that
+   * affect as-of balances/suggested settlements but are not expenses: they are
+   * excluded from period spending, expense detail, and recorded settlements.
+   */
+  balanceAdjustments?: BalanceExpense[]
 }): ExpenseReportModel {
   const { from, to } = input
   const toEnd = endOfReportDay(to)
@@ -200,7 +210,10 @@ export function buildExpenseReport(input: {
   ).sort((a, b) => b.amount - a.amount)
 
   const periodBalances = getBalances(periodExpenses.map(toBalanceLike))
-  const balances = getBalances(asOfExpenses.map(toBalanceLike))
+  const balances = getBalances([
+    ...asOfExpenses.map(toBalanceLike),
+    ...(input.balanceAdjustments ?? []),
+  ])
   const suggestedSettlements = getSuggestedSettlements(balances)
   const publicBalances = getPublicBalances(suggestedSettlements)
 

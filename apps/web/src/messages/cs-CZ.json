@@ -771,6 +771,10 @@
       "cancelSuccess": "Smazání skupiny bylo zrušeno.",
       "scheduledBadge": "Smazání {date}",
       "readOnlyNotice": "Tato skupina je jen pro čtení, protože je naplánována ke smazání."
+    },
+    "sharedExpenseCard": {
+      "title": "Rozdělit s přáteli",
+      "description": "Rozdělte jeden výdaj s několika přáteli."
     }
   },
   "GroupForm": {
@@ -1063,7 +1067,8 @@
     "selectAll": "Vybrat vše",
     "shares": "podíl(y)",
     "participant": {
-      "pending": "(pozván/a)"
+      "pending": "(pozván/a)",
+      "removed": "(odebrán)"
     },
     "SplitModeField": {
       "label": "Způsob rozdělení",
@@ -1540,7 +1545,8 @@
     "invalidEmoji": "Zadejte jedno emoji.",
     "invalidColor": "Zadejte platnou hex barvu, např. #1A2B3C.",
     "itemQuantityMaxDecimals": "Množství položky podporuje nejvýše 3 desetinná místa.",
-    "itemQuantityPositive": "Množství položky musí být větší než 0."
+    "itemQuantityPositive": "Množství položky musí být větší než 0.",
+    "amountPositive": "Částka musí být větší než nula."
   },
   "Categories": {
     "search": "Hledat kategorii...",
@@ -5247,5 +5253,57 @@
     "expenses": "Výdaje",
     "settings": "Nastavení",
     "continue_app": "Otevřít Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Kdo komu dluží",
+      "owesYou": "{name} vám dluží {amount}",
+      "youOwe": "Dlužíte {name} {amount}",
+      "owesOther": "{from} dluží {to} {amount}",
+      "unknownParticipant": "Neznámý účastník"
+    },
+    "detail": {
+      "notFoundTitle": "Sdílený výdaj nenalezen",
+      "notFoundDescription": "Tento sdílený výdaj mohl být smazán nebo k němu již nemáte přístup.",
+      "loadError": "Tento sdílený výdaj se nepodařilo načíst.",
+      "deleted": "Sdílený výdaj byl smazán.",
+      "deleteError": "Sdílený výdaj se nepodařilo smazat.",
+      "participants": "Účastníci",
+      "removed": "Odebrán",
+      "backHome": "Zpět na domovskou stránku",
+      "pageTitle": "Sdílený výdaj"
+    },
+    "form": {
+      "createTitle": "Nový sdílený výdaj",
+      "editTitle": "Upravit: {title}",
+      "conflictError": "Tento výdaj se změnil, zatímco jste ho upravovali. Načtěte aktuální verzi a zkuste to znovu.",
+      "saveError": "Sdílený výdaj se nepodařilo uložit.",
+      "editPageTitle": "Upravit sdílený výdaj",
+      "discardError": "Koncept se nepodařilo zahodit.",
+      "conflictDescription": "Tento sdílený výdaj se změnil, zatímco jste ho upravovali. Načtěte nejnovější verzi, čímž zahodíte místní úpravy a načtete aktuální verzi, nebo pokračujte v úpravě konceptu."
+    },
+    "friendLedger": {
+      "title": "Sdílené výdaje",
+      "description": "Jednorázové výdaje rozdělené s tímto přítelem. Jejich zůstatky jsou zahrnuty ve výše uvedeném přehledu.",
+      "splitWith": "Rozděleno s {names}",
+      "yourShare": "Váš podíl: {amount}"
+    },
+    "new": {
+      "title": "Rozdělit s přáteli",
+      "description": "Vyberte přátele, kteří s vámi už mají společné výdaje ve stejné měně.",
+      "currencyLabel": "Měna",
+      "friendsLabel": "Přátelé",
+      "selectedCount": "Vybraní přátelé: {count}",
+      "clear": "Vymazat",
+      "continue": "Pokračovat",
+      "creatingDraft": "Vytváření konceptu…",
+      "selectAtLeastOne": "Pro pokračování vyberte alespoň jednoho přítele.",
+      "noFriendsTitle": "Zatím není s kým sdílet",
+      "noFriendsDescription": "Sdílené výdaje vycházejí z vašich stávajících společných výdajů s přítelem ve stejné měně. Nejprve vytvořte společné výdaje s přítelem a pak se vraťte rozdělit jeden výdaj.",
+      "createFriend": "Vytvořit společné výdaje s přítelem",
+      "loadError": "Přátele se nepodařilo načíst.",
+      "retry": "Zkusit znovu",
+      "draftError": "Sdílený výdaj se nepodařilo založit."
+    }
   }
 }

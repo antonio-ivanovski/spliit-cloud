@@ -153,6 +153,10 @@ export const expenseParamsSchema = z.object({
   expenseId: expenseIdParamSchema,
 })
 
+export const sharedExpenseParamsSchema = z.object({
+  sharedExpenseId: z.string().min(1).catch(''),
+})
+
 export const announcementIdParamSchema = z.string().min(1).catch('')
 
 export const announcementParamsSchema = z.object({

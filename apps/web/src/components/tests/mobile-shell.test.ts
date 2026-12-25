@@ -18,8 +18,12 @@ describe('mobile shell route policy', () => {
     expect(isFocusedMobilePath('/groups/demo/expenses/123/edit')).toBe(true)
     expect(isFocusedMobilePath('/groups/demo/edit')).toBe(true)
     expect(isFocusedMobilePath('/account/settings')).toBe(true)
+    expect(isFocusedMobilePath('/shared-expenses/new')).toBe(true)
+    expect(isFocusedMobilePath('/shared-expenses/shared-1')).toBe(true)
+    expect(isFocusedMobilePath('/shared-expenses/shared-1/edit')).toBe(true)
     expect(isFocusedMobilePath('/groups/demo/expenses')).toBe(false)
     expect(isFocusedMobilePath('/groups/demo/stats')).toBe(false)
+    expect(isFocusedMobilePath('/shared-expenses')).toBe(false)
   })
 
   it('keeps the mobile group navigation on settings', () => {
@@ -84,6 +88,33 @@ describe('mobile shell route policy', () => {
       title: 'BulkCategorize.title',
       to: '/groups/$groupId/expenses',
       params: { groupId: 'demo' },
+    })
+    expect(getFocusedRouteMeta('/shared-expenses/new', translate)).toEqual({
+      title: 'SharedExpenses.new.title',
+      to: '/',
+    })
+    expect(getFocusedRouteMeta('/shared-expenses/shared-1', translate)).toEqual(
+      {
+        title: 'SharedExpenses.detail.pageTitle',
+        to: '/',
+      },
+    )
+    expect(
+      getFocusedRouteMeta('/shared-expenses/shared-1/edit', translate),
+    ).toEqual({
+      title: 'SharedExpenses.form.editPageTitle',
+      to: '/shared-expenses/$sharedExpenseId',
+      params: { sharedExpenseId: 'shared-1' },
+    })
+    expect(
+      getFocusedRouteMeta(
+        '/shared-expenses/shared-1/edit',
+        translate,
+        '/shared-expenses/new',
+      ),
+    ).toEqual({
+      title: 'SharedExpenses.form.editPageTitle',
+      to: '/shared-expenses/new',
     })
   })
 })

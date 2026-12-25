@@ -765,6 +765,10 @@
       "cancelSuccess": "Suppression du groupe annulée.",
       "scheduledBadge": "Suppression le {date}",
       "readOnlyNotice": "Ce groupe est en lecture seule car sa suppression est programmée."
+    },
+    "sharedExpenseCard": {
+      "title": "Partager avec des amis",
+      "description": "Partagez une dépense avec plusieurs amis."
     }
   },
   "GroupForm": {
@@ -1079,7 +1083,8 @@
       "via": "par le biais de {currencies}"
     },
     "participant": {
-      "pending": "(invité)"
+      "pending": "(invité)",
+      "removed": "(supprimé)"
     },
     "readOnlyNotice": "Ce groupe est archivé. La dépense est affichée en lecture seule.",
     "PaidBySplitModeField": {
@@ -1532,7 +1537,8 @@
     "invalidEmoji": "Entrez un seul emoji.",
     "invalidColor": "Entrez une couleur hexadécimale valide, par exemple #1A2B3C.",
     "itemQuantityMaxDecimals": "La quantité de l'élément accepte trois décimales au maximum.",
-    "itemQuantityPositive": "La quantité de l'élément doit être supérieure à zéro."
+    "itemQuantityPositive": "La quantité de l'élément doit être supérieure à zéro.",
+    "amountPositive": "Le montant doit être supérieur à zéro."
   },
   "Categories": {
     "search": "Rechercher une catégorie…",
@@ -5223,5 +5229,57 @@
     "expenses": "Dépenses",
     "settings": "Paramètres",
     "continue_app": "Ouvrir Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Qui doit quoi à qui",
+      "owesYou": "{name} vous doit {amount}",
+      "youOwe": "Vous devez {amount} à {name}",
+      "owesOther": "{from} doit {amount} à {to}",
+      "unknownParticipant": "Participant inconnu"
+    },
+    "detail": {
+      "notFoundTitle": "Dépense partagée introuvable",
+      "notFoundDescription": "Cette dépense partagée a peut-être été supprimée ou vous n’y avez plus accès.",
+      "loadError": "Impossible de charger cette dépense partagée.",
+      "deleted": "Dépense partagée supprimée.",
+      "deleteError": "Impossible de supprimer la dépense partagée.",
+      "participants": "Les participants",
+      "removed": "Supprimé",
+      "backHome": "Retour à l'accueil",
+      "pageTitle": "Dépense partagée"
+    },
+    "form": {
+      "createTitle": "Nouvelle dépense partagée",
+      "editTitle": "Modifier : {title}",
+      "conflictError": "Cette dépense a été modifiée pendant que vous la modifiiez. Rechargez et réessayez.",
+      "saveError": "Impossible d’enregistrer la dépense partagée.",
+      "editPageTitle": "Modifier la dépense partagée",
+      "discardError": "Impossible d’abandonner le brouillon.",
+      "conflictDescription": "Cette dépense partagée a été modifiée pendant que vous la modifiiez. Rechargez la dernière version pour abandonner vos modifications locales et charger la version actuelle, ou continuez à modifier votre brouillon."
+    },
+    "friendLedger": {
+      "title": "Dépenses partagées",
+      "description": "Dépenses ponctuelles partagées avec cet ami. Leurs soldes sont inclus dans le suivi ci-dessus.",
+      "splitWith": "Partagée avec {names}",
+      "yourShare": "Votre part : {amount}"
+    },
+    "new": {
+      "title": "Partager avec des amis",
+      "description": "Choisissez des amis avec qui vous avez déjà un compte entre amis dans la même devise.",
+      "currencyLabel": "Devise",
+      "friendsLabel": "Amis",
+      "selectedCount": "Amis sélectionnés : {count}",
+      "clear": "Effacer",
+      "continue": "Continuer",
+      "creatingDraft": "Création du brouillon…",
+      "selectAtLeastOne": "Sélectionnez au moins un ami pour continuer.",
+      "noFriendsTitle": "Aucun ami avec qui partager pour le moment",
+      "noFriendsDescription": "Les dépenses partagées utilisent vos comptes entre amis individuels dans la même devise. Créez d’abord un compte entre amis, puis revenez partager une dépense.",
+      "createFriend": "Créer un compte entre amis",
+      "loadError": "Impossible de charger vos amis.",
+      "retry": "Réessayer",
+      "draftError": "Impossible de démarrer la dépense partagée."
+    }
   }
 }

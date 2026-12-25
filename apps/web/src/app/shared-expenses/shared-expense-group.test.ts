@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest'
+
+import { buildSharedExpenseGroup } from './shared-expense-group'
+import type { SharedExpenseDetails } from './shared-expense-group'
+
+function sharedExpense(
+  overrides?: Partial<SharedExpenseDetails>,
+): SharedExpenseDetails {
+  return {
+    id: 'shared-1',
+    ledgerId: 'ledger-1',
+    expenseId: null,
+    currency: '$',
+    currencyCode: 'USD',
+    createdByAccountId: 'me',
+    isDraft: true,
+    canEdit: true,
+    canDelete: true,
+    participants: [
+      {
+        id: 'lp-1',
+        accountId: 'me',
+        name: 'Alex',
+        image: 'https://example.com/alex.png',
+        removed: false,
+      },
+      {
+        id: 'lp-2',
+        accountId: 'peer',
+        name: 'Sam',
+        image: null,
+        removed: false,
+      },
+    ],
+    expense: null,
+    ...overrides,
+  }
+}
+
+describe('buildSharedExpenseGroup', () => {
+  it('adapts ledger, currency and participants for ExpenseForm', () => {
+    const group = buildSharedExpenseGroup(sharedExpense())
+
+    expect(group.id).toBe('shared-1')
+    expect(group.ledgerId).toBe('ledger-1')
+    expect(group.currency).toBe('$')
+    expect(group.currencyCode).toBe('USD')
+    expect(group.defaultEntryCurrencyCode).toBe('USD')
+    expect(group.participants).toEqual([
+      {
+        id: 'lp-1',
+        name: 'Alex',
+        account: {
+          id: 'me',
+          name: 'Alex',
+          image: 'https://example.com/alex.png',
+        },
+        pending: false,
+        unlinked: false,
+        removed: false,
+        canAssign: true,
+      },
+      {
+        id: 'lp-2',
+        name: 'Sam',
+        account: {
+          id: 'peer',
+          name: 'Sam',
+          image: null,
+        },
+        pending: false,
+        unlinked: false,
+        removed: false,
+        canAssign: true,
+      },
+    ])
+  })
+
+  it('marks account-less participants as unlinked with no account identity', () => {
+    const group = buildSharedExpenseGroup(
+      sharedExpense({
+        participants: [
+          {
+            id: 'lp-3',
+            accountId: null,
+            name: 'Deleted member',
+            image: null,
+            removed: true,
+          },
+        ],
+      }),
+    )
+
+    expect(group.participants[0]).toMatchObject({
+      id: 'lp-3',
+      name: 'Deleted member',
+      account: null,
+      unlinked: true,
+      removed: true,
+      canAssign: false,
+    })
+  })
+
+  it('keeps removed participants assignable only when stored on the expense rows', () => {
+    const storedExpense = {
+      paidByList: [{ ledgerParticipantId: 'lp-stored', shares: 1000 }],
+      paidFor: [{ ledgerParticipantId: 'lp-stored', shares: 1000 }],
+      items: [],
+      itemizedRemainder: null,
+    } as unknown as NonNullable<SharedExpenseDetails['expense']>
+    const group = buildSharedExpenseGroup(
+      sharedExpense({
+        expense: storedExpense,
+        participants: [
+          {
+            id: 'lp-active',
+            accountId: 'me',
+            name: 'Alex',
+            image: null,
+            removed: false,
+          },
+          {
+            id: 'lp-stored',
+            accountId: 'removed-account',
+            name: 'Former member',
+            image: null,
+            removed: true,
+          },
+          {
+            id: 'lp-unused',
+            accountId: 'gone-account',
+            name: 'Gone member',
+            image: null,
+            removed: true,
+          },
+        ],
+      }),
+    )
+
+    const byId = new Map(group.participants.map((p) => [p.id, p]))
+    expect(byId.get('lp-active')).toMatchObject({
+      removed: false,
+      canAssign: true,
+    })
+    expect(byId.get('lp-stored')).toMatchObject({
+      removed: true,
+      canAssign: true,
+    })
+    expect(byId.get('lp-unused')).toMatchObject({
+      removed: true,
+      canAssign: false,
+    })
+  })
+})

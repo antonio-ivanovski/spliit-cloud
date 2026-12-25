@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server'
 import { Effect } from 'effect'
 import { z } from 'zod'
 
-import { prisma } from '@spliit/db'
+import { GroupType, prisma } from '@spliit/db'
 import {
   computeSwapTemplateRateKeys,
   convertMinorUnitsByRate,
@@ -17,6 +17,7 @@ import {
   planNotificationForActivity,
 } from '../../../lib/api/activities'
 import { getApiBoss } from '../../../lib/api/boss'
+import { friendGroupParticipatesInSharedExpense } from '../../../lib/api/shared-expenses/access'
 import {
   authorizeSwapAccess,
   mapSwapErrorToTRPC,
@@ -175,6 +176,16 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
       throw new TRPCError({
         code: 'BAD_REQUEST',
         message: `Unsupported target currency: ${newCode}`,
+      })
+    }
+    if (
+      group.groupType === GroupType.FRIEND &&
+      (await friendGroupParticipatesInSharedExpense(prisma, group.id))
+    ) {
+      throw new TRPCError({
+        code: 'PRECONDITION_FAILED',
+        message:
+          'Cannot swap the currency of a friend ledger with active shared expenses.',
       })
     }
 
@@ -363,6 +374,16 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
     let seriesTemplatesConverted = 0
     await prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT "id" FROM "Group" WHERE "id" = ${group.id} FOR UPDATE`
+      if (
+        group.groupType === GroupType.FRIEND &&
+        (await friendGroupParticipatesInSharedExpense(tx, group.id))
+      ) {
+        throw new TRPCError({
+          code: 'PRECONDITION_FAILED',
+          message:
+            'Cannot swap the currency of a friend ledger with active shared expenses.',
+        })
+      }
       for (const expense of expenses) {
         const plan = planById.get(expense.id)
         if (!plan) continue

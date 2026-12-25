@@ -11,6 +11,7 @@ import {
 } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { SharedExpenseDebtSummary } from '@/app/shared-expenses/shared-expense-debts'
 import { useSyncedAccountPreferences } from '@/components/account-preferences-sync'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
@@ -52,8 +53,10 @@ import type {
 import { BasicDetailsCard } from './basic-details-card'
 import { isBlankCreateEntry } from './blank-create'
 import { isValidExpenseDate } from './currency-utils'
+import type { GroupShape } from './default-values'
 import {
   buildExpenseFormDefaults,
+  getAssignableParticipants,
   importDraftAsLoadedExpense,
 } from './default-values'
 import { DocumentsCard } from './documents-card'
@@ -71,6 +74,7 @@ import { ItemParticipantsModal } from './item-participants-modal'
 import { PaidByCard } from './paid-by-card'
 import { PaidForCard } from './paid-for-card'
 import type { ShareArrayName, ShareInputKey } from './share-row-input'
+import { createSharedExpenseFormInputSchema } from './shared-expense-schema'
 import {
   presetToFormPaidBySplit,
   presetToFormSplit,
@@ -149,7 +153,7 @@ export type ExpenseSubmitOutcome = 'saved' | 'deferred'
 
 export function ExpenseForm(props: {
   updateRecovery?: ExpenseUpdateRecovery
-  group: NonNullable<AppRouterOutput['groups']['get']['group']>
+  group: GroupShape
   expense?: AppRouterOutput['groups']['expenses']['get']['expense']
   /** Complete expense data held only by the file-import review flow. */
   draftExpense?: Expense
@@ -181,8 +185,21 @@ export function ExpenseForm(props: {
   readOnly?: boolean
   /** Locked series edit scope when editing a recurring expense. */
   editScope?: 'OCCURRENCE' | 'THIS_AND_FUTURE' | null
+  /**
+   * Shared expense mode: owns ledger currency, hides presets/recurrence, skips
+   * group-scoped queries, and shows the live direct-debt summary.
+   */
+  sharedExpenseMode?: boolean
+  /**
+   * Canonical Expense id used to seed the shared-expense live preview so its
+   * integer-cent remainder distribution matches what the server persists.
+   */
+  sharedExpenseExpenseId?: string
+  /** Disable cancel/back affordances while a draft discard is in flight. */
+  cancelDisabled?: boolean
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'ExpenseForm' })
+  const sharedExpenseMode = props.sharedExpenseMode === true
   const accountPreferences = useSyncedAccountPreferences()
   const accountTimeZone =
     accountPreferences?.timeZone ?? detectDeviceTimeZone() ?? 'UTC'
@@ -213,19 +230,21 @@ export function ExpenseForm(props: {
 
   const splitPresetsQuery = trpc.groups.splitPresets.list.useQuery(
     { groupId: props.group.id },
-    { enabled: !props.readOnly },
+    { enabled: !props.readOnly && !sharedExpenseMode },
   )
   const splitPresets: SplitPreset[] = useMemo(
-    () => splitPresetsQuery.data?.presets ?? [],
-    [splitPresetsQuery.data?.presets],
+    () => (sharedExpenseMode ? [] : (splitPresetsQuery.data?.presets ?? [])),
+    [sharedExpenseMode, splitPresetsQuery.data?.presets],
   )
-  const canManageSharedSplitPresets =
-    splitPresetsQuery.data?.canManageShared ??
-    (splitPresetsQuery.data as { canManage?: boolean } | undefined)
-      ?.canManage ??
-    false
-  const canManagePersonalSplitPresets =
-    splitPresetsQuery.data?.canManagePersonal ?? false
+  const canManageSharedSplitPresets = sharedExpenseMode
+    ? false
+    : (splitPresetsQuery.data?.canManageShared ??
+      (splitPresetsQuery.data as { canManage?: boolean } | undefined)
+        ?.canManage ??
+      false)
+  const canManagePersonalSplitPresets = sharedExpenseMode
+    ? false
+    : (splitPresetsQuery.data?.canManagePersonal ?? false)
   const suggestCategoryMutation =
     trpc.groups.expenses.suggestCategory.useMutation()
 
@@ -234,8 +253,11 @@ export function ExpenseForm(props: {
     [props.group],
   )
   const expenseFormSchema = useMemo(
-    () => createExpenseFormInputSchema(groupCurrency),
-    [groupCurrency],
+    () =>
+      sharedExpenseMode
+        ? createSharedExpenseFormInputSchema(groupCurrency)
+        : createExpenseFormInputSchema(groupCurrency),
+    [groupCurrency, sharedExpenseMode],
   )
 
   const form = useForm<ExpenseFormInputValues>({
@@ -442,9 +464,12 @@ export function ExpenseForm(props: {
     form,
     group: props.group,
     groupCurrency,
+    enabled: !sharedExpenseMode,
   })
 
-  const isIncome = conversion.isIncome
+  // Shared expense mode rejects negative amounts server-side, so keep the form
+  // in Expense copy while validation blocks the save.
+  const isIncome = !sharedExpenseMode && conversion.isIncome
 
   // Income expenses cannot stay on Settlement; move off it automatically
   // so saving an income expense doesn't accidentally settle a balance.
@@ -537,10 +562,12 @@ export function ExpenseForm(props: {
           unitPrice: item.unitPrice,
           quantity: item.quantity,
           splitMode: 'EVENLY' as const,
-          paidFor: props.group.participants.map((participant) => ({
-            participant: participant.id,
-            shares: 1,
-          })),
+          paidFor: getAssignableParticipants(props.group).map(
+            (participant) => ({
+              participant: participant.id,
+              shares: 1,
+            }),
+          ),
         })),
         { shouldDirty: true },
       )
@@ -767,8 +794,10 @@ export function ExpenseForm(props: {
             receiptScanContext={receiptScanContext}
             onReceiptAccepted={applyReceiptResult}
             heading={props.heading}
+            cancelDisabled={props.cancelDisabled}
             {...conversion}
             groupCurrency={groupCurrency}
+            sharedExpenseMode={sharedExpenseMode}
           />
           <ExpenseItemsCard
             form={form}
@@ -825,6 +854,7 @@ export function ExpenseForm(props: {
                 canManagePersonal={
                   canManagePersonal ?? canManagePersonalSplitPresets
                 }
+                hidePresets={sharedExpenseMode}
               />
             )}
           />
@@ -844,6 +874,7 @@ export function ExpenseForm(props: {
             initialLoadedSource={automaticDefaultPaidForSource}
             isCreate={isCreate}
             inputRefs={shareInputRefs}
+            hidePresets={sharedExpenseMode}
           />
           <PaidByCard
             form={form}
@@ -860,6 +891,7 @@ export function ExpenseForm(props: {
             initialLoadedPreset={automaticDefaultPaidByPreset}
             initialLoadedSource={automaticDefaultPaidBySource}
             inputRefs={shareInputRefs}
+            hidePresets={sharedExpenseMode}
           />
           {props.runtimeFeatureFlags.enableExpenseDocuments && (
             <DocumentsCard
@@ -872,6 +904,18 @@ export function ExpenseForm(props: {
               }
               receiptContext={receiptScanContext}
               onReceiptAccepted={applyReceiptResult}
+            />
+          )}
+          {sharedExpenseMode && (
+            <SharedExpenseDebtSummary
+              form={form}
+              currency={groupCurrency}
+              participants={props.group.participants}
+              participantIds={getAssignableParticipants(props.group).map(
+                (participant) => participant.id,
+              )}
+              expenseId={props.sharedExpenseExpenseId ?? props.group.id}
+              currentParticipantId={props.currentLedgerParticipantId}
             />
           )}
           <ValidationSummary form={form} />
@@ -900,7 +944,8 @@ export function ExpenseForm(props: {
             cancelLink={
               props.cancelLink ?? expenseFormCancelLink(props.group.id)
             }
-            submitDisabled={persisted}
+            cancelDisabled={props.cancelDisabled}
+            submitDisabled={persisted || props.cancelDisabled}
           />
         </form>
       </Form>

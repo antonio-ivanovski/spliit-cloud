@@ -765,6 +765,10 @@
       "cancelSuccess": "מחיקת הקבוצה בוטלה.",
       "scheduledBadge": "מחיקה ב-{date}",
       "readOnlyNotice": "הקבוצה הזו לקריאה בלבד כי היא מתוזמנת למחיקה."
+    },
+    "sharedExpenseCard": {
+      "title": "חלוקה עם חברים",
+      "description": "לחלק הוצאה אחת עם כמה חברים."
     }
   },
   "GroupForm": {
@@ -1079,7 +1083,8 @@
     "saving": "שומר…",
     "cancel": "ביטול",
     "participant": {
-      "pending": "(הוזמן)"
+      "pending": "(הוזמן)",
+      "removed": "(הוסר)"
     },
     "readOnlyNotice": "קבוצה זו בארכיון. ההוצאה מוצגת לקריאה בלבד.",
     "PaidBySplitModeField": {
@@ -1532,7 +1537,8 @@
     "invalidEmoji": "הזן אימוג'י אחד בלבד.",
     "invalidColor": "הזן צבע הקס תקין, למשל #1A2B3C.",
     "itemQuantityMaxDecimals": "כמות הפריט תומכת בעד 3 מקומות עשרוניים.",
-    "itemQuantityPositive": "כמות הפריט חייבת להיות גדולה מ-0."
+    "itemQuantityPositive": "כמות הפריט חייבת להיות גדולה מ-0.",
+    "amountPositive": "הסכום חייב להיות גדול מאפס."
   },
   "Categories": {
     "search": "חפש קטגוריה...",
@@ -5230,5 +5236,57 @@
     "expenses": "הוצאות",
     "settings": "הגדרות",
     "continue_app": "פתיחת Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "מי חייב למי",
+      "owesYou": "{name} חייב לך {amount}",
+      "youOwe": "אתה חייב ל{name} {amount}",
+      "owesOther": "{from} חייב ל{to} {amount}",
+      "unknownParticipant": "משתתף לא ידוע"
+    },
+    "detail": {
+      "notFoundTitle": "ההוצאה המשותפת לא נמצאה",
+      "notFoundDescription": "ייתכן שההוצאה המשותפת הזו נמחקה או שאין לך עוד גישה אליה.",
+      "loadError": "לא ניתן היה לטעון את ההוצאה המשותפת הזו.",
+      "deleted": "ההוצאה המשותפת נמחקה.",
+      "deleteError": "לא ניתן למחוק את ההוצאה המשותפת.",
+      "participants": "משתתפים",
+      "removed": "הוסר",
+      "backHome": "חזרה לדף הבית",
+      "pageTitle": "הוצאה משותפת"
+    },
+    "form": {
+      "createTitle": "הוצאה משותפת חדשה",
+      "editTitle": "עריכה: {title}",
+      "conflictError": "ההוצאה השתנתה בזמן שערכת אותה. טען מחדש ונסה שוב.",
+      "saveError": "לא ניתן לשמור את ההוצאה המשותפת.",
+      "editPageTitle": "עריכת ההוצאה המשותפת",
+      "discardError": "לא ניתן לבטל את הטיוטה.",
+      "conflictDescription": "ההוצאה המשותפת הזו השתנתה בזמן שערכת אותה. טען את הגרסה העדכנית כדי לוותר על השינויים המקומיים שלך ולטעון את הגרסה הנוכחית, או המשך לערוך את הטיוטה שלך."
+    },
+    "friendLedger": {
+      "title": "הוצאות משותפות",
+      "description": "הוצאות חד-פעמיות שחולקו עם חבר זה. היתרות של החבר כלולות בפנקס שלמעלה.",
+      "splitWith": "חלוקה עם {names}",
+      "yourShare": "החלק שלך: {amount}"
+    },
+    "new": {
+      "title": "חלוקה עם חברים",
+      "description": "בחר חברים שכבר יש להם איתך פנקס חבר באותו מטבע.",
+      "currencyLabel": "מטבע",
+      "friendsLabel": "חברים",
+      "selectedCount": "חברים שנבחרו: {count}",
+      "clear": "ניקוי",
+      "continue": "המשך",
+      "creatingDraft": "יוצר טיוטה…",
+      "selectAtLeastOne": "בחר לפחות חבר אחד כדי להמשיך.",
+      "noFriendsTitle": "אין עדיין חברים לחלוק איתם",
+      "noFriendsDescription": "הוצאות משותפות משתמשות בפנקסי החבר אחד-על-אחד הקיימים שלך באותו מטבע. צור קודם פנקס חבר, ואז חזור לחלק הוצאה אחת.",
+      "createFriend": "צור פנקס חבר",
+      "loadError": "לא ניתן לטעון את החברים שלך.",
+      "retry": "נסה שוב",
+      "draftError": "לא ניתן להתחיל את ההוצאה המשותפת."
+    }
   }
 }

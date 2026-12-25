@@ -779,6 +779,10 @@
       "cancelSuccess": "Verwijdering van de groep geannuleerd.",
       "scheduledBadge": "Verwijdering op {date}",
       "readOnlyNotice": "Deze groep is alleen-lezen omdat deze gepland staat voor verwijdering."
+    },
+    "sharedExpenseCard": {
+      "title": "Verdeel met vrienden",
+      "description": "Verdeel één uitgave met meerdere vrienden."
     }
   },
   "GroupForm": {
@@ -1071,7 +1075,8 @@
     "selectAll": "Selecteer iedereen",
     "shares": "deel/delen",
     "participant": {
-      "pending": "(uitgenodigd)"
+      "pending": "(uitgenodigd)",
+      "removed": "(verwijderd)"
     },
     "SplitModeField": {
       "label": "Split soort",
@@ -1552,7 +1557,8 @@
     "invalidEmoji": "Vul één emoji in.",
     "invalidColor": "Vul een geldige hex-kleur in, zoals #1A2B3C.",
     "itemQuantityMaxDecimals": "Het aantal van het item mag maximaal 3 decimalen hebben.",
-    "itemQuantityPositive": "Het aantal van het item moet groter zijn dan 0."
+    "itemQuantityPositive": "Het aantal van het item moet groter zijn dan 0.",
+    "amountPositive": "Het bedrag moet groter dan nul zijn."
   },
   "Categories": {
     "search": "Categorie zoeken…",
@@ -5265,5 +5271,57 @@
     "expenses": "Uitgaven",
     "settings": "Instellingen",
     "continue_app": "Spliit Cloud openen"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Wie is wie iets verschuldigd",
+      "owesYou": "{name} is je {amount} verschuldigd",
+      "youOwe": "Je bent {name} {amount} verschuldigd",
+      "owesOther": "{from} is {to} {amount} verschuldigd",
+      "unknownParticipant": "Onbekende deelnemer"
+    },
+    "detail": {
+      "notFoundTitle": "Gedeelde uitgave niet gevonden",
+      "notFoundDescription": "Deze gedeelde uitgave is mogelijk verwijderd of je hebt er geen toegang meer toe.",
+      "loadError": "Deze gedeelde uitgave kon niet worden geladen.",
+      "deleted": "Gedeelde uitgave verwijderd.",
+      "deleteError": "De gedeelde uitgave kon niet worden verwijderd.",
+      "participants": "Deelnemers",
+      "removed": "Verwijderd",
+      "backHome": "Terug naar startpagina",
+      "pageTitle": "Gedeelde uitgave"
+    },
+    "form": {
+      "createTitle": "Nieuwe gedeelde uitgave",
+      "editTitle": "Bewerken: {title}",
+      "conflictError": "Deze uitgave is gewijzigd terwijl je deze bewerkte. Laad de nieuwste versie en probeer het opnieuw.",
+      "saveError": "De gedeelde uitgave kon niet worden opgeslagen.",
+      "editPageTitle": "Gedeelde uitgave bewerken",
+      "discardError": "Het concept kon niet worden verworpen.",
+      "conflictDescription": "Deze gedeelde uitgave is gewijzigd terwijl je deze bewerkte. Laad de nieuwste versie om je lokale wijzigingen te verwerpen en de huidige versie te laden, of blijf je concept bewerken."
+    },
+    "friendLedger": {
+      "title": "Gedeelde uitgaven",
+      "description": "Eenmalige uitgaven verdeeld met deze vriend(in). De bijbehorende saldi zijn opgenomen in het overzicht hierboven.",
+      "splitWith": "Verdeeld met {names}",
+      "yourShare": "Jouw aandeel: {amount}"
+    },
+    "new": {
+      "title": "Verdeel met vrienden",
+      "description": "Kies vrienden met wie je al een vriendensaldo in dezelfde valuta hebt.",
+      "currencyLabel": "Valuta",
+      "friendsLabel": "Vrienden",
+      "selectedCount": "Geselecteerde vrienden: {count}",
+      "clear": "Selectie wissen",
+      "continue": "Doorgaan",
+      "creatingDraft": "Concept aanmaken…",
+      "selectAtLeastOne": "Selecteer ten minste één vriend om verder te gaan.",
+      "noFriendsTitle": "Nog geen vrienden om mee te verdelen",
+      "noFriendsDescription": "Gedeelde uitgaven gebruiken je bestaande één-op-één-vriendensaldi in dezelfde valuta. Maak eerst een vriendensaldo aan en kom dan terug om één uitgave te verdelen.",
+      "createFriend": "Vriendensaldo aanmaken",
+      "loadError": "Je vrienden konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "draftError": "De gedeelde uitgave kon niet worden gestart."
+    }
   }
 }

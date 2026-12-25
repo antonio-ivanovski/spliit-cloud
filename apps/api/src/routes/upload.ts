@@ -624,6 +624,14 @@ async function mintUploadPresign({
           },
         },
       },
+      sharedExpense: {
+        include: {
+          participants: {
+            where: { accountId, removedAt: null },
+            select: { id: true },
+          },
+        },
+      },
     },
   })
 
@@ -631,8 +639,10 @@ async function mintUploadPresign({
     return Response.json({ error: 'Ledger not found' }, { status: 404 })
   }
 
-  const isMember = ledger.group && ledger.group.members.length > 0
-  if (!isMember) {
+  const isGroupMember = Boolean(ledger.group && ledger.group.members.length > 0)
+  const isSharedExpenseParticipant =
+    ledger.sharedExpense != null && ledger.sharedExpense.participants.length > 0
+  if (!isGroupMember && !isSharedExpenseParticipant) {
     return Response.json(
       { error: 'Not authorized to upload to this ledger' },
       { status: 403 },

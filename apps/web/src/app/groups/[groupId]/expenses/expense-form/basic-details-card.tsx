@@ -41,7 +41,6 @@ import type { RuntimeFeatureFlags } from '@/lib/featureFlags'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import { formatCurrency, formatNumber } from '@/lib/utils'
 import type { trpc } from '@/trpc/client'
-import type { AppRouterOutput } from '@spliit/api/router'
 import type {
   Currency,
   ExpenseFormInputValues,
@@ -72,13 +71,29 @@ import {
   parseCurrencyPaste,
 } from './currency-utils'
 import { applySplitToAll } from './default-item-split'
-import { getNeutralDefaultSplit } from './default-values'
+import {
+  getAssignableParticipants,
+  getNeutralDefaultSplit,
+  type GroupShape,
+} from './default-values'
 import { ExpenseDateTimeField } from './expense-date-time-field'
 import { expenseTabPriority } from './focus-navigation'
 import { RecurrenceSection } from './recurrence-section'
 import { useSuggestCategoryFromTitle } from './use-suggest-category-from-title'
 
-type Group = NonNullable<AppRouterOutput['groups']['get']['group']>
+type Group = GroupShape
+
+/**
+ * Shared expenses reject settlement entries and do not support income mode
+ * server-side, so keep both categories out of the selector in shared mode.
+ */
+const SHARED_EXPENSE_CATEGORIES = DEFAULT_CATEGORIES.filter(
+  (category) =>
+    category.id !== SETTLEMENT_CATEGORY_ID &&
+    category.parentId !== SETTLEMENT_CATEGORY_ID &&
+    category.id !== INCOME_CATEGORY_ID &&
+    category.parentId !== INCOME_CATEGORY_ID,
+)
 
 /**
  * Escalation banner for frozen/statutory rates, derived from the same
@@ -135,6 +150,7 @@ export function BasicDetailsCard(props: {
   initialRecurrence?: ExpenseFormInputValues['recurrence']
   heading?: string
   cancelLink?: ExpenseCancelLink
+  cancelDisabled?: boolean
   suggestCategoryMutation: ReturnType<
     typeof trpc.groups.expenses.suggestCategory.useMutation
   >
@@ -177,9 +193,15 @@ export function BasicDetailsCard(props: {
     info: ReceiptExtractedInfo
     document: ReceiptDocument
   }) => void
+  /**
+   * Shared expenses lock the ledger currency, hide recurrence, and skip
+   * category suggestions because there is no group context.
+   */
+  sharedExpenseMode?: boolean
 }) {
   const { form, group, groupCurrency, readOnly, sExpense, isCreate, heading } =
     props
+  const sharedExpenseMode = props.sharedExpenseMode === true
   const { t } = useTranslation(undefined, { keyPrefix: 'ExpenseForm' })
   const { t: tGroups } = useTranslation(undefined, { keyPrefix: 'Groups' })
   const { t: tCategories } = useTranslation(undefined, {
@@ -202,6 +224,7 @@ export function BasicDetailsCard(props: {
     enableHistorySuggest: props.runtimeFeatureFlags.enableHistorySuggest,
     localThresholds: props.runtimeFeatureFlags.categoryLocalThresholds,
     suggestCategoryMutation: props.suggestCategoryMutation,
+    disabled: sharedExpenseMode,
   })
   const [calculatorOpen, setCalculatorOpen] = useState(false)
   const [calculatorExpression, setCalculatorExpression] = useState<
@@ -253,7 +276,7 @@ export function BasicDetailsCard(props: {
       title: '',
       unitPrice: Number(formatCalculatorAmount(item.unitPrice, inputCurrency)),
       quantity: item.quantity,
-      paidFor: group.participants.map((participant) => ({
+      paidFor: getAssignableParticipants(group).map((participant) => ({
         participant: participant.id,
         shares: 1,
       })),
@@ -311,6 +334,7 @@ export function BasicDetailsCard(props: {
           size="icon"
           className="-ms-2 hidden shrink-0 sm:inline-flex"
           nativeButton={false}
+          disabled={props.cancelDisabled}
           render={
             <Link
               data-expense-tab-after-secondary
@@ -319,6 +343,10 @@ export function BasicDetailsCard(props: {
                 params: { groupId: group.id },
               })}
               title={tGroups('backToExpenses')}
+              aria-disabled={props.cancelDisabled || undefined}
+              onClick={(event) => {
+                if (props.cancelDisabled) event.preventDefault()
+              }}
             />
           }
         >
@@ -341,7 +369,11 @@ export function BasicDetailsCard(props: {
                   name="category"
                   render={({ field: categoryField }) => (
                     <CategorySelector
-                      categories={DEFAULT_CATEGORIES}
+                      categories={
+                        sharedExpenseMode
+                          ? SHARED_EXPENSE_CATEGORIES
+                          : DEFAULT_CATEGORIES
+                      }
                       defaultValue={categoryField.value}
                       compact
                       onValueChange={(categoryId) => {
@@ -440,7 +472,7 @@ export function BasicDetailsCard(props: {
             <FormItem className="order-2 col-span-1 min-w-0 space-y-2">
               <FormLabel>{t('amountField.label')}</FormLabel>
               <div className="flex min-h-10 w-full overflow-hidden rounded-md border border-input bg-background transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
-                {group.currencyCode ? (
+                {group.currencyCode && !sharedExpenseMode ? (
                   <CurrencySelector
                     currencies={props.originalCurrencies}
                     defaultValue={form.watch('originalCurrency') ?? ''}
@@ -469,10 +501,16 @@ export function BasicDetailsCard(props: {
                     variant="outline"
                     disabled
                     className="h-10 shrink-0 gap-2 rounded-none border-0 border-e border-input px-3"
-                    aria-label={group.currency}
+                    aria-label={
+                      sharedExpenseMode
+                        ? (group.currencyCode ?? group.currency)
+                        : group.currency
+                    }
                   >
                     <span className="text-sm font-medium">
-                      {group.currency}
+                      {sharedExpenseMode
+                        ? (group.currencyCode ?? group.currency)
+                        : group.currency}
                     </span>
                   </Button>
                 )}
@@ -513,7 +551,11 @@ export function BasicDetailsCard(props: {
                         event.preventDefault()
                         setCalculatorExpression(parsed.amount)
                         onChange(parsed.amount)
-                        if (parsed.currencyCode && group.currencyCode) {
+                        if (
+                          parsed.currencyCode &&
+                          group.currencyCode &&
+                          !sharedExpenseMode
+                        ) {
                           form.setValue(
                             'originalCurrency',
                             parsed.currencyCode,
@@ -814,16 +856,18 @@ export function BasicDetailsCard(props: {
               sExpense={sExpense}
             />
           </div>
-          <div className="min-w-0">
-            <RecurrenceSection
-              form={form}
-              readOnly={readOnly}
-              isCopy={props.isCopy}
-              currentSequence={props.recurrenceSequence}
-              editScope={props.editScope}
-              initialRecurrence={props.initialRecurrence}
-            />
-          </div>
+          {!sharedExpenseMode && (
+            <div className="min-w-0">
+              <RecurrenceSection
+                form={form}
+                readOnly={readOnly}
+                isCopy={props.isCopy}
+                currentSequence={props.recurrenceSequence}
+                editScope={props.editScope}
+                initialRecurrence={props.initialRecurrence}
+              />
+            </div>
+          )}
         </section>
 
         <section className="order-5 col-span-full grid min-w-0 gap-4">

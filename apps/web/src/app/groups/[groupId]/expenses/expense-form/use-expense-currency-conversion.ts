@@ -17,6 +17,8 @@ export function useExpenseCurrencyConversion(args: {
   form: UseFormReturn<ExpenseFormInputValues>
   group: Group
   groupCurrency: Currency
+  /** Shared mode locks the ledger currency and must not query group data. */
+  enabled?: boolean
 }): {
   originalCurrency: Currency
   originalCurrencies: ReturnType<typeof useCurrencies>
@@ -90,16 +92,21 @@ export function useExpenseCurrencyConversion(args: {
       })
     : { code: '', symbol: 'Custom', rounding: 0, decimal_digits: 2 }
   const originalCurrencies = useCurrencies('')
+  const enabled = args.enabled !== false
   const exchangeRate = useCurrencyRate(
     new Date(`${watchedExpenseDay}T00:00:00.000Z`),
     watchedOriginalCurrency ?? '',
     args.groupCurrency.code,
+    { enabled },
   )
 
-  const commonCurrenciesQuery = trpc.groups.expenses.commonCurrencies.useQuery({
-    groupId: args.group.id,
-    ...useGroupAccessSearch(),
-  })
+  const commonCurrenciesQuery = trpc.groups.expenses.commonCurrencies.useQuery(
+    {
+      groupId: args.group.id,
+      ...useGroupAccessSearch(),
+    },
+    { enabled },
+  )
   const pinnedCurrencyCode = args.group.currencyCode || undefined
   // Only swap the static common list after a successful response.
   const recommendedCurrencyCodes = commonCurrenciesQuery.isSuccess
@@ -107,6 +114,7 @@ export function useExpenseCurrencyConversion(args: {
     : undefined
 
   const conversionRequired = !!(
+    enabled &&
     args.group.currencyCode &&
     args.group.currencyCode.length &&
     originalCurrency.code.length &&

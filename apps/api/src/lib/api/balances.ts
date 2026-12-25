@@ -14,15 +14,23 @@ import { buildExpenseActivityData, logActivity } from './activities'
 import { getGroupBalanceExpenses } from './expenses'
 import { toBalanceExpense } from './selects/balance-expense'
 import { randomId } from './shared'
+import { getFriendLedgerSharedBalanceExpenses } from './shared-expenses/balances'
 
 /** Compute the per-ledger-participant balance for every member of a group. */
 export async function getGroupBalances(
   groupId: string,
   ledgerId?: string,
   client: Prisma.TransactionClient | typeof prisma = prisma,
+  options: { includeSharedExpenses?: boolean } = {},
 ): Promise<Balances> {
-  const rows = await getGroupBalanceExpenses(groupId, ledgerId, client)
-  const expenses = rows.map(toBalanceExpense)
+  const includeSharedExpenses = options.includeSharedExpenses ?? true
+  const [rows, sharedExpenses] = await Promise.all([
+    getGroupBalanceExpenses(groupId, ledgerId, client),
+    includeSharedExpenses
+      ? getFriendLedgerSharedBalanceExpenses(groupId, ledgerId, client)
+      : Promise.resolve([]),
+  ])
+  const expenses = [...rows.map(toBalanceExpense), ...sharedExpenses]
   const balances = getBalances(expenses)
   const suggestedSettlements = getSuggestedSettlements(balances)
   return getPublicBalances(suggestedSettlements)
@@ -179,7 +187,9 @@ export async function createSettlementExpensesForLeave(
   actor: { accountId: string },
   client: Prisma.TransactionClient | typeof prisma = prisma,
 ): Promise<{ createdExpenses: number; activities: SettlementActivityMeta[] }> {
-  const balances = await getGroupBalances(groupId)
+  const balances = await getGroupBalances(groupId, undefined, client, {
+    includeSharedExpenses: false,
+  })
   const legs = getSettlementLegsForParticipant(balances, participantId)
   if (legs.length === 0) return { createdExpenses: 0, activities: [] }
 

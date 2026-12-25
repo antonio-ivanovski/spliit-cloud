@@ -16,6 +16,8 @@ export type DistributionParticipant = {
   name: string
   pending?: boolean
   unlinked?: boolean
+  removed?: boolean
+  canAssign?: boolean
   account?: {
     id: string
     name?: string | null
@@ -50,6 +52,9 @@ export function SplitDistributionEditor(props: {
   const { t: tMembers } = useTranslation(undefined, {
     keyPrefix: 'Members',
   })
+  const assignableCount = props.participants.filter(
+    (participant) => participant.canAssign !== false,
+  ).length
 
   return (
     <>
@@ -70,7 +75,7 @@ export function SplitDistributionEditor(props: {
           disabled={props.readOnly}
           onClick={props.onToggleAll}
         >
-          {props.selectedCount === props.participants.length
+          {props.selectedCount === assignableCount
             ? t('selectNone')
             : t('selectAll')}
         </Button>

@@ -14,10 +14,12 @@ export function ExpenseVersionConflictDialog({
   open,
   onKeepDraft,
   onReload,
+  description,
 }: {
   open: boolean
   onKeepDraft: () => void
   onReload: () => void | Promise<void>
+  description?: string
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'ExpenseForm.Expense' })
   return (
@@ -29,7 +31,7 @@ export function ExpenseVersionConflictDialog({
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{t('conflictTitle')}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            {t('conflictDescription')}
+            {description ?? t('conflictDescription')}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogFooter>

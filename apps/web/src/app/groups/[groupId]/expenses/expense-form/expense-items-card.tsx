@@ -29,7 +29,6 @@ import {
 import { useLocale } from '@/i18n/react'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import { cn, formatCurrency } from '@/lib/utils'
-import type { AppRouterOutput } from '@spliit/api/router'
 import type {
   Currency,
   ExpenseFormInputValues,
@@ -58,12 +57,16 @@ import {
   getExpenseSeedForItemized,
 } from './default-item-split'
 import { DefaultSplitAction } from './default-split-action'
-import { getNeutralDefaultSplit } from './default-values'
+import {
+  getAssignableParticipants,
+  getNeutralDefaultSplit,
+  type GroupShape,
+} from './default-values'
 import { ExpenseItemRow, expenseItemGridClass } from './expense-item-row'
 import type { SplitPreset } from './split-presets'
 import { isFillerItem, withAutoOtherFiller } from './use-auto-other-filler'
 
-type Group = NonNullable<AppRouterOutput['groups']['get']['group']>
+type Group = GroupShape
 type ItemSplitMode = ExpenseFormItemValues['splitMode']
 type EditingTarget =
   | { kind: 'item'; index: number }
@@ -80,7 +83,7 @@ function makeDefaultItem(
   const splitMode: ItemSplitMode = commonSplit?.splitMode ?? 'EVENLY'
   const paidFor =
     commonSplit?.paidFor ??
-    group.participants.map((p) => ({
+    getAssignableParticipants(group).map((p) => ({
       participant: p.id,
       shares: 1,
     }))
@@ -374,7 +377,7 @@ export function ExpenseItemsCard({
       })
       const { paidFor } = computePaidForFromItems(
         apiItems,
-        group.participants.map((participant) => participant.id),
+        getAssignableParticipants(group).map((participant) => participant.id),
         amountAsMinorUnits(amountMajor, groupCurrency),
         { splitMode: 'EVENLY', paidFor: [], allocationMode: 'PROPORTIONAL' },
       )
@@ -384,7 +387,7 @@ export function ExpenseItemsCard({
       const itemsSum = apiItems.reduce((sum, item) => sum + item.amount, 0)
       const { paidFor: itemsOnly } = computePaidForFromItems(
         apiItems,
-        group.participants.map((participant) => participant.id),
+        getAssignableParticipants(group).map((participant) => participant.id),
         itemsSum,
       )
       const itemsOnlyById = new Map(
@@ -715,7 +718,7 @@ export function ExpenseItemsCard({
             title: t('items.other'),
             paidFor: fillerItem.paidFor.length
               ? fillerItem.paidFor
-              : group.participants.map((participant) => ({
+              : getAssignableParticipants(group).map((participant) => ({
                   participant: participant.id,
                   shares: 1,
                 })),

@@ -466,3 +466,14 @@ export function getSuggestedSettlements(
     ({ amount }) => Math.round(amount) + 0 !== 0,
   )
 }
+
+/**
+ * Derive deterministic pairwise obligations for one expense using the same
+ * balances -> suggested settlements pipeline as group balances. Amounts are in
+ * the expense's ledger currency; `from` owes `to`.
+ */
+export function getExpenseObligations(
+  expense: BalanceExpense,
+): SuggestedSettlement[] {
+  return getSuggestedSettlements(getBalances([expense]))
+}

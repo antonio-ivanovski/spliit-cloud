@@ -779,6 +779,10 @@
       "cancelSuccess": "Die Löschung der Gruppe wurde abgebrochen.",
       "scheduledBadge": "Löschung am {date}",
       "readOnlyNotice": "Diese Gruppe ist schreibgeschützt, weil ihre Löschung geplant ist."
+    },
+    "sharedExpenseCard": {
+      "title": "Mit Freunden aufteilen",
+      "description": "Eine Ausgabe mit mehreren Freunden aufteilen."
     }
   },
   "GroupForm": {
@@ -1071,7 +1075,8 @@
     "selectAll": "Alle auswählen",
     "shares": "Anteil(e)",
     "participant": {
-      "pending": "(eingeladen)"
+      "pending": "(eingeladen)",
+      "removed": "(entfernt)"
     },
     "SplitModeField": {
       "label": "Aufteilungsart",
@@ -1552,7 +1557,8 @@
     "invalidEmoji": "Gib ein einzelnes Emoji ein.",
     "invalidColor": "Gib eine gültige Hex-Farbe ein, z. B. #1A2B3C.",
     "itemQuantityMaxDecimals": "Die Menge des Postens darf höchstens 3 Dezimalstellen haben.",
-    "itemQuantityPositive": "Die Menge des Postens muss größer als 0 sein."
+    "itemQuantityPositive": "Die Menge des Postens muss größer als 0 sein.",
+    "amountPositive": "Der Betrag muss größer als null sein."
   },
   "Categories": {
     "search": "Nach Kategorie suchen...",
@@ -5265,5 +5271,57 @@
     "expenses": "Ausgaben",
     "settings": "Einstellungen",
     "continue_app": "Spliit Cloud öffnen"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Wer schuldet wem",
+      "owesYou": "{name} schuldet dir {amount}",
+      "youOwe": "Du schuldest {name} {amount}",
+      "owesOther": "{from} schuldet {to} {amount}",
+      "unknownParticipant": "Unbekannter Teilnehmer"
+    },
+    "detail": {
+      "notFoundTitle": "Geteilte Ausgabe nicht gefunden",
+      "notFoundDescription": "Diese geteilte Ausgabe wurde möglicherweise gelöscht, oder du hast keinen Zugriff mehr darauf.",
+      "loadError": "Diese geteilte Ausgabe konnte nicht geladen werden.",
+      "deleted": "Geteilte Ausgabe gelöscht.",
+      "deleteError": "Die geteilte Ausgabe konnte nicht gelöscht werden.",
+      "participants": "Teilnehmer",
+      "removed": "Entfernt",
+      "backHome": "Zurück zur Startseite",
+      "pageTitle": "Geteilte Ausgabe"
+    },
+    "form": {
+      "createTitle": "Neue geteilte Ausgabe",
+      "editTitle": "Bearbeiten: {title}",
+      "conflictError": "Diese Ausgabe wurde geändert, während du sie bearbeitet hast. Lade die neueste Version und versuche es erneut.",
+      "saveError": "Die geteilte Ausgabe konnte nicht gespeichert werden.",
+      "editPageTitle": "Geteilte Ausgabe bearbeiten",
+      "discardError": "Der Entwurf konnte nicht verworfen werden.",
+      "conflictDescription": "Diese geteilte Ausgabe wurde geändert, während du sie bearbeitet hast. Lade die neueste Version, um deine lokalen Änderungen zu verwerfen und die aktuelle Version zu laden, oder bearbeite deinen Entwurf weiter."
+    },
+    "friendLedger": {
+      "title": "Geteilte Ausgaben",
+      "description": "Einmalige Ausgaben, die mit dieser Person aufgeteilt wurden. Die zugehörigen Salden sind im obigen Freundeskonto enthalten.",
+      "splitWith": "Aufgeteilt mit {names}",
+      "yourShare": "Dein Anteil: {amount}"
+    },
+    "new": {
+      "title": "Mit Freunden aufteilen",
+      "description": "Wähle Freunde aus, mit denen du bereits ein Freundeskonto in derselben Währung hast.",
+      "currencyLabel": "Währung",
+      "friendsLabel": "Freunde",
+      "selectedCount": "Ausgewählte Freunde: {count}",
+      "clear": "Auswahl leeren",
+      "continue": "Weiter",
+      "creatingDraft": "Entwurf wird erstellt…",
+      "selectAtLeastOne": "Wähle mindestens einen Freund aus, um fortzufahren.",
+      "noFriendsTitle": "Noch keine Freunde zum Aufteilen",
+      "noFriendsDescription": "Geteilte Ausgaben nutzen deine bestehenden Freundeskonten mit einzelnen Freunden in derselben Währung. Erstelle zuerst ein Freundeskonto und komm dann zurück, um eine Ausgabe aufzuteilen.",
+      "createFriend": "Freundeskonto erstellen",
+      "loadError": "Deine Freunde konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "draftError": "Die geteilte Ausgabe konnte nicht gestartet werden."
+    }
   }
 }

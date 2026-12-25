@@ -37,6 +37,8 @@ export function PaidByRow({
     name: string
     pending?: boolean
     unlinked?: boolean
+    removed?: boolean
+    canAssign?: boolean
     account?: { id: string; name?: string | null; image?: string | null } | null
   }
   payerCurrency: Currency
@@ -63,6 +65,13 @@ export function PaidByRow({
   })
 
   const { id } = participant
+  const assignable = participant.canAssign !== false
+  const rowReadOnly = readOnly || !assignable
+  const statusLabel = participant.removed ? (
+    <ParticipantPendingLabel text={t('participant.removed')} />
+  ) : participant.pending ? (
+    <ParticipantPendingLabel text={t('participant.pending')} />
+  ) : undefined
   const isOriginalPayer = payerCurrency.code !== groupCurrency.code
   // paidBy shares are entered in the payer currency, which matches the
   // typed `amount` (the selected expense currency). For non-converted
@@ -108,7 +117,7 @@ export function PaidByRow({
             participant={participant}
             checked={checked}
             onCheckedChange={(checked) => {
-              if (readOnly) return
+              if (rowReadOnly) return
               const options = {
                 shouldDirty: true,
                 shouldTouch: true,
@@ -134,12 +143,8 @@ export function PaidByRow({
                 )
               }
             }}
-            disabled={readOnly}
-            pendingLabel={
-              participant.pending ? (
-                <ParticipantPendingLabel text={t('participant.pending')} />
-              ) : undefined
-            }
+            disabled={rowReadOnly}
+            pendingLabel={statusLabel}
             preview={
               checked &&
               !isSettlement &&
@@ -162,6 +167,7 @@ export function PaidByRow({
                   ))
             }
             shareInput={
+              assignable &&
               paidBySplitMode !== 'EVENLY' && (
                 <ShareRowInput
                   form={form}

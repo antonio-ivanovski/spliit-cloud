@@ -1,6 +1,12 @@
 import { TRPCError } from '@trpc/server'
 
-import { GroupMemberStatus, GroupRole, prisma, type Prisma } from '@spliit/db'
+import {
+  GroupMemberStatus,
+  GroupRole,
+  GroupType,
+  prisma,
+  type Prisma,
+} from '@spliit/db'
 import {
   JOB_NAMES,
   bossTransactionDb,
@@ -21,6 +27,10 @@ import {
 } from '../webhooks/planner'
 import { loadExpenseSnapshotsChunked } from '../webhooks/snapshot'
 import { getApiBoss } from './boss'
+import { friendGroupHasActiveSharedExpense } from './shared-expenses/access'
+
+const FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE =
+  'This friend ledger has shared expenses and cannot be deleted. Delete the shared expenses first.'
 
 /** Grace period between scheduling group deletion and permanent removal. */
 export const GROUP_DELETION_GRACE_MS = 7 * 24 * 60 * 60 * 1000
@@ -56,6 +66,7 @@ async function loadLockedGroupForMutation(args: {
       scheduledDeletionAt: true,
       deletionRequestedAt: true,
       deletionRequestedById: true,
+      groupType: true,
     },
   })
   if (!group) {
@@ -110,6 +121,15 @@ export async function scheduleGroupDeletion(opts: {
         actorAccountId,
         action: 'delete',
       })
+      if (
+        group.groupType === GroupType.FRIEND &&
+        (await friendGroupHasActiveSharedExpense(tx, groupId))
+      ) {
+        throw new TRPCError({
+          code: 'PRECONDITION_FAILED',
+          message: FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE,
+        })
+      }
       if (group.scheduledDeletionAt) {
         return { scheduledDeletionAt: group.scheduledDeletionAt }
       }
@@ -242,11 +262,22 @@ async function finalizeGroupDeletion(opts: {
         ledgerId: true,
         scheduledDeletionAt: true,
         deletionRequestedById: true,
+        groupType: true,
       },
     })
     if (!group) {
       if (requireDue) return { status: 'not-found' as const }
       throw new Error('Invalid group ID')
+    }
+    if (
+      !opts.onlyIfLastActiveMember &&
+      group.groupType === GroupType.FRIEND &&
+      (await friendGroupHasActiveSharedExpense(tx, groupId))
+    ) {
+      throw new TRPCError({
+        code: 'PRECONDITION_FAILED',
+        message: FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE,
+      })
     }
 
     if (opts.onlyIfLastActiveMember) {

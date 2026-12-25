@@ -70,6 +70,8 @@ model User {
   expensesCreated               Expense[]                       @relation("ExpenseCreator")
   expenseComments               ExpenseComment[]
   idempotencyRequests           IdempotencyRequest[]
+  sharedExpensesCreated         SharedExpense[]                 @relation("SharedExpenseCreator")
+  sharedExpenseParticipants     SharedExpenseParticipant[]
 
   @@map("Account")
 }
@@ -512,6 +514,10 @@ model Ledger {
 
   group   Group?
   budgets GroupBudget[]
+
+  // Group-less ledger owned by a shared expense (split across friends without
+  // creating a Group). At most one SharedExpense owns this ledger.
+  sharedExpense SharedExpense?
 }
 
 enum BudgetPeriod {
@@ -612,6 +618,7 @@ model LedgerParticipant {
   // pre-accept expenses. The link is cleared when the invitation is revoked.
   invitations                     GroupInvitation[]
   subgroupMembership              SubgroupMember?
+  sharedExpenseParticipant        SharedExpenseParticipant?
 
   @@index([ledgerId])
 }
@@ -1122,6 +1129,7 @@ model Expense {
   itemizedRemainder  ExpenseItemizedRemainder?
   comments           ExpenseComment[]
   fileImportSource   ExpenseFileImportSource?
+  sharedExpense      SharedExpense?
 
   @@unique([recurringSeriesId, recurrenceSequence])
   // ledgerId prefix covers group-scoped scans; expenseDate supports
@@ -1525,4 +1533,48 @@ model ExpenseComment {
 
   @@index([expenseId, createdAt])
   @@index([authorAccountId])
+}
+
+// ---------------------------------------------------------------------------
+// Shared expenses (split one canonical expense across existing friends
+// without creating a Group). Each shared expense owns a group-less Ledger.
+// Pairwise debts are derived on read from the canonical expense; no debt rows
+// are persisted. Offline pair-ledger balance projections fan out from here.
+// ---------------------------------------------------------------------------
+
+model SharedExpense {
+  id                 String   @id
+  ledger             Ledger   @relation(fields: [ledgerId], references: [id], onDelete: Cascade)
+  ledgerId           String   @unique
+  // Null while the shared expense is a draft (document uploads and the create
+  // mutation's canonical expense do not exist yet). Deleting the canonical
+  // expense cascades this record; the service deletes the ledger explicitly.
+  expense            Expense? @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  expenseId          String?  @unique
+  createdByAccount   User?    @relation("SharedExpenseCreator", fields: [createdByAccountId], references: [id], onDelete: SetNull)
+  createdByAccountId String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  participants SharedExpenseParticipant[]
+
+  @@index([createdByAccountId])
+}
+
+model SharedExpenseParticipant {
+  id                  String           @id
+  sharedExpense       SharedExpense    @relation(fields: [sharedExpenseId], references: [id], onDelete: Cascade)
+  sharedExpenseId     String
+  ledgerParticipant   LedgerParticipant @relation(fields: [ledgerParticipantId], references: [id], onDelete: Cascade)
+  ledgerParticipantId String           @unique
+  // Null once the participating account is deleted; access is revoked and
+  // projection ignores obligations to/from removed participants.
+  account             User?            @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  accountId           String?
+  removedAt           DateTime?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  @@index([sharedExpenseId])
+  @@index([accountId])
 }

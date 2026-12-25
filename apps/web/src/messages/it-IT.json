@@ -765,6 +765,10 @@
       "cancelSuccess": "Eliminazione del gruppo annullata.",
       "scheduledBadge": "Eliminazione il {date}",
       "readOnlyNotice": "Questo gruppo è in sola lettura perché è programmato per l'eliminazione."
+    },
+    "sharedExpenseCard": {
+      "title": "Dividi spese con gli amici",
+      "description": "Dividi una spesa con più amici."
     }
   },
   "GroupForm": {
@@ -1079,7 +1083,8 @@
       "futureDateUsesToday": "Questa spesa è futura e verrà utilizzato il tasso di cambio di oggi."
     },
     "participant": {
-      "pending": "(invitato)"
+      "pending": "(invitato)",
+      "removed": "(rimosso)"
     },
     "readOnlyNotice": "Questo gruppo è archiviato. La spesa è visualizzata in sola lettura.",
     "PaidBySplitModeField": {
@@ -1532,7 +1537,8 @@
     "invalidEmoji": "Inserisci un solo emoji.",
     "invalidColor": "Inserisci un colore esadecimale valido, ad esempio #1A2B3C.",
     "itemQuantityMaxDecimals": "La quantità della voce supporta al massimo tre decimali.",
-    "itemQuantityPositive": "La quantità della voce deve essere maggiore di zero."
+    "itemQuantityPositive": "La quantità della voce deve essere maggiore di zero.",
+    "amountPositive": "L’importo deve essere maggiore di zero."
   },
   "Categories": {
     "search": "Cerca categoria...",
@@ -5223,5 +5229,57 @@
     "expenses": "Spese",
     "settings": "Impostazioni",
     "continue_app": "Apri Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Chi deve a chi",
+      "owesYou": "{name} ti deve {amount}",
+      "youOwe": "Devi {amount} a {name}",
+      "owesOther": "{from} deve {amount} a {to}",
+      "unknownParticipant": "Partecipante sconosciuto"
+    },
+    "detail": {
+      "notFoundTitle": "Spesa condivisa non trovata",
+      "notFoundDescription": "Questa spesa condivisa potrebbe essere stata eliminata oppure non hai più accesso.",
+      "loadError": "Impossibile caricare questa spesa condivisa.",
+      "deleted": "Spesa condivisa eliminata.",
+      "deleteError": "Impossibile eliminare la spesa condivisa.",
+      "participants": "Partecipanti",
+      "removed": "Rimosso",
+      "backHome": "Torna alla home",
+      "pageTitle": "Spesa condivisa"
+    },
+    "form": {
+      "createTitle": "Nuova spesa condivisa",
+      "editTitle": "Modifica: {title}",
+      "conflictError": "Questa spesa è stata modificata mentre la stavi modificando. Ricarica e riprova.",
+      "saveError": "Impossibile salvare la spesa condivisa.",
+      "editPageTitle": "Modifica spesa condivisa",
+      "discardError": "Impossibile abbandonare la bozza.",
+      "conflictDescription": "Questa spesa condivisa è stata modificata mentre la stavi modificando. Ricarica l’ultima versione per scartare le modifiche locali e caricare la versione attuale, oppure continua a modificare la tua bozza."
+    },
+    "friendLedger": {
+      "title": "Spese condivise",
+      "description": "Spese una tantum divise con questo amico. I relativi saldi sono inclusi nel registro sopra.",
+      "splitWith": "Divisa con {names}",
+      "yourShare": "La tua quota: {amount}"
+    },
+    "new": {
+      "title": "Dividi spese con gli amici",
+      "description": "Scegli amici con cui hai già un registro nella stessa valuta.",
+      "currencyLabel": "Valuta",
+      "friendsLabel": "Amici",
+      "selectedCount": "Amici selezionati: {count}",
+      "clear": "Cancella",
+      "continue": "Continua",
+      "creatingDraft": "Sto creando la bozza…",
+      "selectAtLeastOne": "Seleziona almeno un amico per continuare.",
+      "noFriendsTitle": "Non hai ancora amici con cui dividere",
+      "noFriendsDescription": "Le spese condivise usano i registri individuali con un amico che hai già nella stessa valuta. Crea prima un registro con un amico, poi torna per dividere una spesa.",
+      "createFriend": "Crea un registro con un amico",
+      "loadError": "Impossibile caricare i tuoi amici.",
+      "retry": "Riprova",
+      "draftError": "Impossibile avviare la spesa condivisa."
+    }
   }
 }

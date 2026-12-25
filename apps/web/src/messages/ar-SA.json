@@ -864,7 +864,8 @@
     "invalidEmoji": "أدخل إيموجي واحداً فقط.",
     "invalidColor": "أدخل لونًا سداسيًا عشريًا صالحًا، مثل #1A2B3C.",
     "itemQuantityMaxDecimals": "يجب ألا تتجاوز كمية البند 3 منازل عشرية.",
-    "itemQuantityPositive": "يجب أن تكون كمية البند أكبر من 0."
+    "itemQuantityPositive": "يجب أن تكون كمية البند أكبر من 0.",
+    "amountPositive": "يجب أن يكون المبلغ أكبر من صفر."
   },
   "Stats": {
     "title": "الإحصائيات",
@@ -1470,6 +1471,10 @@
       "cancelSuccess": "تم إلغاء حذف المجموعة.",
       "scheduledBadge": "الحذف في {date}",
       "readOnlyNotice": "هذه المجموعة للقراءة فقط لأنها مجدولة للحذف."
+    },
+    "sharedExpenseCard": {
+      "title": "التقسيم مع الأصدقاء",
+      "description": "تقسيم مصروف واحد مع عدة أصدقاء."
     }
   },
   "Unsubscribe": {
@@ -1542,7 +1547,8 @@
     "paidForOptionByShares": "بالحصص",
     "paidForOptionByAmount": "حسب المبلغ",
     "participant": {
-      "pending": "(مدعو)"
+      "pending": "(مدعو)",
+      "removed": "(مُزال)"
     },
     "participantAmountLabel": "المبلغ لـ {name}",
     "paidByOptionSinglePayer": "دافع واحد",
@@ -5296,5 +5302,57 @@
     "expenses": "المصروفات",
     "settings": "الإعدادات",
     "continue_app": "فتح Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "من يدين لمن",
+      "owesYou": "{name} مدين لك بمبلغ {amount}",
+      "youOwe": "أنت مدين لـ {name} بمبلغ {amount}",
+      "owesOther": "{from} مدين لـ {to} بمبلغ {amount}",
+      "unknownParticipant": "مشارك غير معروف"
+    },
+    "detail": {
+      "notFoundTitle": "تعذّر العثور على المصروف المشترك",
+      "notFoundDescription": "ربما حُذف هذا المصروف المشترك أو لم تعد لديك صلاحية الوصول إليه.",
+      "loadError": "تعذّر تحميل هذا المصروف المشترك.",
+      "deleted": "تم حذف المصروف المشترك.",
+      "deleteError": "تعذّر حذف المصروف المشترك.",
+      "participants": "المشاركون",
+      "removed": "مُزال",
+      "backHome": "العودة إلى الصفحة الرئيسية",
+      "pageTitle": "مصروف مشترك"
+    },
+    "form": {
+      "createTitle": "مصروف مشترك جديد",
+      "editTitle": "تغيير: {title}",
+      "conflictError": "تغيّر هذا المصروف أثناء تحريرك له. أعد التحميل وحاول مرة أخرى.",
+      "saveError": "تعذّر حفظ المصروف المشترك.",
+      "editPageTitle": "تغيير المصروف المشترك",
+      "discardError": "تعذّر تجاهل المسودة.",
+      "conflictDescription": "تغيّر هذا المصروف المشترك أثناء تحريرك له. أعد تحميل الأحدث لتجاهل تعديلاتك المحلية وتحميل الإصدار الحالي، أو تابع تحرير مسودتك."
+    },
+    "friendLedger": {
+      "title": "المصروفات المشتركة",
+      "description": "مصروفات لمرة واحدة مقسّمة مع هذا الصديق. أرصدته مدرجة في دفتر الحسابات أعلاه.",
+      "splitWith": "التقسيم مع {names}",
+      "yourShare": "حصتك: {amount}"
+    },
+    "new": {
+      "title": "التقسيم مع الأصدقاء",
+      "description": "اختر أصدقاء لديهم بالفعل دفتر حسابات صديق معك بالعملة نفسها.",
+      "currencyLabel": "العملة",
+      "friendsLabel": "الأصدقاء",
+      "selectedCount": "الأصدقاء المحددون: {count}",
+      "clear": "مسح",
+      "continue": "متابعة",
+      "creatingDraft": "جارٍ إنشاء المسودة…",
+      "selectAtLeastOne": "اختر صديقاً واحداً على الأقل للمتابعة.",
+      "noFriendsTitle": "لا يوجد أصدقاء للتقسيم معهم بعد",
+      "noFriendsDescription": "تستخدم المصروفات المشتركة دفاتر حسابات الصديق الحالية واحداً لواحد بالعملة نفسها. أنشئ دفتر حسابات صديق أولاً، ثم عُد لتقسيم مصروف واحد.",
+      "createFriend": "إنشاء دفتر حسابات صديق",
+      "loadError": "تعذّر تحميل أصدقائك.",
+      "retry": "حاول مرة أخرى",
+      "draftError": "تعذّر بدء المصروف المشترك."
+    }
   }
 }

@@ -36,6 +36,8 @@ export function useSuggestCategoryFromTitle(args: {
   suggestCategoryMutation: ReturnType<
     typeof trpc.groups.expenses.suggestCategory.useMutation
   >
+  /** Skip history reads and remote suggestions entirely (shared expenses). */
+  disabled?: boolean
 }) {
   const {
     form,
@@ -47,6 +49,7 @@ export function useSuggestCategoryFromTitle(args: {
     enableHistorySuggest,
     localThresholds,
     suggestCategoryMutation,
+    disabled = false,
   } = args
   const { t } = useTranslation(undefined, { keyPrefix: 'Categories' })
   const [isCategoryLoading, setCategoryLoading] = useState(false)
@@ -94,11 +97,12 @@ export function useSuggestCategoryFromTitle(args: {
 
   const memoryQuery = trpc.groups.expenses.categoryMemory.useQuery(
     { groupId, ...useGroupAccessSearch() },
-    { enabled: !readOnly && enableHistorySuggest },
+    { enabled: !readOnly && enableHistorySuggest && !disabled },
   )
   const memory = memoryQuery.data?.expenses
   const memoryReady =
     readOnly ||
+    disabled ||
     !enableHistorySuggest ||
     memoryQuery.isSuccess ||
     memoryQuery.isError
@@ -123,6 +127,7 @@ export function useSuggestCategoryFromTitle(args: {
 
   const triggerSuggest = useCallback(
     (rawTitle: string, isLive: boolean) => {
+      if (disabled) return
       const title = rawTitle.trim()
       const meetsGate = isLive
         ? meetsCategorySuggestLiveMinQueryLength(title)
@@ -261,6 +266,7 @@ export function useSuggestCategoryFromTitle(args: {
     },
     [
       clearLoadingDelay,
+      disabled,
       documents,
       enableCategoryExtract,
       enableDictionarySuggest,

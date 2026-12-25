@@ -765,6 +765,10 @@
       "cancelSuccess": "Ștergerea grupului a fost anulată.",
       "scheduledBadge": "Se șterge pe {date}",
       "readOnlyNotice": "Acest grup este doar în citire deoarece este programat pentru ștergere."
+    },
+    "sharedExpenseCard": {
+      "title": "Împarte cheltuieli cu prietenii",
+      "description": "Împarte o cheltuială cu mai mulți prieteni."
     }
   },
   "GroupForm": {
@@ -1079,7 +1083,8 @@
       "via": "prin {currencies}"
     },
     "participant": {
-      "pending": "(invitat)"
+      "pending": "(invitat)",
+      "removed": "(eliminat)"
     },
     "readOnlyNotice": "Acest grup este arhivat. Cheltuiala este afișată doar în citire.",
     "PaidBySplitModeField": {
@@ -1532,7 +1537,8 @@
     "invalidEmoji": "Introdu un singur emoji.",
     "invalidColor": "Introduceți o culoare hexazecimală validă, de exemplu #1A2B3C.",
     "itemQuantityMaxDecimals": "Cantitatea elementului acceptă maximum trei zecimale.",
-    "itemQuantityPositive": "Cantitatea elementului trebuie să fie mai mare decât zero."
+    "itemQuantityPositive": "Cantitatea elementului trebuie să fie mai mare decât zero.",
+    "amountPositive": "Suma trebuie să fie mai mare decât zero."
   },
   "Categories": {
     "search": "Căutați categorie…",
@@ -5228,5 +5234,57 @@
     "expenses": "Cheltuieli",
     "settings": "Setări",
     "continue_app": "Deschide Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Cine cui datorează",
+      "owesYou": "{name} îți datorează {amount}",
+      "youOwe": "Îi datorezi lui {name} {amount}",
+      "owesOther": "{from} îi datorează lui {to} {amount}",
+      "unknownParticipant": "Participant necunoscut"
+    },
+    "detail": {
+      "notFoundTitle": "Cheltuiala partajată nu a fost găsită",
+      "notFoundDescription": "Această cheltuială partajată poate fi fost ștearsă sau nu mai ai acces la ea.",
+      "loadError": "Nu s-a putut încărca această cheltuială partajată.",
+      "deleted": "Cheltuială partajată ștearsă.",
+      "deleteError": "Nu s-a putut șterge cheltuiala partajată.",
+      "participants": "Participanți",
+      "removed": "Eliminat",
+      "backHome": "Înapoi la pagina principală",
+      "pageTitle": "Cheltuială partajată"
+    },
+    "form": {
+      "createTitle": "Cheltuială partajată nouă",
+      "editTitle": "Editează: {title}",
+      "conflictError": "Această cheltuială s-a schimbat în timp ce o editai. Reîncarcă și încearcă din nou.",
+      "saveError": "Nu s-a putut salva cheltuiala partajată.",
+      "editPageTitle": "Editează cheltuiala partajată",
+      "discardError": "Nu s-a putut renunța la ciornă.",
+      "conflictDescription": "Această cheltuială partajată s-a schimbat în timp ce o editai. Reîncarcă ultima versiune pentru a renunța la modificările locale și a încărca versiunea actuală, sau continuă să editezi ciorna."
+    },
+    "friendLedger": {
+      "title": "Cheltuieli partajate",
+      "description": "Cheltuieli punctuale împărțite cu acest prieten. Soldurile lor sunt incluse în registrul de mai sus.",
+      "splitWith": "Împărțită cu {names}",
+      "yourShare": "Partea ta: {amount}"
+    },
+    "new": {
+      "title": "Împarte cheltuieli cu prietenii",
+      "description": "Alege prieteni cu care ai deja un registru de prieten în aceeași monedă.",
+      "currencyLabel": "Monedă",
+      "friendsLabel": "Prieteni",
+      "selectedCount": "Prieteni selectați: {count}",
+      "clear": "Șterge",
+      "continue": "Continuă",
+      "creatingDraft": "Se creează ciorna…",
+      "selectAtLeastOne": "Selectează cel puțin un prieten pentru a continua.",
+      "noFriendsTitle": "Încă nu ai prieteni cu care să împarți",
+      "noFriendsDescription": "Cheltuielile partajate folosesc registrele tale individuale de prieten existente în aceeași monedă. Creează mai întâi un registru de prieten, apoi revino pentru a împărți o cheltuială.",
+      "createFriend": "Creează un registru de prieten",
+      "loadError": "Nu s-au putut încărca prietenii tăi.",
+      "retry": "Reîncearcă",
+      "draftError": "Nu s-a putut începe cheltuiala partajată."
+    }
   }
 }

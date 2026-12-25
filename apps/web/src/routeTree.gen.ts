@@ -38,6 +38,7 @@ import { Route as GroupsImportRouteImport } from './routes/groups/import'
 import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
 import { Route as OauthLoginRouteImport } from './routes/oauth/login'
 import { Route as OauthManualCallbackRouteImport } from './routes/oauth/manual-callback'
+import { Route as SharedExpensesNewRouteImport } from './routes/shared-expenses/new'
 import { Route as UpdatesIndexRouteImport } from './routes/updates/index'
 import { Route as UpdatesAnnouncementIdRouteImport } from './routes/updates/$announcementId'
 import { Route as GroupsGroupIdIndexRouteImport } from './routes/groups/$groupId/index'
@@ -51,6 +52,8 @@ import { Route as GroupsGroupIdMembersRouteImport } from './routes/groups/$group
 import { Route as GroupsGroupIdStatsRouteImport } from './routes/groups/$groupId/stats'
 import { Route as GroupsGroupIdToolsRouteImport } from './routes/groups/$groupId/tools'
 import { Route as GroupsBulkCategorizeGroupIdRouteImport } from './routes/groups/bulk-categorize/$groupId'
+import { Route as SharedExpensesSharedExpenseIdIndexRouteImport } from './routes/shared-expenses/$sharedExpenseId/index'
+import { Route as SharedExpensesSharedExpenseIdEditRouteImport } from './routes/shared-expenses/$sharedExpenseId/edit'
 import { Route as GroupsGroupIdBudgetsIndexRouteImport } from './routes/groups/$groupId/budgets/index'
 import { Route as GroupsGroupIdExpensesIndexRouteImport } from './routes/groups/$groupId/expenses/index'
 import { Route as GroupsGroupIdExpensesCreateRouteImport } from './routes/groups/$groupId/expenses/create'
@@ -225,6 +228,13 @@ const OauthManualCallbackRoute = OauthManualCallbackRouteImport.update({
 } as any).lazy(() =>
   import('./routes/oauth/manual-callback.lazy').then((d) => d.Route),
 )
+const SharedExpensesNewRoute = SharedExpensesNewRouteImport.update({
+  id: '/shared-expenses/new',
+  path: '/shared-expenses/new',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/shared-expenses/new.lazy').then((d) => d.Route),
+)
 const UpdatesIndexRoute = UpdatesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -315,6 +325,26 @@ const GroupsBulkCategorizeGroupIdRoute =
     getParentRoute: () => GroupsRouteRoute,
   } as any).lazy(() =>
     import('./routes/groups/bulk-categorize/$groupId.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+const SharedExpensesSharedExpenseIdIndexRoute =
+  SharedExpensesSharedExpenseIdIndexRouteImport.update({
+    id: '/shared-expenses/$sharedExpenseId/',
+    path: '/shared-expenses/$sharedExpenseId/',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/shared-expenses/$sharedExpenseId/index.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+const SharedExpensesSharedExpenseIdEditRoute =
+  SharedExpensesSharedExpenseIdEditRouteImport.update({
+    id: '/shared-expenses/$sharedExpenseId/edit',
+    path: '/shared-expenses/$sharedExpenseId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/shared-expenses/$sharedExpenseId/edit.lazy').then(
       (d) => d.Route,
     ),
   )
@@ -457,6 +487,7 @@ export interface FileRoutesByFullPath {
   '/oauth/consent': typeof OauthConsentRoute
   '/oauth/login': typeof OauthLoginRoute
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
+  '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
   '/updates/': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
@@ -469,7 +500,9 @@ export interface FileRoutesByFullPath {
   '/groups/$groupId/stats': typeof GroupsGroupIdStatsRoute
   '/groups/$groupId/tools': typeof GroupsGroupIdToolsRouteWithChildren
   '/groups/bulk-categorize/$groupId': typeof GroupsBulkCategorizeGroupIdRoute
+  '/shared-expenses/$sharedExpenseId/edit': typeof SharedExpensesSharedExpenseIdEditRoute
   '/groups/$groupId/': typeof GroupsGroupIdIndexRoute
+  '/shared-expenses/$sharedExpenseId/': typeof SharedExpensesSharedExpenseIdIndexRoute
   '/groups/$groupId/expenses/create': typeof GroupsGroupIdExpensesCreateRoute
   '/groups/$groupId/expenses/import': typeof GroupsGroupIdExpensesImportRoute
   '/groups/$groupId/expenses/print': typeof GroupsGroupIdExpensesPrintRoute
@@ -510,6 +543,7 @@ export interface FileRoutesByTo {
   '/oauth/consent': typeof OauthConsentRoute
   '/oauth/login': typeof OauthLoginRoute
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
+  '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
   '/updates': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
@@ -519,7 +553,9 @@ export interface FileRoutesByTo {
   '/groups/$groupId/members': typeof GroupsGroupIdMembersRoute
   '/groups/$groupId/stats': typeof GroupsGroupIdStatsRoute
   '/groups/bulk-categorize/$groupId': typeof GroupsBulkCategorizeGroupIdRoute
+  '/shared-expenses/$sharedExpenseId/edit': typeof SharedExpensesSharedExpenseIdEditRoute
   '/groups/$groupId': typeof GroupsGroupIdIndexRoute
+  '/shared-expenses/$sharedExpenseId': typeof SharedExpensesSharedExpenseIdIndexRoute
   '/groups/$groupId/expenses/create': typeof GroupsGroupIdExpensesCreateRoute
   '/groups/$groupId/expenses/import': typeof GroupsGroupIdExpensesImportRoute
   '/groups/$groupId/expenses/print': typeof GroupsGroupIdExpensesPrintRoute
@@ -563,6 +599,7 @@ export interface FileRoutesById {
   '/oauth/consent': typeof OauthConsentRoute
   '/oauth/login': typeof OauthLoginRoute
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
+  '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
   '/updates/': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
@@ -575,7 +612,9 @@ export interface FileRoutesById {
   '/groups/$groupId/stats': typeof GroupsGroupIdStatsRoute
   '/groups/$groupId/tools': typeof GroupsGroupIdToolsRouteWithChildren
   '/groups/bulk-categorize/$groupId': typeof GroupsBulkCategorizeGroupIdRoute
+  '/shared-expenses/$sharedExpenseId/edit': typeof SharedExpensesSharedExpenseIdEditRoute
   '/groups/$groupId/': typeof GroupsGroupIdIndexRoute
+  '/shared-expenses/$sharedExpenseId/': typeof SharedExpensesSharedExpenseIdIndexRoute
   '/groups/$groupId/expenses/create': typeof GroupsGroupIdExpensesCreateRoute
   '/groups/$groupId/expenses/import': typeof GroupsGroupIdExpensesImportRoute
   '/groups/$groupId/expenses/print': typeof GroupsGroupIdExpensesPrintRoute
@@ -620,6 +659,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/oauth/login'
     | '/oauth/manual-callback'
+    | '/shared-expenses/new'
     | '/updates/$announcementId'
     | '/updates/'
     | '/groups/$groupId/activity'
@@ -632,7 +672,9 @@ export interface FileRouteTypes {
     | '/groups/$groupId/stats'
     | '/groups/$groupId/tools'
     | '/groups/bulk-categorize/$groupId'
+    | '/shared-expenses/$sharedExpenseId/edit'
     | '/groups/$groupId/'
+    | '/shared-expenses/$sharedExpenseId/'
     | '/groups/$groupId/expenses/create'
     | '/groups/$groupId/expenses/import'
     | '/groups/$groupId/expenses/print'
@@ -673,6 +715,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/oauth/login'
     | '/oauth/manual-callback'
+    | '/shared-expenses/new'
     | '/updates/$announcementId'
     | '/updates'
     | '/groups/$groupId/activity'
@@ -682,7 +725,9 @@ export interface FileRouteTypes {
     | '/groups/$groupId/members'
     | '/groups/$groupId/stats'
     | '/groups/bulk-categorize/$groupId'
+    | '/shared-expenses/$sharedExpenseId/edit'
     | '/groups/$groupId'
+    | '/shared-expenses/$sharedExpenseId'
     | '/groups/$groupId/expenses/create'
     | '/groups/$groupId/expenses/import'
     | '/groups/$groupId/expenses/print'
@@ -725,6 +770,7 @@ export interface FileRouteTypes {
     | '/oauth/consent'
     | '/oauth/login'
     | '/oauth/manual-callback'
+    | '/shared-expenses/new'
     | '/updates/$announcementId'
     | '/updates/'
     | '/groups/$groupId/activity'
@@ -737,7 +783,9 @@ export interface FileRouteTypes {
     | '/groups/$groupId/stats'
     | '/groups/$groupId/tools'
     | '/groups/bulk-categorize/$groupId'
+    | '/shared-expenses/$sharedExpenseId/edit'
     | '/groups/$groupId/'
+    | '/shared-expenses/$sharedExpenseId/'
     | '/groups/$groupId/expenses/create'
     | '/groups/$groupId/expenses/import'
     | '/groups/$groupId/expenses/print'
@@ -778,6 +826,9 @@ export interface RootRouteChildren {
   OauthConsentRoute: typeof OauthConsentRoute
   OauthLoginRoute: typeof OauthLoginRoute
   OauthManualCallbackRoute: typeof OauthManualCallbackRoute
+  SharedExpensesNewRoute: typeof SharedExpensesNewRoute
+  SharedExpensesSharedExpenseIdEditRoute: typeof SharedExpensesSharedExpenseIdEditRoute
+  SharedExpensesSharedExpenseIdIndexRoute: typeof SharedExpensesSharedExpenseIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -971,6 +1022,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OauthManualCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shared-expenses/new': {
+      id: '/shared-expenses/new'
+      path: '/shared-expenses/new'
+      fullPath: '/shared-expenses/new'
+      preLoaderRoute: typeof SharedExpensesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/updates/': {
       id: '/updates/'
       path: '/'
@@ -1061,6 +1119,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/groups/bulk-categorize/$groupId'
       preLoaderRoute: typeof GroupsBulkCategorizeGroupIdRouteImport
       parentRoute: typeof GroupsRouteRoute
+    }
+    '/shared-expenses/$sharedExpenseId/': {
+      id: '/shared-expenses/$sharedExpenseId/'
+      path: '/shared-expenses/$sharedExpenseId'
+      fullPath: '/shared-expenses/$sharedExpenseId/'
+      preLoaderRoute: typeof SharedExpensesSharedExpenseIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shared-expenses/$sharedExpenseId/edit': {
+      id: '/shared-expenses/$sharedExpenseId/edit'
+      path: '/shared-expenses/$sharedExpenseId/edit'
+      fullPath: '/shared-expenses/$sharedExpenseId/edit'
+      preLoaderRoute: typeof SharedExpensesSharedExpenseIdEditRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/groups/$groupId/budgets/': {
       id: '/groups/$groupId/budgets/'
@@ -1301,6 +1373,11 @@ const rootRouteChildren: RootRouteChildren = {
   OauthConsentRoute: OauthConsentRoute,
   OauthLoginRoute: OauthLoginRoute,
   OauthManualCallbackRoute: OauthManualCallbackRoute,
+  SharedExpensesNewRoute: SharedExpensesNewRoute,
+  SharedExpensesSharedExpenseIdEditRoute:
+    SharedExpensesSharedExpenseIdEditRoute,
+  SharedExpensesSharedExpenseIdIndexRoute:
+    SharedExpensesSharedExpenseIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

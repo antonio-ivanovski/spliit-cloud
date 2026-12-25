@@ -866,6 +866,10 @@
       "cancelSuccess": "Group deletion canceled.",
       "scheduledBadge": "Deleting {date}",
       "readOnlyNotice": "This group is read-only because it’s scheduled for deletion."
+    },
+    "sharedExpenseCard": {
+      "title": "Split with friends",
+      "description": "Split one expense with several friends."
     }
   },
   "Auth": {
@@ -1795,7 +1799,8 @@
     "selectAll": "Select all",
     "shares": "share(s)",
     "participant": {
-      "pending": "(invited)"
+      "pending": "(invited)",
+      "removed": "(removed)"
     },
     "SplitModeField": {
       "label": "Split mode",
@@ -2276,7 +2281,8 @@
     "invalidEmoji": "Enter a single emoji.",
     "invalidColor": "Enter a valid hex color, like #1A2B3C.",
     "itemQuantityMaxDecimals": "Item quantity supports at most 3 decimals.",
-    "itemQuantityPositive": "Item quantity must be greater than 0."
+    "itemQuantityPositive": "Item quantity must be greater than 0.",
+    "amountPositive": "The amount must be greater than zero."
   },
   "Categories": {
     "search": "Search category...",
@@ -5296,5 +5302,57 @@
     "expenses": "Expenses",
     "settings": "Settings",
     "continue_app": "Open Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "new": {
+      "title": "Split with friends",
+      "description": "Choose friends who already have a same-currency friend ledger with you.",
+      "currencyLabel": "Currency",
+      "friendsLabel": "Friends",
+      "selectedCount": "Selected friends: {count}",
+      "clear": "Clear",
+      "continue": "Continue",
+      "creatingDraft": "Creating draft…",
+      "selectAtLeastOne": "Select at least one friend to continue.",
+      "noFriendsTitle": "No friends to split with yet",
+      "noFriendsDescription": "Shared expenses use your existing one-on-one friend ledgers in the same currency. Create a friend ledger first, then come back to split one expense.",
+      "createFriend": "Create a friend ledger",
+      "loadError": "Couldn't load your friends.",
+      "retry": "Try again",
+      "draftError": "Couldn't start the shared expense."
+    },
+    "form": {
+      "createTitle": "New shared expense",
+      "editTitle": "Edit: {title}",
+      "conflictError": "This expense changed while you were editing it. Reload and try again.",
+      "saveError": "Couldn't save the shared expense.",
+      "editPageTitle": "Edit shared expense",
+      "discardError": "Couldn't discard the draft.",
+      "conflictDescription": "This shared expense changed while you were editing it. Reload latest to discard your local edits and load the current version, or keep editing your draft."
+    },
+    "detail": {
+      "notFoundTitle": "Shared expense not found",
+      "notFoundDescription": "This shared expense may have been deleted or you no longer have access to it.",
+      "loadError": "Couldn't load this shared expense.",
+      "deleted": "Shared expense deleted.",
+      "deleteError": "Couldn't delete the shared expense.",
+      "participants": "Participants",
+      "removed": "Removed",
+      "backHome": "Back to home",
+      "pageTitle": "Shared expense"
+    },
+    "debts": {
+      "title": "Who owes whom",
+      "owesYou": "{name} owes you {amount}",
+      "youOwe": "You owe {name} {amount}",
+      "owesOther": "{from} owes {to} {amount}",
+      "unknownParticipant": "Unknown participant"
+    },
+    "friendLedger": {
+      "title": "Shared expenses",
+      "description": "One-off expenses split with this friend. Their balances are included in the ledger above.",
+      "splitWith": "Split with {names}",
+      "yourShare": "Your share: {amount}"
+    }
   }
 }

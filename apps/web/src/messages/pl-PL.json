@@ -771,6 +771,10 @@
       "cancelSuccess": "Usunięcie grupy zostało anulowane.",
       "scheduledBadge": "Usunięcie {date}",
       "readOnlyNotice": "Ta grupa jest tylko do odczytu, ponieważ jest zaplanowana do usunięcia."
+    },
+    "sharedExpenseCard": {
+      "title": "Podziel ze znajomymi",
+      "description": "Podziel jeden wydatek z kilkoma znajomymi."
     }
   },
   "GroupForm": {
@@ -1063,7 +1067,8 @@
     "selectAll": "Wybierz wszystkich",
     "shares": "udział(y)",
     "participant": {
-      "pending": "(zaproszony)"
+      "pending": "(zaproszony)",
+      "removed": "(usunięty)"
     },
     "SplitModeField": {
       "label": "Typ podziału",
@@ -1540,7 +1545,8 @@
     "invalidEmoji": "Wprowadź jedno emoji.",
     "invalidColor": "Wprowadź prawidłowy kolor hex, np. #1A2B3C.",
     "itemQuantityMaxDecimals": "Ilość pozycji obsługuje maksymalnie 3 miejsca po przecinku.",
-    "itemQuantityPositive": "Ilość pozycji musi być większa od zera."
+    "itemQuantityPositive": "Ilość pozycji musi być większa od zera.",
+    "amountPositive": "Kwota musi być większa od zera."
   },
   "Categories": {
     "search": "Szukaj kategorii…",
@@ -5247,5 +5253,57 @@
     "expenses": "Wydatki",
     "settings": "Ustawienia",
     "continue_app": "Otwórz Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Kto komu jest winien",
+      "owesYou": "Należy ci się od {name} {amount}",
+      "youOwe": "Masz do zapłaty {name} {amount}",
+      "owesOther": "{from} ma do zapłaty {to} {amount}",
+      "unknownParticipant": "Nieznany uczestnik"
+    },
+    "detail": {
+      "notFoundTitle": "Nie znaleziono wspólnego wydatku",
+      "notFoundDescription": "Ten wspólny wydatek mógł zostać usunięty lub nie masz już do niego dostępu.",
+      "loadError": "Nie udało się wczytać tego wspólnego wydatku.",
+      "deleted": "Usunięto wspólny wydatek.",
+      "deleteError": "Nie udało się usunąć wspólnego wydatku.",
+      "participants": "Uczestnicy",
+      "removed": "Usunięty",
+      "backHome": "Wróć do strony głównej",
+      "pageTitle": "Wspólny wydatek"
+    },
+    "form": {
+      "createTitle": "Nowy wspólny wydatek",
+      "editTitle": "Edytuj: {title}",
+      "conflictError": "Ten wydatek zmienił się podczas edycji. Wczytaj go ponownie i spróbuj jeszcze raz.",
+      "saveError": "Nie udało się zapisać wspólnego wydatku.",
+      "editPageTitle": "Edytuj wspólny wydatek",
+      "discardError": "Nie udało się odrzucić szkicu.",
+      "conflictDescription": "Ten wspólny wydatek zmienił się podczas edycji. Wczytaj najnowszą wersję, aby odrzucić lokalne zmiany i wczytać bieżącą wersję, albo kontynuuj edycję szkicu."
+    },
+    "friendLedger": {
+      "title": "Wspólne wydatki",
+      "description": "Jednorazowe wydatki podzielone z tym znajomym. Jego salda są uwzględnione w powyższym rejestrze.",
+      "splitWith": "Podzielone z {names}",
+      "yourShare": "Twój udział: {amount}"
+    },
+    "new": {
+      "title": "Podziel ze znajomymi",
+      "description": "Wybierz znajomych, z którymi masz już rejestr ze znajomym w tej samej walucie.",
+      "currencyLabel": "Waluta",
+      "friendsLabel": "Znajomi",
+      "selectedCount": "Wybrani znajomi: {count}",
+      "clear": "Wyczyść",
+      "continue": "Kontynuuj",
+      "creatingDraft": "Tworzenie szkicu…",
+      "selectAtLeastOne": "Wybierz co najmniej jednego znajomego, aby kontynuować.",
+      "noFriendsTitle": "Nie masz jeszcze znajomych, z którymi możesz dzielić wydatki",
+      "noFriendsDescription": "Wspólne wydatki korzystają z istniejących rejestrów ze znajomymi jeden na jeden w tej samej walucie. Najpierw utwórz rejestr ze znajomym, a potem wróć, aby podzielić jeden wydatek.",
+      "createFriend": "Utwórz rejestr ze znajomym",
+      "loadError": "Nie udało się wczytać listy znajomych.",
+      "retry": "Spróbuj ponownie",
+      "draftError": "Nie udało się rozpocząć wspólnego wydatku."
+    }
   }
 }

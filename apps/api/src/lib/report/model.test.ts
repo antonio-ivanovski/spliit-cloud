@@ -91,6 +91,43 @@ describe('buildExpenseReport', () => {
     expect(model.expenses.map((expense) => expense.id)).toEqual(['e1', 'e2'])
   })
 
+  it('includes derived balance adjustments in as-of balances without treating them as expenses', () => {
+    const model = buildExpenseReport({
+      ...baseInput,
+      rows: [row({ id: 'e1', amount: 1000 })],
+      balanceAdjustments: [
+        {
+          id: 'shared:1',
+          amount: 1000,
+          splitMode: 'EVENLY',
+          paidBySplitMode: 'BY_AMOUNT',
+          paidByList: [{ participant: { id: 'bob' }, shares: 1000 }],
+          paidFor: [{ participant: { id: 'alice' }, shares: 1 }],
+          originalAmount: null,
+          originalCurrency: null,
+          conversionRate: null,
+          conversionSource: null,
+          items: [],
+          itemizedRemainder: null,
+        },
+      ],
+    })
+
+    // Native row gives Alice +500; the shared adjustment gives Alice -1000.
+    expect(model.participants.find((p) => p.id === 'alice')?.balanceAsOf).toBe(
+      -500,
+    )
+    expect(model.participants.find((p) => p.id === 'bob')?.balanceAsOf).toBe(
+      500,
+    )
+    expect(model.suggestedSettlements).toEqual([
+      { from: 'alice', to: 'bob', amount: 500 },
+    ])
+    expect(model.period).toMatchObject({ total: 1000, expenseCount: 1 })
+    expect(model.expenses.map((expense) => expense.id)).toEqual(['e1'])
+    expect(model.recordedSettlements).toEqual([])
+  })
+
   it('orders expenses by date then creation time', () => {
     const model = buildExpenseReport({
       ...baseInput,

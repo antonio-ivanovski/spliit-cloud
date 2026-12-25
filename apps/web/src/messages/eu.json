@@ -764,6 +764,10 @@
       "cancelSuccess": "Taldearen ezabaketa bertan behera utzi da.",
       "scheduledBadge": "Ezabaketa: {date}",
       "readOnlyNotice": "Talde hau irakurtzeko soilik dago ezabatzeko programatuta dagoelako."
+    },
+    "sharedExpenseCard": {
+      "title": "Zatitu gastuak lagunekin",
+      "description": "Zatitu gastu bat hainbat lagunen artean."
     }
   },
   "GroupForm": {
@@ -1078,7 +1082,8 @@
     "saving": "Gordetzen…",
     "cancel": "Utzi",
     "participant": {
-      "pending": "(gonbidatua)"
+      "pending": "(gonbidatua)",
+      "removed": "(kenduta)"
     },
     "readOnlyNotice": "Talde hau artxibatuta dago. Gastua irakurtzeko soilik erakusten da.",
     "PaidBySplitModeField": {
@@ -1531,7 +1536,8 @@
     "invalidEmoji": "Sartu emoji bakarra.",
     "invalidColor": "Sartu baliozko kolore hamaseitarra, adibidez #1A2B3C.",
     "itemQuantityMaxDecimals": "Elementuaren kopuruak gehienez hiru hamartar izan ditzake.",
-    "itemQuantityPositive": "Elementuaren kopurua zero baino handiagoa izan behar da."
+    "itemQuantityPositive": "Elementuaren kopurua zero baino handiagoa izan behar da.",
+    "amountPositive": "Zenbatekoak zero baino handiagoa izan behar du."
   },
   "Categories": {
     "search": "Bilatu kategoria...",
@@ -5221,5 +5227,57 @@
     "expenses": "Gastuak",
     "settings": "Ezarpenak",
     "continue_app": "Ireki Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Nork nori zor dion",
+      "owesYou": "{name}(e)k {amount} zor dizu",
+      "youOwe": "Zuk {name}(r)i {amount} zor diozu",
+      "owesOther": "{from}(e)k {to}(r)i {amount} zor dio",
+      "unknownParticipant": "Kide ezezaguna"
+    },
+    "detail": {
+      "notFoundTitle": "Partekatutako gastua ez da aurkitu",
+      "notFoundDescription": "Baliteke partekatutako gastua ezabatu izana edo jada ez duzula haren sarbiderik.",
+      "loadError": "Ezin izan da partekatutako gastu hau kargatu.",
+      "deleted": "Partekatutako gastua ezabatu da.",
+      "deleteError": "Ezin izan da partekatutako gastua ezabatu.",
+      "participants": "Kideak",
+      "removed": "Kenduta",
+      "backHome": "Itzuli hasierara",
+      "pageTitle": "Partekatutako gastua"
+    },
+    "form": {
+      "createTitle": "Partekatutako gastu berria",
+      "editTitle": "Editatu: {title}",
+      "conflictError": "Gastu hau aldatu da editatzen ari zinen bitartean. Birkargatu eta saiatu berriro.",
+      "saveError": "Ezin izan da partekatutako gastua gorde.",
+      "editPageTitle": "Editatu partekatutako gastua",
+      "discardError": "Ezin izan da zirriborroa baztertu.",
+      "conflictDescription": "Partekatutako gastu hau aldatu da editatzen ari zinen bitartean. Kargatu azken bertsioa tokiko aldaketak baztertzeko eta uneko bertsioa kargatzeko, edo jarraitu zure zirriborroa editatzen."
+    },
+    "friendLedger": {
+      "title": "Partekatutako gastuak",
+      "description": "Lagun honekin zatitutako noizbehinkako gastuak. Haien saldoak goiko lagun-liburuan sartuta daude.",
+      "splitWith": "Zatituta: {names}",
+      "yourShare": "Zure zatia: {amount}"
+    },
+    "new": {
+      "title": "Zatitu gastuak lagunekin",
+      "description": "Aukeratu zurekin moneta bereko lagun-liburua jada duten lagunak.",
+      "currencyLabel": "Moneta",
+      "friendsLabel": "Lagunak",
+      "selectedCount": "Hautatutako lagunak: {count}",
+      "clear": "Garbitu",
+      "continue": "Jarraitu",
+      "creatingDraft": "Zirriborroa sortzen…",
+      "selectAtLeastOne": "Aukeratu gutxienez lagun bat jarraitzeko.",
+      "noFriendsTitle": "Oraindik ez duzu gastuak zatitzeko lagunik",
+      "noFriendsDescription": "Partekatutako gastuek moneta bereko lehendik dituzun banakako lagun-liburuak erabiltzen dituzte. Sortu lehenengo lagun-liburu bat eta gero itzuli gastu bat zatitzera.",
+      "createFriend": "Lagun-liburu bat sortu",
+      "loadError": "Ezin izan dira zure lagunak kargatu.",
+      "retry": "Saiatu berriro",
+      "draftError": "Ezin izan da partekatutako gastua hasi."
+    }
   }
 }

@@ -753,6 +753,10 @@
       "cancelSuccess": "已取消删除群组。",
       "scheduledBadge": "将于 {date} 删除",
       "readOnlyNotice": "此群组已安排删除，因此为只读状态。"
+    },
+    "sharedExpenseCard": {
+      "title": "与好友分摊",
+      "description": "与多位好友分摊一笔支出。"
     }
   },
   "GroupForm": {
@@ -1067,7 +1071,8 @@
     },
     "conversionUnavailable": "要为每笔支出设置不同的货币并转换金额，请为群组选择非自定义货币。",
     "participant": {
-      "pending": "（已邀请）"
+      "pending": "（已邀请）",
+      "removed": "（已移除）"
     },
     "readOnlyNotice": "此群组已归档。支出以只读方式显示。",
     "PaidBySplitModeField": {
@@ -1517,7 +1522,8 @@
     "invalidEmoji": "请输入单个表情符号。",
     "invalidColor": "请输入有效的十六进制颜色，例如 #1A2B3C。",
     "itemQuantityMaxDecimals": "数量最多支持3位小数。",
-    "itemQuantityPositive": "数量必须大于0。"
+    "itemQuantityPositive": "数量必须大于0。",
+    "amountPositive": "金额必须大于零。"
   },
   "Categories": {
     "search": "搜寻类别……",
@@ -5174,5 +5180,57 @@
     "expenses": "支出",
     "settings": "设置",
     "continue_app": "打开 Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "谁欠谁",
+      "owesYou": "{name} 欠你 {amount}",
+      "youOwe": "你欠 {name} {amount}",
+      "owesOther": "{from} 欠 {to} {amount}",
+      "unknownParticipant": "未知参与者"
+    },
+    "detail": {
+      "notFoundTitle": "未找到共同支出",
+      "notFoundDescription": "此共同支出可能已被删除，或您已无权访问。",
+      "loadError": "无法加载此共同支出。",
+      "deleted": "共同支出已删除。",
+      "deleteError": "无法删除该共同支出。",
+      "participants": "参与者",
+      "removed": "已移除",
+      "backHome": "返回首页",
+      "pageTitle": "共同支出"
+    },
+    "form": {
+      "createTitle": "新建共同支出",
+      "editTitle": "编辑：{title}",
+      "conflictError": "编辑期间，此支出已发生变化。请重新加载并重试。",
+      "saveError": "无法保存该共同支出。",
+      "editPageTitle": "编辑共同支出",
+      "discardError": "无法丢弃草稿。",
+      "conflictDescription": "编辑期间，此共同支出已发生变化。重新加载最新版本将放弃本地编辑并加载当前版本，或继续编辑您的草稿。"
+    },
+    "friendLedger": {
+      "title": "共同支出",
+      "description": "与这位好友分摊的一次性支出。其余额已包含在上方账本中。",
+      "splitWith": "与 {names} 分摊",
+      "yourShare": "您的分摊额：{amount}"
+    },
+    "new": {
+      "title": "与好友分摊",
+      "description": "选择与您已有同币种好友账本的好友。",
+      "currencyLabel": "货币",
+      "friendsLabel": "好友",
+      "selectedCount": "已选好友：{count} 位",
+      "clear": "清除",
+      "continue": "继续",
+      "creatingDraft": "正在创建草稿…",
+      "selectAtLeastOne": "请至少选择一位好友以继续。",
+      "noFriendsTitle": "暂无可分摊的好友",
+      "noFriendsDescription": "共同支出使用您现有的同币种一对一好友账本。请先创建好友账本，再回来分摊一笔支出。",
+      "createFriend": "创建好友账本",
+      "loadError": "无法加载您的好友。",
+      "retry": "重试",
+      "draftError": "无法启动该共同支出。"
+    }
   }
 }

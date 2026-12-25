@@ -21,6 +21,7 @@ import {
   useExpenseFilters,
 } from '@/app/groups/[groupId]/expenses/use-expense-filters'
 import { useRenderedViewMode } from '@/app/groups/[groupId]/expenses/use-rendered-view-mode'
+import { FriendLedgerSharedExpenses } from '@/app/shared-expenses/friend-ledger-shared-expenses'
 import { useSyncedAccountPreferences } from '@/components/account-preferences-sync'
 import { ApiErrorEmptyState } from '@/components/api-error-empty-state'
 import { OfflineEmptyState } from '@/components/offline-empty-state'
@@ -66,6 +67,7 @@ export function ExpenseList() {
 
   return (
     <ExpenseFiltersProvider value={filtersApi}>
+      <FriendLedgerSharedExpenses />
       <div className="mx-4 flex flex-col gap-2 py-2 sm:mx-6 sm:flex-row sm:items-center">
         <SearchBar
           containerClassName="flex-1"

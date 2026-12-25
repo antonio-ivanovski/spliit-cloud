@@ -1804,7 +1804,8 @@
     "selectAll": "Markera alla",
     "shares": "andel(ar)",
     "participant": {
-      "pending": "(inbjuden)"
+      "pending": "(inbjuden)",
+      "removed": "(borttagen)"
     },
     "validationSummary": "Korrigera de markerade fälten innan du sparar.",
     "resetDistribution": "Återställ",
@@ -2756,6 +2757,10 @@
       "cancelSuccess": "Borttagningen av gruppen har avbrutits.",
       "scheduledBadge": "Tas bort {date}",
       "readOnlyNotice": "Den här gruppen är skrivskyddad eftersom den är schemalagd för borttagning."
+    },
+    "sharedExpenseCard": {
+      "title": "Fördela med vänner",
+      "description": "Fördela en utgift med flera vänner."
     }
   },
   "Header": {
@@ -3355,7 +3360,8 @@
     "invalidEmoji": "Ange en enda emoji.",
     "invalidColor": "Ange en giltig hexfärg, till exempel #1A2B3C.",
     "itemQuantityMaxDecimals": "Postens antal får ha högst 3 decimaler.",
-    "itemQuantityPositive": "Postens antal måste vara större än 0."
+    "itemQuantityPositive": "Postens antal måste vara större än 0.",
+    "amountPositive": "Beloppet måste vara större än noll."
   },
   "Settings": {
     "title": "Inställningar"
@@ -5189,5 +5195,57 @@
     "expenses": "Utgifter",
     "settings": "Inställningar",
     "continue_app": "Öppna Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Vem är skyldig vem",
+      "owesYou": "{name} är skyldig dig {amount}",
+      "youOwe": "Du är skyldig {name} {amount}",
+      "owesOther": "{from} är skyldig {to} {amount}",
+      "unknownParticipant": "Okänd deltagare"
+    },
+    "detail": {
+      "notFoundTitle": "Delad utgift hittades inte",
+      "notFoundDescription": "Den här delade utgiften kan ha tagits bort, eller så har du inte längre åtkomst till den.",
+      "loadError": "Kunde inte ladda den här delade utgiften.",
+      "deleted": "Delad utgift borttagen.",
+      "deleteError": "Kunde inte ta bort den delade utgiften.",
+      "participants": "Deltagare",
+      "removed": "Borttagen",
+      "backHome": "Tillbaka till startsidan",
+      "pageTitle": "Delad utgift"
+    },
+    "form": {
+      "createTitle": "Ny delad utgift",
+      "editTitle": "Redigera: {title}",
+      "conflictError": "Den här utgiften ändrades medan du redigerade den. Läs in den senaste versionen och försök igen.",
+      "saveError": "Kunde inte spara den delade utgiften.",
+      "editPageTitle": "Redigera delad utgift",
+      "discardError": "Kunde inte förkasta utkastet.",
+      "conflictDescription": "Den här delade utgiften ändrades medan du redigerade den. Läs in den senaste versionen för att förkasta dina lokala ändringar och läsa in den aktuella versionen, eller fortsätt redigera ditt utkast."
+    },
+    "friendLedger": {
+      "title": "Delade utgifter",
+      "description": "Engångsutgifter fördelade med den här vännen. Saldona ingår i balansen ovan.",
+      "splitWith": "Fördelad med {names}",
+      "yourShare": "Din andel: {amount}"
+    },
+    "new": {
+      "title": "Fördela med vänner",
+      "description": "Välj vänner som redan har en vänbalans med dig i samma valuta.",
+      "currencyLabel": "Valuta",
+      "friendsLabel": "Vänner",
+      "selectedCount": "Valda vänner: {count}",
+      "clear": "Rensa val",
+      "continue": "Fortsätt",
+      "creatingDraft": "Skapar utkast…",
+      "selectAtLeastOne": "Välj minst en vän för att fortsätta.",
+      "noFriendsTitle": "Inga vänner att fördela med än",
+      "noFriendsDescription": "Delade utgifter använder dina befintliga vänbalanser för en-till-en i samma valuta. Skapa en vänbalans först och kom sedan tillbaka för att fördela en utgift.",
+      "createFriend": "Skapa en vänbalans",
+      "loadError": "Kunde inte ladda dina vänner.",
+      "retry": "Försök igen",
+      "draftError": "Kunde inte starta den delade utgiften."
+    }
   }
 }

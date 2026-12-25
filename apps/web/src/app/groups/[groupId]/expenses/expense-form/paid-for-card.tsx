@@ -15,7 +15,6 @@ import {
 import { FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { getCurrency } from '@/lib/currency'
 import { amountAsDecimal, amountAsMinorUnits } from '@/lib/utils'
-import type { AppRouterOutput } from '@spliit/api/router'
 import type {
   Currency,
   ExpenseFormInputValues,
@@ -30,6 +29,7 @@ import {
 } from '@spliit/domain'
 
 import { safeSharesToFixedUnits } from './currency-utils'
+import { getAssignableParticipants, type GroupShape } from './default-values'
 import { expenseTabPriority } from './focus-navigation'
 import { getRowShareErrors } from './get-row-share-errors'
 import { LeaveItemizedDialog } from './leave-itemized-dialog'
@@ -53,7 +53,7 @@ import {
 } from './split-presets'
 import { useShowRowErrors } from './use-show-row-errors'
 
-type Group = NonNullable<AppRouterOutput['groups']['get']['group']>
+type Group = GroupShape
 
 const paidForOptionKeys = {
   EVENLY: 'paidForOptionEvenly',
@@ -204,7 +204,9 @@ function ItemizedPaidForTotals({
         >
           <span className="min-w-0 flex-1 truncate text-sm font-medium">
             {participant.name}
-            {participant.pending ? (
+            {participant.removed ? (
+              <ParticipantPendingLabel text={t('participant.removed')} />
+            ) : participant.pending ? (
               <ParticipantPendingLabel text={t('participant.pending')} />
             ) : null}
           </span>
@@ -229,6 +231,8 @@ export function PaidForCard(props: {
   canManage?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Shared expenses have no group split presets. */
+  hidePresets?: boolean
   initialLoadedPreset?: SplitPreset | null
   initialLoadedSource?: LoadedPresetSource | null
   /** True for fresh-create + copy flows; false for editing an existing expense. */
@@ -248,6 +252,7 @@ export function PaidForCard(props: {
     canManage,
     canManageShared,
     canManagePersonal,
+    hidePresets,
     initialLoadedPreset,
     initialLoadedSource,
     isCreate: _isCreate,
@@ -319,8 +324,9 @@ export function PaidForCard(props: {
     const resetItemParticipants = (mode: SplitMode) => {
       if (mode === 'ITEMIZED') return
       const itemMode = mode as ItemSplitMode
+      const assignableParticipants = getAssignableParticipants(group)
       const buildRows = (targetAmount: number) => {
-        const count = group.participants.length
+        const count = assignableParticipants.length
         if (itemMode === 'BY_AMOUNT') {
           const raw = count > 0 ? targetAmount / count : 0
           const precision = originalCurrency.decimal_digits
@@ -335,7 +341,7 @@ export function PaidForCard(props: {
               precision,
             )
           }
-          return group.participants.map((p, i) => ({
+          return assignableParticipants.map((p, i) => ({
             participant: p.id,
             shares: values[i] ?? 0,
           }))
@@ -351,12 +357,12 @@ export function PaidForCard(props: {
               2,
             )
           }
-          return group.participants.map((p, i) => ({
+          return assignableParticipants.map((p, i) => ({
             participant: p.id,
             shares: values[i] ?? 0,
           }))
         }
-        return group.participants.map((p) => ({
+        return assignableParticipants.map((p) => ({
           participant: p.id,
           shares: 1,
         }))
@@ -414,7 +420,8 @@ export function PaidForCard(props: {
     if (from === 'ITEMIZED') {
       if (to !== 'ITEMIZED') {
         const targetAmount = Number(form.getValues('amount')) || 0
-        const count = group.participants.length
+        const assignableParticipants = getAssignableParticipants(group)
+        const count = assignableParticipants.length
         if (to === 'BY_AMOUNT') {
           const precision = (
             conversionRequired ? originalCurrency : groupCurrency
@@ -432,7 +439,7 @@ export function PaidForCard(props: {
             )
           form.setValue(
             'paidFor',
-            group.participants.map((p, i) => ({
+            assignableParticipants.map((p, i) => ({
               participant: p.id,
               shares: values[i],
             })),
@@ -450,7 +457,7 @@ export function PaidForCard(props: {
             )
           form.setValue(
             'paidFor',
-            group.participants.map((p, i) => ({
+            assignableParticipants.map((p, i) => ({
               participant: p.id,
               shares: values[i],
             })),
@@ -459,7 +466,7 @@ export function PaidForCard(props: {
         } else {
           form.setValue(
             'paidFor',
-            group.participants.map((p) => ({
+            assignableParticipants.map((p) => ({
               participant: p.id,
               shares: 1,
             })),
@@ -513,7 +520,9 @@ export function PaidForCard(props: {
   const itemizedPaidForResult = getItemizedPaidForResult({
     splitMode,
     items,
-    participantIds: group.participants.map((participant) => participant.id),
+    participantIds: getAssignableParticipants(group).map(
+      (participant) => participant.id,
+    ),
     amount,
     remainder: itemizedRemainder,
     conversionRequired,
@@ -599,17 +608,18 @@ export function PaidForCard(props: {
   // Select none clears every row.
   const handleSelectPaidForParticipants = () => {
     const currentPaidFor = form.getValues().paidFor
+    const assignableParticipants = getAssignableParticipants(group)
     const options = {
       shouldDirty: true,
       shouldTouch: true,
       shouldValidate: true,
     }
-    if (currentPaidFor.length === group.participants.length) {
+    if (currentPaidFor.length === assignableParticipants.length) {
       form.setValue('paidFor', [], options)
       return
     }
     const equalRows = buildEqualParticipantRows({
-      participantIds: group.participants.map((p) => p.id),
+      participantIds: assignableParticipants.map((p) => p.id),
       splitMode: splitMode as ItemSplitMode,
       targetAmount: Number(amount) || 0,
       currency: conversionRequired ? originalCurrency : groupCurrency,
@@ -632,7 +642,7 @@ export function PaidForCard(props: {
     form.setValue(
       'paidFor',
       buildEqualParticipantRows({
-        participantIds: group.participants.map((p) => p.id),
+        participantIds: getAssignableParticipants(group).map((p) => p.id),
         splitMode: splitMode as ItemSplitMode,
         targetAmount: Number(amount) || 0,
         currency: conversionRequired ? originalCurrency : groupCurrency,
@@ -745,69 +755,73 @@ export function PaidForCard(props: {
           <span>{t(`${sExpense}.paidFor.title`)}</span>
         </CardTitle>
         {/* Presets are input shortcuts; they are never retained on the expense. */}
-        <div className="mt-2 w-full">
-          {!readOnly && (
-            <>
-              <SplitPresetPicker
-                presets={presets}
-                loading={presetsLoading}
-                group={group}
-                amount={Number(amount) || 0}
-                currency={conversionRequired ? originalCurrency : groupCurrency}
-                loadedPreset={loadedPreset}
-                loadedSource={loadedSource}
-                modified={modified}
-                onSaveAsNew={
-                  canCreatePreset &&
+        {!hidePresets && (
+          <div className="mt-2 w-full">
+            {!readOnly && (
+              <>
+                <SplitPresetPicker
+                  presets={presets}
+                  loading={presetsLoading}
+                  group={group}
+                  amount={Number(amount) || 0}
+                  currency={
+                    conversionRequired ? originalCurrency : groupCurrency
+                  }
+                  loadedPreset={loadedPreset}
+                  loadedSource={loadedSource}
+                  modified={modified}
+                  onSaveAsNew={
+                    canCreatePreset &&
+                    splitMode !== 'BY_AMOUNT' &&
+                    splitMode !== 'ITEMIZED'
+                      ? () => saveAsRef.current()
+                      : undefined
+                  }
+                  canSaveChanges={
+                    !!loadedPreset &&
+                    splitMode !== 'BY_AMOUNT' &&
+                    splitMode !== 'ITEMIZED' &&
+                    'scope' in loadedPreset &&
+                    ((loadedPreset.scope === 'SHARED' && canManageShared) ||
+                      (loadedPreset.scope === 'PERSONAL' && canManagePersonal))
+                  }
+                  onSaveChanges={() => {
+                    saveChangesRef.current()
+                  }}
+                  onSelect={applyPreset}
+                />
+                {canCreatePreset &&
                   splitMode !== 'BY_AMOUNT' &&
-                  splitMode !== 'ITEMIZED'
-                    ? () => saveAsRef.current()
-                    : undefined
-                }
-                canSaveChanges={
-                  !!loadedPreset &&
-                  splitMode !== 'BY_AMOUNT' &&
-                  splitMode !== 'ITEMIZED' &&
-                  'scope' in loadedPreset &&
-                  ((loadedPreset.scope === 'SHARED' && canManageShared) ||
-                    (loadedPreset.scope === 'PERSONAL' && canManagePersonal))
-                }
-                onSaveChanges={() => {
-                  saveChangesRef.current()
-                }}
-                onSelect={applyPreset}
-              />
-              {canCreatePreset &&
-                splitMode !== 'BY_AMOUNT' &&
-                splitMode !== 'ITEMIZED' && (
-                  <SavePresetButton
-                    group={group}
-                    groupCurrency={groupCurrency}
-                    target="PAID_FOR"
-                    splitMode={splitMode}
-                    paidFor={paidFor}
-                    modified={modified}
-                    existingPreset={loadedPreset}
-                    onSaved={() => {
-                      setLoadedPreset(null)
-                      setLoadedSource(null)
-                    }}
-                    onSaveChangesReady={(save) => {
-                      saveChangesRef.current = save
-                    }}
-                    onSaveAsReady={(saveAs) => {
-                      saveAsRef.current = saveAs
-                    }}
-                    onUpdated={(preset) => setLoadedPreset(preset)}
-                    hideTrigger
-                    canManage={canManage}
-                    canManageShared={canManageShared}
-                    canManagePersonal={canManagePersonal}
-                  />
-                )}
-            </>
-          )}
-        </div>
+                  splitMode !== 'ITEMIZED' && (
+                    <SavePresetButton
+                      group={group}
+                      groupCurrency={groupCurrency}
+                      target="PAID_FOR"
+                      splitMode={splitMode}
+                      paidFor={paidFor}
+                      modified={modified}
+                      existingPreset={loadedPreset}
+                      onSaved={() => {
+                        setLoadedPreset(null)
+                        setLoadedSource(null)
+                      }}
+                      onSaveChangesReady={(save) => {
+                        saveChangesRef.current = save
+                      }}
+                      onSaveAsReady={(saveAs) => {
+                        saveAsRef.current = saveAs
+                      }}
+                      onUpdated={(preset) => setLoadedPreset(preset)}
+                      hideTrigger
+                      canManage={canManage}
+                      canManageShared={canManageShared}
+                      canManagePersonal={canManagePersonal}
+                    />
+                  )}
+              </>
+            )}
+          </div>
+        )}
         <CardDescription>
           {t(`${sExpense}.paidFor.description`)}
         </CardDescription>

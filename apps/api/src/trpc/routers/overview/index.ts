@@ -14,6 +14,7 @@ import {
 
 import { accountSummarySelect } from '../../../lib/api/selects/account-summary'
 import { participantDisplayNameSelect } from '../../../lib/api/selects/participant-display-name'
+import { getFriendLedgerSharedBalanceExpenses } from '../../../lib/api/shared-expenses/balances'
 import {
   getInvitationDisplayName,
   isPlaceholderEmail,
@@ -127,10 +128,17 @@ export function getFinancialSummary(
   }
 
   if (rows.length === 0) {
+    const balance = precomputedBalance?.[participantId]
+    const netBalance = balance?.total ?? 0
     return {
       expenseCount: 0,
-      netBalance: 0,
-      state: 'NO_EXPENSES' as FinancialState,
+      netBalance,
+      state:
+        netBalance < 0
+          ? ('YOU_OWE' as FinancialState)
+          : netBalance > 0
+            ? ('OWED_TO_YOU' as FinancialState)
+            : ('NO_EXPENSES' as FinancialState),
       latestExpenseCreatedAt: null,
     }
   }
@@ -494,12 +502,26 @@ export const overviewRouter = createTRPCRouter({
       }
 
       const balancesByLedgerId = new Map<string, Balances>()
-      for (const ledgerId of ledgerIds) {
+      const sharedExpensesByLedgerId = new Map<
+        string,
+        Awaited<ReturnType<typeof getFriendLedgerSharedBalanceExpenses>>
+      >()
+      for (const membership of memberships) {
+        const ledgerId = membership.group.ledger.id
+        const sharedExpenses =
+          membership.group.groupType === GroupType.FRIEND
+            ? await getFriendLedgerSharedBalanceExpenses(
+                membership.group.id,
+                ledgerId,
+              )
+            : []
+        sharedExpensesByLedgerId.set(ledgerId, sharedExpenses)
         balancesByLedgerId.set(
           ledgerId,
-          getBalances(
-            (expensesByLedgerId.get(ledgerId) ?? []).map(toBalanceExpense),
-          ),
+          getBalances([
+            ...(expensesByLedgerId.get(ledgerId) ?? []).map(toBalanceExpense),
+            ...sharedExpenses,
+          ]),
         )
       }
 
@@ -630,8 +652,8 @@ export const overviewRouter = createTRPCRouter({
       }))
 
       const participantIds = Array.from(
-        new Set(
-          expenses.flatMap((expense) => [
+        new Set([
+          ...expenses.flatMap((expense) => [
             ...expense.paidByList.map((share) => share.ledgerParticipantId),
             ...expense.paidFor.map((share) => share.ledgerParticipantId),
             ...expense.items.flatMap((item) =>
@@ -641,7 +663,13 @@ export const overviewRouter = createTRPCRouter({
               (share) => share.ledgerParticipantId,
             ) ?? []),
           ]),
-        ),
+          ...[...sharedExpensesByLedgerId.values()].flatMap((rows) =>
+            rows.flatMap((row) => [
+              ...(row.paidByList ?? []).map((share) => share.participant.id),
+              ...(row.paidFor ?? []).map((share) => share.participant.id),
+            ]),
+          ),
+        ]),
       )
       const participantRows =
         participantIds.length === 0

@@ -765,6 +765,10 @@
       "cancelSuccess": "Eliminação do grupo cancelada.",
       "scheduledBadge": "Eliminação em {date}",
       "readOnlyNotice": "Este grupo está apenas de leitura porque está programado para eliminação."
+    },
+    "sharedExpenseCard": {
+      "title": "Divide despesas com amigos",
+      "description": "Divide uma despesa com vários amigos."
     }
   },
   "GroupForm": {
@@ -1174,7 +1178,8 @@
     "selectAll": "Selecionar todos",
     "shares": "parte(s)",
     "participant": {
-      "pending": "(convidado)"
+      "pending": "(convidado)",
+      "removed": "(removido)"
     },
     "SplitModeField": {
       "label": "Modo de divisão",
@@ -1649,7 +1654,8 @@
     "invalidEmoji": "Introduz um único emoji.",
     "invalidColor": "Introduz uma cor hexadecimal válida, como #1A2B3C.",
     "itemQuantityMaxDecimals": "A quantidade do item suporta no máximo três casas decimais.",
-    "itemQuantityPositive": "A quantidade do item deve ser superior a zero."
+    "itemQuantityPositive": "A quantidade do item deve ser superior a zero.",
+    "amountPositive": "O montante tem de ser superior a zero."
   },
   "Categories": {
     "search": "Pesquisar categoria...",
@@ -5223,5 +5229,57 @@
     "expenses": "Despesas",
     "settings": "Definições",
     "continue_app": "Abrir Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Quem deve a quem",
+      "owesYou": "{name} deve-te {amount}",
+      "youOwe": "Deves {amount} a {name}",
+      "owesOther": "{from} deve {amount} a {to}",
+      "unknownParticipant": "Participante desconhecido"
+    },
+    "detail": {
+      "notFoundTitle": "Despesa partilhada não encontrada",
+      "notFoundDescription": "Esta despesa partilhada pode ter sido eliminada ou já não tens acesso a ela.",
+      "loadError": "Não foi possível carregar esta despesa partilhada.",
+      "deleted": "Despesa partilhada eliminada.",
+      "deleteError": "Não foi possível eliminar a despesa partilhada.",
+      "participants": "Participantes",
+      "removed": "Removido",
+      "backHome": "Voltar ao início",
+      "pageTitle": "Despesa partilhada"
+    },
+    "form": {
+      "createTitle": "Nova despesa partilhada",
+      "editTitle": "Editar: {title}",
+      "conflictError": "Esta despesa foi alterada enquanto a estavas a editar. Recarrega e tenta novamente.",
+      "saveError": "Não foi possível guardar a despesa partilhada.",
+      "editPageTitle": "Editar despesa partilhada",
+      "discardError": "Não foi possível descartar o rascunho.",
+      "conflictDescription": "Esta despesa partilhada foi alterada enquanto a estavas a editar. Recarrega a versão mais recente para descartar as tuas alterações locais e carregar a versão atual, ou continua a editar o teu rascunho."
+    },
+    "friendLedger": {
+      "title": "Despesas partilhadas",
+      "description": "Despesas pontuais divididas com este amigo. Os respetivos saldos estão incluídos no registo acima.",
+      "splitWith": "Dividida com {names}",
+      "yourShare": "A tua parte: {amount}"
+    },
+    "new": {
+      "title": "Divide despesas com amigos",
+      "description": "Escolhe amigos com quem já tenhas um registo na mesma moeda.",
+      "currencyLabel": "Moeda",
+      "friendsLabel": "Amigos",
+      "selectedCount": "Amigos selecionados: {count}",
+      "clear": "Limpar",
+      "continue": "Continuar",
+      "creatingDraft": "A criar o rascunho…",
+      "selectAtLeastOne": "Seleciona pelo menos um amigo para continuar.",
+      "noFriendsTitle": "Ainda não tens amigos com quem dividir",
+      "noFriendsDescription": "As despesas partilhadas usam os registos individuais com um amigo que já tens na mesma moeda. Cria primeiro um registo com um amigo e volta depois para dividir uma despesa.",
+      "createFriend": "Criar um registo com um amigo",
+      "loadError": "Não foi possível carregar os teus amigos.",
+      "retry": "Tentar novamente",
+      "draftError": "Não foi possível iniciar a despesa partilhada."
+    }
   }
 }

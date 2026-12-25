@@ -39,6 +39,8 @@ export function PaidForRow({
     name: string
     pending?: boolean
     unlinked?: boolean
+    removed?: boolean
+    canAssign?: boolean
     account?: { id: string; name?: string | null; image?: string | null } | null
   }
   groupCurrency: Currency
@@ -59,8 +61,14 @@ export function PaidForRow({
   const amount = useWatch({ control: form.control, name: 'amount' })
 
   const { id } = participant
-
   const inputCurrency = conversionRequired ? originalCurrency : groupCurrency
+  const assignable = participant.canAssign !== false
+  const rowReadOnly = readOnly || !assignable
+  const statusLabel = participant.removed ? (
+    <ParticipantPendingLabel text={t('participant.removed')} />
+  ) : participant.pending ? (
+    <ParticipantPendingLabel text={t('participant.pending')} />
+  ) : undefined
 
   return (
     <FormField
@@ -81,7 +89,7 @@ export function PaidForRow({
             participant={participant}
             checked={checked}
             onCheckedChange={(checked) => {
-              if (readOnly) return
+              if (rowReadOnly) return
               const options = {
                 shouldDirty: true,
                 shouldTouch: true,
@@ -107,12 +115,8 @@ export function PaidForRow({
                 )
               }
             }}
-            disabled={readOnly}
-            pendingLabel={
-              participant.pending ? (
-                <ParticipantPendingLabel text={t('participant.pending')} />
-              ) : undefined
-            }
+            disabled={rowReadOnly}
+            pendingLabel={statusLabel}
             preview={
               checked &&
               !isSettlement &&
@@ -169,6 +173,7 @@ export function PaidForRow({
               ))
             }
             shareInput={
+              assignable &&
               splitMode !== 'EVENLY' && (
                 <ShareRowInput
                   form={form}

@@ -91,6 +91,7 @@ export async function reportGroupData(request: Request, groupId: string) {
     to: toDate,
     rows: data.rows,
     participants: data.participants,
+    balanceAdjustments: data.balanceAdjustments,
   })
   const view = formatExpenseReport(model, locale, labels, {
     timeZone,

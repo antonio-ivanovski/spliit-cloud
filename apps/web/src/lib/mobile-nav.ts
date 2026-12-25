@@ -22,13 +22,16 @@ export function isFocusedMobilePath(pathname: string) {
     pathname === '/friends/create' ||
     pathname === '/expenses' ||
     pathname === '/account/settings' ||
+    pathname === '/shared-expenses/new' ||
     pathname.startsWith('/groups/bulk-categorize/') ||
     /^\/groups\/[^/]+\/edit$/.test(pathname) ||
     /^\/groups\/[^/]+\/budgets\/create$/.test(pathname) ||
     /^\/groups\/[^/]+\/budgets\/[^/]+$/.test(pathname) ||
     /^\/groups\/[^/]+\/budgets\/[^/]+\/edit$/.test(pathname) ||
     /^\/groups\/[^/]+\/expenses\/create$/.test(pathname) ||
-    /^\/groups\/[^/]+\/expenses\/[^/]+\/edit$/.test(pathname)
+    /^\/groups\/[^/]+\/expenses\/[^/]+\/edit$/.test(pathname) ||
+    /^\/shared-expenses\/[^/]+\/edit$/.test(pathname) ||
+    /^\/shared-expenses\/[^/]+\/?$/.test(pathname)
   )
 }
 
@@ -83,6 +86,26 @@ export function getFocusedRouteMeta(
       to: '/groups/$groupId/expenses',
       params: { groupId },
     }
+  }
+  if (pathname === '/shared-expenses/new') {
+    return { title: t('SharedExpenses.new.title'), to: '/' }
+  }
+  if (/^\/shared-expenses\/[^/]+\/edit$/.test(pathname)) {
+    const sharedExpenseId = pathname.split('/').at(-2)!
+    if (returnTo === '/shared-expenses/new') {
+      return {
+        title: t('SharedExpenses.form.editPageTitle'),
+        to: '/shared-expenses/new',
+      }
+    }
+    return {
+      title: t('SharedExpenses.form.editPageTitle'),
+      to: '/shared-expenses/$sharedExpenseId',
+      params: { sharedExpenseId },
+    }
+  }
+  if (/^\/shared-expenses\/[^/]+\/?$/.test(pathname)) {
+    return { title: t('SharedExpenses.detail.pageTitle'), to: '/' }
   }
   if (groupId && /^\/groups\/[^/]+\/edit$/.test(pathname)) {
     return {

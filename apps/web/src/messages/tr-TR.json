@@ -759,6 +759,10 @@
       "cancelSuccess": "Grup silme işlemi iptal edildi.",
       "scheduledBadge": "{date} tarihinde silinecek",
       "readOnlyNotice": "Bu grup silinmek üzere planlandığı için salt okunurdur."
+    },
+    "sharedExpenseCard": {
+      "title": "Arkadaşlarla bölüş",
+      "description": "Tek bir masrafı birkaç arkadaşla bölüşün."
     }
   },
   "GroupForm": {
@@ -1073,7 +1077,8 @@
       "via": "{currencies} üzerinden"
     },
     "participant": {
-      "pending": "(davet edildi)"
+      "pending": "(davet edildi)",
+      "removed": "(kaldırıldı)"
     },
     "readOnlyNotice": "Bu grup arşivlendi. Gider salt okunur olarak gösteriliyor.",
     "PaidBySplitModeField": {
@@ -1524,7 +1529,8 @@
     "invalidEmoji": "Tek bir emoji girin.",
     "invalidColor": "Geçerli bir hex renk girin, örneğin #1A2B3C.",
     "itemQuantityMaxDecimals": "Kalem adedi en fazla üç ondalık basamak içerebilir.",
-    "itemQuantityPositive": "Kalem adedi 0'dan büyük olmalıdır."
+    "itemQuantityPositive": "Kalem adedi 0'dan büyük olmalıdır.",
+    "amountPositive": "Tutar sıfırdan büyük olmalıdır."
   },
   "Categories": {
     "search": "Kategori ara...",
@@ -5201,5 +5207,57 @@
     "expenses": "Harcamalar",
     "settings": "Ayarlar",
     "continue_app": "Spliit Cloud'u aç"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Kim kime borçlu",
+      "owesYou": "{name} sana {amount} borçlu",
+      "youOwe": "{name} kişisine {amount} borçlusun",
+      "owesOther": "{from}, {to} kişisine {amount} borçlu",
+      "unknownParticipant": "Bilinmeyen katılımcı"
+    },
+    "detail": {
+      "notFoundTitle": "Paylaşılan masraf bulunamadı",
+      "notFoundDescription": "Bu paylaşılan masraf silinmiş olabilir veya artık ona erişiminiz olmayabilir.",
+      "loadError": "Bu paylaşılan masraf yüklenemedi.",
+      "deleted": "Paylaşılan masraf silindi.",
+      "deleteError": "Paylaşılan masraf silinemedi.",
+      "participants": "Katılımcılar",
+      "removed": "Kaldırıldı",
+      "backHome": "Ana sayfaya dön",
+      "pageTitle": "Paylaşılan masraf"
+    },
+    "form": {
+      "createTitle": "Yeni paylaşılan masraf",
+      "editTitle": "Düzenle: {title}",
+      "conflictError": "Bu masraf siz düzenlerken değişti. Yeniden yükleyip tekrar deneyin.",
+      "saveError": "Paylaşılan masraf kaydedilemedi.",
+      "editPageTitle": "Paylaşılan masrafı düzenle",
+      "discardError": "Taslak atılamadı.",
+      "conflictDescription": "Bu paylaşılan masraf siz düzenlerken değişti. Yerel düzenlemelerinizi atıp güncel sürümü yüklemek için en son sürümü yükleyin ya da taslağınızı düzenlemeye devam edin."
+    },
+    "friendLedger": {
+      "title": "Paylaşılan masraflar",
+      "description": "Bu arkadaşla bölüşülen tek seferlik masraflar. Bakiyeleri yukarıdaki defterde yer alır.",
+      "splitWith": "{names} ile bölüşüldü",
+      "yourShare": "Payınız: {amount}"
+    },
+    "new": {
+      "title": "Arkadaşlarla bölüş",
+      "description": "Sizinle aynı para biriminde zaten bir arkadaş defteri bulunan arkadaşları seçin.",
+      "currencyLabel": "Para birimi",
+      "friendsLabel": "Arkadaşlar",
+      "selectedCount": "{count} arkadaş seçili",
+      "clear": "Temizle",
+      "continue": "Devam et",
+      "creatingDraft": "Taslak oluşturuluyor…",
+      "selectAtLeastOne": "Devam etmek için en az bir arkadaş seçin.",
+      "noFriendsTitle": "Henüz bölüşülecek arkadaş yok",
+      "noFriendsDescription": "Paylaşılan masraflar, aynı para birimindeki mevcut bire bir arkadaş defterlerinizi kullanır. Önce bir arkadaş defteri oluşturun, ardından tek bir masrafı bölüşmek için geri dönün.",
+      "createFriend": "Arkadaş defteri oluştur",
+      "loadError": "Arkadaşlar yüklenemedi.",
+      "retry": "Tekrar dene",
+      "draftError": "Paylaşılan masraf başlatılamadı."
+    }
   }
 }

@@ -753,6 +753,10 @@
       "cancelSuccess": "Penghapusan grup dibatalkan.",
       "scheduledBadge": "Akan dihapus {date}",
       "readOnlyNotice": "Grup ini bersifat hanya-baca karena dijadwalkan untuk dihapus."
+    },
+    "sharedExpenseCard": {
+      "title": "Bagi pengeluaran dengan teman",
+      "description": "Bagi satu pengeluaran dengan beberapa teman."
     }
   },
   "GroupForm": {
@@ -1067,7 +1071,8 @@
     "saving": "Menyimpan…",
     "cancel": "Batalkan",
     "participant": {
-      "pending": "(diundang)"
+      "pending": "(diundang)",
+      "removed": "(dihapus)"
     },
     "readOnlyNotice": "Grup ini diarsipkan. Pengeluaran ditampilkan hanya-baca.",
     "PaidBySplitModeField": {
@@ -1826,7 +1831,8 @@
     "invalidEmoji": "Masukkan satu emoji.",
     "invalidColor": "Masukkan warna hex yang valid, seperti #1A2B3C.",
     "itemQuantityMaxDecimals": "Jumlah item mendukung maksimal 3 angka desimal.",
-    "itemQuantityPositive": "Jumlah item harus lebih besar dari 0."
+    "itemQuantityPositive": "Jumlah item harus lebih besar dari 0.",
+    "amountPositive": "Jumlah harus lebih besar dari nol."
   },
   "Categories": {
     "search": "Cari kategori...",
@@ -5173,5 +5179,57 @@
     "expenses": "Pengeluaran",
     "settings": "Pengaturan",
     "continue_app": "Buka Spliit Cloud"
+  },
+  "SharedExpenses": {
+    "debts": {
+      "title": "Siapa berutang kepada siapa",
+      "owesYou": "{name} berutang {amount} kepada Anda",
+      "youOwe": "Anda berutang {amount} kepada {name}",
+      "owesOther": "{from} berutang {amount} kepada {to}",
+      "unknownParticipant": "Peserta tidak dikenal"
+    },
+    "detail": {
+      "notFoundTitle": "Pengeluaran bersama tidak ditemukan",
+      "notFoundDescription": "Pengeluaran bersama ini mungkin sudah dihapus atau Anda tidak lagi memiliki akses ke dalamnya.",
+      "loadError": "Tidak dapat memuat pengeluaran bersama ini.",
+      "deleted": "Pengeluaran bersama dihapus.",
+      "deleteError": "Tidak dapat menghapus pengeluaran bersama.",
+      "participants": "Peserta",
+      "removed": "Dihapus",
+      "backHome": "Kembali ke beranda",
+      "pageTitle": "Pengeluaran bersama"
+    },
+    "form": {
+      "createTitle": "Pengeluaran bersama baru",
+      "editTitle": "Ubah: {title}",
+      "conflictError": "Pengeluaran ini berubah saat Anda mengeditnya. Muat ulang lalu coba lagi.",
+      "saveError": "Tidak dapat menyimpan pengeluaran bersama.",
+      "editPageTitle": "Ubah pengeluaran bersama",
+      "discardError": "Tidak dapat membuang draf.",
+      "conflictDescription": "Pengeluaran bersama ini berubah saat Anda mengeditnya. Muat ulang versi terbaru untuk membuang editan lokal dan memuat versi saat ini, atau lanjutkan mengedit draf Anda."
+    },
+    "friendLedger": {
+      "title": "Pengeluaran bersama",
+      "description": "Pengeluaran sekali waktu yang dibagi bersama teman ini. Saldonya sudah termasuk dalam catatan keuangan di atas.",
+      "splitWith": "Dibagi dengan {names}",
+      "yourShare": "Bagian Anda: {amount}"
+    },
+    "new": {
+      "title": "Bagi pengeluaran dengan teman",
+      "description": "Pilih teman yang sudah memiliki catatan keuangan dengan mata uang yang sama dengan Anda.",
+      "currencyLabel": "Mata uang",
+      "friendsLabel": "Teman",
+      "selectedCount": "Teman dipilih: {count}",
+      "clear": "Kosongkan",
+      "continue": "Lanjutkan",
+      "creatingDraft": "Membuat draf…",
+      "selectAtLeastOne": "Pilih setidaknya satu teman untuk melanjutkan.",
+      "noFriendsTitle": "Belum ada teman untuk diajak membagi pengeluaran",
+      "noFriendsDescription": "Pengeluaran bersama menggunakan catatan keuangan satu lawan satu yang sudah ada dengan mata uang yang sama. Buat catatan keuangan teman terlebih dahulu, lalu kembali untuk membagi satu pengeluaran.",
+      "createFriend": "Buat catatan keuangan teman",
+      "loadError": "Tidak dapat memuat daftar teman Anda.",
+      "retry": "Coba lagi",
+      "draftError": "Tidak dapat memulai pengeluaran bersama."
+    }
   }
 }
