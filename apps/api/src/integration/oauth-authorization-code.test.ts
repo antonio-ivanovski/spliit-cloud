@@ -497,11 +497,16 @@ describe('OAuth authorization code + PKCE + refresh', () => {
         .sign(key)
     const firstToken = await sign(firstKid, firstKey.privateKey)
     const nextToken = await sign(nextKid, nextKey.privateKey)
+    const originalGetJwks = auth.api.getJwks.bind(auth.api)
+    const baseline = await originalGetJwks()
     const getJwks = vi.spyOn(auth.api, 'getJwks')
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    let now = Date.now()
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now)
     try {
       getJwks.mockResolvedValue({
         keys: [
+          ...baseline.keys,
           {
             ...(await exportJWK(firstKey.publicKey)),
             alg: 'EdDSA',
@@ -512,14 +517,21 @@ describe('OAuth authorization code + PKCE + refresh', () => {
       expect((await listGroupsOverHttp(firstToken)).status).toBe(200)
 
       // The cached key keeps working during a provider outage. An unknown kid
-      // must try to reload, fail closed, and emit only a safe diagnostic.
+      // during the refetch cooldown fails closed without hitting the provider.
       getJwks.mockRejectedValue(new Error('sensitive provider details'))
       expect((await listGroupsOverHttp(firstToken)).status).toBe(200)
+      expect((await listGroupsOverHttp(nextToken)).status).toBe(401)
+      expect(warning.mock.calls).toEqual([])
+
+      // Once the cooldown passes, an unknown kid tries to reload, fails
+      // closed, and emits only a safe diagnostic.
+      now += 30_001
       expect((await listGroupsOverHttp(nextToken)).status).toBe(401)
       expect(warning.mock.calls).toEqual([['[oauth] local_jwks_load_failed']])
 
       getJwks.mockResolvedValue({
         keys: [
+          ...baseline.keys,
           {
             ...(await exportJWK(nextKey.publicKey)),
             alg: 'EdDSA',
@@ -527,22 +539,28 @@ describe('OAuth authorization code + PKCE + refresh', () => {
           },
         ],
       })
+      now += 30_001
       expect((await listGroupsOverHttp(nextToken)).status).toBe(200)
 
-      // Once the five-minute cache expires, even a known key must be loaded
-      // again. A provider outage must not extend trust in an expired cache.
+      // After the five-minute cache expires, a provider outage may serve stale
+      // keys for one more cache lifetime, but trust must stop after that.
       getJwks.mockRejectedValue(new Error('sensitive provider details'))
-      const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 300_001)
-      try {
-        expect((await listGroupsOverHttp(nextToken)).status).toBe(401)
-        expect(warning.mock.calls).toEqual([
-          ['[oauth] local_jwks_load_failed'],
-          ['[oauth] local_jwks_load_failed'],
-        ])
-      } finally {
-        clock.mockRestore()
-      }
+      now += 300_001
+      expect((await listGroupsOverHttp(nextToken)).status).toBe(200)
+      expect(warning.mock.calls).toEqual([
+        ['[oauth] local_jwks_load_failed'],
+        ['[oauth] local_jwks_load_failed'],
+      ])
+
+      now += 300_000
+      expect((await listGroupsOverHttp(nextToken)).status).toBe(401)
+      expect(warning.mock.calls).toEqual([
+        ['[oauth] local_jwks_load_failed'],
+        ['[oauth] local_jwks_load_failed'],
+        ['[oauth] local_jwks_load_failed'],
+      ])
     } finally {
+      clock.mockRestore()
       getJwks.mockRestore()
       warning.mockRestore()
     }
@@ -567,8 +585,11 @@ describe('OAuth authorization code + PKCE + refresh', () => {
       new SignJWT(claims)
         .setProtectedHeader({ alg: 'EdDSA', kid })
         .sign(signingKey)
+    const originalGetJwks = auth.api.getJwks.bind(auth.api)
+    const baseline = await originalGetJwks()
     const getJwks = vi.spyOn(auth.api, 'getJwks').mockResolvedValue({
       keys: [
+        ...baseline.keys,
         {
           ...(await exportJWK(key.publicKey)),
           alg: 'EdDSA',
@@ -576,6 +597,10 @@ describe('OAuth authorization code + PKCE + refresh', () => {
         },
       ],
     })
+    // Move past the previous test's cached set, cooldown, and stale window so
+    // this test starts from a clean provider fetch.
+    const clockNow = Date.now() + 700_000
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(clockNow)
     try {
       expect((await listGroupsOverHttp(await sign(validClaims))).status).toBe(
         200,
@@ -608,6 +633,7 @@ describe('OAuth authorization code + PKCE + refresh', () => {
         )
       }
     } finally {
+      clock.mockRestore()
       getJwks.mockRestore()
     }
   })
