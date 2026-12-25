@@ -280,11 +280,315 @@ export const createExpenseOutputSchema = z.object({
   expenseUrl: z.url(),
 })
 
+export const shareableFriendSchema = z.object({
+  friendGroupId: z.string(),
+  accountId: z.string().nullable(),
+  name: z.string(),
+  image: z.string().nullable(),
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+  pending: z.boolean(),
+})
+
+export const sharedExpenseContextOutputSchema = z.object({
+  connectedAccount: z.object({
+    name: z.string(),
+  }),
+  categories: z.array(
+    z.object({
+      id: z.string(),
+      grouping: z.string(),
+      name: z.string(),
+    }),
+  ),
+  friends: z.array(shareableFriendSchema),
+})
+
+export const sharedExpenseParticipantSchema = z.object({
+  id: z.string(),
+  accountId: z.string().nullable(),
+  name: z.string(),
+  image: z.string().nullable(),
+  removed: z.boolean(),
+  pending: z.boolean().default(false),
+})
+
+const sharedExpenseShareSchema = z.object({
+  ledgerParticipantId: z.string(),
+  shares: z.number().int(),
+})
+
+const sharedExpenseDateSchema = z.preprocess(
+  (value) => (value instanceof Date ? value.toISOString() : value),
+  z.string(),
+)
+
+const sharedExpenseExpenseSchema = z.looseObject({
+  id: z.string(),
+  title: z.string(),
+  amount: z.number().int(),
+  expenseDate: sharedExpenseDateSchema,
+  expenseTimeZone: z.string(),
+  categoryId: z.string(),
+  version: z.number().int().positive(),
+  splitMode: splitModeSchema,
+  paidBySplitMode: splitModeSchema,
+  notes: z.string().nullable().optional(),
+  paidByList: z.array(sharedExpenseShareSchema),
+  paidFor: z.array(sharedExpenseShareSchema),
+  items: z
+    .array(
+      z.looseObject({
+        id: z.string(),
+        title: z.string(),
+        unitPrice: z.number().int(),
+        quantity: z.number().int(),
+        amount: z.number().int(),
+        splitMode: splitModeSchema,
+        paidFor: z.array(sharedExpenseShareSchema),
+      }),
+    )
+    .optional(),
+  itemizedRemainder: z
+    .looseObject({
+      splitMode: splitModeSchema,
+      allocationMode: z.enum(['CUSTOM', 'PROPORTIONAL']),
+      paidFor: z.array(sharedExpenseShareSchema),
+    })
+    .nullable()
+    .optional(),
+  documents: z.array(z.looseObject({ id: z.string() })).optional(),
+})
+
+export const sharedExpenseDetailsOutputSchema = z.object({
+  sharedExpense: z.object({
+    id: z.string(),
+    ledgerId: z.string(),
+    expenseId: z.string().nullable(),
+    currency: z.string(),
+    currencyCode: z.string().nullable(),
+    createdByAccountId: z.string().nullable(),
+    isDraft: z.boolean(),
+    canEdit: z.boolean(),
+    canDelete: z.boolean(),
+    participants: z.array(sharedExpenseParticipantSchema),
+    expense: sharedExpenseExpenseSchema.nullable(),
+  }),
+})
+
+const sharedExpenseListShareSchema = z.object({
+  ledgerParticipant: z.object({
+    id: z.string(),
+    name: z.string(),
+    account: z
+      .object({
+        id: z.string(),
+        name: z.string(),
+        image: z.string().nullable(),
+      })
+      .nullable(),
+    removed: z.boolean(),
+    pending: z.boolean().default(false),
+    pendingFriendGroupId: z.string().nullable().default(null),
+  }),
+  shares: z.number().int(),
+})
+
+export const listSharedExpensesOutputSchema = z.object({
+  sharedExpenses: z.array(
+    z.object({
+      id: z.string(),
+      expenseId: z.string(),
+      title: z.string(),
+      amount: z.number().int(),
+      expenseDate: sharedExpenseDateSchema,
+      expenseTimeZone: z.string(),
+      createdAt: sharedExpenseDateSchema,
+      categoryId: z.string(),
+      currency: z.string(),
+      currencyCode: z.string().nullable(),
+      originalAmount: z.number().int().nullable(),
+      originalCurrency: z.string().nullable(),
+      conversionRate: z.number().nullable(),
+      conversionSource: z.string().nullable(),
+      paidByList: z.array(sharedExpenseListShareSchema),
+      paidFor: z.array(sharedExpenseListShareSchema),
+      participants: z.array(
+        sharedExpenseParticipantSchema.extend({
+          pendingFriendGroupId: z.string().nullable().default(null),
+        }),
+      ),
+      yourShare: z.number().int().optional(),
+    }),
+  ),
+  hasMore: z.boolean(),
+  nextCursor: z.string().nullable(),
+})
+
+const sharedPreviewPersonSchema = z.object({
+  participantId: z.string(),
+  name: z.string(),
+  shares: z.number().int(),
+})
+
+const sharedPreviewSplitSchema = z.object({
+  mode: splitModeSchema,
+  participants: z.array(sharedPreviewPersonSchema),
+})
+
+const sharedExpenseFxCurrencySchema = z.object({
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+})
+
+const sharedExpenseFxSnapshotSchema = z.object({
+  from: sharedExpenseFxCurrencySchema,
+  to: sharedExpenseFxCurrencySchema,
+  rate: z.number(),
+  source: z.enum(['EXCHANGE', 'CUSTOM']),
+  lookupDate: z.string(),
+  asOfDate: z.string(),
+  expenseDate: z.string().optional(),
+  providerSources: z
+    .array(
+      z.object({
+        provider: z.enum(['frankfurter', 'coinbase', 'fixed']),
+        base: z.string(),
+        target: z.string(),
+        inverted: z.boolean().optional(),
+      }),
+    )
+    .optional(),
+  via: z.array(z.string()).optional(),
+})
+
+const sharedExpenseFxSchema = z.object({
+  lookupDate: z.string(),
+  originalCurrency: sharedExpenseFxCurrencySchema,
+  legs: z.array(
+    z.object({
+      from: z.string(),
+      to: z.string(),
+      amount: z.number().int(),
+      convertedAmount: z.number().int(),
+      destination: sharedExpenseFxCurrencySchema.nullable(),
+      snapshot: sharedExpenseFxSnapshotSchema.nullable(),
+    }),
+  ),
+  snapshots: z.array(sharedExpenseFxSnapshotSchema),
+})
+
+export const sharedExpensePreviewSchema = z.object({
+  operation: z.enum(['create', 'update']),
+  sharedExpense: z.object({
+    id: z.string(),
+    ledgerId: z.string(),
+    expenseId: z.string().nullable(),
+    isDraft: z.boolean(),
+    currency: z.string(),
+    currencyCode: z.string().nullable(),
+    decimalDigits: z.number().int().nonnegative(),
+    version: z.number().int().positive().nullable(),
+    participants: z.array(sharedExpenseParticipantSchema),
+  }),
+  expenseCurrency: z.object({
+    code: z.string().nullable(),
+    symbol: z.string(),
+    decimalDigits: z.number().int().nonnegative(),
+  }),
+  title: z.string(),
+  amountMinor: z.number().int(),
+  amount: z.string(),
+  date: z.iso.date(),
+  category: z.string(),
+  notes: z.string().nullable(),
+  paidBy: z.array(sharedPreviewPersonSchema),
+  split: sharedPreviewSplitSchema,
+  items: z.array(
+    z.object({
+      lineId: z.string(),
+      title: z.string(),
+      unitPriceMinor: z.number().int(),
+      quantity: z.number().refine((value) => isValidMajorQuantity(value)),
+      amountMinor: z.number().int(),
+      split: sharedPreviewSplitSchema,
+    }),
+  ),
+  remainder: z
+    .object({
+      amountMinor: z.number().int(),
+      split: sharedPreviewSplitSchema,
+    })
+    .nullable(),
+  conversion: z.null(),
+  // Present on every new API preview; optional for older preview fixtures.
+  fx: sharedExpenseFxSchema.optional(),
+  participantFingerprint: z.string().min(1).optional(),
+  defaults: z.array(
+    z.object({
+      field: z.string(),
+      label: z.string(),
+      value: z.string(),
+    }),
+  ),
+})
+
+export const sharedExpenseDeletePreviewSchema = z.object({
+  operation: z.literal('delete'),
+  sharedExpenseId: z.string(),
+  expenseId: z.string().nullable(),
+  isDraft: z.boolean(),
+  title: z.string().nullable(),
+  amount: z.string().nullable(),
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+  date: z.iso.date().nullable(),
+  participants: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      pending: z.boolean(),
+    }),
+  ),
+})
+
+export const prepareSharedExpenseOutputSchema = z.object({
+  preview: sharedExpensePreviewSchema,
+  confirmationToken: z.string().min(20),
+})
+
+export const prepareDeleteSharedExpenseOutputSchema = z.object({
+  preview: sharedExpenseDeletePreviewSchema,
+  confirmationToken: z.string().min(20),
+})
+
+export const createSharedExpenseOutputSchema = z.object({
+  sharedExpenseId: z.string(),
+  expenseId: z.string(),
+  version: z.number().int().positive(),
+  sharedExpenseUrl: z.url(),
+})
+
+export const updateSharedExpenseOutputSchema = createSharedExpenseOutputSchema
+
+export const deleteSharedExpenseOutputSchema = z.object({
+  sharedExpenseId: z.string(),
+  deleted: z.boolean(),
+})
+
 export const mcpToolOutputSchemas = {
   'get-expense-context': expenseContextOutputSchema,
   'get-group-summary': groupSummaryOutputSchema,
   'prepare-expense': prepareExpenseOutputSchema,
   'create-expense': createExpenseOutputSchema,
+  'get-shared-expense-context': sharedExpenseContextOutputSchema,
+  'get-shared-expense': sharedExpenseDetailsOutputSchema,
+  'list-shared-expenses': listSharedExpensesOutputSchema,
+  'prepare-shared-expense': prepareSharedExpenseOutputSchema,
+  'create-shared-expense': createSharedExpenseOutputSchema,
+  'update-shared-expense': updateSharedExpenseOutputSchema,
+  'prepare-delete-shared-expense': prepareDeleteSharedExpenseOutputSchema,
+  'delete-shared-expense': deleteSharedExpenseOutputSchema,
 } as const
 
 export type ExpenseContextOutput = z.infer<typeof expenseContextOutputSchema>
@@ -295,3 +599,19 @@ export type ExpensePreviewMetadata = z.infer<
   typeof expensePreviewMetadataSchema
 >
 export type CreateExpenseOutput = z.infer<typeof createExpenseOutputSchema>
+export type SharedExpenseContextOutput = z.infer<
+  typeof sharedExpenseContextOutputSchema
+>
+export type SharedExpenseDetailsOutput = z.infer<
+  typeof sharedExpenseDetailsOutputSchema
+>
+export type SharedExpensePreview = z.infer<typeof sharedExpensePreviewSchema>
+export type SharedExpenseDeletePreview = z.infer<
+  typeof sharedExpenseDeletePreviewSchema
+>
+export type CreateSharedExpenseOutput = z.infer<
+  typeof createSharedExpenseOutputSchema
+>
+export type DeleteSharedExpenseOutput = z.infer<
+  typeof deleteSharedExpenseOutputSchema
+>

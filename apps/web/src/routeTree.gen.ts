@@ -38,6 +38,7 @@ import { Route as GroupsImportRouteImport } from './routes/groups/import'
 import { Route as OauthConsentRouteImport } from './routes/oauth/consent'
 import { Route as OauthLoginRouteImport } from './routes/oauth/login'
 import { Route as OauthManualCallbackRouteImport } from './routes/oauth/manual-callback'
+import { Route as SharedExpensesIndexRouteImport } from './routes/shared-expenses/index'
 import { Route as SharedExpensesNewRouteImport } from './routes/shared-expenses/new'
 import { Route as UpdatesIndexRouteImport } from './routes/updates/index'
 import { Route as UpdatesAnnouncementIdRouteImport } from './routes/updates/$announcementId'
@@ -227,6 +228,13 @@ const OauthManualCallbackRoute = OauthManualCallbackRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() =>
   import('./routes/oauth/manual-callback.lazy').then((d) => d.Route),
+)
+const SharedExpensesIndexRoute = SharedExpensesIndexRouteImport.update({
+  id: '/shared-expenses/',
+  path: '/shared-expenses/',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/shared-expenses/index.lazy').then((d) => d.Route),
 )
 const SharedExpensesNewRoute = SharedExpensesNewRouteImport.update({
   id: '/shared-expenses/new',
@@ -489,6 +497,7 @@ export interface FileRoutesByFullPath {
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
   '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
+  '/shared-expenses/': typeof SharedExpensesIndexRoute
   '/updates/': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
   '/groups/$groupId/balances': typeof GroupsGroupIdBalancesRoute
@@ -545,6 +554,7 @@ export interface FileRoutesByTo {
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
   '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
+  '/shared-expenses': typeof SharedExpensesIndexRoute
   '/updates': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
   '/groups/$groupId/balances': typeof GroupsGroupIdBalancesRoute
@@ -601,6 +611,7 @@ export interface FileRoutesById {
   '/oauth/manual-callback': typeof OauthManualCallbackRoute
   '/shared-expenses/new': typeof SharedExpensesNewRoute
   '/updates/$announcementId': typeof UpdatesAnnouncementIdRoute
+  '/shared-expenses/': typeof SharedExpensesIndexRoute
   '/updates/': typeof UpdatesIndexRoute
   '/groups/$groupId/activity': typeof GroupsGroupIdActivityRoute
   '/groups/$groupId/balances': typeof GroupsGroupIdBalancesRoute
@@ -661,6 +672,7 @@ export interface FileRouteTypes {
     | '/oauth/manual-callback'
     | '/shared-expenses/new'
     | '/updates/$announcementId'
+    | '/shared-expenses/'
     | '/updates/'
     | '/groups/$groupId/activity'
     | '/groups/$groupId/balances'
@@ -717,6 +729,7 @@ export interface FileRouteTypes {
     | '/oauth/manual-callback'
     | '/shared-expenses/new'
     | '/updates/$announcementId'
+    | '/shared-expenses'
     | '/updates'
     | '/groups/$groupId/activity'
     | '/groups/$groupId/balances'
@@ -772,6 +785,7 @@ export interface FileRouteTypes {
     | '/oauth/manual-callback'
     | '/shared-expenses/new'
     | '/updates/$announcementId'
+    | '/shared-expenses/'
     | '/updates/'
     | '/groups/$groupId/activity'
     | '/groups/$groupId/balances'
@@ -827,6 +841,7 @@ export interface RootRouteChildren {
   OauthLoginRoute: typeof OauthLoginRoute
   OauthManualCallbackRoute: typeof OauthManualCallbackRoute
   SharedExpensesNewRoute: typeof SharedExpensesNewRoute
+  SharedExpensesIndexRoute: typeof SharedExpensesIndexRoute
   SharedExpensesSharedExpenseIdEditRoute: typeof SharedExpensesSharedExpenseIdEditRoute
   SharedExpensesSharedExpenseIdIndexRoute: typeof SharedExpensesSharedExpenseIdIndexRoute
 }
@@ -1020,6 +1035,13 @@ declare module '@tanstack/react-router' {
       path: '/oauth/manual-callback'
       fullPath: '/oauth/manual-callback'
       preLoaderRoute: typeof OauthManualCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shared-expenses/': {
+      id: '/shared-expenses/'
+      path: '/shared-expenses'
+      fullPath: '/shared-expenses/'
+      preLoaderRoute: typeof SharedExpensesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shared-expenses/new': {
@@ -1374,6 +1396,7 @@ const rootRouteChildren: RootRouteChildren = {
   OauthLoginRoute: OauthLoginRoute,
   OauthManualCallbackRoute: OauthManualCallbackRoute,
   SharedExpensesNewRoute: SharedExpensesNewRoute,
+  SharedExpensesIndexRoute: SharedExpensesIndexRoute,
   SharedExpensesSharedExpenseIdEditRoute:
     SharedExpensesSharedExpenseIdEditRoute,
   SharedExpensesSharedExpenseIdIndexRoute:

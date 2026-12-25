@@ -719,8 +719,15 @@
         "button": "Smazat společné výdaje",
         "dialog": {
           "title": "Naplánovat smazání těchto společných výdajů?",
-          "description": "Vaše společné výdaje s {name} budou jen pro čtení a za sedm dní budou trvale smazány. Do té doby může smazání zrušit kdokoli z vás."
-        }
+          "description": "Vaše společné výdaje s {name} budou jen pro čtení a za sedm dní budou trvale smazány. Do té doby může smazání zrušit kdokoli z vás.",
+          "archiveTitle": "Naplánovat archivaci těchto společných výdajů?",
+          "archiveDescription": "Vaše společné výdaje s {name} mají vyrovnanou historii sdílených výdajů. Budou sedm dní jen pro čtení a poté se archivují místo trvalého smazání. Jejich výdaje, vyrovnání i historie sdílení zůstanou zachovány. Kdokoli z vás to může předtím zrušit.",
+          "archiveKeptTitle": "Nic nebude trvale smazáno",
+          "archiveKeptDescription": "Pokud archivaci nezrušíte, společné výdaje se přesunou do archivovaných a zůstane zachováno:",
+          "archivePrompt": "Chcete-li naplánovat archivaci svých společných výdajů s {name}, zadejte jméno přesně tak, jak je uvedeno níže.",
+          "archiveConfirm": "Naplánovat archivaci"
+        },
+        "sectionDescriptionArchived": "Tyto společné výdaje mají vyrovnanou historii sdílených výdajů. Budou sedm dní jen pro čtení a poté se archivují místo trvalého smazání, přičemž jejich historie a vyrovnání zůstanou zachovány. Během této doby to může kdokoli z vás zrušit."
       }
     },
     "createGroupCard": {
@@ -800,7 +807,18 @@
       "deletionCancelled": "Naplánované smazání vašich společných výdajů s {name} bylo zrušeno.",
       "deletionCancelledUnnamed": "Naplánované smazání vašich společných výdajů bylo zrušeno.",
       "deletionCompleted": "Vaše společné výdaje s {name} byly trvale smazány.",
-      "deletionCompletedUnnamed": "Vaše společné výdaje byly trvale smazány."
+      "deletionCompletedUnnamed": "Vaše společné výdaje byly trvale smazány.",
+      "archiveCompleted": "Vaše společné výdaje byly archivovány. Jejich výdaje a vyrovnání jsou stále dostupné.",
+      "archiveCancelled": "Archivace byla zrušena. Vaše společné výdaje jsou znovu aktivní."
+    },
+    "allSharedExpenses": "Všechny sdílené výdaje",
+    "archiveSection": {
+      "friend": {
+        "title": "Archivovat společné výdaje",
+        "description": "Archivace zmrazí tyto společné výdaje, aniž by odstranila historii sdílených výdajů nebo vyrovnání. Nelze přidávat ani upravovat nové výdaje a můžete je kdykoli obnovit.",
+        "archive": "Archivovat společné výdaje",
+        "unarchive": "Obnovit společné výdaje"
+      }
     }
   },
   "GroupForm": {
@@ -1598,7 +1616,8 @@
     "invalidColor": "Zadejte platnou hex barvu, např. #1A2B3C.",
     "itemQuantityMaxDecimals": "Množství položky podporuje nejvýše 3 desetinná místa.",
     "itemQuantityPositive": "Množství položky musí být větší než 0.",
-    "amountPositive": "Částka musí být větší než nula."
+    "amountPositive": "Částka musí být větší než nula.",
+    "sharedSettlementNotAllowed": "Vyrovnávací platby nelze použít ve sdílených výdajích."
   },
   "Categories": {
     "search": "Hledat kategorii...",
@@ -3636,7 +3655,13 @@
       "uploadsWriteTitle": "Nahrávat dokumenty",
       "uploadsWriteDescription": "Přikládat fotky účtenek a další dokumenty k výdajům ve skupinách.",
       "aiScanTitle": "Skenovat účtenky a hlasové poznámky",
-      "aiScanDescription": "Číst údaje o výdajích z fotek účtenek a hlasových nahrávek. Každé skenování se započítává do limitu využití AI účtu, stejně jako skenování přímo ve Spliit Cloud."
+      "aiScanDescription": "Číst údaje o výdajích z fotek účtenek a hlasových nahrávek. Každé skenování se započítává do limitu využití AI účtu, stejně jako skenování přímo ve Spliit Cloud.",
+      "sharedExpensesReadTitle": "Číst sdílené výdaje",
+      "sharedExpensesReadDescription": "Sdílené výdaje, které přímo rozděluješ s přáteli, včetně částek, dat, kategorií, účastníků a způsobu rozdělení každého z nich.",
+      "sharedExpensesManageTitle": "Vytvářet a upravovat sdílené výdaje",
+      "sharedExpensesManageDescription": "Začínat sdílené výdaje s přáteli, měnit koncepty nebo zveřejněné sdílené výdaje a upravovat, kdo je zapojen.",
+      "sharedExpensesDeleteTitle": "Mazat sdílené výdaje",
+      "sharedExpensesDeleteDescription": "Trvale mazat sdílené výdaje a zahazovat koncepty. Nelze vzít zpět."
     },
     "login": {
       "missingTitle": "Autorizační požadavek chybí",
@@ -4166,7 +4191,10 @@
     "scopeInvitationsManage": "Zvát lidi",
     "scopeInvitationsAccept": "Připojovat se ke skupinám",
     "scopeUploadsWrite": "Nahrávat dokumenty",
-    "scopeAiScan": "Skenovat účtenky"
+    "scopeAiScan": "Skenovat účtenky",
+    "scopeSharedExpensesRead": "Číst sdílené výdaje",
+    "scopeSharedExpensesManage": "Spravovat sdílené výdaje",
+    "scopeSharedExpensesDelete": "Mazat sdílené výdaje"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud nemohl použít aktualizaci.",
@@ -4817,7 +4845,8 @@
         "title": "Jak získat bankovní export",
         "trigger": "Jak má vypadat můj bankovní CSV?"
       },
-      "otherAppImporterNote": "Importujete výdaje ze Splitwise nebo jiné aplikace? Použijte <importer>importér skupin</importer> a vyberte existující skupinu, aby si každý výdaj zachoval původní rozdělení."
+      "otherAppImporterNote": "Importujete výdaje ze Splitwise nebo jiné aplikace? Použijte <importer>importér skupin</importer> a vyberte existující skupinu, aby si každý výdaj zachoval původní rozdělení.",
+      "sharedExpenseImportHint": "Rozdělujete CSV s přáteli? Importujte řádky raději jako sdílené výdaje."
     }
   },
   "Sponsor": {
@@ -5334,7 +5363,10 @@
       "participants": "Účastníci",
       "removed": "Odebrán",
       "backHome": "Zpět na domovskou stránku",
-      "pageTitle": "Sdílený výdaj"
+      "pageTitle": "Sdílený výdaj",
+      "duplicate": "Duplikovat",
+      "duplicating": "Duplikování…",
+      "duplicateError": "Tento sdílený výdaj se nepodařilo duplikovat."
     },
     "form": {
       "createTitle": "Nový sdílený výdaj",
@@ -5353,7 +5385,7 @@
     },
     "new": {
       "title": "Rozdělit s přáteli",
-      "description": "Vyberte přátele, kteří s vámi už mají společné výdaje ve stejné měně.",
+      "description": "Vyberte jednoho přítele a přidejte výdaj přímo do společných výdajů s tímto přítelem, nebo jich vyberte několik a rozdělte jeden výdaj.",
       "currencyLabel": "Měna",
       "friendsLabel": "Přátelé",
       "selectedCount": "Vybraní přátelé: {count}",
@@ -5362,11 +5394,304 @@
       "creatingDraft": "Vytváření konceptu…",
       "selectAtLeastOne": "Pro pokračování vyberte alespoň jednoho přítele.",
       "noFriendsTitle": "Zatím není s kým sdílet",
-      "noFriendsDescription": "Sdílené výdaje vycházejí z vašich stávajících společných výdajů s přítelem ve stejné měně. Nejprve vytvořte společné výdaje s přítelem a pak se vraťte rozdělit jeden výdaj.",
+      "noFriendsDescription": "Sdílené výdaje vycházejí z vašich společných výdajů s přítelem jeden na jednoho. Nejprve vytvořte společné výdaje s přítelem a pak se vraťte přidat výdaj.",
       "createFriend": "Vytvořit společné výdaje s přítelem",
       "loadError": "Přátele se nepodařilo načíst.",
       "retry": "Zkusit znovu",
-      "draftError": "Sdílený výdaj se nepodařilo založit."
+      "draftError": "Sdílený výdaj se nepodařilo založit.",
+      "addFriend": "Přidat přítele",
+      "searchPlaceholder": "Hledat přátele",
+      "searchLabel": "Hledat přátele",
+      "clearSearch": "Vymazat hledání",
+      "noSearchResults": "Žádní přátelé neodpovídají výrazu „{query}“.",
+      "showAllFriends": "Zobrazit všechny přátele",
+      "invited": "Pozván",
+      "recentTitle": "Nedávné kombinace",
+      "expenseCurrencyLabel": "Měna výdaje",
+      "directLedgerHint": "Tento výdaj se přímo zapíše do vašich společných výdajů s {name}."
+    },
+    "sharedBadge": "Sdílený",
+    "pendingInvite": "Čekající pozvánka",
+    "all": {
+      "title": "Sdílené výdaje",
+      "description": "Všechny výdaje, které s přáteli rozdělujete, na jednom místě.",
+      "searchPlaceholder": "Hledat sdílené výdaje…",
+      "searchLabel": "Hledat sdílené výdaje",
+      "clearSearch": "Vymazat hledání",
+      "loadError": "Sdílené výdaje se nepodařilo načíst.",
+      "retry": "Zkusit znovu",
+      "emptyFiltered": "Vyhledávání neodpovídají žádné sdílené výdaje.",
+      "empty": "Zatím žádné sdílené výdaje.",
+      "emptyDescription": "Rozdělte jeden výdaj s přáteli a zobrazí se tady."
+    },
+    "fx": {
+      "title": "Převedené dluhy",
+      "description": "Kurzy se při uložení uzamknou. Před pokračováním zkontrolujte každou cílovou měnu.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Datum kurzu {date}",
+      "lookupDate": "Vyhledáno {date}",
+      "convertedTo": "převedeno na {amount}",
+      "manualRequired": "Pro pokračování zadejte ruční kurz pro {code}.",
+      "manualUnavailable": "Cílová evidence zatím není známá. Zkuste to znovu, až bude poskytovatel kurzů dostupný.",
+      "destination": {
+        "none": "Zatím žádná evidence dvojice",
+        "noneDescription": "Tento dluh zůstane ve sdílené evidenci, dokud nebude existovat evidence dvojice."
+      },
+      "manualRateLabel": "Ruční kurz pro {code}",
+      "manualRateHint": "Ponechte prázdné pro použití aktuálního kurzu.",
+      "manualRateInvalid": "Zadejte kurz větší než nula.",
+      "resetRate": "Obnovit",
+      "resetRateAria": "Obnovit kurz {code}",
+      "loading": "Aktualizace převodu…",
+      "loadingInitial": "Načítání převedených dluhů…",
+      "previousPreview": "Předchozí náhled",
+      "offline": "Pro náhled převedených dluhů se znovu připojte. Kurzy se zkontrolují, než budete moci uložit.",
+      "invalidObligations": "Pro náhled převedených dluhů dokončete platné rozdělení.",
+      "invalidInput": "Pro náhled převedených dluhů přidejte datum výdaje a měnu.",
+      "error": {
+        "title": "Aktuální kurzy se nepodařilo načíst.",
+        "provider": "Poskytovatel směnných kurzů není dostupný. Zkuste to znovu nebo zadejte ruční kurz cílové měny.",
+        "generic": "Náhled převedených dluhů se nepodařilo zobrazit.",
+        "retry": "Zkusit znovu"
+      },
+      "impact": {
+        "title": "Změny oproti uložené verzi",
+        "description": "Ve srovnání s uloženým výdajem. Dokud neuložíte, nic se nezmění.",
+        "noChanges": "Žádné změny dluhů ani kurzů.",
+        "loading": "Načítání uloženého převodu…",
+        "debtsTitle": "Změny dluhů",
+        "ratesTitle": "Změny kurzů",
+        "pair": "{from} → {to}",
+        "original": "Původní",
+        "converted": "Převedeno",
+        "before": "Uloženo: {value}",
+        "after": "Nové: {value}",
+        "none": "Nenastaveno",
+        "unavailable": "Uložený převod pro srovnání se nepodařilo načíst.",
+        "waiting": "Čeká se na aktualizovaný převod ke srovnání.",
+        "status": {
+          "changed": "Změněno",
+          "added": "Přidáno",
+          "removed": "Odebráno"
+        }
+      },
+      "pending": {
+        "badge": "Čeká na přijetí",
+        "hint": "Zapsáno bude až poté, co {name} přijme."
+      },
+      "saved": {
+        "title": "Uložené směnné kurzy",
+        "description": "Tyto kurzy byly uloženy s výdajem. Žádné živé vyhledávání kurzů neprobíhá."
+      },
+      "source": {
+        "market": "Tržní kurz",
+        "manual": "Ruční kurz",
+        "sameCurrency": "Stejná měna",
+        "unavailable": "Kurz není k dispozici"
+      },
+      "destinationPickerLabel": "Přidat cílovou měnu",
+      "destinationPickerPlaceholder": "Vyberte měnu",
+      "destinationPickerHint": "Vyberte měnu evidence, na kterou chcete převést. Měny společných výdajů s přáteli se nabízejí, když jsou dostupné."
+    },
+    "import": {
+      "success": "Import sdílených výdajů dokončen: {imported}.",
+      "importError": "Import se nepodařilo dokončit.",
+      "title": "Importovat sdílené výdaje",
+      "description": "Přineste export ze služeb Spliit, Splitwise, Cospend, Tricount nebo Settle Up do sdílených výdajů s přáteli.",
+      "successTitle": "Import dokončen",
+      "offline": "Pro import sdílených výdajů se připojte k internetu.",
+      "errorTitle": "Import vyžaduje pozornost",
+      "loadFriendsError": "Vaše společné výdaje s přáteli se nepodařilo načíst.",
+      "fileLabel": "Soubor exportu",
+      "parsing": "Načítání exportu…",
+      "fileHint": "CSV nebo Spliit JSON. Soubory se zpracovávají na tomto zařízení.",
+      "sourceLabel": "Skupina k importu",
+      "mappingTitle": "Kdo je kdo",
+      "mappingDescription": "Přiřaďte každou osobu v souboru sobě nebo některým společným výdajům s přítelem. Čekající pozvánky jsou podporovány.",
+      "choosePerson": "Vybrat osobu",
+      "you": "Vy",
+      "invitedSuffix": "Pozván",
+      "noSelection": "Vyberte alespoň jeden platný výdaj.",
+      "fixSelectedRows": "Opravte nebo odznačte řádky s problémy, abyste mohli pokračovat v importu.",
+      "done": "Hotovo",
+      "cancel": "Zavřít",
+      "parseError": "Soubor se nepodařilo zpracovat.",
+      "duplicate": {
+        "error": "Duplicity se nepodařilo zkontrolovat.",
+        "importAnyway": "Přesto importovat",
+        "checking": "Kontrola duplicit…",
+        "retry": "Zkusit kontrolu znovu"
+      },
+      "importing": "Importování…",
+      "importButton": "Importovat sdílené výdaje ({selected})",
+      "missingMappings": "Přiřaďte každou osobu použitou ve vybraných výdajích.",
+      "rowsTitle": "Výdaje k importu",
+      "rowsDescription": "Vyberte výdaje, které chcete vytvořit jako sdílené výdaje.",
+      "selectedCount": "{selected} z {total} vybráno",
+      "noRows": "V tomto souboru nebyly nalezeny žádné výdaje.",
+      "issues": {
+        "missingTitle": "Název musí mít alespoň dva znaky.",
+        "invalidAmount": "Částka nesmí být nula.",
+        "invalidDate": "Datum je neplatné.",
+        "settlementCategory": "Řádky vyrovnání nelze importovat.",
+        "missingCurrency": "Chybí měna.",
+        "unmappedParticipant": "Přiřaďte každou osobu v tomto řádku.",
+        "noFriend": "Přiřaďte alespoň jednu osobu ke společným výdajům s přítelem.",
+        "currencyMismatch": "Měnu {currency} nelze použít s měnou společných výdajů ({friendCurrency}).",
+        "invalidShares": "Podíly rozdělení jsou neplatné."
+      },
+      "trigger": "Importovat sdílené výdaje"
+    },
+    "manageParticipants": {
+      "trigger": "Spravovat účastníky",
+      "title": "Spravovat účastníky",
+      "description": "Přidejte nebo odeberte lidi z tohoto sdíleného výdaje. Před uložením zkontrolujte aktualizované podíly.",
+      "loading": "Načítání účastníků…",
+      "loadError": "Účastníky se nepodařilo načíst.",
+      "noAccess": "Účastníky tohoto sdíleného výdaje nemůžete spravovat.",
+      "retry": "Zkusit znovu",
+      "offline": "Pro provedení změn se znovu připojte",
+      "currentTitle": "Na tomto výdaji",
+      "currentDescription": "Odznačte každého, kdo už nemá být součástí tohoto sdíleného výdaje.",
+      "creatorBadge": "Tvůrce",
+      "pendingBadge": "Čekající pozvánka",
+      "removingBadge": "Odebírání",
+      "addedBadge": "Přidávání",
+      "restoredBadge": "Navracení",
+      "removeLabel": "Odebrat {name}",
+      "removeShort": "Odebrat",
+      "removeAddedLabel": "Odebrat {name} z přidaných osob",
+      "noSearchResults": "Hledání neodpovídají žádní přátelé.",
+      "selectEveryone": "Vybrat všechny",
+      "balanceSummary": "Zaplaceno {paid} · Podíl {share}",
+      "afterBalanceSummary": "Po: Zaplaceno {paid} · Podíl {share}",
+      "newParticipantHint": "Nový účastník",
+      "redirectNote": "Částky se rovnoměrně rozdělí mezi osoby, které vyberete.",
+      "addTitle": "Přidat osoby",
+      "addDescription": "Vyberte přátele, se kterými už máte společné výdaje, včetně čekajících pozvánek.",
+      "searchPlaceholder": "Hledat přátele…",
+      "noFriendsTitle": "Nikoho dalšího nelze přidat",
+      "noFriendsDescription": "Všichni, s kými můžete sdílet, už jsou v tomto výdaji.",
+      "addFriendLabel": "Přidat {name}",
+      "addPrefix": "Přidat ",
+      "friendPendingMeta": "Čekající pozvánka · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Zahrnout nové osoby do rozdělení",
+      "includeAddedDescription": "Jejich podíl se rozdělí rovnoměrně se současným rozdělením; stávající poměry zůstanou stejné.",
+      "reallocateTitle": "Přerozdělit částky uživatele {name}",
+      "reallocatePaidByLabel": "Zaplaceno {amount}",
+      "reallocatePaidByHelp": "Vyberte, kdo převezme tuto platbu. Rovnoměrně se rozdělí mezi osoby, které vyberete.",
+      "reallocatePaidForLabel": "Podíl {amount}",
+      "reallocatePaidForHelp": "Vyberte, kdo obdrží tento podíl. Rovnoměrně se rozdělí mezi osoby, které vyberete.",
+      "reallocateTargetsLegend": "Vybrat příjemce",
+      "preview": "Náhled změn",
+      "previewing": "Vytváření náhledu…",
+      "save": "Uložit změny",
+      "saving": "Ukládání…",
+      "cancel": "Zrušit",
+      "previewReady": "Podíly jsou připraveny k uložení.",
+      "previewBlocked": "Před uložením dokončete přerozdělení.",
+      "previewHint": "Zobrazte náhled změn a před uložením se podívejte na přesné aktualizované podíly.",
+      "previewError": "Náhled těchto změn se nepodařilo zobrazit.",
+      "saveError": "Změny účastníků se nepodařilo uložit.",
+      "saved": "Účastníci aktualizováni.",
+      "conflict": "Tento sdílený výdaj se změnil, zatímco jste ho upravovali. Zavřete ho a otevřete znovu, abyste načetli nejnovější verzi.",
+      "noChanges": "Vyberte alespoň jednu osobu k přidání nebo odebrání.",
+      "blockers": {
+        "cannotRemoveCreator": "Nemůžete odebrat sebe ze sdíleného výdaje.",
+        "cannotRemoveLastParticipant": "Sdílený výdaj potřebuje alespoň dva účastníky.",
+        "paidByReallocationRequired": "Vyberte, kdo převezme zaplacenou částku uživatele {name}.",
+        "paidForReallocationRequired": "Vyberte, kdo obdrží podíl přiřazený uživateli {name}.",
+        "duplicateReallocationInstruction": "Pro každého účastníka lze nastavit jen jedno přerozdělení.",
+        "duplicateReallocationTarget": "Příjemce se v přerozdělení může objevit jen jednou.",
+        "emptyReallocationTargets": "Vyberte alespoň jednu osobu, která převezme přerozdělenou částku.",
+        "invalidReallocationTarget": "Vyberte pouze zbývající nebo nově přidané účastníky.",
+        "invalidShares": "Výsledné rozdělení podílů není platné.",
+        "unknownReallocationParticipant": "Přerozdělení odkazuje na účastníka, který není odebírán.",
+        "unknownRemovedParticipant": "Odebíraný účastník už není aktivní."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Zadejte interval opakování od 1 do 99.",
+      "countInvalid": "Zadejte alespoň jeden výskyt.",
+      "endDateInvalid": "Zvolte datum ukončení.",
+      "saveError": "Plán opakování se nepodařilo uložit.",
+      "actionError": "Plán opakování se nepodařilo aktualizovat.",
+      "title": "Opakovat tento výdaj",
+      "description": "Proměňte tento sdílený výdaj v opakovaný plán.",
+      "ruleSummary": "Každých {interval} {frequency}",
+      "occurrenceCount": "Vytvořeno: {created}",
+      "nextOccurrence": "Další výskyt: {date}",
+      "completedDescription": "Tento plán opakování skončil.",
+      "cancelledDescription": "Budoucí výskyty byly zrušeny.",
+      "creatorOnly": "Plán opakování může spravovat jen jeho tvůrce.",
+      "intervalLabel": "Opakovat každých",
+      "frequencyLabel": "Frekvence",
+      "endLabel": "Končí",
+      "countLabel": "Počet výskytů",
+      "endDateLabel": "Datum ukončení",
+      "saving": "Ukládání…",
+      "saveSchedule": "Uložit plán",
+      "startRepeating": "Spustit opakování",
+      "cancelEdit": "Zrušit",
+      "pausing": "Pozastavování…",
+      "pause": "Pozastavit",
+      "resuming": "Obnovování…",
+      "resume": "Obnovit",
+      "editSchedule": "Upravit plán",
+      "cancelSchedule": "Zrušit plán",
+      "cancelConfirmTitle": "Zrušit tento plán opakování?",
+      "cancelConfirmDescription": "Stávající výskyty zůstanou ve vaší historii. Žádné nové výskyty nevzniknou.",
+      "cancelling": "Rušení…",
+      "cancelConfirmAction": "Zrušit budoucí výskyty",
+      "cancelConfirmKeep": "Ponechat plán",
+      "endOption": {
+        "INDEFINITE": "Nikdy",
+        "COUNT": "Po určitém počtu",
+        "DATE": "K určitému datu"
+      },
+      "frequencyOption": {
+        "DAILY": "Denně",
+        "WEEKLY": "Týdně",
+        "MONTHLY": "Měsíčně",
+        "YEARLY": "Ročně"
+      },
+      "frequencyUnit": {
+        "DAILY": "den/dny",
+        "WEEKLY": "týden/týdny",
+        "MONTHLY": "měsíc(e)",
+        "YEARLY": "rok(y)"
+      },
+      "notScheduled": "Nenaplánováno",
+      "loadError": "Plán opakování se nepodařilo načíst.",
+      "loading": "Načítání plánu opakování…",
+      "manageDescription": "Nastavte nebo spravujte, jak se tento výdaj opakuje.",
+      "manageTitle": "Plán opakování",
+      "status": {
+        "ACTIVE": "Aktivní",
+        "PAUSED": "Pozastaveno",
+        "COMPLETED": "Dokončeno",
+        "CANCELLED": "Zrušeno"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Stav vyrovnání",
+      "scopeNote": "Stav vyrovnání odráží celé vaše společné výdaje, včetně dalších sdílených výdajů a vyrovnávacích plateb. Neoznačuje tento jednotlivý výdaj jako zaplacený ani vyrovnaný.",
+      "thisExpenseOwesYou": "{name} vám za tento výdaj dluží {amount}.",
+      "thisExpenseYouOwe": "Za tento výdaj dlužíte {name} {amount}.",
+      "pendingBadge": "Čekající pozvánka",
+      "ledgerSettled": "V rámci vašich společných výdajů je s {name} vyrovnáno.",
+      "ledgerYouOwe": "V rámci vašich společných výdajů dlužíte {name} {amount}.",
+      "ledgerOwesYou": "V rámci vašich společných výdajů vám {name} dluží {amount}.",
+      "ledgerUnknown": "Stav vyrovnání s {name} zatím nelze potvrdit.",
+      "unknownMissingFx": "Tento výdaj nešlo převést do měny společných výdajů, takže nemusí být v daném zůstatku zahrnut.",
+      "unknownProjection": "Tento výdaj se ve vašich společných výdajích ještě neprojevil, takže nemusí být v daném zůstatku zahrnut.",
+      "pendingNote": "Toto jsou čekající společné výdaje pro tuto pozvánku.",
+      "ledgerUnavailable": "K dispozici nejsou žádné společné výdaje pro kontrolu vyrovnání s {name}.",
+      "openLedger": "Otevřít společné výdaje",
+      "openLedgerLabel": "Otevřít společné výdaje s {name}",
+      "openPendingLedger": "Otevřít čekající společné výdaje",
+      "openPendingLedgerLabel": "Otevřít čekající společné výdaje s {name}"
     }
   }
 }

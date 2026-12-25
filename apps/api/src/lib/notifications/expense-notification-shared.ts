@@ -11,6 +11,13 @@ import type { Expense } from '@spliit/domain'
 import { getCurrency } from '@spliit/domain'
 
 import { getAffectedParticipantIds } from '../api/expense-activity-diff'
+import {
+  loadActiveSharedExpenseAccount,
+  loadActiveSharedExpenseAccounts,
+  SHARED_EXPENSE_GROUP_NAME,
+  SHARED_EXPENSE_GROUP_TYPE,
+  type LoadedSharedExpenseAccounts,
+} from './shared-expense'
 import type { ActivityNotificationEvent } from './types'
 
 // ---------------------------------------------------------------------------
@@ -150,6 +157,24 @@ export function resolveGroupDisplayName(
   recipientAccountId: string | undefined,
   pendingTemporaryName: string | undefined,
 ): string {
+  if (groupType === SHARED_EXPENSE_GROUP_TYPE) {
+    const names: string[] = []
+    if (recipientAccountId) {
+      for (const member of members) {
+        const account = member.account
+        if (!account || account.id === recipientAccountId) continue
+        if (account.name) names.push(account.name)
+      }
+    }
+    if (names.length === 1) return `shared expense with ${names[0]}`
+    if (names.length > 1) {
+      const shown = names.slice(0, 2).join(', ')
+      return names.length > 2
+        ? `shared expense with ${shown} and ${names.length - 2} more`
+        : `shared expense with ${shown}`
+    }
+    return 'shared expense'
+  }
   if (groupType !== 'FRIEND') return groupName
   if (recipientAccountId) {
     const peer = members.find(
@@ -163,6 +188,35 @@ export function resolveGroupDisplayName(
     return `your friend ledger with ${pendingTemporaryName}`
   }
   return 'your friend ledger'
+}
+
+function sharedExpenseGroup(
+  loaded: LoadedSharedExpenseAccounts | null,
+): ExpenseNotificationGroup | null {
+  if (!loaded) return null
+  return {
+    groupType: SHARED_EXPENSE_GROUP_TYPE,
+    name: SHARED_EXPENSE_GROUP_NAME,
+    members: loaded.accounts.map((account) => ({
+      account: { id: account.id, name: account.name },
+    })),
+    invitations: [],
+  }
+}
+
+function sharedExpenseParticipants(
+  loaded: LoadedSharedExpenseAccounts,
+): ExpenseNotificationParticipant[] {
+  return loaded.accounts.map((account) => ({
+    groupMember: {
+      status: 'ACTIVE',
+      account: {
+        id: account.id,
+        name: account.name,
+        email: account.email ?? null,
+      },
+    },
+  }))
 }
 
 // ---------------------------------------------------------------------------
@@ -223,11 +277,32 @@ export async function ensureAccountIncludedAsParticipant(args: {
   groupId: string
   participants: ExpenseNotificationParticipant[]
   accountId: string
+  sharedExpenseId?: string
 }): Promise<ExpenseNotificationParticipant[]> {
   const hasRecipient = args.participants.some(
     (participant) => participant.groupMember?.account?.id === args.accountId,
   )
   if (hasRecipient) return args.participants
+  if (args.sharedExpenseId) {
+    const account = await loadActiveSharedExpenseAccount({
+      sharedExpenseId: args.sharedExpenseId,
+      accountId: args.accountId,
+    })
+    if (!account) return args.participants
+    return [
+      ...args.participants,
+      {
+        groupMember: {
+          status: 'ACTIVE',
+          account: {
+            id: account.id,
+            name: account.name,
+            email: account.email ?? null,
+          },
+        },
+      },
+    ]
+  }
   const member = await prisma.groupMember.findFirst({
     where: {
       groupId: args.groupId,
@@ -264,11 +339,30 @@ export async function loadActivityChannelContext(args: {
   groupId: string
   participantIds: string[]
   actor: ActivityNotificationEvent['actor']
+  sharedExpenseId?: string
 }): Promise<{
   participants: ExpenseNotificationParticipant[]
   group: ExpenseNotificationGroup | null
   actorName: string
 }> {
+  if (args.sharedExpenseId) {
+    const [loaded, actorAccount] = await Promise.all([
+      loadActiveSharedExpenseAccounts({
+        sharedExpenseId: args.sharedExpenseId,
+      }),
+      args.actor?.type === 'ACCOUNT'
+        ? prisma.user.findUnique({
+            where: { id: args.actor.id },
+            select: { name: true },
+          })
+        : Promise.resolve(null),
+    ])
+    return {
+      participants: loaded ? sharedExpenseParticipants(loaded) : [],
+      group: sharedExpenseGroup(loaded),
+      actorName: actorAccount?.name ?? 'Someone',
+    }
+  }
   const [participants, group, actorAccount] = await Promise.all([
     prisma.ledgerParticipant.findMany({
       where: { id: { in: args.participantIds } },
@@ -301,10 +395,28 @@ export async function loadActivityChannelContext(args: {
 export async function loadActivityGroupAndActor(args: {
   groupId: string
   actor: ActivityNotificationEvent['actor']
+  sharedExpenseId?: string
 }): Promise<{
   group: ExpenseNotificationGroup | null
   actorName: string
 }> {
+  if (args.sharedExpenseId) {
+    const [loaded, actorAccount] = await Promise.all([
+      loadActiveSharedExpenseAccounts({
+        sharedExpenseId: args.sharedExpenseId,
+      }),
+      args.actor?.type === 'ACCOUNT'
+        ? prisma.user.findUnique({
+            where: { id: args.actor.id },
+            select: { name: true },
+          })
+        : Promise.resolve(null),
+    ])
+    return {
+      group: sharedExpenseGroup(loaded),
+      actorName: actorAccount?.name ?? 'Someone',
+    }
+  }
   const [group, actorAccount] = await Promise.all([
     prisma.group.findUnique({
       where: { id: args.groupId },
@@ -331,10 +443,26 @@ export async function loadActivityGroupAndActor(args: {
 export async function loadActivityRecipientMember(args: {
   groupId: string
   recipientAccountId: string
+  sharedExpenseId?: string
 }): Promise<{
   status: string
   account: { id: string; name: string | null; email: string | null }
 } | null> {
+  if (args.sharedExpenseId) {
+    const account = await loadActiveSharedExpenseAccount({
+      sharedExpenseId: args.sharedExpenseId,
+      accountId: args.recipientAccountId,
+    })
+    if (!account) return null
+    return {
+      status: 'ACTIVE',
+      account: {
+        id: account.id,
+        name: account.name,
+        email: account.email ?? null,
+      },
+    }
+  }
   const member = await prisma.groupMember.findFirst({
     where: {
       groupId: args.groupId,

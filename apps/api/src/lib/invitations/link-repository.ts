@@ -17,6 +17,14 @@ import {
 } from '../api/activities'
 import { getApiBoss } from '../api/boss'
 import { randomId } from '../api/shared'
+import {
+  friendPairKey,
+  reconcileSharedExpensePendingAcceptance,
+} from '../api/shared-expenses/access'
+import {
+  assertSafePendingFriendAcceptance,
+  removeDuplicatePendingFriendGroup,
+} from '../api/shared-expenses/pending-acceptance'
 import { getWebBaseUrl } from '../auth/urls'
 import { GROUP_PENDING_DELETION_MESSAGE } from '../group-write-lock'
 import { FixedWindowLimiter, logRateLimitExceeded } from '../rate-limit'
@@ -52,6 +60,7 @@ class DuplicateFriendLedgerError extends Error {
     readonly invitationId: string,
     readonly groupId: string,
     readonly pairKey: string,
+    readonly accountId: string,
   ) {
     super('Duplicate friend ledger')
   }
@@ -66,17 +75,13 @@ function isUniqueConstraintError(err: unknown): boolean {
 async function removeDuplicateFriendLinkInvitation(
   err: DuplicateFriendLedgerError,
 ): Promise<void> {
-  await prisma.group
-    .delete({ where: { id: err.groupId } })
-    .catch(async (deleteErr) => {
-      await prisma.groupInvitation
-        .delete({ where: { id: err.invitationId } })
-        .catch(() => {})
-      console.warn(
-        `[friends] failed to remove duplicate friend link group ${err.groupId} for pair ${err.pairKey}.`,
-        deleteErr,
-      )
-    })
+  await removeDuplicatePendingFriendGroup({
+    invitationId: err.invitationId,
+    groupId: err.groupId,
+    pairKey: err.pairKey,
+    acceptedAccountId: err.accountId,
+    kind: 'link',
+  })
 }
 
 /** Default expiry for link invitations. 30 days. */
@@ -634,6 +639,15 @@ export async function acceptLinkInvitation(
         })
       }
 
+      if (invitation.group.groupType === GroupType.FRIEND) {
+        await assertSafePendingFriendAcceptance({
+          tx,
+          pendingFriendGroupId: invitation.groupId,
+          acceptedAccountId: opts.accountId,
+          invitedById: invitation.invitedById,
+        })
+      }
+
       const member = await tx.groupMember.upsert({
         where: {
           groupId_accountId: {
@@ -659,13 +673,7 @@ export async function acceptLinkInvitation(
       })
 
       if (invitation.group.groupType === GroupType.FRIEND) {
-        const pairKey = [opts.accountId, invitation.invitedById]
-          .sort((a, b) => {
-            const left = a ?? ''
-            const right = b ?? ''
-            return left < right ? -1 : left > right ? 1 : 0
-          })
-          .join(':')
+        const pairKey = friendPairKey(opts.accountId, invitation.invitedById!)
         try {
           await tx.group.update({
             where: { id: invitation.groupId },
@@ -677,6 +685,7 @@ export async function acceptLinkInvitation(
               invitation.id,
               invitation.groupId,
               pairKey,
+              opts.accountId,
             )
           }
           throw err
@@ -688,6 +697,14 @@ export async function acceptLinkInvitation(
         ledgerId: invitation.group.ledger.id,
         pendingParticipantId: invitation.ledgerParticipantId,
       })
+
+      if (invitation.group.groupType === GroupType.FRIEND) {
+        await reconcileSharedExpensePendingAcceptance({
+          tx,
+          pendingFriendGroupId: invitation.groupId,
+          acceptedAccountId: opts.accountId,
+        })
+      }
 
       const activity = await logActivity(
         invitation.groupId,

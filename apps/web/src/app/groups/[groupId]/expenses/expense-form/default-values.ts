@@ -89,6 +89,11 @@ export type GroupParticipantShape = ApiGroupShape['participants'][number] & {
    * stored on the expense's rows server-side.
    */
   canAssign?: boolean
+  /**
+   * Authorized pending-friend identity carried from shared-expense details so
+   * shared presets and duplication can key by it instead of display names.
+   */
+  pendingFriendGroupId?: string | null
 }
 
 export type GroupShape = Omit<ApiGroupShape, 'participants'> & {

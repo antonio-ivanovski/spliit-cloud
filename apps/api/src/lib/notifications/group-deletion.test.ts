@@ -741,4 +741,90 @@ describe('planGroupDeletionNotifications', () => {
     expect(message?.html).not.toContain(secretEmail)
     expect(message?.text).toContain('Participant owes €10.00')
   })
+
+  it('marks scheduled archival notices as archive lifecycle for email and keeps snapshots schema-valid', async () => {
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'scheduled',
+      archive: true,
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const rows = deliveryRows()
+    expect(rows.every((row) => row.channel === 'EMAIL')).toBe(true)
+    for (const row of rows) {
+      const snapshot = deliverySnapshotV1Schema.parse(row.snapshot)
+      if (snapshot.kind !== 'group_deletion') throw new Error('unexpected kind')
+      expect(snapshot.event).toBe('scheduled')
+      expect(snapshot.archive).toBe(true)
+      expect(snapshot.link).toBe('http://localhost:3000/groups/group-1')
+    }
+    expect(rows[0]?.eventKey).toBe(
+      'group-deletion:group-1:scheduled:2026-07-09T12:00:00.000Z',
+    )
+  })
+
+  it('marks cancelled archival notices and in-app outcomes as archive lifecycle', async () => {
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'cancelled',
+      archive: true,
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const rows = deliveryRows()
+    const emailRows = rows.filter((row) => row.channel === 'EMAIL')
+    const inAppRows = rows.filter((row) => row.channel === 'IN_APP')
+    expect(emailRows).toHaveLength(2)
+    expect(inAppRows).toHaveLength(5)
+    for (const row of emailRows) {
+      const snapshot = deliverySnapshotV1Schema.parse(row.snapshot)
+      if (snapshot.kind !== 'group_deletion') throw new Error('unexpected kind')
+      expect(snapshot.event).toBe('cancelled')
+      expect(snapshot.archive).toBe(true)
+    }
+    for (const row of inAppRows) {
+      expect(row.snapshot).toMatchObject({
+        event: 'cancelled',
+        archive: true,
+        groupType: 'FRIEND',
+      })
+    }
+  })
+
+  it('writes an archived final outcome instead of a false permanent-deletion notice', async () => {
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'archived',
+      archive: true,
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const rows = deliveryRows()
+    const emailRows = rows.filter((row) => row.channel === 'EMAIL')
+    const inAppRows = rows.filter((row) => row.channel === 'IN_APP')
+    expect(emailRows).toHaveLength(2)
+    expect(inAppRows).toHaveLength(5)
+    for (const row of emailRows) {
+      const snapshot = deliverySnapshotV1Schema.parse(row.snapshot)
+      if (snapshot.kind !== 'group_deletion') throw new Error('unexpected kind')
+      expect(snapshot.event).toBe('archived')
+      expect(snapshot.archive).toBe(true)
+      expect(snapshot.link).toBe('http://localhost:3000/groups/group-1')
+    }
+    for (const row of inAppRows) {
+      expect(row.snapshot).toMatchObject({
+        event: 'archived',
+        archive: true,
+        groupType: 'FRIEND',
+      })
+      expect(row.status).toBe('SENT')
+    }
+    expect(emailRows[0]?.eventKey).toBe(
+      'group-deletion:group-1:archived:2026-07-09T12:00:00.000Z',
+    )
+  })
 })

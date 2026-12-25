@@ -1,7 +1,13 @@
 import { TRPCError } from '@trpc/server'
 
-import { GroupMemberStatus, GroupType, Prisma, prisma } from '@spliit/db'
-import { getExpenseObligations, type SuggestedSettlement } from '@spliit/domain'
+import {
+  GroupInvitationStatus,
+  GroupMemberStatus,
+  GroupType,
+  Prisma,
+  prisma,
+} from '@spliit/db'
+import type { SuggestedSettlement } from '@spliit/domain'
 
 import { createFriendLedger } from '../friends'
 import {
@@ -9,6 +15,21 @@ import {
   toBalanceExpense,
   type BalanceExpenseRow,
 } from '../selects/balance-expense'
+import {
+  getExpenseObligationsInOriginalCurrency,
+  getSharedExpenseObligationsInOriginalCurrency,
+  mergeSharedExpenseFxSnapshotsForPersistence,
+  normalizeSharedExpenseCurrency,
+  parseSharedExpenseFxSnapshots,
+  resolveSharedExpenseFxSnapshots,
+  sharedExpenseCurrencyKey,
+  type ResolveSharedExpenseFxSnapshotsResult,
+  type SharedExpenseCurrency,
+  type SharedExpenseFxManualRate,
+  type SharedExpenseFxServiceOptions,
+  type SharedExpenseFxSnapshot,
+  type StoredSharedExpenseFxSnapshots,
+} from './fx'
 
 export type TxClient = Prisma.TransactionClient
 export type SharedExpenseClient = TxClient | typeof prisma
@@ -19,6 +40,7 @@ export const sharedExpenseParticipantSelect = {
   ledgerParticipantId: true,
   accountId: true,
   removedAt: true,
+  pendingFriendGroupId: true,
   createdAt: true,
   ledgerParticipant: {
     select: {
@@ -243,8 +265,9 @@ function validateFriendLedgerForPair(args: {
   pair: RequiredPair
   currency: string
   currencyCode: string | null
+  allowMixedCurrency?: boolean
 }): void {
-  const { group, pair, currency, currencyCode } = args
+  const { group, pair, currency, currencyCode, allowMixedCurrency } = args
   if (group.archived) {
     throw new TRPCError({
       code: 'PRECONDITION_FAILED',
@@ -259,10 +282,17 @@ function validateFriendLedgerForPair(args: {
         'A required friend ledger is pending deletion and cannot receive shared expenses',
     })
   }
+  if (!group.ledger) {
+    throw new TRPCError({
+      code: 'PRECONDITION_FAILED',
+      message:
+        'A required friend ledger is missing a currency and cannot receive shared expenses',
+    })
+  }
   if (
-    !group.ledger ||
-    group.ledger.currency !== currency ||
-    (group.ledger.currencyCode ?? null) !== (currencyCode ?? null)
+    !allowMixedCurrency &&
+    (group.ledger.currency !== currency ||
+      (group.ledger.currencyCode ?? null) !== (currencyCode ?? null))
   ) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
@@ -314,8 +344,15 @@ export async function reconcileRequiredPairLedgers(args: {
   currency: string
   currencyCode: string | null
   pairs: RequiredPair[]
+  /**
+   * Mixed-currency mode: existing pair ledgers may keep their own currency
+   * (their frozen snapshot converts obligations instead of requiring equality).
+   * Missing pair ledgers are still created in `currency`/`currencyCode`.
+   * Default false preserves the strict single-currency validation.
+   */
+  allowMixedCurrency?: boolean
 }): Promise<string[]> {
-  const { tx, currency, currencyCode, pairs } = args
+  const { tx, currency, currencyCode, pairs, allowMixedCurrency } = args
   const uniquePairs: RequiredPair[] = []
   const seenPairs = new Set<string>()
   for (const pair of pairs) {
@@ -410,7 +447,13 @@ export async function reconcileRequiredPairLedgers(args: {
       }
       group = reloaded
     }
-    validateFriendLedgerForPair({ group, pair, currency, currencyCode })
+    validateFriendLedgerForPair({
+      group,
+      pair,
+      currency,
+      currencyCode,
+      allowMixedCurrency,
+    })
     affectedGroupIds.add(group.id)
   }
   return [...affectedGroupIds]
@@ -454,20 +497,33 @@ export async function loadSharedParticipantAccounts(
   })
 }
 
+export type SharedExpenseObligationParticipant = {
+  ledgerParticipantId: string
+  accountId: string | null
+  removedAt: Date | null
+  /**
+   * Set while this shared participant represents an invitee without an account,
+   * pointing at the FRIEND group between inviter and pending invitee.
+   */
+  pendingFriendGroupId?: string | null
+}
+
 export type SharedExpenseObligationInput = {
   id: string
   expense: BalanceExpenseRow | null
-  participants: Array<{
-    ledgerParticipantId: string
-    accountId: string | null
-    removedAt: Date | null
-  }>
+  participants: SharedExpenseObligationParticipant[]
 }
 
+/**
+ * Pairwise obligations in the expense's original (entered) currency. For
+ * same-currency expenses this is byte-identical to ledger-currency obligations;
+ * for converted expenses it re-derives from original-amount shares before any
+ * per-destination FX snapshot is applied.
+ */
 export function getObligationsForStoredExpense(
   expense: BalanceExpenseRow,
 ): SuggestedSettlement[] {
-  return getExpenseObligations(toBalanceExpense(expense))
+  return getExpenseObligationsInOriginalCurrency(toBalanceExpense(expense))
 }
 
 export function getRequiredPairsForStoredExpense(
@@ -547,7 +603,33 @@ export async function friendGroupParticipatesInSharedExpense(
   const accountIds = [
     ...new Set(group.members.map((member) => member.accountId)),
   ]
-  if (accountIds.length < 2) return false
+  if (accountIds.length === 0) return false
+  if (accountIds.length === 1) {
+    // Pending inviter-to-pending FRIEND group: block currency changes while a
+    // shared expense (draft or canonical) carries the pending participant.
+    const inviterAccountId = accountIds[0]!
+    const pendingShared = await client.sharedExpense.findFirst({
+      where: {
+        AND: [
+          {
+            participants: {
+              some: { accountId: inviterAccountId, removedAt: null },
+            },
+          },
+          {
+            participants: {
+              some: {
+                pendingFriendGroupId: groupId,
+                removedAt: null,
+              },
+            },
+          },
+        ],
+      },
+      select: { id: true },
+    })
+    return pendingShared != null
+  }
   for (let left = 0; left < accountIds.length; left++) {
     for (let right = left + 1; right < accountIds.length; right++) {
       const accountA = accountIds[left]!
@@ -600,22 +682,91 @@ export async function friendGroupHasActiveSharedExpense(
   const accountIds = [
     ...new Set(group.members.map((member) => member.accountId)),
   ]
-  if (accountIds.length < 2) return false
+  if (accountIds.length === 0) return false
+  if (accountIds.length === 1) {
+    const inviterAccountId = accountIds[0]!
+    const sharedExpenses =
+      (await client.sharedExpense.findMany({
+        where: {
+          expenseId: { not: null },
+          AND: [
+            {
+              participants: {
+                some: { accountId: inviterAccountId, removedAt: null },
+              },
+            },
+            {
+              participants: {
+                some: {
+                  pendingFriendGroupId: groupId,
+                  removedAt: null,
+                },
+              },
+            },
+          ],
+        },
+        select: {
+          id: true,
+          participants: {
+            select: {
+              ledgerParticipantId: true,
+              accountId: true,
+              removedAt: true,
+              pendingFriendGroupId: true,
+            },
+          },
+          expense: { select: balanceExpenseSelect },
+        },
+      })) ?? []
+    for (const shared of sharedExpenses) {
+      if (!shared.expense) continue
+      const inviterParticipants = new Set(
+        shared.participants
+          .filter(
+            (participant) =>
+              participant.accountId === inviterAccountId &&
+              participant.removedAt === null &&
+              (participant.pendingFriendGroupId ?? null) === null,
+          )
+          .map((participant) => participant.ledgerParticipantId),
+      )
+      const pendingParticipants = new Set(
+        shared.participants
+          .filter(
+            (participant) =>
+              participant.removedAt === null &&
+              (participant.pendingFriendGroupId ?? null) === groupId,
+          )
+          .map((participant) => participant.ledgerParticipantId),
+      )
+      if (inviterParticipants.size === 0 || pendingParticipants.size === 0) {
+        continue
+      }
+      for (const leg of getObligationsForStoredExpense(shared.expense)) {
+        if (leg.amount === 0) continue
+        if (
+          (inviterParticipants.has(leg.from) &&
+            pendingParticipants.has(leg.to)) ||
+          (pendingParticipants.has(leg.from) && inviterParticipants.has(leg.to))
+        ) {
+          return true
+        }
+      }
+    }
+    return false
+  }
   const keys = await activeSharedExpensePairKeysForAccounts(client, accountIds)
   return keys.size > 0
 }
 
 export function buildRequiredPairsFromObligations(args: {
   obligations: Array<{ from: string; to: string; amount: number }>
-  participants: Array<{
-    ledgerParticipantId: string
-    accountId: string | null
-    removedAt: Date | null
-  }>
+  participants: SharedExpenseObligationParticipant[]
 }): RequiredPair[] {
   const activeAccountByParticipant = new Map<string, string>()
   for (const participant of args.participants) {
     if (participant.removedAt != null || participant.accountId == null) continue
+    if ((participant.pendingFriendGroupId ?? null) != null) continue
     activeAccountByParticipant.set(
       participant.ledgerParticipantId,
       participant.accountId,
@@ -637,4 +788,438 @@ export function buildRequiredPairsFromObligations(args: {
     }
   }
   return [...pairs.values()]
+}
+
+export type PendingFriendLedgerPair = {
+  groupId: string
+  inviterAccountId: string
+  inviterLedgerParticipantId: string
+  pendingInvitationId: string
+  pendingLedgerParticipantId: string
+  ledger: SharedExpenseCurrency
+}
+
+/**
+ * Load the inviter-to-pending pair represented by a pending FRIEND group: one
+ * active inviter member plus a PENDING invitation carrying the invitee's
+ * pre-materialized ledger participant. Accepted groups (2 members /
+ * friendPairKey set) are not pending pairs.
+ */
+export async function loadPendingFriendLedgerForGroup(
+  client: SharedExpenseClient,
+  groupId: string,
+): Promise<PendingFriendLedgerPair | null> {
+  const group = await client.group.findUnique({
+    where: { id: groupId },
+    select: {
+      id: true,
+      groupType: true,
+      friendPairKey: true,
+      ledger: { select: { currency: true, currencyCode: true } },
+      members: {
+        where: { status: GroupMemberStatus.ACTIVE },
+        select: {
+          accountId: true,
+          ledgerParticipant: { select: { id: true } },
+        },
+        orderBy: [{ joinedAt: 'asc' }, { id: 'asc' }],
+      },
+      invitations: {
+        where: {
+          status: GroupInvitationStatus.PENDING,
+          ledgerParticipantId: { not: null },
+        },
+        select: { id: true, ledgerParticipantId: true },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      },
+    },
+  })
+  if (!group || group.groupType !== GroupType.FRIEND) return null
+  if (group.friendPairKey != null) return null
+  if (group.members.length !== 1) return null
+  const inviter = group.members[0]!
+  if (!inviter.ledgerParticipant) return null
+  // A pending FRIEND group has one invitee; invitations are ordered
+  // deterministically if legacy data carries more than one.
+  const invitation = group.invitations[0]
+  if (!invitation?.ledgerParticipantId) return null
+  return {
+    groupId: group.id,
+    inviterAccountId: inviter.accountId,
+    inviterLedgerParticipantId: inviter.ledgerParticipant.id,
+    pendingInvitationId: invitation.id,
+    pendingLedgerParticipantId: invitation.ledgerParticipantId,
+    ledger: normalizeSharedExpenseCurrency(group.ledger),
+  }
+}
+
+export type PendingRequiredPair = {
+  pendingFriendGroupId: string
+  inviterAccountId: string
+  /** Shared-expense ledger participant id of the inviter account. */
+  inviterSharedParticipantId: string
+  /** Shared-expense ledger participant id of the pending participant. */
+  pendingSharedParticipantId: string
+  pendingGroup: PendingFriendLedgerPair
+}
+
+/**
+ * Pending obligations that project onto an inviter-to-pending FRIEND ledger:
+ * obligations in the original currency between the inviter account and a
+ * pending participant linked to that pending group. Obligations between a
+ * pending participant and any third party are intentionally excluded — they
+ * stay visible in shared-expense detail and materialize only on acceptance.
+ */
+export async function getPendingRequiredPairsForStoredExpense(args: {
+  client: SharedExpenseClient
+  expense: BalanceExpenseRow | null
+  participants: SharedExpenseObligationParticipant[]
+}): Promise<PendingRequiredPair[]> {
+  if (!args.expense) return []
+  const obligations = getObligationsForStoredExpense(args.expense)
+  if (obligations.length === 0) return []
+
+  const pendingGroupByParticipant = new Map<string, string>()
+  const activeAccountByParticipant = new Map<string, string>()
+  for (const participant of args.participants) {
+    if (participant.removedAt != null) continue
+    const pendingGroupId = participant.pendingFriendGroupId ?? null
+    if (pendingGroupId != null) {
+      pendingGroupByParticipant.set(
+        participant.ledgerParticipantId,
+        pendingGroupId,
+      )
+      continue
+    }
+    if (participant.accountId != null) {
+      activeAccountByParticipant.set(
+        participant.ledgerParticipantId,
+        participant.accountId,
+      )
+    }
+  }
+  if (pendingGroupByParticipant.size === 0) return []
+
+  const groupCache = new Map<string, PendingFriendLedgerPair | null>()
+  const loadPendingGroup = async (groupId: string) => {
+    if (groupCache.has(groupId)) return groupCache.get(groupId) ?? null
+    const loaded = await loadPendingFriendLedgerForGroup(args.client, groupId)
+    groupCache.set(groupId, loaded)
+    return loaded
+  }
+
+  const pairs = new Map<string, PendingRequiredPair>()
+  for (const leg of obligations) {
+    if (leg.amount === 0) continue
+    const fromPendingGroup = pendingGroupByParticipant.get(leg.from)
+    const toPendingGroup = pendingGroupByParticipant.get(leg.to)
+    // Pending-to-pending legs are third-party obligations until both accept.
+    if (fromPendingGroup && toPendingGroup) continue
+    const pendingGroupId = fromPendingGroup ?? toPendingGroup
+    if (!pendingGroupId) continue
+    const pendingSharedParticipantId = fromPendingGroup ? leg.from : leg.to
+    const inviterSharedParticipantId = fromPendingGroup ? leg.to : leg.from
+    const inviterAccountId = activeAccountByParticipant.get(
+      inviterSharedParticipantId,
+    )
+    if (!inviterAccountId) continue
+    const pendingGroup = await loadPendingGroup(pendingGroupId)
+    if (!pendingGroup) continue
+    if (pendingGroup.inviterAccountId !== inviterAccountId) continue
+    const key = `${pendingGroupId}:${inviterSharedParticipantId}:${pendingSharedParticipantId}`
+    if (pairs.has(key)) continue
+    pairs.set(key, {
+      pendingFriendGroupId: pendingGroupId,
+      inviterAccountId,
+      inviterSharedParticipantId,
+      pendingSharedParticipantId,
+      pendingGroup,
+    })
+  }
+  return [...pairs.values()]
+}
+
+/**
+ * Destination currencies that need frozen snapshots for a shared-expense write:
+ * the shared ledger currency (default for missing pair ledgers and future
+ * acceptance materialization), existing required pair ledger currencies, and
+ * pending inviter-to-pending ledger currencies.
+ */
+export async function collectSharedExpenseFxDestinations(args: {
+  client: SharedExpenseClient
+  sharedLedgerCurrency: SharedExpenseCurrency
+  requiredPairs: RequiredPair[]
+  pendingPairs?: ReadonlyArray<{ pendingGroup: PendingFriendLedgerPair }>
+}): Promise<SharedExpenseCurrency[]> {
+  const destinations = new Map<string, SharedExpenseCurrency>()
+  const add = (currency: SharedExpenseCurrency) => {
+    const normalized = normalizeSharedExpenseCurrency(currency)
+    const key = sharedExpenseCurrencyKey(normalized)
+    if (!destinations.has(key)) destinations.set(key, normalized)
+  }
+
+  add(args.sharedLedgerCurrency)
+
+  const pairKeys = [...new Set(args.requiredPairs.map((pair) => pair.key))]
+  if (pairKeys.length > 0) {
+    const groups = await args.client.group.findMany({
+      where: {
+        groupType: GroupType.FRIEND,
+        friendPairKey: { in: pairKeys },
+      },
+      select: {
+        friendPairKey: true,
+        ledger: { select: { currency: true, currencyCode: true } },
+      },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    })
+    const currencyByPairKey = new Map<string, SharedExpenseCurrency>()
+    for (const group of groups) {
+      if (!group.friendPairKey || currencyByPairKey.has(group.friendPairKey)) {
+        continue
+      }
+      currencyByPairKey.set(
+        group.friendPairKey,
+        normalizeSharedExpenseCurrency(group.ledger),
+      )
+    }
+    for (const key of pairKeys) {
+      const currency = currencyByPairKey.get(key)
+      if (currency) add(currency)
+    }
+  }
+
+  for (const pending of args.pendingPairs ?? []) {
+    add(pending.pendingGroup.ledger)
+  }
+
+  return [...destinations.values()]
+}
+
+export type SharedExpenseFxWritePreparation = {
+  originalCurrency: SharedExpenseCurrency
+  lookupDate: string
+  obligations: SuggestedSettlement[]
+  requiredPairs: RequiredPair[]
+  pendingPairs: PendingRequiredPair[]
+  destinations: SharedExpenseCurrency[]
+  snapshots: SharedExpenseFxSnapshot[]
+  storedSnapshots: StoredSharedExpenseFxSnapshots
+}
+
+/**
+ * Mutation integration entry point: derive original-currency obligations,
+ * resolve required/pending pair destinations, and resolve frozen snapshots
+ * (preserving stored ones on historical edits unless source/date/destination
+ * changed or a manual rate is supplied). Performs reads only; persist with
+ * `persistSharedExpenseFxSnapshots` and reconcile pair ledgers inside the same
+ * transaction.
+ */
+export async function prepareSharedExpenseFxForWrite(args: {
+  client: SharedExpenseClient
+  expense: BalanceExpenseRow
+  participants: SharedExpenseObligationParticipant[]
+  sharedLedger: SharedExpenseCurrency
+  existingFxSnapshots?: unknown
+  /** Persisted expense date before the write, when known. */
+  previousExpenseDate?: Date | string | null
+  manualRates?: readonly SharedExpenseFxManualRate[]
+  todayIso?: string
+  fx?: SharedExpenseFxServiceOptions
+  preserveExisting?: boolean
+}): Promise<SharedExpenseFxWritePreparation> {
+  const sharedLedger = normalizeSharedExpenseCurrency(args.sharedLedger)
+  const { originalCurrency, obligations } =
+    getSharedExpenseObligationsInOriginalCurrency(args.expense, sharedLedger)
+  const requiredPairs = buildRequiredPairsFromObligations({
+    obligations,
+    participants: args.participants,
+  })
+  const pendingPairs = await getPendingRequiredPairsForStoredExpense({
+    client: args.client,
+    expense: args.expense,
+    participants: args.participants,
+  })
+  const destinations = await collectSharedExpenseFxDestinations({
+    client: args.client,
+    sharedLedgerCurrency: sharedLedger,
+    requiredPairs,
+    pendingPairs,
+  })
+  let previousExpenseDate = args.previousExpenseDate
+  if (
+    previousExpenseDate === undefined &&
+    parseSharedExpenseFxSnapshots(args.existingFxSnapshots).length > 0
+  ) {
+    // Mutations update pre-loads existing snapshots without the previous
+    // expense date; read it so a past -> future date change still refreshes
+    // legacy snapshots that predate the embedded expense-date marker.
+    const previousExpense = await args.client.expense?.findUnique({
+      where: { id: args.expense.id },
+      select: { expenseDate: true },
+    })
+    previousExpenseDate = previousExpense?.expenseDate ?? undefined
+  }
+  const resolved: ResolveSharedExpenseFxSnapshotsResult =
+    await resolveSharedExpenseFxSnapshots({
+      expenseDate: args.expense.expenseDate,
+      previousExpenseDate,
+      originalCurrency,
+      destinations,
+      existingSnapshots: args.existingFxSnapshots,
+      manualRates: args.manualRates,
+      todayIso: args.todayIso,
+      fx: args.fx,
+      preserveExisting: args.preserveExisting,
+    })
+  return {
+    originalCurrency,
+    lookupDate: resolved.lookupDate,
+    obligations,
+    requiredPairs,
+    pendingPairs,
+    destinations,
+    snapshots: resolved.snapshots,
+    storedSnapshots: mergeSharedExpenseFxSnapshotsForPersistence({
+      existingSnapshots: args.existingFxSnapshots,
+      liveDestinations: destinations,
+      resolvedSnapshots: resolved.snapshots,
+    }),
+  }
+}
+
+export async function persistSharedExpenseFxSnapshots(args: {
+  tx: TxClient
+  sharedExpenseId: string
+  snapshots: StoredSharedExpenseFxSnapshots | null
+}): Promise<void> {
+  await args.tx.sharedExpense.update({
+    where: { id: args.sharedExpenseId },
+    data: {
+      fxSnapshots: args.snapshots === null ? Prisma.DbNull : args.snapshots,
+    },
+  })
+}
+
+const pendingAcceptanceSharedExpenseSelect = {
+  id: true,
+  ledgerId: true,
+  ledger: { select: { currency: true, currencyCode: true } },
+  fxSnapshots: true,
+  participants: {
+    select: sharedExpenseParticipantSelect,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  },
+  expense: { select: balanceExpenseSelect },
+} satisfies Prisma.SharedExpenseSelect
+
+export type ReconcilePendingSharedAcceptanceResult = {
+  sharedExpenseIds: string[]
+  groupIds: string[]
+  relinkedParticipants: number
+}
+
+/**
+ * Reusable acceptance hook for invitations that turn a pending FRIEND group
+ * into a real pair ledger:
+ *
+ * 1. Relinks shared-expense participants carrying `pendingFriendGroupId` to the
+ *    accepted account and clears the pending pointer.
+ * 2. Recomputes frozen per-destination snapshots for every affected shared expense
+ *    (preserving existing ones; resolving any newly required destination at
+ *    write time, never on read).
+ * 3. Reconciles all required pair ledgers in mixed-currency mode, creating missing
+ *    third-party pair ledgers in the shared ledger currency, and bumps offline
+ *    revisions for every affected pair group.
+ */
+export async function reconcileSharedExpensePendingAcceptance(args: {
+  tx: TxClient
+  pendingFriendGroupId: string
+  acceptedAccountId: string
+  todayIso?: string
+  fx?: SharedExpenseFxServiceOptions
+}): Promise<ReconcilePendingSharedAcceptanceResult> {
+  const { tx, pendingFriendGroupId, acceptedAccountId } = args
+  const initialPending = await tx.sharedExpenseParticipant.findMany({
+    where: { pendingFriendGroupId, removedAt: null },
+    select: { id: true, sharedExpenseId: true },
+  })
+  if (initialPending.length === 0) {
+    return { sharedExpenseIds: [], groupIds: [], relinkedParticipants: 0 }
+  }
+  const sharedExpenseIds = [
+    ...new Set(initialPending.map((row) => row.sharedExpenseId)),
+  ].sort()
+  for (const sharedExpenseId of sharedExpenseIds) {
+    await lockSharedExpense(tx, sharedExpenseId)
+  }
+  const pendingAfterLock = await tx.sharedExpenseParticipant.findMany({
+    where: { pendingFriendGroupId, removedAt: null },
+    select: { id: true, sharedExpenseId: true },
+  })
+  if (pendingAfterLock.length === 0) {
+    return { sharedExpenseIds: [], groupIds: [], relinkedParticipants: 0 }
+  }
+  const affectedSharedExpenseIds = [
+    ...new Set(pendingAfterLock.map((row) => row.sharedExpenseId)),
+  ].sort()
+
+  const relinkData = {
+    accountId: acceptedAccountId,
+    pendingFriendGroupId: null,
+  }
+  await tx.sharedExpenseParticipant.updateMany({
+    where: {
+      id: { in: pendingAfterLock.map((row) => row.id) },
+      pendingFriendGroupId,
+      removedAt: null,
+    },
+    data: relinkData,
+  })
+
+  const affectedGroupIds = new Set<string>()
+  for (const sharedExpenseId of affectedSharedExpenseIds) {
+    const loaded = await tx.sharedExpense.findUnique({
+      where: { id: sharedExpenseId },
+      select: pendingAcceptanceSharedExpenseSelect,
+    })
+    if (!loaded?.expense) continue
+    const sharedLedger = normalizeSharedExpenseCurrency(loaded.ledger)
+    const preparation = await prepareSharedExpenseFxForWrite({
+      client: tx,
+      expense: loaded.expense,
+      participants: loaded.participants,
+      sharedLedger,
+      existingFxSnapshots: loaded.fxSnapshots,
+      previousExpenseDate: loaded.expense.expenseDate,
+      todayIso: args.todayIso,
+      fx: args.fx,
+    })
+    await persistSharedExpenseFxSnapshots({
+      tx,
+      sharedExpenseId,
+      snapshots: preparation.storedSnapshots,
+    })
+    const groupIds = await reconcileRequiredPairLedgers({
+      tx,
+      currency: sharedLedger.currency,
+      currencyCode: sharedLedger.currencyCode,
+      pairs: preparation.requiredPairs,
+      allowMixedCurrency: true,
+    })
+    for (const groupId of groupIds) affectedGroupIds.add(groupId)
+    const { assertSharedExpenseFxWriteConsistent } =
+      await import('./fx-write-guard')
+    await assertSharedExpenseFxWriteConsistent({
+      tx,
+      sharedExpenseId,
+      todayIso: args.todayIso,
+    })
+  }
+  await bumpGroupOfflineRevisions(tx, affectedGroupIds)
+  return {
+    sharedExpenseIds: affectedSharedExpenseIds,
+    groupIds: [...affectedGroupIds],
+    relinkedParticipants: pendingAfterLock.length,
+  }
 }

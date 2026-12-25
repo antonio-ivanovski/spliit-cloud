@@ -5,6 +5,7 @@ import {
   getTotalActiveUserPaidFor,
   getTotalActiveUserShare,
   getTotalGroupSpending,
+  type BalanceExpense,
   type TotalsExpense,
 } from '@spliit/domain'
 
@@ -15,8 +16,22 @@ import {
   participantDisplayNameSelect,
   type ParticipantDisplayName,
 } from '../../../../lib/api/selects/participant-display-name'
+import {
+  collectPendingFriendGroupIds,
+  isPendingSharedParticipant,
+  loadPendingPublicDisplays,
+} from '../../../../lib/api/shared-expenses/pending-public-display'
 import { redactViewerDisplayName } from '../../../../lib/group-view'
-import { resolveParticipantDisplayName } from '../../../../lib/invitations'
+import {
+  PENDING_INVITEE_FALLBACK_LABEL,
+  resolveParticipantDisplayName,
+} from '../../../../lib/invitations'
+import {
+  loadSharedSpendingForGroup,
+  mapSharedSpendingToGroupExpenses,
+  sharedParticipantFallbacks,
+  sharedSpendingRowToBalanceExpense,
+} from '../../../../lib/report/shared-spending'
 import {
   groupAccessFields,
   scopedGroupReadProcedure,
@@ -66,12 +81,61 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
     )
 
     const activeParticipantId = member?.ledgerParticipant?.id ?? null
+    const viewerAccountId =
+      viewer.kind === 'ACTIVE' ? (member?.accountId ?? null) : null
+    const ledgerCurrency = {
+      currency: ledger.currency,
+      currencyCode: ledger.currencyCode ?? null,
+    }
 
-    const rows = await getGroupBalanceExpenses(group.id, ledger.id)
-    const expenses: TotalsExpense[] = rows.map((row) => ({
-      ...toBalanceExpense(row),
+    const [rows, sharedSpending] = await Promise.all([
+      getGroupBalanceExpenses(group.id, ledger.id),
+      viewerAccountId
+        ? loadSharedSpendingForGroup({
+            groupId: group.id,
+            groupType: group.groupType,
+            ledger: ledgerCurrency,
+            viewerAccountId,
+            client: prisma,
+          })
+        : Promise.resolve({ activeMembers: [], records: [] }),
+    ])
+    const sharedRows = mapSharedSpendingToGroupExpenses({
+      records: sharedSpending.records,
+      activeMembers: sharedSpending.activeMembers,
+      groupLedger: ledgerCurrency,
+      excludeExpenseIds: new Set(rows.map((row) => row.id)),
+    })
+    const pendingDisplayByGroupId = await loadPendingPublicDisplays(
+      prisma,
+      collectPendingFriendGroupIds(
+        sharedSpending.records.flatMap((record) => record.participants),
+      ),
+    )
+    const sharedFallbacks = sharedParticipantFallbacks(
+      sharedSpending.records,
+      sharedSpending.activeMembers,
+      pendingDisplayByGroupId,
+    )
+    const pendingSharedParticipantIds = new Set(
+      sharedSpending.records.flatMap((record) =>
+        record.participants
+          .filter(isPendingSharedParticipant)
+          .map((participant) => participant.ledgerParticipantId),
+      ),
+    )
+
+    const sharedExpenses: TotalsExpense[] = sharedRows.map((row) => ({
+      ...sharedSpendingRowToBalanceExpense(row),
       expenseDate: row.expenseDate,
     }))
+    const expenses: TotalsExpense[] = [
+      ...rows.map((row) => ({
+        ...toBalanceExpense(row),
+        expenseDate: row.expenseDate,
+      })),
+      ...sharedExpenses,
+    ]
 
     const totalGroupSpendings = getTotalGroupSpending(expenses)
     const totalParticipantSpendings = getTotalActiveUserPaidFor(
@@ -88,8 +152,8 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
     // Resolve them in a single follow-up `ledgerParticipant.findMany` so the
     // lean main query stays cheap.
     const participantIds = Array.from(
-      new Set(
-        rows.flatMap((row) => [
+      new Set([
+        ...rows.flatMap((row) => [
           ...row.paidByList.map((share) => share.ledgerParticipantId),
           ...row.paidFor.map((share) => share.ledgerParticipantId),
           ...row.items.flatMap((item) =>
@@ -99,7 +163,17 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
             (share) => share.ledgerParticipantId,
           ) ?? []),
         ]),
-      ),
+        ...sharedRows.flatMap((row) => [
+          ...row.paidByList.map((share) => share.ledgerParticipantId),
+          ...row.paidFor.map((share) => share.ledgerParticipantId),
+          ...row.items.flatMap((item) =>
+            item.paidFor.map((share) => share.ledgerParticipantId),
+          ),
+          ...(row.itemizedRemainder?.paidFor.map(
+            (share) => share.ledgerParticipantId,
+          ) ?? []),
+        ]),
+      ]),
     )
     const participants =
       participantIds.length === 0
@@ -119,16 +193,42 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
       account?: { id: string; name: string; image: string | null } | null
     } => {
       const participant = participantDisplay.get(id)
-      if (!participant) return { id }
-      const account = participant.groupMember?.account ?? null
+      const fallback = sharedFallbacks.get(id)
+      if (!participant) {
+        if (!fallback) return { id }
+        const account = fallback.account
+        return {
+          id,
+          name:
+            viewer.kind === 'ACTIVE'
+              ? fallback.name
+              : redactViewerDisplayName(fallback.name),
+          account: account
+            ? {
+                id: viewer.kind === 'ACTIVE' ? account.id : `public_${id}`,
+                name:
+                  viewer.kind === 'ACTIVE'
+                    ? account.name
+                    : redactViewerDisplayName(account.name),
+                image: account.image,
+              }
+            : null,
+        }
+      }
+      const resolvedName = resolveParticipantDisplayName(participant)
+      const fallbackName = fallback
+        ? viewer.kind === 'ACTIVE'
+          ? fallback.name
+          : redactViewerDisplayName(fallback.name)
+        : ''
+      const name = pendingSharedParticipantIds.has(participant.id)
+        ? fallbackName || PENDING_INVITEE_FALLBACK_LABEL
+        : resolvedName || fallbackName || ''
+      const account =
+        participant.groupMember?.account ?? fallback?.account ?? null
       return {
         id: participant.id,
-        name:
-          viewer.kind === 'ACTIVE'
-            ? resolveParticipantDisplayName(participant)
-            : redactViewerDisplayName(
-                resolveParticipantDisplayName(participant),
-              ),
+        name: viewer.kind === 'ACTIVE' ? name : redactViewerDisplayName(name),
         account: account
           ? {
               id:
@@ -145,8 +245,17 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
       }
     }
 
-    const dashboardExpenses: StatsExpense[] = rows.map((row) => ({
-      ...toBalanceExpense(row),
+    const toDashboardExpense = (
+      balanceExpense: BalanceExpense,
+      row: {
+        expenseDate: Date
+        expenseTimeZone: string
+        categoryId: string
+        paidByList: Array<{ shares: number; ledgerParticipantId: string }>
+        paidFor: Array<{ shares: number; ledgerParticipantId: string }>
+      },
+    ): StatsExpense => ({
+      ...balanceExpense,
       expenseDate: new Date(row.expenseDate),
       expenseTimeZone: row.expenseTimeZone,
       categoryId: narrowCategoryId(row.categoryId),
@@ -158,7 +267,14 @@ export const getGroupStatsProcedure = scopedGroupReadProcedure(
         shares: share.shares,
         participant: enrichParticipant(share.ledgerParticipantId),
       })),
-    }))
+    })
+
+    const dashboardExpenses: StatsExpense[] = [
+      ...rows.map((row) => toDashboardExpense(toBalanceExpense(row), row)),
+      ...sharedRows.map((row) =>
+        toDashboardExpense(sharedSpendingRowToBalanceExpense(row), row),
+      ),
+    ]
 
     return {
       totalGroupSpendings,

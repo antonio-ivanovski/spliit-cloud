@@ -303,7 +303,9 @@ const groupDeletionSnapshotSchema = z.object({
   push: snapshotPushFieldsSchema.optional(),
   group: snapshotGroupSchema,
   link: z.string(),
-  event: z.enum(['scheduled', 'cancelled', 'deleted']),
+  event: z.enum(['scheduled', 'cancelled', 'deleted', 'archived']),
+  /** True when this lifecycle milestone preserves the ledger via archival. */
+  archive: z.boolean().optional(),
   scheduledDeletionAt: z.string().optional(),
   balances: snapshotGroupDeletionBalancesSchema.optional(),
   // Original-currency buckets when multiple currencies (or a non-base bucket)

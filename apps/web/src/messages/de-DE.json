@@ -725,8 +725,15 @@
         "button": "Freundeskonto löschen",
         "dialog": {
           "title": "Löschung dieses Freundeskontos planen?",
-          "description": "Dein Freundeskonto mit {name} wird schreibgeschützt und in sieben Tagen dauerhaft gelöscht. Beide können die Löschung bis dahin abbrechen."
-        }
+          "description": "Dein Freundeskonto mit {name} wird schreibgeschützt und in sieben Tagen dauerhaft gelöscht. Beide können die Löschung bis dahin abbrechen.",
+          "archiveTitle": "Dieses Freundeskonto zur Archivierung planen?",
+          "archiveDescription": "Dein Freundeskonto mit {name} hat einen ausgeglichenen Verlauf geteilter Ausgaben. Es wird sieben Tage lang schreibgeschützt und danach archiviert, statt dauerhaft gelöscht zu werden. Seine Ausgaben, Ausgleiche und der gemeinsame Verlauf bleiben erhalten. Ihr könnt beide vorher abbrechen.",
+          "archiveKeptTitle": "Nichts wird dauerhaft gelöscht",
+          "archiveKeptDescription": "Wenn du nicht abbrichst, wird das Freundeskonto nach „Archiviert“ verschoben und behält:",
+          "archivePrompt": "Um die Archivierung deines Freundeskontos mit {name} zu planen, gib den Namen genau wie unten angezeigt ein.",
+          "archiveConfirm": "Archivierung planen"
+        },
+        "sectionDescriptionArchived": "Dieses Freundeskonto hat einen ausgeglichenen Verlauf geteilter Ausgaben. Es wird sieben Tage lang schreibgeschützt und danach archiviert, statt dauerhaft gelöscht zu werden, wobei sein Verlauf und seine Ausgleiche erhalten bleiben. Ihr könnt beide in dieser Zeit abbrechen."
       }
     },
     "createGroupCard": {
@@ -808,7 +815,18 @@
       "deletionCancelled": "Die geplante Löschung deines Freundeskontos mit {name} wurde abgebrochen.",
       "deletionCancelledUnnamed": "Die geplante Löschung deines Freundeskontos wurde abgebrochen.",
       "deletionCompleted": "Dein Freundeskonto mit {name} wurde dauerhaft gelöscht.",
-      "deletionCompletedUnnamed": "Dein Freundeskonto wurde dauerhaft gelöscht."
+      "deletionCompletedUnnamed": "Dein Freundeskonto wurde dauerhaft gelöscht.",
+      "archiveCompleted": "Dein Freundeskonto wurde archiviert. Seine Ausgaben und Ausgleiche sind weiterhin verfügbar.",
+      "archiveCancelled": "Die Archivierung wurde abgebrochen. Dein Freundeskonto ist wieder aktiv."
+    },
+    "allSharedExpenses": "Alle geteilten Ausgaben",
+    "archiveSection": {
+      "friend": {
+        "title": "Freundeskonto archivieren",
+        "description": "Archivieren friert dieses Freundeskonto ein, ohne seinen Verlauf geteilter Ausgaben oder Ausgleiche zu entfernen. Es können keine neuen Ausgaben hinzugefügt oder geändert werden, und du kannst es jederzeit wiederherstellen.",
+        "archive": "Freundeskonto archivieren",
+        "unarchive": "Freundeskonto wiederherstellen"
+      }
     }
   },
   "GroupForm": {
@@ -1610,7 +1628,8 @@
     "invalidColor": "Gib eine gültige Hex-Farbe ein, z. B. #1A2B3C.",
     "itemQuantityMaxDecimals": "Die Menge des Postens darf höchstens 3 Dezimalstellen haben.",
     "itemQuantityPositive": "Die Menge des Postens muss größer als 0 sein.",
-    "amountPositive": "Der Betrag muss größer als null sein."
+    "amountPositive": "Der Betrag muss größer als null sein.",
+    "sharedSettlementNotAllowed": "Ausgleichszahlungen können nicht in geteilten Ausgaben verwendet werden."
   },
   "Categories": {
     "search": "Nach Kategorie suchen...",
@@ -3662,7 +3681,13 @@
       "uploadsWriteTitle": "Dokumente hochladen",
       "uploadsWriteDescription": "Belegfotos und andere Dokumente an Ausgaben in deinen Gruppen anhängen.",
       "aiScanTitle": "Belege und Sprachnotizen scannen",
-      "aiScanDescription": "Ausgabendetails aus Belegfotos und Sprachaufnahmen auslesen. Jeder Scan zählt zum KI-Nutzungslimit deines Kontos, genau wie wenn du selbst in Spliit Cloud scannst."
+      "aiScanDescription": "Ausgabendetails aus Belegfotos und Sprachaufnahmen auslesen. Jeder Scan zählt zum KI-Nutzungslimit deines Kontos, genau wie wenn du selbst in Spliit Cloud scannst.",
+      "sharedExpensesReadTitle": "Geteilte Ausgaben lesen",
+      "sharedExpensesReadDescription": "Geteilte Ausgaben, die du direkt mit Freunden aufteilst, einschließlich Beträgen, Daten, Kategorien, Teilnehmern und der Aufteilung jeder einzelnen.",
+      "sharedExpensesManageTitle": "Geteilte Ausgaben anlegen und bearbeiten",
+      "sharedExpensesManageDescription": "Geteilte Ausgaben mit Freunden starten, Entwürfe oder veröffentlichte geteilte Ausgaben ändern und die beteiligten Personen aktualisieren.",
+      "sharedExpensesDeleteTitle": "Geteilte Ausgaben löschen",
+      "sharedExpensesDeleteDescription": "Geteilte Ausgaben endgültig löschen und Entwürfe aufgeben. Das lässt sich nicht rückgängig machen."
     },
     "login": {
       "missingTitle": "Autorisierungsanfrage fehlt",
@@ -4194,7 +4219,10 @@
     "scopeInvitationsManage": "Personen einladen",
     "scopeInvitationsAccept": "Gruppen beitreten",
     "scopeUploadsWrite": "Dokumente hochladen",
-    "scopeAiScan": "Belege scannen"
+    "scopeAiScan": "Belege scannen",
+    "scopeSharedExpensesRead": "Geteilte Ausgaben lesen",
+    "scopeSharedExpensesManage": "Geteilte Ausgaben verwalten",
+    "scopeSharedExpensesDelete": "Geteilte Ausgaben löschen"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud konnte das Update nicht anwenden.",
@@ -4835,7 +4863,8 @@
         "title": "So kommst du an deinen Bankexport",
         "trigger": "Wie sollte meine Bank-CSV aussehen?"
       },
-      "otherAppImporterNote": "Importierst du Ausgaben aus Splitwise oder einer anderen App? Nutze den <importer>Gruppenimport</importer> und wähle eine bestehende Gruppe, damit die ursprüngliche Aufteilung jeder Ausgabe erhalten bleibt."
+      "otherAppImporterNote": "Importierst du Ausgaben aus Splitwise oder einer anderen App? Nutze den <importer>Gruppenimport</importer> und wähle eine bestehende Gruppe, damit die ursprüngliche Aufteilung jeder Ausgabe erhalten bleibt.",
+      "sharedExpenseImportHint": "Teilst du eine CSV mit Freunden auf? Importiere die Zeilen stattdessen als geteilte Ausgaben."
     }
   },
   "Sponsor": {
@@ -5352,7 +5381,10 @@
       "participants": "Teilnehmer",
       "removed": "Entfernt",
       "backHome": "Zurück zur Startseite",
-      "pageTitle": "Geteilte Ausgabe"
+      "pageTitle": "Geteilte Ausgabe",
+      "duplicate": "Duplizieren",
+      "duplicating": "Wird dupliziert…",
+      "duplicateError": "Diese geteilte Ausgabe konnte nicht dupliziert werden."
     },
     "form": {
       "createTitle": "Neue geteilte Ausgabe",
@@ -5371,7 +5403,7 @@
     },
     "new": {
       "title": "Mit Freunden aufteilen",
-      "description": "Wähle Freunde aus, mit denen du bereits ein Freundeskonto in derselben Währung hast.",
+      "description": "Wähle einen Freund, um eine Ausgabe direkt in seinem Freundeskonto hinzuzufügen, oder wähle mehrere aus, um eine Ausgabe aufzuteilen.",
       "currencyLabel": "Währung",
       "friendsLabel": "Freunde",
       "selectedCount": "Ausgewählte Freunde: {count}",
@@ -5380,11 +5412,304 @@
       "creatingDraft": "Entwurf wird erstellt…",
       "selectAtLeastOne": "Wähle mindestens einen Freund aus, um fortzufahren.",
       "noFriendsTitle": "Noch keine Freunde zum Aufteilen",
-      "noFriendsDescription": "Geteilte Ausgaben nutzen deine bestehenden Freundeskonten mit einzelnen Freunden in derselben Währung. Erstelle zuerst ein Freundeskonto und komm dann zurück, um eine Ausgabe aufzuteilen.",
+      "noFriendsDescription": "Geteilte Ausgaben nutzen deine Freundeskonten mit einzelnen Freunden. Erstelle zuerst ein Freundeskonto und komm dann zurück, um eine Ausgabe hinzuzufügen.",
       "createFriend": "Freundeskonto erstellen",
       "loadError": "Deine Freunde konnten nicht geladen werden.",
       "retry": "Erneut versuchen",
-      "draftError": "Die geteilte Ausgabe konnte nicht gestartet werden."
+      "draftError": "Die geteilte Ausgabe konnte nicht gestartet werden.",
+      "addFriend": "Freund hinzufügen",
+      "searchPlaceholder": "Freunde suchen",
+      "searchLabel": "Freunde suchen",
+      "clearSearch": "Suche löschen",
+      "noSearchResults": "Keine Freunde entsprechen „{query}“.",
+      "showAllFriends": "Alle Freunde anzeigen",
+      "invited": "Eingeladen",
+      "recentTitle": "Letzte Kombinationen",
+      "expenseCurrencyLabel": "Währung der Ausgabe",
+      "directLedgerHint": "Diese Ausgabe wird direkt in deinem Freundeskonto mit {name} erfasst."
+    },
+    "sharedBadge": "Geteilt",
+    "pendingInvite": "Ausstehende Einladung",
+    "all": {
+      "title": "Geteilte Ausgaben",
+      "description": "Jede Ausgabe, die du mit Freunden aufteilst, an einem Ort.",
+      "searchPlaceholder": "Geteilte Ausgaben durchsuchen…",
+      "searchLabel": "Geteilte Ausgaben durchsuchen",
+      "clearSearch": "Suche löschen",
+      "loadError": "Geteilte Ausgaben konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "emptyFiltered": "Keine geteilten Ausgaben entsprechen deiner Suche.",
+      "empty": "Noch keine geteilten Ausgaben.",
+      "emptyDescription": "Teile eine Ausgabe mit Freunden, und sie erscheint hier."
+    },
+    "fx": {
+      "title": "Umgerechnete Schulden",
+      "description": "Kurse werden beim Speichern eingefroren. Prüfe jede Zielwährung, bevor du fortfährst.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Kursdatum {date}",
+      "lookupDate": "Abruf {date}",
+      "convertedTo": "umgerechnet in {amount}",
+      "manualRequired": "Gib einen manuellen Kurs für {code} ein, um fortzufahren.",
+      "manualUnavailable": "Es ist noch kein Freundeskonto für die Zielwährung bekannt. Versuche es erneut, wenn der Kursanbieter erreichbar ist.",
+      "destination": {
+        "none": "Noch kein Freundeskonto für das Paar",
+        "noneDescription": "Diese Schuld bleibt im geteilten Konto, bis das Freundeskonto für das Paar existiert."
+      },
+      "manualRateLabel": "Manueller Kurs für {code}",
+      "manualRateHint": "Leer lassen, um den aktuellen Kurs zu verwenden.",
+      "manualRateInvalid": "Gib einen Kurs größer als null ein.",
+      "resetRate": "Zurücksetzen",
+      "resetRateAria": "Kurs für {code} zurücksetzen",
+      "loading": "Umrechnung wird aktualisiert…",
+      "loadingInitial": "Umgerechnete Schulden werden geladen…",
+      "previousPreview": "Vorherige Vorschau",
+      "offline": "Stelle eine Verbindung her, um umgerechnete Schulden in der Vorschau anzuzeigen. Die Kurse werden geprüft, bevor du speichern kannst.",
+      "invalidObligations": "Schließe eine gültige Aufteilung ab, um umgerechnete Schulden in der Vorschau anzuzeigen.",
+      "invalidInput": "Gib ein Ausgabendatum und eine Währung an, um umgerechnete Schulden in der Vorschau anzuzeigen.",
+      "error": {
+        "title": "Live-Kurse konnten nicht geladen werden",
+        "provider": "Der Wechselkursanbieter ist nicht verfügbar. Versuche es erneut oder gib einen manuellen Kurs für die Zielwährung ein.",
+        "generic": "Umgerechnete Schulden konnten nicht in der Vorschau angezeigt werden.",
+        "retry": "Erneut versuchen"
+      },
+      "impact": {
+        "title": "Änderungen gegenüber der gespeicherten Version",
+        "description": "Im Vergleich zur gespeicherten Ausgabe. Bis zum Speichern ändert sich nichts.",
+        "noChanges": "Keine Änderungen an Schulden oder Kursen.",
+        "loading": "Gespeicherte Umrechnung wird geladen…",
+        "debtsTitle": "Änderungen an Schulden",
+        "ratesTitle": "Kursänderungen",
+        "pair": "{from} → {to}",
+        "original": "Originalbetrag",
+        "converted": "Umgerechneter Betrag",
+        "before": "Gespeichert: {value}",
+        "after": "Neu: {value}",
+        "none": "Nicht festgelegt",
+        "unavailable": "Die gespeicherte Umrechnung konnte nicht zum Vergleich geladen werden.",
+        "waiting": "Warte auf die aktualisierte Umrechnung für den Vergleich.",
+        "status": {
+          "changed": "Geändert",
+          "added": "Hinzugefügt",
+          "removed": "Entfernt"
+        }
+      },
+      "pending": {
+        "badge": "Wartet auf Annahme",
+        "hint": "Wird erst wirksam, nachdem {name} angenommen hat."
+      },
+      "saved": {
+        "title": "Gespeicherte Wechselkurse",
+        "description": "Diese Kurse wurden mit der Ausgabe gespeichert. Es läuft keine Live-Kursabfrage."
+      },
+      "source": {
+        "market": "Marktkurs",
+        "manual": "Manueller Kurs",
+        "sameCurrency": "Gleiche Währung",
+        "unavailable": "Kurs nicht verfügbar"
+      },
+      "destinationPickerLabel": "Zielwährung hinzufügen",
+      "destinationPickerPlaceholder": "Wähle eine Währung",
+      "destinationPickerHint": "Wähle die Währung des Kontos, in das umgerechnet werden soll. Währungen von Freundeskonten werden vorgeschlagen, wenn sie verfügbar sind."
+    },
+    "import": {
+      "success": "{imported} geteilte Ausgaben importiert.",
+      "importError": "Der Import konnte nicht abgeschlossen werden.",
+      "title": "Geteilte Ausgaben importieren",
+      "description": "Bringe einen Export aus Spliit, Splitwise, Cospend, Tricount oder Settle Up in geteilte Ausgaben mit Freunden ein.",
+      "successTitle": "Import abgeschlossen",
+      "offline": "Stelle eine Internetverbindung her, um geteilte Ausgaben zu importieren.",
+      "errorTitle": "Import braucht Aufmerksamkeit",
+      "loadFriendsError": "Deine Freundeskonten konnten nicht geladen werden.",
+      "fileLabel": "Exportdatei",
+      "parsing": "Export wird gelesen…",
+      "fileHint": "CSV oder Spliit-JSON. Dateien werden auf diesem Gerät verarbeitet.",
+      "sourceLabel": "Zu importierende Gruppe",
+      "mappingTitle": "Wer ist wer",
+      "mappingDescription": "Ordne jede Person in der Datei dir selbst oder einem Freundeskonto zu. Ausstehende Einladungen werden unterstützt.",
+      "choosePerson": "Person wählen",
+      "you": "Du",
+      "invitedSuffix": "Eingeladen",
+      "noSelection": "Wähle mindestens eine gültige Ausgabe aus.",
+      "fixSelectedRows": "Korrigiere oder wähle Zeilen mit Problemen ab, um zu importieren.",
+      "done": "Fertig",
+      "cancel": "Schließen",
+      "parseError": "Die Datei konnte nicht gelesen werden.",
+      "duplicate": {
+        "error": "Duplikate konnten nicht geprüft werden.",
+        "importAnyway": "Trotzdem importieren",
+        "checking": "Es wird nach Duplikaten gesucht…",
+        "retry": "Prüfung wiederholen"
+      },
+      "importing": "Wird importiert…",
+      "importButton": "{selected} geteilte Ausgaben importieren",
+      "missingMappings": "Ordne jede Person zu, die in den ausgewählten Ausgaben verwendet wird.",
+      "rowsTitle": "Zu importierende Ausgaben",
+      "rowsDescription": "Wähle die Ausgaben aus, die als geteilte Ausgaben angelegt werden sollen.",
+      "selectedCount": "{selected} von {total} ausgewählt",
+      "noRows": "In dieser Datei wurden keine Ausgaben gefunden.",
+      "issues": {
+        "missingTitle": "Der Titel muss mindestens zwei Zeichen lang sein.",
+        "invalidAmount": "Der Betrag darf nicht null sein.",
+        "invalidDate": "Das Datum ist ungültig.",
+        "settlementCategory": "Ausgleichszeilen können nicht importiert werden.",
+        "missingCurrency": "Währung fehlt.",
+        "unmappedParticipant": "Ordne jede Person in dieser Zeile zu.",
+        "noFriend": "Ordne mindestens eine Person einem Freundeskonto zu.",
+        "currencyMismatch": "Die Währung {currency} kann nicht mit der Währung des Freundeskontos ({friendCurrency}) verwendet werden.",
+        "invalidShares": "Die Aufteilungsanteile sind ungültig."
+      },
+      "trigger": "Geteilte Ausgaben importieren"
+    },
+    "manageParticipants": {
+      "trigger": "Teilnehmer verwalten",
+      "title": "Teilnehmer verwalten",
+      "description": "Füge Personen zu dieser geteilten Ausgabe hinzu oder entferne sie. Prüfe die aktualisierten Anteile vor dem Speichern.",
+      "loading": "Teilnehmer werden geladen…",
+      "loadError": "Teilnehmer konnten nicht geladen werden.",
+      "noAccess": "Du kannst die Teilnehmer dieser geteilten Ausgabe nicht verwalten.",
+      "retry": "Erneut versuchen",
+      "offline": "Stelle die Verbindung wieder her, um Änderungen vorzunehmen",
+      "currentTitle": "In dieser Ausgabe",
+      "currentDescription": "Wähle alle ab, die nicht mehr Teil dieser geteilten Ausgabe sein sollen.",
+      "creatorBadge": "Ersteller",
+      "pendingBadge": "Ausstehende Einladung",
+      "removingBadge": "Wird entfernt",
+      "addedBadge": "Wird hinzugefügt",
+      "restoredBadge": "Wird wieder hinzugefügt",
+      "removeLabel": "{name} entfernen",
+      "removeShort": "Entfernen",
+      "removeAddedLabel": "{name} aus den Hinzugefügten entfernen",
+      "noSearchResults": "Keine Freunde entsprechen deiner Suche.",
+      "selectEveryone": "Alle auswählen",
+      "balanceSummary": "Bezahlt {paid} · Anteil {share}",
+      "afterBalanceSummary": "Danach: Bezahlt {paid} · Anteil {share}",
+      "newParticipantHint": "Neuer Teilnehmer",
+      "redirectNote": "Beträge werden gleichmäßig auf die ausgewählten Personen aufgeteilt.",
+      "addTitle": "Personen hinzufügen",
+      "addDescription": "Wähle Freunde, die bereits ein Freundeskonto mit dir haben, einschließlich ausstehender Einladungen.",
+      "searchPlaceholder": "Freunde durchsuchen…",
+      "noFriendsTitle": "Niemand mehr hinzuzufügen",
+      "noFriendsDescription": "Alle, mit denen du aufteilen kannst, sind bereits in dieser Ausgabe.",
+      "addFriendLabel": "{name} hinzufügen",
+      "addPrefix": "Hinzufügen ",
+      "friendPendingMeta": "Ausstehende Einladung · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Neue Personen in die Aufteilung einbeziehen",
+      "includeAddedDescription": "Ihr Anteil wird gleichmäßig mit der aktuellen Aufteilung geteilt; bestehende Verhältnisse bleiben gleich.",
+      "reallocateTitle": "Beträge von {name} umverteilen",
+      "reallocatePaidByLabel": "Bezahlt {amount}",
+      "reallocatePaidByHelp": "Wähle aus, wer diese Zahlung übernimmt. Sie wird gleichmäßig auf die ausgewählten Personen aufgeteilt.",
+      "reallocatePaidForLabel": "Anteil {amount}",
+      "reallocatePaidForHelp": "Wähle aus, wer diesen Anteil erhält. Er wird gleichmäßig auf die ausgewählten Personen aufgeteilt.",
+      "reallocateTargetsLegend": "Empfänger wählen",
+      "preview": "Vorschau anzeigen",
+      "previewing": "Vorschau wird erstellt…",
+      "save": "Änderungen speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Abbrechen",
+      "previewReady": "Die Anteile können gespeichert werden.",
+      "previewBlocked": "Schließe die Umverteilungen ab, bevor du speicherst.",
+      "previewHint": "Zeige die Änderungen in der Vorschau an, um die genauen aktualisierten Anteile vor dem Speichern zu sehen.",
+      "previewError": "Diese Änderungen konnten nicht in der Vorschau angezeigt werden.",
+      "saveError": "Änderungen an Teilnehmern konnten nicht gespeichert werden.",
+      "saved": "Teilnehmer aktualisiert.",
+      "conflict": "Diese geteilte Ausgabe wurde geändert, während du sie bearbeitet hast. Schließe sie und öffne sie erneut, um die neueste Version zu laden.",
+      "noChanges": "Wähle mindestens eine Person zum Hinzufügen oder Entfernen aus.",
+      "blockers": {
+        "cannotRemoveCreator": "Du kannst dich nicht selbst aus der geteilten Ausgabe entfernen.",
+        "cannotRemoveLastParticipant": "Eine geteilte Ausgabe braucht mindestens zwei Teilnehmer.",
+        "paidByReallocationRequired": "Wähle aus, wer den von {name} bezahlten Betrag übernimmt.",
+        "paidForReallocationRequired": "Wähle aus, wer den {name} zugewiesenen Anteil erhält.",
+        "duplicateReallocationInstruction": "Pro Teilnehmer kann nur eine Umverteilung festgelegt werden.",
+        "duplicateReallocationTarget": "Ein Empfänger kann in einer Umverteilung nur einmal vorkommen.",
+        "emptyReallocationTargets": "Wähle mindestens eine Person aus, die den umverteilten Betrag erhält.",
+        "invalidReallocationTarget": "Wähle nur verbleibende oder neu hinzugefügte Teilnehmer aus.",
+        "invalidShares": "Die resultierende Aufteilung der Anteile ist ungültig.",
+        "unknownReallocationParticipant": "Eine Umverteilung verweist auf einen Teilnehmer, der nicht entfernt wird.",
+        "unknownRemovedParticipant": "Ein entfernter Teilnehmer ist nicht mehr aktiv."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Gib ein Wiederholungsintervall von 1 bis 99 ein.",
+      "countInvalid": "Gib mindestens ein Vorkommen ein.",
+      "endDateInvalid": "Wähle ein Enddatum.",
+      "saveError": "Der wiederkehrende Zeitplan konnte nicht gespeichert werden.",
+      "actionError": "Der wiederkehrende Zeitplan konnte nicht aktualisiert werden.",
+      "title": "Diese Ausgabe wiederholen",
+      "description": "Mache aus dieser geteilten Ausgabe einen wiederkehrenden Zeitplan.",
+      "ruleSummary": "Alle {interval} {frequency}",
+      "occurrenceCount": "Erstellt: {created}",
+      "nextOccurrence": "Nächstes Vorkommen: {date}",
+      "completedDescription": "Dieser wiederkehrende Zeitplan ist abgeschlossen.",
+      "cancelledDescription": "Zukünftige Vorkommen wurden abgebrochen.",
+      "creatorOnly": "Nur der Ersteller kann den wiederkehrenden Zeitplan verwalten.",
+      "intervalLabel": "Wiederholen alle",
+      "frequencyLabel": "Häufigkeit",
+      "endLabel": "Endet",
+      "countLabel": "Anzahl der Vorkommen",
+      "endDateLabel": "Enddatum",
+      "saving": "Wird gespeichert…",
+      "saveSchedule": "Zeitplan speichern",
+      "startRepeating": "Wiederholung starten",
+      "cancelEdit": "Abbrechen",
+      "pausing": "Wird pausiert…",
+      "pause": "Pausieren",
+      "resuming": "Wird fortgesetzt…",
+      "resume": "Fortsetzen",
+      "editSchedule": "Zeitplan bearbeiten",
+      "cancelSchedule": "Zeitplan abbrechen",
+      "cancelConfirmTitle": "Diesen wiederkehrenden Zeitplan abbrechen?",
+      "cancelConfirmDescription": "Bestehende Vorkommen bleiben in deinem Verlauf. Es werden keine neuen Vorkommen erstellt.",
+      "cancelling": "Wird abgebrochen…",
+      "cancelConfirmAction": "Zukünftige Vorkommen abbrechen",
+      "cancelConfirmKeep": "Zeitplan behalten",
+      "endOption": {
+        "INDEFINITE": "Nie",
+        "COUNT": "Nach einer Anzahl von Vorkommen",
+        "DATE": "An einem Datum"
+      },
+      "frequencyOption": {
+        "DAILY": "Täglich",
+        "WEEKLY": "Wöchentlich",
+        "MONTHLY": "Monatlich",
+        "YEARLY": "Jährlich"
+      },
+      "frequencyUnit": {
+        "DAILY": "Tage",
+        "WEEKLY": "Wochen",
+        "MONTHLY": "Monate",
+        "YEARLY": "Jahre"
+      },
+      "notScheduled": "Nicht geplant",
+      "loadError": "Der wiederkehrende Zeitplan konnte nicht geladen werden.",
+      "loading": "Wiederkehrender Zeitplan wird geladen…",
+      "manageDescription": "Lege fest oder verwalte, wie diese Ausgabe sich wiederholt.",
+      "manageTitle": "Wiederkehrender Zeitplan",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "PAUSED": "Pausiert",
+        "COMPLETED": "Abgeschlossen",
+        "CANCELLED": "Abgebrochen"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Ausgleichsstatus",
+      "scopeNote": "Der Ausgleichsstatus bezieht sich auf das gesamte Freundeskonto, einschließlich anderer geteilter Ausgaben und Ausgleichszahlungen. Er markiert diese einzelne Ausgabe nicht als bezahlt oder ausgeglichen.",
+      "thisExpenseOwesYou": "{name} schuldet dir {amount} für diese Ausgabe.",
+      "thisExpenseYouOwe": "Du schuldest {name} {amount} für diese Ausgabe.",
+      "pendingBadge": "Ausstehende Einladung",
+      "ledgerSettled": "In deinem Freundeskonto mit {name} ausgeglichen.",
+      "ledgerYouOwe": "In deinem Freundeskonto schuldest du {name} insgesamt {amount}.",
+      "ledgerOwesYou": "In deinem Freundeskonto schuldet dir {name} insgesamt {amount}.",
+      "ledgerUnknown": "Der Ausgleichsstatus mit {name} kann noch nicht bestätigt werden.",
+      "unknownMissingFx": "Diese Ausgabe konnte nicht in die Währung des Freundeskontos umgerechnet werden und ist daher möglicherweise nicht in diesem Saldo enthalten.",
+      "unknownProjection": "Diese Ausgabe wird noch nicht in diesem Freundeskonto berücksichtigt und ist daher möglicherweise nicht in diesem Saldo enthalten.",
+      "pendingNote": "Dies ist ein ausstehendes Freundeskonto für die Einladung.",
+      "ledgerUnavailable": "Es ist kein Freundeskonto verfügbar, um den Ausgleich mit {name} zu prüfen.",
+      "openLedger": "Freundeskonto öffnen",
+      "openLedgerLabel": "Freundeskonto mit {name} öffnen",
+      "openPendingLedger": "Ausstehendes Freundeskonto öffnen",
+      "openPendingLedgerLabel": "Ausstehendes Freundeskonto mit {name} öffnen"
     }
   }
 }

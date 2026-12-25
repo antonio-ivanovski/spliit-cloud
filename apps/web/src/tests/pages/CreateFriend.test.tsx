@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   mockCreateFriend: vi.fn(),
   mockToast: vi.fn(),
   mockNavigate: vi.fn(),
+  mockSearch: { returnTo: undefined as string | undefined },
 }))
 
 vi.mock('@/trpc/client', () => ({
@@ -31,6 +32,9 @@ vi.mock('@/trpc/client', () => ({
       overview: {
         get: { invalidate: vi.fn() },
       },
+      sharedExpenses: {
+        friends: { invalidate: vi.fn() },
+      },
     }),
   },
 }))
@@ -54,6 +58,7 @@ vi.mock('@tanstack/react-router', () => ({
     </a>
   ),
   useNavigate: () => mocks.mockNavigate,
+  getRouteApi: () => ({ useSearch: () => mocks.mockSearch }),
 }))
 
 vi.mock('@/lib/currency', () => ({
@@ -87,6 +92,7 @@ import { SyncedAccountPreferencesProvider } from '@/components/account-preferenc
 describe('CreateFriend', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mocks.mockSearch.returnTo = undefined
     mocks.mockFriendsQuery.mockReturnValue({
       data: { friends: [] },
       isLoading: false,
@@ -209,6 +215,44 @@ describe('CreateFriend', () => {
         params: { groupId: 'new-group' },
       }),
     )
+  })
+
+  it('returns to the shared expense picker after adding a friend when opened from it', async () => {
+    mocks.mockSearch.returnTo = '/shared-expenses/new'
+    mocks.mockFriendsQuery.mockReturnValue({
+      data: {
+        friends: [
+          {
+            accountId: 'peer-1',
+            name: 'Alice',
+            email: 'a@b.com',
+            friendLedgerStatus: 'NONE',
+          },
+        ],
+      },
+      isLoading: false,
+    })
+    mocks.mockCreateFriend.mockResolvedValue({
+      groupId: 'new-group',
+      existed: false,
+    })
+
+    const { user } = render(<CreateFriend />)
+
+    const combobox = within(
+      screen.getByRole('tabpanel', { name: 'Friends list' }),
+    ).getByRole('combobox')
+    await user.click(combobox)
+    await user.click(await screen.findByRole('option', { name: /Alice/ }))
+    await user.click(
+      screen.getByRole('button', { name: 'Track expenses with a friend' }),
+    )
+
+    await waitFor(() => {
+      expect(mocks.mockNavigate).toHaveBeenCalledWith({
+        to: '/shared-expenses/new',
+      })
+    })
   })
 
   it('submits Email tab — enters email, submits, calls mutateAsync with peerEmail and temporaryName set to email', async () => {

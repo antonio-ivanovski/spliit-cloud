@@ -704,8 +704,15 @@
         "button": "友だち用台帳を削除",
         "dialog": {
           "title": "この友だち用台帳の削除を予約しますか？",
-          "description": "{name}との友だち用台帳は読み取り専用になり、7日後に完全に削除されます。それまでは、どちらからでも削除をキャンセルできます。"
-        }
+          "description": "{name}との友だち用台帳は読み取り専用になり、7日後に完全に削除されます。それまでは、どちらからでも削除をキャンセルできます。",
+          "archiveTitle": "この友だち用台帳のアーカイブを予約しますか？",
+          "archiveDescription": "{name}との友だち用台帳には精算済みの共有支出履歴があります。7日間は読み取り専用になり、その後は完全には削除されずにアーカイブされます。支出、精算、共有の履歴は保持されます。それまでは、どちらからでもキャンセルできます。",
+          "archiveKeptTitle": "完全に削除されるものはありません",
+          "archiveKeptDescription": "キャンセルしない場合、友だち用台帳はアーカイブ済みに移動し、以下が保持されます：",
+          "archivePrompt": "{name}との友だち用台帳のアーカイブを予約するには、下に表示されている名前を正確に入力してください。",
+          "archiveConfirm": "アーカイブを予約"
+        },
+        "sectionDescriptionArchived": "この友だち用台帳には精算済みの共有支出履歴があります。7日間は読み取り専用になり、その後は履歴と精算を保持したまま、完全には削除されずにアーカイブされます。その間はどちらからでもキャンセルできます。"
       }
     },
     "createGroupCard": {
@@ -782,7 +789,18 @@
       "deletionCancelled": "{name}との友だち用台帳の削除予約をキャンセルしました。",
       "deletionCancelledUnnamed": "友だち用台帳の削除予約をキャンセルしました。",
       "deletionCompleted": "{name}との友だち用台帳を完全に削除しました。",
-      "deletionCompletedUnnamed": "友だち用台帳を完全に削除しました。"
+      "deletionCompletedUnnamed": "友だち用台帳を完全に削除しました。",
+      "archiveCompleted": "友だち用台帳をアーカイブしました。支出と精算は引き続き利用できます。",
+      "archiveCancelled": "アーカイブをキャンセルしました。友だち用台帳は再び有効です。"
+    },
+    "allSharedExpenses": "すべての共有支出",
+    "archiveSection": {
+      "friend": {
+        "title": "友だち用台帳をアーカイブ",
+        "description": "アーカイブすると、共有支出の履歴や精算を削除せずにこの友だち用台帳が凍結されます。新しい支出の追加や変更はできなくなり、いつでもアーカイブを解除できます。",
+        "archive": "友だち用台帳をアーカイブ",
+        "unarchive": "友だち用台帳のアーカイブを解除"
+      }
     }
   },
   "GroupForm": {
@@ -1575,7 +1593,8 @@
     "invalidColor": "有効な16進カラーを入力してください（例: #1A2B3C）。",
     "itemQuantityMaxDecimals": "数量は小数点以下3桁までです。",
     "itemQuantityPositive": "数量は0より大きくなければなりません。",
-    "amountPositive": "金額は0より大きい値を入力してください。"
+    "amountPositive": "金額は0より大きい値を入力してください。",
+    "sharedSettlementNotAllowed": "精算支払いは共有支出では使用できません。"
   },
   "Categories": {
     "search": "カテゴリーを検索...",
@@ -3577,7 +3596,13 @@
       "uploadsWriteTitle": "書類のアップロード",
       "uploadsWriteDescription": "グループの支出に領収書の写真やその他の書類を添付します。",
       "aiScanTitle": "領収書と音声メモのスキャン",
-      "aiScanDescription": "領収書の写真や音声録音から支出の詳細を読み取ります。Spliit Cloud で自分でスキャンする場合と同じく、スキャンするたびにアカウントの AI 利用上限にカウントされます。"
+      "aiScanDescription": "領収書の写真や音声録音から支出の詳細を読み取ります。Spliit Cloud で自分でスキャンする場合と同じく、スキャンするたびにアカウントの AI 利用上限にカウントされます。",
+      "sharedExpensesReadTitle": "共有支出の閲覧",
+      "sharedExpensesReadDescription": "友人と直接割り勘する共有支出（金額、日付、カテゴリ、参加者、各支出の割り勘方法を含む）。",
+      "sharedExpensesManageTitle": "共有支出の作成と編集",
+      "sharedExpensesManageDescription": "友人との共有支出を開始し、下書きや公開済みの共有支出を変更し、参加者を更新します。",
+      "sharedExpensesDeleteTitle": "共有支出の削除",
+      "sharedExpensesDeleteDescription": "共有支出を完全に削除し、下書きを破棄します。元に戻せません。"
     },
     "login": {
       "missingTitle": "認証リクエストがありません",
@@ -4108,7 +4133,10 @@
     "scopeInvitationsManage": "メンバーの招待",
     "scopeInvitationsAccept": "グループへの参加",
     "scopeUploadsWrite": "書類のアップロード",
-    "scopeAiScan": "領収書のスキャン"
+    "scopeAiScan": "領収書のスキャン",
+    "scopeSharedExpensesRead": "共有支出の閲覧",
+    "scopeSharedExpensesManage": "共有支出の管理",
+    "scopeSharedExpensesDelete": "共有支出の削除"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloudは更新を適用できませんでした。",
@@ -4744,7 +4772,8 @@
         "title": "銀行エクスポートの取得方法",
         "trigger": "銀行 CSV はどのような形式にすればよいですか？"
       },
-      "otherAppImporterNote": "Splitwise や他のアプリから支出をインポートしますか？各支出の元の分割を保つには、<importer>グループインポーター</importer>を使い、既存のグループを選択してください。"
+      "otherAppImporterNote": "Splitwise や他のアプリから支出をインポートしますか？各支出の元の分割を保つには、<importer>グループインポーター</importer>を使い、既存のグループを選択してください。",
+      "sharedExpenseImportHint": "友人とCSVを割り勘していますか？代わりに行を共有支出としてインポートしてください。"
     }
   },
   "Sponsor": {
@@ -5261,7 +5290,10 @@
       "participants": "参加者",
       "removed": "削除済み",
       "backHome": "ホームに戻る",
-      "pageTitle": "共有支出"
+      "pageTitle": "共有支出",
+      "duplicate": "複製",
+      "duplicating": "複製中…",
+      "duplicateError": "この共有支出を複製できませんでした。"
     },
     "form": {
       "createTitle": "新しい共有支出",
@@ -5280,7 +5312,7 @@
     },
     "new": {
       "title": "友人と割り勘",
-      "description": "すでに同じ通貨で1対1の台帳がある友人を選択してください。",
+      "description": "1人の友人を選んでその友人の台帳に支出を直接追加するか、複数人を選択して1件の支出を割り勘します。",
       "currencyLabel": "通貨",
       "friendsLabel": "友人",
       "selectedCount": "選択した友人: {count}人",
@@ -5289,11 +5321,304 @@
       "creatingDraft": "下書きを作成中…",
       "selectAtLeastOne": "続けるには、少なくとも1人の友人を選択してください。",
       "noFriendsTitle": "まだ割り勘できる友人がいません",
-      "noFriendsDescription": "共有支出では、同じ通貨で既存の1対1の友人との台帳を使用します。先に友人との台帳を作成してから、1件の支出を割り勘しに戻ってください。",
+      "noFriendsDescription": "共有支出では1対1の友だち用台帳を使用します。先に友だち用台帳を作成してから、もう一度支出を追加してください。",
       "createFriend": "友人との支出を記録",
       "loadError": "友人を読み込めませんでした。",
       "retry": "再試行",
-      "draftError": "共有支出を開始できませんでした。"
+      "draftError": "共有支出を開始できませんでした。",
+      "addFriend": "友人を追加",
+      "searchPlaceholder": "友人を検索",
+      "searchLabel": "友人を検索",
+      "clearSearch": "検索をクリア",
+      "noSearchResults": "「{query}」に一致する友人がいません。",
+      "showAllFriends": "すべての友人を表示",
+      "invited": "招待済み",
+      "recentTitle": "最近の組み合わせ",
+      "expenseCurrencyLabel": "支出の通貨",
+      "directLedgerHint": "この支出は {name} との友だち用台帳に直接記録されます。"
+    },
+    "sharedBadge": "共有",
+    "pendingInvite": "保留中の招待",
+    "all": {
+      "title": "共有支出",
+      "description": "友人と割り勘したすべての支出をまとめて確認できます。",
+      "searchPlaceholder": "共有支出を検索…",
+      "searchLabel": "共有支出を検索",
+      "clearSearch": "検索をクリア",
+      "loadError": "共有支出を読み込めませんでした。",
+      "retry": "再試行",
+      "emptyFiltered": "検索に一致する共有支出はありません。",
+      "empty": "共有支出はまだありません。",
+      "emptyDescription": "友人と1件の支出を割り勘すると、ここに表示されます。"
+    },
+    "fx": {
+      "title": "換算後の貸し借り",
+      "description": "レートは保存時に固定されます。続ける前に各変換先通貨を確認してください。",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "レート日付 {date}",
+      "lookupDate": "取得日 {date}",
+      "convertedTo": "{amount} に換算",
+      "manualRequired": "続けるには {code} の手動レートを入力してください。",
+      "manualUnavailable": "変換先の台帳がまだ分かりません。レートプロバイダーに接続できるようになったら再試行してください。",
+      "destination": {
+        "none": "ペアの台帳はまだありません",
+        "noneDescription": "この貸し借りは、ペアの台帳が作成されるまで共有台帳に残ります。"
+      },
+      "manualRateLabel": "{code} の手動レート",
+      "manualRateHint": "空欄のままにすると現在のレートが使用されます。",
+      "manualRateInvalid": "0より大きいレートを入力してください。",
+      "resetRate": "リセット",
+      "resetRateAria": "{code} のレートをリセット",
+      "loading": "換算を更新中…",
+      "loadingInitial": "換算後の貸し借りを読み込んでいます…",
+      "previousPreview": "前回のプレビュー",
+      "offline": "再接続して換算後の貸し借りをプレビューしてください。保存前にレートが確認されます。",
+      "invalidObligations": "換算後の貸し借りをプレビューするには、有効な割り勘を完了してください。",
+      "invalidInput": "換算後の貸し借りをプレビューするには、支出の日付と通貨を追加してください。",
+      "error": {
+        "title": "リアルタイムのレートを読み込めませんでした",
+        "provider": "為替レートプロバイダーを利用できません。再試行するか、変換先通貨の手動レートを入力してください。",
+        "generic": "換算後の貸し借りをプレビューできませんでした。",
+        "retry": "再試行"
+      },
+      "impact": {
+        "title": "保存済みのバージョンからの変更",
+        "description": "保存済みの支出と比較しています。保存するまで変更は反映されません。",
+        "noChanges": "貸し借りやレートの変更はありません。",
+        "loading": "保存済みの換算を読み込んでいます…",
+        "debtsTitle": "貸し借りの変更",
+        "ratesTitle": "レートの変更",
+        "pair": "{from} → {to}",
+        "original": "元の金額",
+        "converted": "換算後",
+        "before": "保存済み: {value}",
+        "after": "変更後: {value}",
+        "none": "未設定",
+        "unavailable": "比較用の保存済みの換算を読み込めませんでした。",
+        "waiting": "比較するための更新された換算を待っています。",
+        "status": {
+          "changed": "変更",
+          "added": "追加",
+          "removed": "削除"
+        }
+      },
+      "pending": {
+        "badge": "承認待ち",
+        "hint": "{name} が承認すると反映されます。"
+      },
+      "saved": {
+        "title": "保存済みの為替レート",
+        "description": "これらのレートは支出と一緒に保存されています。リアルタイムのレート取得は行われません。"
+      },
+      "source": {
+        "market": "市場レート",
+        "manual": "手動レート",
+        "sameCurrency": "同じ通貨",
+        "unavailable": "レート利用不可"
+      },
+      "destinationPickerLabel": "変換先通貨を追加",
+      "destinationPickerPlaceholder": "通貨を選択",
+      "destinationPickerHint": "変換先の台帳通貨を選択してください。友だち用台帳の通貨は、利用可能な場合に提案されます。"
+    },
+    "import": {
+      "success": "{imported} 件の共有支出をインポートしました。",
+      "importError": "インポートを完了できませんでした。",
+      "title": "共有支出をインポート",
+      "description": "Spliit、Splitwise、Cospend、Tricount、Settle Up のエクスポートを、友人との共有支出に取り込みます。",
+      "successTitle": "インポート完了",
+      "offline": "共有支出をインポートするにはインターネットに接続してください。",
+      "errorTitle": "インポートの確認が必要です",
+      "loadFriendsError": "友だち用台帳を読み込めませんでした。",
+      "fileLabel": "エクスポートファイル",
+      "parsing": "エクスポートを読み込んでいます…",
+      "fileHint": "CSV または Spliit JSON。ファイルはこの端末で解析されます。",
+      "sourceLabel": "インポート元のグループ",
+      "mappingTitle": "誰が誰か",
+      "mappingDescription": "ファイル内の各人物を、自分自身または友だち用台帳に対応付けてください。保留中の招待もサポートされています。",
+      "choosePerson": "人を選択",
+      "you": "あなた",
+      "invitedSuffix": "招待済み",
+      "noSelection": "有効な支出を少なくとも1件選択してください。",
+      "fixSelectedRows": "問題のある行を修正するか選択解除してからインポートしてください。",
+      "done": "完了",
+      "cancel": "閉じる",
+      "parseError": "ファイルを解析できませんでした。",
+      "duplicate": {
+        "error": "重複を確認できませんでした。",
+        "importAnyway": "そのままインポート",
+        "checking": "重複を確認しています…",
+        "retry": "確認を再試行"
+      },
+      "importing": "インポート中…",
+      "importButton": "{selected} 件の共有支出をインポート",
+      "missingMappings": "選択した支出で使用されているすべての人物を対応付けてください。",
+      "rowsTitle": "インポートする支出",
+      "rowsDescription": "共有支出として作成する支出を選択してください。",
+      "selectedCount": "{total} 件中 {selected} 件を選択",
+      "noRows": "このファイルには支出が見つかりませんでした。",
+      "issues": {
+        "missingTitle": "タイトルは2文字以上にしてください。",
+        "invalidAmount": "金額は0以外の値である必要があります。",
+        "invalidDate": "日付が無効です。",
+        "settlementCategory": "精算行はインポートできません。",
+        "missingCurrency": "通貨が指定されていません。",
+        "unmappedParticipant": "この行のすべての人物を対応付けてください。",
+        "noFriend": "少なくとも1人を友だち用台帳に対応付けてください。",
+        "currencyMismatch": "通貨 {currency} は友だち用台帳の通貨（{friendCurrency}）と一緒に使用できません。",
+        "invalidShares": "割り勘の比率が無効です。"
+      },
+      "trigger": "共有支出をインポート"
+    },
+    "manageParticipants": {
+      "trigger": "参加者を管理",
+      "title": "参加者を管理",
+      "description": "この共有支出の参加者を追加または削除します。保存する前に更新後の負担額を確認してください。",
+      "loading": "参加者を読み込んでいます…",
+      "loadError": "参加者を読み込めませんでした。",
+      "noAccess": "この共有支出の参加者を管理することはできません。",
+      "retry": "再試行",
+      "offline": "変更するには再接続してください",
+      "currentTitle": "この支出の参加者",
+      "currentDescription": "この共有支出から外す人を選択解除してください。",
+      "creatorBadge": "作成者",
+      "pendingBadge": "保留中の招待",
+      "removingBadge": "削除予定",
+      "addedBadge": "追加予定",
+      "restoredBadge": "再追加",
+      "removeLabel": "{name} を削除",
+      "removeShort": "削除",
+      "removeAddedLabel": "{name} を追加対象から外す",
+      "noSearchResults": "検索に一致する友人がいません。",
+      "selectEveryone": "全員を選択",
+      "balanceSummary": "支払額 {paid} · 負担額 {share}",
+      "afterBalanceSummary": "変更後: 支払額 {paid} · 負担額 {share}",
+      "newParticipantHint": "新しい参加者",
+      "redirectNote": "金額は選択した人に均等に分割されます。",
+      "addTitle": "人を追加",
+      "addDescription": "すでにあなたとの友だち用台帳がある友人を選択してください（保留中の招待を含む）。",
+      "searchPlaceholder": "友人を検索…",
+      "noFriendsTitle": "追加できる人はいません",
+      "noFriendsDescription": "一緒に割り勘できる人は全員この支出に参加しています。",
+      "addFriendLabel": "{name} を追加",
+      "addPrefix": "追加 ",
+      "friendPendingMeta": "保留中の招待 · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "新しい人も割り勘に含める",
+      "includeAddedDescription": "新しい人の負担額は均等に分けられ、既存の比率はそのまま維持されます。",
+      "reallocateTitle": "{name} の金額を再配分",
+      "reallocatePaidByLabel": "支払額 {amount}",
+      "reallocatePaidByHelp": "この支払いを引き継ぐ人を選択してください。選択した人に均等に分割されます。",
+      "reallocatePaidForLabel": "負担額 {amount}",
+      "reallocatePaidForHelp": "この負担額を受け取る人を選択してください。選択した人に均等に分割されます。",
+      "reallocateTargetsLegend": "受取人を選択",
+      "preview": "変更をプレビュー",
+      "previewing": "プレビュー中…",
+      "save": "変更を保存",
+      "saving": "保存中…",
+      "cancel": "キャンセル",
+      "previewReady": "負担額の保存準備ができました。",
+      "previewBlocked": "保存する前に再配分を完了してください。",
+      "previewHint": "変更をプレビューして、保存前に正確な更新後の負担額を確認してください。",
+      "previewError": "これらの変更をプレビューできませんでした。",
+      "saveError": "参加者の変更を保存できませんでした。",
+      "saved": "参加者を更新しました。",
+      "conflict": "編集中にこの共有支出が変更されました。閉じて開き直し、最新を読み込んでください。",
+      "noChanges": "追加または削除する人を少なくとも1人選択してください。",
+      "blockers": {
+        "cannotRemoveCreator": "この共有支出から自分自身を削除することはできません。",
+        "cannotRemoveLastParticipant": "共有支出には少なくとも2人の参加者が必要です。",
+        "paidByReallocationRequired": "{name} の支払額を引き継ぐ人を選択してください。",
+        "paidForReallocationRequired": "{name} に割り当てられた負担額を受け取る人を選択してください。",
+        "duplicateReallocationInstruction": "参加者ごとに設定できる再配分は1つまでです。",
+        "duplicateReallocationTarget": "再配分で受取人として指定できるのは1回までです。",
+        "emptyReallocationTargets": "再配分する金額を受け取る人を少なくとも1人選択してください。",
+        "invalidReallocationTarget": "残っている参加者または新しく追加する参加者のみを選択してください。",
+        "invalidShares": "この変更後の負担割合は無効です。",
+        "unknownReallocationParticipant": "再配分の対象に、削除対象ではない参加者が含まれています。",
+        "unknownRemovedParticipant": "削除しようとしている参加者はすでに有効ではありません。"
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "繰り返し間隔は1から99までで入力してください。",
+      "countInvalid": "少なくとも1回分を入力してください。",
+      "endDateInvalid": "終了日を選択してください。",
+      "saveError": "繰り返しスケジュールを保存できませんでした。",
+      "actionError": "繰り返しスケジュールを更新できませんでした。",
+      "title": "この支出を繰り返す",
+      "description": "この共有支出を繰り返しスケジュールにします。",
+      "ruleSummary": "{interval} {frequency}ごと",
+      "occurrenceCount": "作成済み: {created}",
+      "nextOccurrence": "次回: {date}",
+      "completedDescription": "この繰り返しスケジュールは終了しました。",
+      "cancelledDescription": "今後の発生分はキャンセルされました。",
+      "creatorOnly": "繰り返しスケジュールを管理できるのは作成者のみです。",
+      "intervalLabel": "繰り返す間隔",
+      "frequencyLabel": "繰り返し頻度",
+      "endLabel": "終了条件",
+      "countLabel": "発生回数",
+      "endDateLabel": "終了日",
+      "saving": "保存中…",
+      "saveSchedule": "スケジュールを保存",
+      "startRepeating": "繰り返しを開始",
+      "cancelEdit": "キャンセル",
+      "pausing": "一時停止中…",
+      "pause": "一時停止",
+      "resuming": "再開中…",
+      "resume": "再開",
+      "editSchedule": "スケジュールを編集",
+      "cancelSchedule": "スケジュールをキャンセル",
+      "cancelConfirmTitle": "この繰り返しスケジュールをキャンセルしますか？",
+      "cancelConfirmDescription": "既存の発生分は履歴に残ります。新しい発生分は作成されません。",
+      "cancelling": "キャンセル中…",
+      "cancelConfirmAction": "今後の発生分をキャンセル",
+      "cancelConfirmKeep": "スケジュールを維持",
+      "endOption": {
+        "INDEFINITE": "なし",
+        "COUNT": "指定回数の後",
+        "DATE": "指定日"
+      },
+      "frequencyOption": {
+        "DAILY": "毎日",
+        "WEEKLY": "毎週",
+        "MONTHLY": "毎月",
+        "YEARLY": "毎年"
+      },
+      "frequencyUnit": {
+        "DAILY": "日",
+        "WEEKLY": "週間",
+        "MONTHLY": "か月",
+        "YEARLY": "年"
+      },
+      "notScheduled": "スケジュール未設定",
+      "loadError": "繰り返しスケジュールを読み込めませんでした。",
+      "loading": "繰り返しスケジュールを読み込んでいます…",
+      "manageDescription": "この支出の繰り返し方法を設定または管理します。",
+      "manageTitle": "繰り返しスケジュール",
+      "status": {
+        "ACTIVE": "実行中",
+        "PAUSED": "一時停止中",
+        "COMPLETED": "完了",
+        "CANCELLED": "キャンセル済み"
+      }
+    },
+    "settlementAwareness": {
+      "title": "精算状況",
+      "scopeNote": "精算状況は、ほかの共有支出や精算支払いを含む友だち用台帳全体を反映しています。この個別の支出を支払済みまたは精算済みとしてマークするものではありません。",
+      "thisExpenseOwesYou": "{name} はこの支出であなたに {amount} を支払う必要があります。",
+      "thisExpenseYouOwe": "あなたはこの支出で {name} に {amount} を支払う必要があります。",
+      "pendingBadge": "保留中の招待",
+      "ledgerSettled": "{name} との友だち用台帳では精算済みです。",
+      "ledgerYouOwe": "友だち用台帳全体で、あなたは {name} に {amount} を支払う必要があります。",
+      "ledgerOwesYou": "友だち用台帳全体で、{name} はあなたに {amount} を支払う必要があります。",
+      "ledgerUnknown": "{name} との精算状況はまだ確認できません。",
+      "unknownMissingFx": "この支出は友だち用台帳の通貨に換算できなかったため、その残高に含まれていない可能性があります。",
+      "unknownProjection": "この支出はまだ友だち用台帳に反映されていないため、その残高に含まれていない可能性があります。",
+      "pendingNote": "これは招待の保留中の友だち用台帳です。",
+      "ledgerUnavailable": "{name} との精算を確認できる友だち用台帳がありません。",
+      "openLedger": "友だち用台帳を開く",
+      "openLedgerLabel": "{name} との友だち用台帳を開く",
+      "openPendingLedger": "保留中の友だち用台帳を開く",
+      "openPendingLedgerLabel": "{name} との保留中の友だち用台帳を開く"
     }
   }
 }

@@ -713,8 +713,15 @@
         "button": "Ezabatu lagun-liburua",
         "dialog": {
           "title": "Lagun-liburu hau ezabatzeko programatu?",
-          "description": "{name}-(r)ekin duzun lagun-liburua irakurtzeko soilik izango da, eta zazpi egun barru behin betiko ezabatuko da. Zuetako edozeinek ezabaketa bertan behera utzi dezake hori gertatu aurretik."
-        }
+          "description": "{name}-(r)ekin duzun lagun-liburua irakurtzeko soilik izango da, eta zazpi egun barru behin betiko ezabatuko da. Zuetako edozeinek ezabaketa bertan behera utzi dezake hori gertatu aurretik.",
+          "archiveTitle": "Lagun-liburu hau artxibatzeko programatu?",
+          "archiveDescription": "{name}-(r)ekin duzun lagun-liburuak gastu partekatuen historia kitatua du. Zazpi egunez irakurtzeko soilik izango da, eta gero behin betiko ezabatu ordez artxibatuko da. Bere gastuak, zor-kitapenak eta historia partekatua gordeko dira. Zuetako edozeinek bertan behera utzi dezake hori gertatu aurretik.",
+          "archiveKeptTitle": "Ez da ezer behin betiko ezabatuko",
+          "archiveKeptDescription": "Ez baduzu bertan behera uzten, lagun-liburua artxibatuen atalera pasatzen da eta hau gordetzen du:",
+          "archivePrompt": "{name}-(r)ekin duzun lagun-liburua artxibatzeko programatzeko, idatzi izena behean erakusten den bezala zehazki.",
+          "archiveConfirm": "Programatu artxibatzea"
+        },
+        "sectionDescriptionArchived": "Lagun-liburu honek gastu partekatuen historia kitatua du. Zazpi egunez irakurtzeko soilik izango da eta gero artxibatuko da behin betiko ezabatu ordez, historia eta zor-kitapenak gordez. Zuetako edozeinek bertan behera utzi dezake bitarte horretan."
       }
     },
     "createGroupCard": {
@@ -793,7 +800,18 @@
       "deletionCancelled": "{name}-(r)ekin duzun lagun-liburuaren ezabaketa programatua bertan behera utzi da.",
       "deletionCancelledUnnamed": "Zure lagun-liburuaren ezabaketa programatua bertan behera utzi da.",
       "deletionCompleted": "{name}-(r)ekin duzun lagun-liburua behin betiko ezabatu da.",
-      "deletionCompletedUnnamed": "Zure lagun-liburua behin betiko ezabatu da."
+      "deletionCompletedUnnamed": "Zure lagun-liburua behin betiko ezabatu da.",
+      "archiveCompleted": "Zure lagun-liburua artxibatu da. Bere gastuak eta zor-kitapenak oraindik erabilgarri daude.",
+      "archiveCancelled": "Artxibatzea bertan behera utzi da. Zure lagun-liburua berriro aktibo dago."
+    },
+    "allSharedExpenses": "Partekatutako gastu guztiak",
+    "archiveSection": {
+      "friend": {
+        "title": "Artxibatu lagun-liburua",
+        "description": "Artxibatzeak lagun-liburu hau izozten du, partekatutako gastuen historia edo zor-kitapenak kendu gabe. Ezin da gastu berririk gehitu edo aldatu, eta edonoiz desartxiba dezakezu.",
+        "archive": "Artxibatu lagun-liburua",
+        "unarchive": "Desartxibatu lagun-liburua"
+      }
     }
   },
   "GroupForm": {
@@ -1589,7 +1607,8 @@
     "invalidColor": "Sartu baliozko kolore hamaseitarra, adibidez #1A2B3C.",
     "itemQuantityMaxDecimals": "Elementuaren kopuruak gehienez hiru hamartar izan ditzake.",
     "itemQuantityPositive": "Elementuaren kopurua zero baino handiagoa izan behar da.",
-    "amountPositive": "Zenbatekoak zero baino handiagoa izan behar du."
+    "amountPositive": "Zenbatekoak zero baino handiagoa izan behar du.",
+    "sharedSettlementNotAllowed": "Zor-kitapenak ezin dira partekatutako gastuetan erabili."
   },
   "Categories": {
     "search": "Bilatu kategoria...",
@@ -3621,7 +3640,13 @@
       "uploadsWriteTitle": "Igo dokumentuak",
       "uploadsWriteDescription": "Erantsi ordainagirien argazkiak eta beste dokumentu batzuk zure taldeetako gastuei.",
       "aiScanTitle": "Eskaneatu ordainagiriak eta ahots-oharrak",
-      "aiScanDescription": "Irakurri gastuen xehetasunak ordainagirien argazkietatik eta ahots-grabazioetatik. Eskaneatze bakoitza zure kontuaren IA erabilera-mugan zenbatzen da, Spliit Cloud-en zuzenean eskaneatzean bezala."
+      "aiScanDescription": "Irakurri gastuen xehetasunak ordainagirien argazkietatik eta ahots-grabazioetatik. Eskaneatze bakoitza zure kontuaren IA erabilera-mugan zenbatzen da, Spliit Cloud-en zuzenean eskaneatzean bezala.",
+      "sharedExpensesReadTitle": "Irakurri partekatutako gastuak",
+      "sharedExpensesReadDescription": "Lagunekin zuzenean zatitzen dituzun partekatutako gastuak, zenbatekoak, datak, kategoria, parte-hartzaileak eta bakoitza nola zatitzen den barne.",
+      "sharedExpensesManageTitle": "Sortu eta editatu partekatutako gastuak",
+      "sharedExpensesManageDescription": "Hasi lagunekin partekatutako gastuak, aldatu zirriborroak edo argitaratutako partekatutako gastuak, eta eguneratu nor dagoen parte hartzen.",
+      "sharedExpensesDeleteTitle": "Ezabatu partekatutako gastuak",
+      "sharedExpensesDeleteDescription": "Partekatutako gastuak behin betiko ezabatu eta zirriborroak utzi. Ezin da desegin."
     },
     "login": {
       "missingTitle": "Baimen-eskaera falta da",
@@ -4145,7 +4170,10 @@
     "scopeInvitationsManage": "Gonbidatu jendea",
     "scopeInvitationsAccept": "Sartu taldeetan",
     "scopeUploadsWrite": "Igo dokumentuak",
-    "scopeAiScan": "Eskaneatu ordainagiriak"
+    "scopeAiScan": "Eskaneatu ordainagiriak",
+    "scopeSharedExpensesRead": "Irakurri partekatutako gastuak",
+    "scopeSharedExpensesManage": "Kudeatu partekatutako gastuak",
+    "scopeSharedExpensesDelete": "Ezabatu partekatutako gastuak"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud-ek ezin izan du eguneratzea aplikatu.",
@@ -4791,7 +4819,8 @@
         "title": "Nola lortu banku-esportazioa",
         "trigger": "Nolakoa izan behar du nire bankuko CSVak?"
       },
-      "otherAppImporterNote": "Splitwise edo beste aplikazio batetik gastuak inportatzen ari zara? Erabili <importer>taldeen inportatzailea</importer> eta hautatu lehendik dagoen talde bat gastu bakoitzaren jatorrizko banaketa mantentzeko."
+      "otherAppImporterNote": "Splitwise edo beste aplikazio batetik gastuak inportatzen ari zara? Erabili <importer>taldeen inportatzailea</importer> eta hautatu lehendik dagoen talde bat gastu bakoitzaren jatorrizko banaketa mantentzeko.",
+      "sharedExpenseImportHint": "CSV bat lagunekin zatitzen ari zara? Inportatu errenkadak partekatutako gastu gisa."
     }
   },
   "Sponsor": {
@@ -5308,7 +5337,10 @@
       "participants": "Kideak",
       "removed": "Kenduta",
       "backHome": "Itzuli hasierara",
-      "pageTitle": "Partekatutako gastua"
+      "pageTitle": "Partekatutako gastua",
+      "duplicate": "Bikoiztu",
+      "duplicating": "Bikoizten…",
+      "duplicateError": "Ezin izan da partekatutako gastu hau bikoiztu."
     },
     "form": {
       "createTitle": "Partekatutako gastu berria",
@@ -5327,7 +5359,7 @@
     },
     "new": {
       "title": "Zatitu gastuak lagunekin",
-      "description": "Aukeratu zurekin moneta bereko lagun-liburua jada duten lagunak.",
+      "description": "Aukeratu lagun bat gastu bat zuzenean beren libruruan gehitzeko, edo hautatu hainbat gastu bat zatitzeko.",
       "currencyLabel": "Moneta",
       "friendsLabel": "Lagunak",
       "selectedCount": "Hautatutako lagunak: {count}",
@@ -5336,11 +5368,304 @@
       "creatingDraft": "Zirriborroa sortzen…",
       "selectAtLeastOne": "Aukeratu gutxienez lagun bat jarraitzeko.",
       "noFriendsTitle": "Oraindik ez duzu gastuak zatitzeko lagunik",
-      "noFriendsDescription": "Partekatutako gastuek moneta bereko lehendik dituzun banakako lagun-liburuak erabiltzen dituzte. Sortu lehenengo lagun-liburu bat eta gero itzuli gastu bat zatitzera.",
+      "noFriendsDescription": "Partekatutako gastuek zure banakako lagun-liburuak erabiltzen dituzte. Sortu lehenengo lagun-liburu bat, eta gero itzuli gastu bat gehitzera.",
       "createFriend": "Lagun-liburu bat sortu",
       "loadError": "Ezin izan dira zure lagunak kargatu.",
       "retry": "Saiatu berriro",
-      "draftError": "Ezin izan da partekatutako gastua hasi."
+      "draftError": "Ezin izan da partekatutako gastua hasi.",
+      "addFriend": "Gehitu laguna",
+      "searchPlaceholder": "Bilatu lagunak",
+      "searchLabel": "Bilatu lagunak",
+      "clearSearch": "Garbitu bilaketa",
+      "noSearchResults": "Ez dago \"{query}\" bilaketarekin bat datorren lagunik.",
+      "showAllFriends": "Erakutsi lagun guztiak",
+      "invited": "Gonbidatuta",
+      "recentTitle": "Konbinazio berrikiak",
+      "expenseCurrencyLabel": "Gastuaren moneta",
+      "directLedgerHint": "Gastu hau zuzenean erregistratuko da {name}-(r)ekin duzun lagun-liburuan."
+    },
+    "sharedBadge": "Partekatua",
+    "pendingInvite": "Gonbidapena zain",
+    "all": {
+      "title": "Partekatutako gastuak",
+      "description": "Lagunekin zatitzen dituzun gastu guztiak, leku bakarrean.",
+      "searchPlaceholder": "Bilatu partekatutako gastuak…",
+      "searchLabel": "Bilatu partekatutako gastuak",
+      "clearSearch": "Garbitu bilaketa",
+      "loadError": "Ezin izan dira partekatutako gastuak kargatu.",
+      "retry": "Saiatu berriro",
+      "emptyFiltered": "Ez dago bilaketarekin bat datorren partekatutako gasturik.",
+      "empty": "Oraindik ez dago partekatutako gasturik.",
+      "emptyDescription": "Zatitu gastu bat lagunekin eta hemen agertuko da."
+    },
+    "fx": {
+      "title": "Bihurtutako zorrak",
+      "description": "Truke-tasak gordetzean izozten dira. Berrikusi helmugako moneta bakoitza jarraitu aurretik.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Tasaren data {date}",
+      "lookupDate": "Kontsulta {date}",
+      "convertedTo": "{amount}(e)ra bihurtuta",
+      "manualRequired": "Sartu {code}(e)rako esku-tasa bat jarraitzeko.",
+      "manualUnavailable": "Oraindik ez da helmugako librurik ezagutzen. Saiatu berriro tasa-hornitzailea eskuragarri dagoenean.",
+      "destination": {
+        "none": "Oraindik ez dago bi lagunen arteko librurik",
+        "noneDescription": "Zor hau lliburu partekatuan geratuko da bi lagunen arteko liburua egon arte."
+      },
+      "manualRateLabel": "{code}(e)rako esku-tasa",
+      "manualRateHint": "Utzi hutsik uneko tasa erabiltzeko.",
+      "manualRateInvalid": "Sartu zero baino handiagoa den tasa bat.",
+      "resetRate": "Berrezarri",
+      "resetRateAria": "Berrezarri {code} tasa",
+      "loading": "Bihurketa eguneratzen…",
+      "loadingInitial": "Bihurtutako zorrak kargatzen…",
+      "previousPreview": "Aurreko aurreikuspena",
+      "offline": "Konektatu berriro bihurtutako zorrak aurreikusteko. Tasak egiaztatuko dira gorde aurretik.",
+      "invalidObligations": "Osatu banaketa baliozko bat bihurtutako zorrak aurreikusteko.",
+      "invalidInput": "Gehitu gastuaren data eta moneta bihurtutako zorrak aurreikusteko.",
+      "error": {
+        "title": "Ezin izan dira zuzenean kargatu truke-tasak",
+        "provider": "Truke-tasa hornitzailea ez dago erabilgarri. Saiatu berriro edo sartu eskuzko tasa bat helmugako monetàko.",
+        "generic": "Ezin izan dira bihurtutako zorrak aurreikusi.",
+        "retry": "Saiatu berriro"
+      },
+      "impact": {
+        "title": "Gordetako bertsioaren aldaketak",
+        "description": "Gordetako gastuarekin alderatuta. Ez da ezer aldatzen gorde arte.",
+        "noChanges": "Ez dago zorren edo tasen aldaketarik.",
+        "loading": "Gordetako bihurketa kargatzen…",
+        "debtsTitle": "Zorren aldaketak",
+        "ratesTitle": "Tasen aldaketak",
+        "pair": "{from} → {to}",
+        "original": "Jatorrizkoa",
+        "converted": "Bihurtuta",
+        "before": "Gordeta: {value}",
+        "after": "Berria: {value}",
+        "none": "Ezarri gabe",
+        "unavailable": "Ezin izan da gordetako bihurketa kargatu konparatzeko.",
+        "waiting": "Bihurketa eguneratua konparatzeko zain.",
+        "status": {
+          "changed": "Aldatuta",
+          "added": "Gehituta",
+          "removed": "Ezabatuta"
+        }
+      },
+      "pending": {
+        "badge": "Onespenaren zain",
+        "hint": "Soilik {name}-(r)ek onartu ondoren gauzatzen da."
+      },
+      "saved": {
+        "title": "Gordetako truke-tasak",
+        "description": "Tasa hauek gastuarekin gorde ziren. Ez da zuzenean tasa-kontsultarik egiten."
+      },
+      "source": {
+        "market": "Merkatu-tasa",
+        "manual": "Eskuzko tasa",
+        "sameCurrency": "Moneta bera",
+        "unavailable": "Tasa ez dago erabilgarri"
+      },
+      "destinationPickerLabel": "Gehitu helmugako moneta",
+      "destinationPickerPlaceholder": "Hautatu moneta bat",
+      "destinationPickerHint": "Aukeratu bihurtzeko liburuaren moneta. Lagun-liburuen monetak eskuragarri daudenean proposatzen dira."
+    },
+    "import": {
+      "success": "{imported} partekatutako gastu inportatu dira.",
+      "importError": "Ezin izan da inportazioa osatu.",
+      "title": "Inportatu partekatutako gastuak",
+      "description": "Ekarri Spliit, Splitwise, Cospend, Tricount edo Settle Up esportazio bat lagunekin partekatutako gastuetara.",
+      "successTitle": "Inportazioa osatu da",
+      "offline": "Konektatu internetera partekatutako gastuak inportatzeko.",
+      "errorTitle": "Inportazioak arreta behar du",
+      "loadFriendsError": "Ezin izan dira zure lagun-liburuak kargatu.",
+      "fileLabel": "Esportazio-fitxategia",
+      "parsing": "Esportazioa irakurtzen…",
+      "fileHint": "CSV edo Spliit JSON. Fitxategiak gailu honetan prozesatzen dira.",
+      "sourceLabel": "Inportatzeko taldea",
+      "mappingTitle": "Nor nor den",
+      "mappingDescription": "Lotu fitxategiko pertsona bakoitza zure buruarekin edo lagun-liburu batekin. Onespenaren zain dauden gonbidapenak onartzen dira.",
+      "choosePerson": "Aukeratu pertsona",
+      "you": "Zu",
+      "invitedSuffix": "Gonbidatuta",
+      "noSelection": "Hautatu baliozko gastu bat gutxienez.",
+      "fixSelectedRows": "Zuzendu edo kendu hautapena arazoak dituzten errenkadei inportatzeko.",
+      "done": "Eginda",
+      "cancel": "Itxi",
+      "parseError": "Ezin izan da fitxategia aztertu.",
+      "duplicate": {
+        "error": "Ezin izan dira bikoiztuak egiaztatu.",
+        "importAnyway": "Inportatu hala ere",
+        "checking": "Bikoiztuak egiaztatzen…",
+        "retry": "Berriro egiaztatu"
+      },
+      "importing": "Inportatzen…",
+      "importButton": "Inportatu {selected} partekatutako gastu",
+      "missingMappings": "Esleitu hautatutako gastuek erabiltzen dituzten pertsona guztiak.",
+      "rowsTitle": "Inportatzeko gastuak",
+      "rowsDescription": "Hautatu partekatutako gastu gisa sortu nahi dituzun gastuak.",
+      "selectedCount": "{selected} / {total} hautatuta",
+      "noRows": "Ez da gasturik aurkitu fitxategi honetan.",
+      "issues": {
+        "missingTitle": "Izenburuak gutxienez bi karaktere izan behar ditu.",
+        "invalidAmount": "Zenbatekoak zero ez den balio bat izan behar du.",
+        "invalidDate": "Data ez da baliozkoa.",
+        "settlementCategory": "Zor-kitapenen errenkadak ezin dira inportatu.",
+        "missingCurrency": "Moneta falta da.",
+        "unmappedParticipant": "Esleitu errenkada honetako pertsona bakoitza.",
+        "noFriend": "Esleitu lagun-liburu bati gutxienez pertsona bat.",
+        "currencyMismatch": "{currency} moneta ezin da erabili lagun-liburuaren moneta-rekin ({friendCurrency}).",
+        "invalidShares": "Banaketaren zatiak ez dira baliozkoak."
+      },
+      "trigger": "Inportatu partekatutako gastuak"
+    },
+    "manageParticipants": {
+      "trigger": "Kudeatu parte-hartzaileak",
+      "title": "Kudeatu parte-hartzaileak",
+      "description": "Gehitu edo kendu pertsonak partekatutako gastu honetan. Berrikusi eguneratutako zatiak gorde aurretik.",
+      "loading": "Parte-hartzaileak kargatzen…",
+      "loadError": "Ezin izan dira parte-hartzaileak kargatu.",
+      "noAccess": "Ezin dituzu partekatutako gastu honetako parte-hartzaileak kudeatu.",
+      "retry": "Saiatu berriro",
+      "offline": "Konektatu berriro aldaketak egiteko",
+      "currentTitle": "Gastu honetan",
+      "currentDescription": "Desmarkatu partekatutako gastu honetan egon behar ez duen edonor.",
+      "creatorBadge": "Sortzailea",
+      "pendingBadge": "Gonbidapena zain",
+      "removingBadge": "Kentzen",
+      "addedBadge": "Gehitzen",
+      "restoredBadge": "Berriro gehitzen",
+      "removeLabel": "Kendu {name}",
+      "removeShort": "Kendu",
+      "removeAddedLabel": "Kendu {name} gehikuntzetatik",
+      "noSearchResults": "Ez dago bilaketarekin bat datorren lagunik.",
+      "selectEveryone": "Hautatu denak",
+      "balanceSummary": "Ordainduta {paid} · Zatia {share}",
+      "afterBalanceSummary": "Gero: Ordainduta {paid} · Zatia {share}",
+      "newParticipantHint": "Parte-hartzaile berria",
+      "redirectNote": "Zenbatekoak zati berdinetan banatzen dira aukeratzen dituzun pertsonen artean.",
+      "addTitle": "Gehitu pertsonak",
+      "addDescription": "Aukeratu zurekin lagun-liburua jada duten lagunak, zain dauden gonbidapenak barne.",
+      "searchPlaceholder": "Bilatu lagunak…",
+      "noFriendsTitle": "Ez dago inor gehiago gehitzeko",
+      "noFriendsDescription": "Zatitu dezakezun pertsona guztiak jada gastu honetan daude.",
+      "addFriendLabel": "Gehitu {name}",
+      "addPrefix": "Gehitu ",
+      "friendPendingMeta": "Gonbidapena zain · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Sartu pertsona berriak banaketan",
+      "includeAddedDescription": "Beren zatia egungo banaketarekin zati berdinetan banatzen da; lehendik dauden proportzioak berdin mantentzen dira.",
+      "reallocateTitle": "Birbanatu {name}-(r)en zenbatekoak",
+      "reallocatePaidByLabel": "Ordainduta {amount}",
+      "reallocatePaidByHelp": "Aukeratu nork hartzen duen ordainketa hau. Aukeratzen dituzun pertsonen artean zati berdinetan banatzen da.",
+      "reallocatePaidForLabel": "Zatia {amount}",
+      "reallocatePaidForHelp": "Aukeratu nork jasotzen duen zatia hau. Aukeratzen dituzun pertsonen artean zati berdinetan banatzen da.",
+      "reallocateTargetsLegend": "Aukeratu hartzaileak",
+      "preview": "Aurreikusi aldaketak",
+      "previewing": "Aurreikusten…",
+      "save": "Gorde aldaketak",
+      "saving": "Gordetzen…",
+      "cancel": "Utzi",
+      "previewReady": "Zatiak gordetzeko prest daude.",
+      "previewBlocked": "Amaitu birbanaketak gorde aurretik.",
+      "previewHint": "Aurreikusi aldaketak gorde aurretik eguneratutako zati zehatzak ikusteko.",
+      "previewError": "Ezin izan dira aldaketa hauek aurreikusi.",
+      "saveError": "Ezin izan dira parte-hartzaileen aldaketak gorde.",
+      "saved": "Parte-hartzaileak eguneratu dira.",
+      "conflict": "Partekatutako gastu hau aldatu da zuk editatzen zenuen bitartean. Itxi eta ireki berriro azken bertsioa kargatzeko.",
+      "noChanges": "Hautatu gutxienez pertsona bat gehitzeko edo kentzeko.",
+      "blockers": {
+        "cannotRemoveCreator": "Ezin duzu zeure burua partekatutako gastutik kendu.",
+        "cannotRemoveLastParticipant": "Partekatutako gastu batek gutxienez bi parte-hartzaile behar ditu.",
+        "paidByReallocationRequired": "Aukeratu nork hartzen duen {name}-(r)ek ordaindutako zenbatekoa.",
+        "paidForReallocationRequired": "Aukeratu nork jasotzen duen {name}-(r)i esleitutako zatia.",
+        "duplicateReallocationInstruction": "Parte-hartzaile bakoitzeko birbanaketa bakarra ezar daiteke.",
+        "duplicateReallocationTarget": "Hartzaile bat behin bakarrik ager daiteke birbanaketa batean.",
+        "emptyReallocationTargets": "Aukeratu gutxienez pertsona bat birbanatutako zenbatekoa jasotzeko.",
+        "invalidReallocationTarget": "Aukeratu geratzen diren edo berriki gehitutako parte-hartzaileak soilik.",
+        "invalidShares": "Emaitzako zati-banaketa ez da baliozkoa.",
+        "unknownReallocationParticipant": "Birbanaketa batek kentzen ez ari den parte-hartzaile bati egiten dio erreferentzia.",
+        "unknownRemovedParticipant": "Kentzen ari den parte-hartzailea ez dago jada aktibo."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Sartu 1etik 99ra bitarteko errepikapen-intervalo bat.",
+      "countInvalid": "Sartu gutxienez agerraldi bat.",
+      "endDateInvalid": "Aukeratu amaiera-data bat.",
+      "saveError": "Ezin izan da errepikapen-programazioa gorde.",
+      "actionError": "Ezin izan da errepikapen-programazioa eguneratu.",
+      "title": "Errepikatu gastu hau",
+      "description": "Bihurtu partekatutako gastu hau errepikapen-programazio batean.",
+      "ruleSummary": "{interval} {frequency}etik behin",
+      "occurrenceCount": "Sortuta: {created}",
+      "nextOccurrence": "Hurrengo agerraldia: {date}",
+      "completedDescription": "Errepikapen-programazio hau amaitu da.",
+      "cancelledDescription": "Etorkizuneko agerraldiak bertan behera utzi dira.",
+      "creatorOnly": "Sortzaileak soilik kudeatu dezake errepikapen-programazioa.",
+      "intervalLabel": "Errepikatu",
+      "frequencyLabel": "Maiztasuna",
+      "endLabel": "Amaiera",
+      "countLabel": "Agerraldi-kopurua",
+      "endDateLabel": "Amaiera-data",
+      "saving": "Gordetzen…",
+      "saveSchedule": "Gorde programazioa",
+      "startRepeating": "Hasi errepikatzen",
+      "cancelEdit": "Utzi",
+      "pausing": "Pausatzen…",
+      "pause": "Pausatu",
+      "resuming": "Jarraitzen…",
+      "resume": "Jarraitu",
+      "editSchedule": "Editatu programazioa",
+      "cancelSchedule": "Utzi programazioa",
+      "cancelConfirmTitle": "Bertan behera utzi errepikapen-programazio hau?",
+      "cancelConfirmDescription": "Lehendik dauden agerraldiak zure historian geratzen dira. Ez da agerraldi berririk sortuko.",
+      "cancelling": "Bertan behera uzten…",
+      "cancelConfirmAction": "Utzi etorkizuneko agerraldiak",
+      "cancelConfirmKeep": "Mantendu programazioa",
+      "endOption": {
+        "INDEFINITE": "Inoiz ez",
+        "COUNT": "Zenbait aldiz ondoren",
+        "DATE": "Data batean"
+      },
+      "frequencyOption": {
+        "DAILY": "Egunero",
+        "WEEKLY": "Astero",
+        "MONTHLY": "Hilero",
+        "YEARLY": "Urtero"
+      },
+      "frequencyUnit": {
+        "DAILY": "egun",
+        "WEEKLY": "aste",
+        "MONTHLY": "hilabete",
+        "YEARLY": "urte"
+      },
+      "notScheduled": "Programatu gabe",
+      "loadError": "Ezin izan da errepikapen-programazioa kargatu.",
+      "loading": "Errepikapen-programazioa kargatzen…",
+      "manageDescription": "Ezarri edo kudeatu gastu hau nola errepikatzen den.",
+      "manageTitle": "Errepikapen-programazioa",
+      "status": {
+        "ACTIVE": "Aktiboa",
+        "PAUSED": "Pausatuta",
+        "COMPLETED": "Osatuta",
+        "CANCELLED": "Bertan behera utzita"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Zor-kitapenaren egoera",
+      "scopeNote": "Zor-kitapenaren egoerak lagun-liburu oso bakoitza islatzen du, beste gastu partekatu eta zor-kitapenak barne. Ez du gastu indibidual hau ordainduta edo kitatuta gisa markatzen.",
+      "thisExpenseOwesYou": "{name}-(r)ek {amount} zor dizu gastu honetan.",
+      "thisExpenseYouOwe": "Zuk {amount} zor diozu {name}-(r)i gastu honetan.",
+      "pendingBadge": "Gonbidapena zain",
+      "ledgerSettled": "{name}-(r)ekin kitatuta zaude zure lagun-liburuan.",
+      "ledgerYouOwe": "Zure lagun-liburuan, zuk {amount} zor diozu {name}-(r)i.",
+      "ledgerOwesYou": "Zure lagun-liburuan, {name}-(r)ek {amount} zor dizu.",
+      "ledgerUnknown": "{name}-(r)ekin zor-kitapenaren egoera ezin da oraindik baieztatu.",
+      "unknownMissingFx": "Gastu hau ezin izan da lagun-liburuaren monetara bihurtu, beraz baliteke saldo horretan ez sartzea.",
+      "unknownProjection": "Gastu hau oraindik ez da lagun-liburu horretan islatzen, beraz baliteke saldo horretan ez sartzea.",
+      "pendingNote": "Hau gonbidapenerako zain dagoen lagun-liburua da.",
+      "ledgerUnavailable": "Ez dago lagun-libururik erabilgarri {name}-(r)ekin zor-kitapena egiaztatzeko.",
+      "openLedger": "Ireki lagun-liburua",
+      "openLedgerLabel": "Ireki {name}-(r)ekin duzun lagun-liburua",
+      "openPendingLedger": "Ireki zain dagoen lagun-liburua",
+      "openPendingLedgerLabel": "Ireki {name}-(r)ekin duzun zain dagoen lagun-liburua"
     }
   }
 }

@@ -6,6 +6,7 @@ import type {
   ExpenseListRow,
   GroupRecord,
   OfflineCatalogEntry,
+  OfflineSharedExpense,
 } from './contract'
 import { isRetiredGroupMetaVersion, parseNamespace } from './contract'
 import { openOfflineDatabase, type OfflineDexieDatabase } from './database'
@@ -16,8 +17,10 @@ import {
   applyGroupFilters,
   buildOfflineFilterOptions,
   buildOfflineOverview,
+  collectOfflineSharedExpenses,
   listShellFromRow,
   liteGroupRecord,
+  sortOfflineSharedExpensesForFriend,
   getOfflineFreshnessState,
   paginateInvolvementLocal,
   paginateLocal,
@@ -37,6 +40,7 @@ import {
   type OfflineExpenseRecord,
   type OfflineFilterOptions,
   type OfflineOverview,
+  type OfflineSharedExpenseSlice,
 } from './read-model'
 
 /**
@@ -72,6 +76,8 @@ export type OfflineWorkerQueryKind =
   | 'expense-detail'
   | 'overview'
   | 'filter-options'
+  | 'shared-expense-detail'
+  | 'shared-expenses'
 
 export type OfflineWorkerRequest = {
   requestId: string
@@ -80,6 +86,9 @@ export type OfflineWorkerRequest = {
   kind: OfflineWorkerQueryKind
   groupId?: string
   expenseId?: string
+  sharedExpenseId?: string
+  friendGroupId?: string
+  friendAccountId?: string
   filter?: GroupExpenseFilter | GlobalQueryInput
   sortBy?: GroupExpenseSortBy
   sortDir?: GroupExpenseSortDir
@@ -708,6 +717,109 @@ async function runExpenseDetail(
   }
 }
 
+export type OfflineSharedExpenseDetailResult =
+  | {
+      status: 'found'
+      sharedExpense: OfflineSharedExpense
+      capturedAt: Date | null
+    }
+  | { status: 'missing' }
+
+export type OfflineSharedExpensesListResult = {
+  sharedExpenses: OfflineSharedExpense[]
+}
+
+async function loadOfflineSharedExpenseSlices(
+  db: OfflineDexieDatabase,
+  namespace: string,
+  signal?: AbortSignal,
+  friendGroupId?: string,
+) {
+  const [control, metas, datas] = await Promise.all([
+    db.controls.get(namespace),
+    db.groupMeta.where('namespace').equals(namespace).toArray(),
+    db.groupData.where('namespace').equals(namespace).toArray(),
+  ])
+  throwIfAborted(signal)
+  // Revoked namespaces never serve snapshot data, even if rows outlived a
+  // failed/partial cleanup or a tab missed the broadcast event.
+  if (control?.revoked) return []
+  const metaByGroupId = new Map(metas.map((meta) => [meta.groupId, meta]))
+  const slices: OfflineSharedExpenseSlice[] = []
+  for (const data of datas) {
+    if (friendGroupId && data.groupId !== friendGroupId) continue
+    const meta = metaByGroupId.get(data.groupId)
+    if (!meta || isRetiredGroupMetaVersion(meta.schemaVersion)) continue
+    const sharedExpenses =
+      (data.data as { sharedExpenses?: OfflineSharedExpense[] })
+        .sharedExpenses ?? []
+    if (sharedExpenses.length === 0) continue
+    slices.push({
+      groupId: data.groupId,
+      capturedAt: meta.capturedAt,
+      sharedExpenses,
+    })
+  }
+  return slices
+}
+
+async function runSharedExpenseDetail(
+  db: OfflineDexieDatabase,
+  request: OfflineWorkerRequest,
+  signal?: AbortSignal,
+): Promise<OfflineSharedExpenseDetailResult> {
+  const sharedExpenseId = request.sharedExpenseId ?? ''
+  if (!sharedExpenseId) return { status: 'missing' }
+  const slices = await loadOfflineSharedExpenseSlices(
+    db,
+    request.namespace,
+    signal,
+  )
+  throwIfAborted(signal)
+  const sharedExpense = collectOfflineSharedExpenses(slices).find(
+    (entry) => entry.id === sharedExpenseId,
+  )
+  if (!sharedExpense) return { status: 'missing' }
+  let capturedAt: Date | null = null
+  for (const slice of slices) {
+    if (!slice.sharedExpenses.some((entry) => entry.id === sharedExpenseId)) {
+      continue
+    }
+    if (slice.capturedAt === null) continue
+    const candidate =
+      slice.capturedAt instanceof Date
+        ? slice.capturedAt
+        : new Date(slice.capturedAt)
+    if (
+      Number.isFinite(candidate.getTime()) &&
+      (capturedAt === null || candidate > capturedAt)
+    ) {
+      capturedAt = candidate
+    }
+  }
+  return { status: 'found', sharedExpense, capturedAt }
+}
+
+async function runSharedExpenses(
+  db: OfflineDexieDatabase,
+  request: OfflineWorkerRequest,
+  signal?: AbortSignal,
+): Promise<OfflineSharedExpensesListResult> {
+  const slices = await loadOfflineSharedExpenseSlices(
+    db,
+    request.namespace,
+    signal,
+    request.friendGroupId,
+  )
+  throwIfAborted(signal)
+  return {
+    sharedExpenses: sortOfflineSharedExpensesForFriend(
+      collectOfflineSharedExpenses(slices, request.friendGroupId),
+      request.friendAccountId,
+    ),
+  }
+}
+
 export type OfflineWorkerQueryOptions = {
   signal?: AbortSignal
 }
@@ -729,6 +841,10 @@ export async function runOfflineWorkerQuery(
       return runOverview(db, request, options?.signal)
     case 'filter-options':
       return runFilterOptions(db, request, options?.signal)
+    case 'shared-expense-detail':
+      return runSharedExpenseDetail(db, request, options?.signal)
+    case 'shared-expenses':
+      return runSharedExpenses(db, request, options?.signal)
     default:
       throw new Error(
         'unknown offline worker query: ' + (request as { kind: string }).kind,

@@ -116,6 +116,12 @@ export async function scheduleReconciliation(boss: PgBoss): Promise<void> {
     {},
     { retryLimit: 0, key: 'recurring-expense-reconciliation' },
   )
+  await boss.schedule(
+    JOB_NAMES.RECONCILE_SHARED_EXPENSE_RECURRENCES,
+    env.JOBS_RECONCILIATION_CRON,
+    {},
+    { retryLimit: 0, key: 'shared-expense-recurrence-reconciliation' },
+  )
 }
 
 export async function enqueueReconciliation(

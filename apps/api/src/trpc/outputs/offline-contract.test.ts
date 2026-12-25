@@ -45,7 +45,7 @@ describe('offline-contract browser safety', () => {
     expect(source).toContain('listBalancesOutputSchema')
 
     const contract = await import('../outputs/offline')
-    expect(contract.OFFLINE_SCHEMA_VERSION).toBe(5)
+    expect(contract.OFFLINE_SCHEMA_VERSION).toBe(6)
     expect(contract.OFFLINE_MAX_EXPENSES).toBe(500)
     expect(contract.OFFLINE_MAX_ACTIVITIES).toBe(200)
     expect(contract.offlineCatalogOutputSchema).toBeDefined()
@@ -53,6 +53,7 @@ describe('offline-contract browser safety', () => {
     expect(contract.offlineExpenseRecordSchema).toBeDefined()
     expect(contract.offlineDocumentMetadataSchema).toBeDefined()
     expect(contract.offlineExpenseCommentSchema).toBeDefined()
+    expect(contract.offlineSharedExpenseSchema).toBeDefined()
     expect(contract.offlineGroupDataSchema).toBeDefined()
 
     const pkgPath = resolve(__dirname, '..', '..', '..', 'package.json')

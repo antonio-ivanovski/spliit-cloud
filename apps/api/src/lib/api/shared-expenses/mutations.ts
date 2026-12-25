@@ -4,21 +4,39 @@ import { prisma, type Prisma } from '@spliit/db'
 import {
   canonicalizeItemizedRemainder,
   computePaidForFromItems,
+  conversionFromStored,
   dateOnlyInTimeZone,
+  getCurrency,
   isSettlementCategory,
   toSecondPrecision,
   type Expense,
 } from '@spliit/domain'
+import type {
+  ExpenseActivityChange,
+  ExpenseChangedField,
+} from '@spliit/domain/activities'
 
 import {
   deleteS3Object,
   promoteUploadedDocumentDetailed,
 } from '../../../routes/upload'
-import { resolveConversion } from '../../expense-conversion'
-import { buildExpenseActivityData, logActivity } from '../activities'
-import { promoteExpenseDocuments } from '../expenses/helpers'
+import {
+  preservedExchangeFromStored,
+  resolveConversion,
+  type ConversionResolution,
+} from '../../expense-conversion'
+import { buildExpenseActivityData } from '../activities'
+import { getApiBoss } from '../boss'
+import {
+  getExpenseChangeSummary,
+  type ChangeContext,
+} from '../expense-activity-diff'
+import { promoteExpenseDocuments, resolveCategory } from '../expenses/helpers'
 import { CREATE_OPERATIONS, runIdempotentCreate } from '../idempotency'
-import { balanceExpenseSelect } from '../selects/balance-expense'
+import {
+  balanceExpenseSelect,
+  type BalanceExpenseRow,
+} from '../selects/balance-expense'
 import { randomId } from '../shared'
 import {
   bumpGroupOfflineRevisions,
@@ -26,13 +44,35 @@ import {
   findFriendGroupIdsForPairs,
   loadSharedParticipantAccounts,
   lockSharedExpense,
+  persistSharedExpenseFxSnapshots,
+  prepareSharedExpenseFxForWrite,
   requireActiveSharedExpenseAccess,
   sharedExpenseParticipantSelect,
+  sharedParticipantDisplay,
+  type SharedExpenseFxWritePreparation,
+  type SharedExpenseObligationParticipant,
 } from './access'
+import {
+  recordSharedExpenseActivity,
+  recordSharedExpenseDeletionActivity,
+} from './activity'
+import {
+  validateSharedExpenseApprovalLive,
+  type SharedExpenseApprovalPlan,
+} from './approval'
 import {
   getRequiredPairsForStoredExpense,
   reconcileSharedExpensePairLedgers,
 } from './balances'
+import type { SharedExpenseFxManualRate } from './fx'
+import { assertSharedExpenseFxWriteConsistent } from './fx-write-guard'
+import { handleSharedExpenseRecurrenceDeletion } from './recurrence/deletion'
+import type { SharedExpenseRecurrencePublicationGuard } from './recurrence/guard'
+import {
+  resolveShareableFriendFromGroup,
+  shareableFriendGroupSelect,
+  type ShareableFriend,
+} from './shareable-friends'
 
 export class SharedExpenseVersionConflictError extends Error {
   constructor() {
@@ -51,6 +91,17 @@ type SharedExpenseWriteContext = {
     ledger: { id: string; currency: string; currencyCode: string | null }
   }
   participants: Awaited<ReturnType<typeof loadSharedParticipantAccounts>>
+}
+
+async function loadSharedExpenseFxSnapshots(
+  client: Prisma.TransactionClient | typeof prisma,
+  sharedExpenseId: string,
+): Promise<unknown> {
+  const row = await client.sharedExpense.findUnique({
+    where: { id: sharedExpenseId },
+    select: { fxSnapshots: true },
+  })
+  return row?.fxSnapshots ?? null
 }
 
 async function loadWriteContext(
@@ -72,12 +123,12 @@ async function loadWriteContext(
 
 function assertSharedExpenseSupported(
   expense: Expense,
-  ledger: { currencyCode: string | null },
+  _ledger: { currencyCode: string | null },
 ): void {
-  if (expense.amount <= 0) {
+  if (expense.amount === 0) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
-      message: 'Shared expenses require a positive amount',
+      message: 'Shared expenses require a non-zero amount',
     })
   }
   if (isSettlementCategory(expense.category)) {
@@ -90,15 +141,6 @@ function assertSharedExpenseSupported(
     throw new TRPCError({
       code: 'BAD_REQUEST',
       message: 'Recurring expenses cannot be shared',
-    })
-  }
-  if (
-    expense.conversion &&
-    expense.conversion.currency !== ledger.currencyCode
-  ) {
-    throw new TRPCError({
-      code: 'BAD_REQUEST',
-      message: 'Shared expenses must use the ledger currency',
     })
   }
 }
@@ -118,15 +160,36 @@ function activeParticipantIds(
   participants: Array<{
     ledgerParticipantId: string
     accountId: string | null
+    pendingFriendGroupId?: string | null
     removedAt: Date | null
   }>,
 ): Set<string> {
   const ids = new Set<string>()
   for (const participant of participants) {
-    if (participant.removedAt != null || participant.accountId == null) continue
+    if (participant.removedAt != null) continue
+    const isPending =
+      participant.accountId == null &&
+      (participant.pendingFriendGroupId ?? null) != null
+    if (participant.accountId == null && !isPending) continue
     ids.add(participant.ledgerParticipantId)
   }
   return ids
+}
+
+function pendingFriendGroupIds(
+  participants: Array<{
+    pendingFriendGroupId?: string | null
+    removedAt: Date | null
+  }>,
+): string[] {
+  const ids = new Set<string>()
+  for (const participant of participants) {
+    if (participant.removedAt != null) continue
+    if (participant.pendingFriendGroupId) {
+      ids.add(participant.pendingFriendGroupId)
+    }
+  }
+  return [...ids]
 }
 
 function storedExpenseParticipantIds(existing: {
@@ -173,6 +236,101 @@ function collectActivityParticipantIds(args: {
     ...(args.paidFor?.map((row) => row.participant) ?? []),
   ])
   return [...ids]
+}
+
+function canonicalItemizedAndPaidFor(args: {
+  expense: Expense
+  conversion: ConversionResolution
+  memberIds: string[]
+  expenseId: string
+}): {
+  itemizedRemainder: Expense['itemizedRemainder'] | null
+  paidFor: Expense['paidFor']
+} {
+  const itemizedRemainder = args.expense.itemizedRemainder
+    ? canonicalizeItemizedRemainder(args.expense.itemizedRemainder)
+    : null
+  const paidFor =
+    args.expense.splitMode === 'ITEMIZED'
+      ? computePaidForFromItems(
+          args.expense.items ?? [],
+          args.memberIds,
+          args.conversion.originalAmount ?? args.conversion.ledgerAmountMinor,
+          itemizedRemainder ?? undefined,
+          args.expenseId,
+        ).paidFor
+      : args.expense.paidFor
+  return { itemizedRemainder, paidFor }
+}
+
+function buildSharedExpenseFxInputRow(args: {
+  id: string
+  ledgerId: string
+  expense: Expense
+  conversion: ConversionResolution
+  paidFor: Expense['paidFor']
+  itemizedRemainder: Expense['itemizedRemainder'] | null
+}): BalanceExpenseRow {
+  const { expense, conversion } = args
+  return {
+    id: args.id,
+    ledgerId: args.ledgerId,
+    amount: conversion.ledgerAmountMinor,
+    createdAt: new Date(),
+    expenseDate: toSecondPrecision(new Date(expense.expenseDate)),
+    expenseTimeZone: expense.expenseTimeZone,
+    categoryId: expense.category,
+    splitMode: expense.splitMode,
+    paidBySplitMode: expense.paidBySplitMode,
+    originalAmount: conversion.originalAmount,
+    originalCurrency: conversion.originalCurrency,
+    conversionRate: conversion.conversionRate,
+    conversionSource: conversion.conversionSource,
+    paidByList: expense.paidByList.map((row) => ({
+      ledgerParticipantId: row.participant,
+      shares: row.shares,
+    })),
+    paidFor: args.paidFor.map((row) => ({
+      ledgerParticipantId: row.participant,
+      shares: row.shares,
+    })),
+    items: (expense.items ?? []).map((item) => ({
+      amount: item.amount,
+      splitMode: item.splitMode,
+      paidFor: item.paidFor.map((row) => ({
+        ledgerParticipantId: row.participant,
+        shares: row.shares,
+      })),
+    })),
+    itemizedRemainder: args.itemizedRemainder
+      ? {
+          splitMode: args.itemizedRemainder.splitMode,
+          allocationMode: args.itemizedRemainder.allocationMode ?? 'CUSTOM',
+          paidFor: args.itemizedRemainder.paidFor.map((row) => ({
+            ledgerParticipantId: row.participant,
+            shares: row.shares,
+          })),
+        }
+      : null,
+  }
+}
+
+async function prepareSharedExpenseFx(args: {
+  client: Prisma.TransactionClient | typeof prisma
+  expense: BalanceExpenseRow
+  participants: SharedExpenseObligationParticipant[]
+  sharedLedger: { currency: string; currencyCode: string | null }
+  existingFxSnapshots?: unknown
+  manualRates?: readonly SharedExpenseFxManualRate[]
+}) {
+  return prepareSharedExpenseFxForWrite({
+    client: args.client,
+    expense: args.expense,
+    participants: args.participants,
+    sharedLedger: args.sharedLedger,
+    existingFxSnapshots: args.existingFxSnapshots,
+    manualRates: args.manualRates,
+  })
 }
 
 async function createCanonicalSharedExpense(args: {
@@ -299,8 +457,9 @@ async function createCanonicalSharedExpense(args: {
   return { created, expenseAmount, expenseDate, paidForRows }
 }
 
-async function logSharedExpenseActivity(args: {
+async function recordSharedExpenseWriteActivity(args: {
   tx: TransactionClient
+  sharedExpenseId: string
   ledgerId: string
   ledgerCurrencyCode: string | null
   type: 'EXPENSE_CREATED' | 'EXPENSE_UPDATED'
@@ -310,9 +469,13 @@ async function logSharedExpenseActivity(args: {
   conversion: Awaited<ReturnType<typeof resolveConversion>>
   actionAccountId: string
   affectedParticipants: string[]
+  changedFields?: ExpenseChangedField[]
+  changes?: ExpenseActivityChange[]
+  boss: Awaited<ReturnType<typeof getApiBoss>>
 }) {
   const {
     tx,
+    sharedExpenseId,
     ledgerId,
     ledgerCurrencyCode,
     type,
@@ -322,122 +485,206 @@ async function logSharedExpenseActivity(args: {
     conversion,
     actionAccountId,
     affectedParticipants,
+    changedFields,
+    changes,
+    boss,
   } = args
   const expenseDate = toSecondPrecision(new Date(expense.expenseDate))
   const dateStr = dateOnlyInTimeZone(expenseDate, expense.expenseTimeZone)
     .toISOString()
     .slice(0, 10)
-  await logActivity(
-    '',
-    {
-      type,
-      actor: { type: 'ACCOUNT', id: actionAccountId },
-      subject: { type: 'EXPENSE', id: expenseId },
-      data: buildExpenseActivityData({
-        summary: expense.title,
-        title: expense.title,
-        amount: expenseAmount,
-        currencyCode: conversion.originalCurrency ?? null,
-        date: dateStr,
-        affectedParticipants,
-        originalAmount: conversion.originalAmount ?? undefined,
-        conversionRate: conversion.conversionRate ?? undefined,
-        conversionSource: conversion.conversionSource,
-        ledgerCurrencyCode,
-      }),
-    },
+  await recordSharedExpenseActivity({
     tx,
+    sharedExpenseId,
     ledgerId,
-  )
+    type,
+    actorAccountId: actionAccountId,
+    expenseId,
+    data: buildExpenseActivityData({
+      summary: expense.title,
+      title: expense.title,
+      amount: expenseAmount,
+      currencyCode: conversion.originalCurrency ?? null,
+      date: dateStr,
+      ...(changedFields !== undefined ? { changedFields } : {}),
+      ...(changes !== undefined ? { changes } : {}),
+      affectedParticipants,
+      originalAmount: conversion.originalAmount ?? undefined,
+      conversionRate: conversion.conversionRate ?? undefined,
+      conversionSource: conversion.conversionSource,
+      ledgerCurrencyCode,
+    }),
+    boss,
+  })
 }
 
 export async function startSharedExpenseDraft(args: {
   requestId: string
-  friendAccountIds: string[]
+  friendAccountIds?: string[]
+  friendGroupIds?: string[]
+  currencyCode?: string | null
   accountId: string
 }) {
-  const friendIds = args.friendAccountIds
-  if (friendIds.length === 0) {
+  const friendAccountIds = args.friendAccountIds ?? []
+  const friendGroupIds = args.friendGroupIds ?? []
+  if (friendAccountIds.length === 0 && friendGroupIds.length === 0) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
       message: 'Select at least one friend',
     })
   }
-  if (new Set(friendIds).size !== friendIds.length) {
+  if (new Set(friendAccountIds).size !== friendAccountIds.length) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
       message: 'Duplicate friend accounts are not allowed',
     })
   }
-  if (friendIds.includes(args.accountId)) {
+  if (new Set(friendGroupIds).size !== friendGroupIds.length) {
+    throw new TRPCError({
+      code: 'BAD_REQUEST',
+      message: 'Duplicate friend groups are not allowed',
+    })
+  }
+  if (friendAccountIds.includes(args.accountId)) {
     throw new TRPCError({
       code: 'BAD_REQUEST',
       message: 'You cannot share an expense with yourself',
     })
+  }
+  const requestedCurrency = args.currencyCode?.trim() || null
+  let requestedCurrencyCode: string | null = null
+  let requestedCurrencySymbol: string | null = null
+  if (requestedCurrency) {
+    const normalizedCode = requestedCurrency.toUpperCase()
+    const catalogCurrency = getCurrency(normalizedCode)
+    if (!catalogCurrency) {
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: `Unsupported currency code: ${requestedCurrency}`,
+      })
+    }
+    requestedCurrencyCode = catalogCurrency.code
+    requestedCurrencySymbol = catalogCurrency.symbol
   }
 
   const { value } = await runIdempotentCreate({
     accountId: args.accountId,
     operation: CREATE_OPERATIONS.sharedExpenseDraft,
     requestId: args.requestId,
-    input: { friendAccountIds: friendIds },
+    input: {
+      friendAccountIds,
+      friendGroupIds,
+      currencyCode: requestedCurrencyCode,
+    },
     execute: async (tx) => {
-      const allAccountIds = [args.accountId, ...friendIds]
-      const users = await tx.user.findMany({
-        where: { id: { in: allAccountIds } },
+      const caller = await tx.user.findUnique({
+        where: { id: args.accountId },
         select: { id: true, name: true, image: true },
       })
-      const usersById = new Map(users.map((user) => [user.id, user]))
-      if (!usersById.has(args.accountId)) {
+      if (!caller) {
         throw new TRPCError({
           code: 'UNAUTHORIZED',
           message: 'Authentication required',
         })
       }
-      for (const friendId of friendIds) {
-        if (!usersById.has(friendId)) {
-          throw new TRPCError({
-            code: 'BAD_REQUEST',
-            message: 'One or more selected friends could not be found',
+
+      const selected: ShareableFriend[] = []
+      const now = new Date()
+
+      if (friendGroupIds.length > 0) {
+        const groups = await tx.group.findMany({
+          where: { id: { in: friendGroupIds } },
+          select: shareableFriendGroupSelect,
+        })
+        const groupsById = new Map(groups.map((group) => [group.id, group]))
+        for (const groupId of friendGroupIds) {
+          const group = groupsById.get(groupId)
+          if (!group) {
+            throw new TRPCError({
+              code: 'BAD_REQUEST',
+              message: 'One or more selected friends could not be found',
+            })
+          }
+          const friend = resolveShareableFriendFromGroup(
+            group,
+            args.accountId,
+            now,
+          )
+          if (!friend) {
+            throw new TRPCError({
+              code: 'PRECONDITION_FAILED',
+              message:
+                'Selected friends must have an active friend ledger or a pending invitation',
+            })
+          }
+          selected.push(friend)
+        }
+      }
+
+      if (friendAccountIds.length > 0) {
+        const users = await tx.user.findMany({
+          where: { id: { in: friendAccountIds } },
+          select: { id: true, name: true, image: true },
+        })
+        const usersById = new Map(users.map((user) => [user.id, user]))
+        for (const friendId of friendAccountIds) {
+          const user = usersById.get(friendId)
+          if (!user) {
+            throw new TRPCError({
+              code: 'BAD_REQUEST',
+              message: 'One or more selected friends could not be found',
+            })
+          }
+          const group = await findActiveFriendGroupForPair(
+            tx,
+            args.accountId,
+            friendId,
+          )
+          if (!group?.ledger) {
+            throw new TRPCError({
+              code: 'PRECONDITION_FAILED',
+              message:
+                'Selected friends must already have an active friend ledger with you',
+            })
+          }
+          selected.push({
+            friendGroupId: group.id,
+            accountId: friendId,
+            name: user.name,
+            pickerName: user.name,
+            image: user.image ?? null,
+            currency: group.ledger.currency,
+            currencyCode: group.ledger.currencyCode ?? null,
+            pending: false,
           })
         }
       }
 
-      let currency: string | null = null
-      let currencyCode: string | null = null
-      for (const friendId of friendIds) {
-        const group = await findActiveFriendGroupForPair(
-          tx,
-          args.accountId,
-          friendId,
-        )
-        if (!group?.ledger) {
-          throw new TRPCError({
-            code: 'PRECONDITION_FAILED',
-            message:
-              'Selected friends must already have an active friend ledger with you',
-          })
-        }
-        const friendCurrency = group.ledger.currency
-        const friendCurrencyCode = group.ledger.currencyCode ?? null
-        if (currency === null) {
-          currency = friendCurrency
-          currencyCode = friendCurrencyCode
-        } else if (
-          currency !== friendCurrency ||
-          (currencyCode ?? null) !== friendCurrencyCode
-        ) {
-          throw new TRPCError({
-            code: 'BAD_REQUEST',
-            message: 'Selected friends must all use the same currency',
-          })
-        }
-      }
-      if (currency === null) {
+      if (selected.length === 0) {
         throw new TRPCError({
           code: 'BAD_REQUEST',
           message: 'Select at least one friend',
         })
+      }
+      if (
+        new Set(selected.map((friend) => friend.friendGroupId)).size !==
+        selected.length
+      ) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: 'Duplicate friend selections are not allowed',
+        })
+      }
+
+      // Mixed-currency selections are allowed. An explicit currencyCode locks
+      // the shared ledger to that original expense currency even when none of
+      // the selected friends uses it; without one, use the first selected
+      // ledger's currency.
+      let currency = selected[0]!.currency
+      let currencyCode = selected[0]!.currencyCode ?? null
+      if (requestedCurrencyCode && requestedCurrencySymbol) {
+        currency = requestedCurrencySymbol
+        currencyCode = requestedCurrencyCode
       }
 
       const ledgerId = randomId()
@@ -453,19 +700,45 @@ export async function startSharedExpenseDraft(args: {
         },
       })
 
-      const participants: Array<{
-        id: string
-        accountId: string
+      const participantEntries: Array<{
+        accountId: string | null
         name: string
         image: string | null
+        pending: boolean
+        pendingFriendGroupId: string | null
+      }> = [
+        {
+          accountId: args.accountId,
+          name: caller.name,
+          image: caller.image ?? null,
+          pending: false,
+          pendingFriendGroupId: null,
+        },
+        ...selected.map((friend) => ({
+          accountId: friend.accountId,
+          name: friend.name,
+          image: friend.image,
+          pending: friend.pending,
+          pendingFriendGroupId: friend.pending ? friend.friendGroupId : null,
+        })),
+      ]
+
+      const participants: Array<{
+        id: string
+        accountId: string | null
+        name: string
+        image: string | null
+        pending: boolean
+        pendingFriendGroupId: string | null
       }> = []
-      for (const accountId of allAccountIds) {
+      for (const entry of participantEntries) {
         const ledgerParticipantId = randomId()
         await tx.ledgerParticipant.create({
           data: {
             id: ledgerParticipantId,
             ledgerId,
             kind: 'ACCOUNT_MEMBER',
+            ...(entry.pending ? { displayName: entry.name } : {}),
           },
         })
         await tx.sharedExpenseParticipant.create({
@@ -473,15 +746,17 @@ export async function startSharedExpenseDraft(args: {
             id: randomId(),
             sharedExpenseId,
             ledgerParticipantId,
-            accountId,
+            accountId: entry.accountId,
+            pendingFriendGroupId: entry.pendingFriendGroupId,
           },
         })
-        const user = usersById.get(accountId)!
         participants.push({
           id: ledgerParticipantId,
-          accountId,
-          name: user.name,
-          image: user.image ?? null,
+          accountId: entry.accountId,
+          name: entry.name,
+          image: entry.image,
+          pending: entry.pending,
+          pendingFriendGroupId: entry.pendingFriendGroupId,
         })
       }
 
@@ -502,6 +777,9 @@ export async function createSharedExpense(args: {
   requestId: string
   expense: Expense
   accountId: string
+  recurrenceGuard?: SharedExpenseRecurrencePublicationGuard
+  manualRates?: readonly SharedExpenseFxManualRate[]
+  approval?: SharedExpenseApprovalPlan
 }) {
   const { value } = await runIdempotentCreate({
     accountId: args.accountId,
@@ -510,6 +788,7 @@ export async function createSharedExpense(args: {
     input: {
       sharedExpenseId: args.sharedExpenseId,
       expense: args.expense,
+      manualRates: args.manualRates ?? null,
     },
     prepare: async () => {
       const context = await loadWriteContext(
@@ -531,14 +810,39 @@ export async function createSharedExpense(args: {
         existingIds: new Set(),
       })
       const expenseDate = toSecondPrecision(new Date(args.expense.expenseDate))
-      const [conversion, documents] = await Promise.all([
+      const [conversion, documents, notificationBoss] = await Promise.all([
         resolveConversion(args.expense, {
           ledgerCurrency: context.sharedExpense.ledger.currencyCode,
           expenseDate,
         }),
         promoteExpenseDocuments(args.expense.documents),
+        getApiBoss(),
       ])
-      return { conversion, documents }
+      let fx: SharedExpenseFxWritePreparation | null = null
+      if (!args.approval) {
+        const canonical = canonicalItemizedAndPaidFor({
+          expense: args.expense,
+          conversion,
+          memberIds: [...ids],
+          expenseId: args.sharedExpenseId,
+        })
+        fx = await prepareSharedExpenseFx({
+          client: prisma,
+          expense: buildSharedExpenseFxInputRow({
+            id: args.sharedExpenseId,
+            ledgerId: context.sharedExpense.ledgerId,
+            expense: args.expense,
+            conversion,
+            paidFor: canonical.paidFor,
+            itemizedRemainder: canonical.itemizedRemainder ?? null,
+          }),
+          participants: context.participants,
+          sharedLedger: context.sharedExpense.ledger,
+          existingFxSnapshots: null,
+          manualRates: args.manualRates,
+        })
+      }
+      return { conversion, documents, notificationBoss, fx }
     },
     execute: async (tx, prepared) => {
       await lockSharedExpense(tx, args.sharedExpenseId)
@@ -560,6 +864,34 @@ export async function createSharedExpense(args: {
         activeIds: ids,
         existingIds: new Set(),
       })
+      const approvalSnapshots = args.approval
+        ? (
+            await validateSharedExpenseApprovalLive({
+              client: tx,
+              sharedExpense: {
+                id: context.sharedExpense.id,
+                ledgerId: context.sharedExpense.ledgerId,
+                currency: context.sharedExpense.ledger.currency,
+                currencyCode: context.sharedExpense.ledger.currencyCode,
+              },
+              participants: context.participants,
+              expected: args.approval,
+              expense: args.expense,
+              existingFxSnapshots: await loadSharedExpenseFxSnapshots(
+                tx,
+                args.sharedExpenseId,
+              ),
+            })
+          ).storedSnapshots
+        : null
+      const storedFxSnapshots =
+        approvalSnapshots ?? prepared.fx?.storedSnapshots
+      if (!storedFxSnapshots) {
+        throw new TRPCError({
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'Shared expense FX snapshots are missing',
+        })
+      }
 
       // Canonical id parity: the client uses the shared expense id as the
       // domain remainder seed for its live debt preview, so the persisted
@@ -581,9 +913,15 @@ export async function createSharedExpense(args: {
         where: { id: args.sharedExpenseId },
         data: { expenseId, updatedAt: new Date() },
       })
-
-      await logSharedExpenseActivity({
+      await persistSharedExpenseFxSnapshots({
         tx,
+        sharedExpenseId: args.sharedExpenseId,
+        snapshots: storedFxSnapshots,
+      })
+
+      await recordSharedExpenseWriteActivity({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
         ledgerId: context.sharedExpense.ledgerId,
         ledgerCurrencyCode: context.sharedExpense.ledger.currencyCode,
         type: 'EXPENSE_CREATED',
@@ -596,6 +934,7 @@ export async function createSharedExpense(args: {
           expense: args.expense,
           paidFor: paidForRows,
         }),
+        boss: prepared.notificationBoss,
       })
 
       const stored = await tx.expense.findUnique({
@@ -620,8 +959,27 @@ export async function createSharedExpense(args: {
         currencyCode: context.sharedExpense.ledger.currencyCode,
         oldPairGroups: [],
         pairs,
+        allowMixedCurrency: true,
+        pendingGroupIds: [
+          ...new Set([
+            ...pendingFriendGroupIds(context.participants),
+            ...(prepared.fx?.pendingPairs.map(
+              (pair) => pair.pendingFriendGroupId,
+            ) ?? []),
+          ]),
+        ],
       })
 
+      await assertSharedExpenseFxWriteConsistent({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
+      })
+      await args.recurrenceGuard?.({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
+        expenseId,
+        accountId: args.accountId,
+      })
       return { expenseId, version: created.version }
     },
   })
@@ -658,6 +1016,135 @@ async function loadExistingSharedExpenseRow(
       itemizedRemainder: { include: { paidFor: true } },
     },
   })
+}
+
+type SharedExpenseDiffExpense = Parameters<typeof getExpenseChangeSummary>[0]
+
+function existingSharedExpenseDiffShape(
+  existing: ExistingSharedExpenseRow,
+): SharedExpenseDiffExpense {
+  return {
+    title: existing.title,
+    amount: existing.amount,
+    expenseDate: existing.expenseDate,
+    expenseTimeZone: existing.expenseTimeZone,
+    category: existing.categoryId as Expense['category'],
+    notes: existing.notes ?? undefined,
+    recurrenceRule: 'NONE',
+    recurrence: null,
+    splitMode: existing.splitMode,
+    paidBySplitMode: existing.paidBySplitMode,
+    paidByList: existing.paidByList.map((row) => ({
+      participant: row.ledgerParticipantId,
+      shares: row.shares,
+    })),
+    paidFor: existing.paidFor.map((row) => ({
+      participant: row.ledgerParticipantId,
+      shares: row.shares,
+    })),
+    items: existing.items.map((item) => ({
+      id: item.id,
+      title: item.title,
+      unitPrice: item.unitPrice,
+      quantity: item.quantity,
+      amount: item.amount,
+      splitMode: item.splitMode,
+      paidFor: item.paidFor.map((row) => ({
+        participant: row.ledgerParticipantId,
+        shares: row.shares,
+      })),
+    })),
+    itemizedRemainder: existing.itemizedRemainder
+      ? {
+          splitMode: existing.itemizedRemainder.splitMode,
+          allocationMode: existing.itemizedRemainder.allocationMode,
+          paidFor: existing.itemizedRemainder.paidFor.map((row) => ({
+            participant: row.ledgerParticipantId,
+            shares: row.shares,
+          })),
+        }
+      : undefined,
+    documents: existing.documents.map((doc) => ({
+      id: doc.id,
+      url: doc.url,
+      fileName: doc.fileName,
+      contentType: doc.contentType,
+      width: doc.width,
+      height: doc.height,
+    })),
+    conversion: conversionFromStored({
+      conversionSource: existing.conversionSource,
+      originalCurrency: existing.originalCurrency,
+      conversionRate: existing.conversionRate,
+      amount: existing.amount,
+    }),
+    originalAmount: existing.originalAmount ?? undefined,
+    originalCurrency: existing.originalCurrency ?? undefined,
+    conversionRate: existing.conversionRate ?? undefined,
+    conversionSource: existing.conversionSource,
+  } as SharedExpenseDiffExpense
+}
+
+function resolvedSharedExpenseDiffShape(
+  expense: Expense,
+  conversion: ConversionResolution,
+): SharedExpenseDiffExpense {
+  return {
+    ...expense,
+    amount: conversion.ledgerAmountMinor,
+    conversion: conversion.conversionSource
+      ? conversion.conversionSource === 'CUSTOM'
+        ? ({
+            type: 'custom' as const,
+            currency: conversion.originalCurrency ?? '',
+            rate: conversion.conversionRate ?? 1,
+          } as const)
+        : conversion.conversionSource === 'EXACT'
+          ? ({
+              type: 'exact' as const,
+              currency: conversion.originalCurrency ?? '',
+              amount: conversion.ledgerAmountMinor,
+            } as const)
+          : ({
+              type: 'exchange' as const,
+              currency: conversion.originalCurrency ?? '',
+            } as const)
+      : undefined,
+    originalAmount: conversion.originalAmount ?? undefined,
+    originalCurrency: conversion.originalCurrency ?? undefined,
+    conversionRate: conversion.conversionRate ?? undefined,
+    conversionSource: conversion.conversionSource,
+  }
+}
+
+function sharedExpenseChangeContext(args: {
+  ledger: { currency: string; currencyCode: string | null }
+  participants: Awaited<ReturnType<typeof loadSharedParticipantAccounts>>
+}): ChangeContext {
+  const participantNameMap = new Map<string, string>()
+  for (const participant of args.participants) {
+    participantNameMap.set(
+      participant.ledgerParticipantId,
+      sharedParticipantDisplay(participant).name,
+    )
+  }
+  return {
+    getParticipantName: (id) => participantNameMap.get(id) ?? id,
+    getCategoryName: (id) => resolveCategory(id).name,
+    formatCurrencyCents: (cents, currency) => {
+      const code = currency ?? args.ledger.currencyCode ?? args.ledger.currency
+      const currencyDef = code ? getCurrency(code) : undefined
+      const digits = currencyDef?.decimal_digits ?? 2
+      const sign = cents < 0 ? '-' : ''
+      const abs = Math.abs(cents)
+      const scale = 10 ** digits
+      const whole = Math.floor(abs / scale)
+      if (digits === 0) return `${sign}${code} ${whole}`
+      const frac = abs % scale
+      return `${sign}${code} ${whole}.${frac.toString().padStart(digits, '0')}`
+    },
+    ledgerCurrencyCode: args.ledger.currencyCode ?? args.ledger.currency,
+  }
 }
 
 type ExistingIncomingDocumentRow = {
@@ -770,6 +1257,8 @@ export async function updateSharedExpense(args: {
   expectedVersion: number
   expense: Expense
   accountId: string
+  manualRates?: readonly SharedExpenseFxManualRate[]
+  approval?: SharedExpenseApprovalPlan
 }) {
   const preAccess = await requireActiveSharedExpenseAccess({
     sharedExpenseId: args.sharedExpenseId,
@@ -797,11 +1286,14 @@ export async function updateSharedExpense(args: {
   if (!preExisting) {
     throw new TRPCError({ code: 'NOT_FOUND', message: 'Expense not found' })
   }
+  const preActiveIds = activeParticipantIds(preParticipants)
+  const preExistingIds = storedExpenseParticipantIds(preExisting)
   assertParticipantIdsAllowed({
     expense: args.expense,
-    activeIds: activeParticipantIds(preParticipants),
-    existingIds: storedExpenseParticipantIds(preExisting),
+    activeIds: preActiveIds,
+    existingIds: preExistingIds,
   })
+  const preAllAllowedIds = new Set([...preActiveIds, ...preExistingIds])
 
   await loadIncomingDocumentsInLedger({
     client: prisma,
@@ -809,10 +1301,52 @@ export async function updateSharedExpense(args: {
     documents: args.expense.documents,
   })
   const expenseDate = toSecondPrecision(new Date(args.expense.expenseDate))
-  const conversion = await resolveConversion(args.expense, {
-    ledgerCurrency: preAccess.sharedExpense.ledger.currencyCode,
-    expenseDate,
-  })
+  const preservedExchange =
+    preExisting.conversionSource === 'EXCHANGE'
+      ? preservedExchangeFromStored(
+          preExisting,
+          preAccess.sharedExpense.ledger.currencyCode,
+        )
+      : undefined
+  const [conversion, notificationBoss] = await Promise.all([
+    resolveConversion(
+      args.expense,
+      {
+        ledgerCurrency: preAccess.sharedExpense.ledger.currencyCode,
+        expenseDate,
+      },
+      preservedExchange ? { preserveExchange: preservedExchange } : undefined,
+    ),
+    getApiBoss(),
+  ])
+  let fx: SharedExpenseFxWritePreparation | null = null
+  if (!args.approval) {
+    const preFxSnapshots = await loadSharedExpenseFxSnapshots(
+      prisma,
+      args.sharedExpenseId,
+    )
+    const preCanonical = canonicalItemizedAndPaidFor({
+      expense: args.expense,
+      conversion,
+      memberIds: [...preAllAllowedIds],
+      expenseId: args.expenseId,
+    })
+    fx = await prepareSharedExpenseFx({
+      client: prisma,
+      expense: buildSharedExpenseFxInputRow({
+        id: args.expenseId,
+        ledgerId: preAccess.sharedExpense.ledgerId,
+        expense: args.expense,
+        conversion,
+        paidFor: preCanonical.paidFor,
+        itemizedRemainder: preCanonical.itemizedRemainder ?? null,
+      }),
+      participants: preParticipants,
+      sharedLedger: preAccess.sharedExpense.ledger,
+      existingFxSnapshots: preFxSnapshots,
+      manualRates: args.manualRates,
+    })
+  }
   const promoted = await promoteSharedExpenseUpdateDocuments(
     args.expense.documents,
   )
@@ -859,6 +1393,33 @@ export async function updateSharedExpense(args: {
         activeIds,
         existingIds,
       })
+      const approvalSnapshots = args.approval
+        ? (
+            await validateSharedExpenseApprovalLive({
+              client: tx,
+              sharedExpense: {
+                id: context.sharedExpense.id,
+                ledgerId: context.sharedExpense.ledgerId,
+                currency: context.sharedExpense.ledger.currency,
+                currencyCode: context.sharedExpense.ledger.currencyCode,
+              },
+              participants: context.participants,
+              expected: args.approval,
+              expense: args.expense,
+              existingFxSnapshots: await loadSharedExpenseFxSnapshots(
+                tx,
+                args.sharedExpenseId,
+              ),
+            })
+          ).storedSnapshots
+        : null
+      const storedFxSnapshots = approvalSnapshots ?? fx?.storedSnapshots
+      if (!storedFxSnapshots) {
+        throw new TRPCError({
+          code: 'INTERNAL_SERVER_ERROR',
+          message: 'Shared expense FX snapshots are missing',
+        })
+      }
       const allAllowedIds = new Set([...activeIds, ...existingIds])
       const removedDocuments = existing.documents.filter(
         (existingDoc) =>
@@ -887,6 +1448,7 @@ export async function updateSharedExpense(args: {
         participants: context.participants,
       })
       const oldPairGroups = await findFriendGroupIdsForPairs(tx, oldPairs)
+      const oldPendingGroupIds = pendingFriendGroupIds(context.participants)
 
       const claimed = await tx.expense.updateMany({
         where: {
@@ -1147,22 +1709,41 @@ export async function updateSharedExpense(args: {
         where: { id: args.sharedExpenseId },
         data: { updatedAt: new Date() },
       })
-
-      await logSharedExpenseActivity({
+      await persistSharedExpenseFxSnapshots({
         tx,
-        ledgerId: context.sharedExpense.ledgerId,
-        ledgerCurrencyCode: context.sharedExpense.ledger.currencyCode,
-        type: 'EXPENSE_UPDATED',
-        expenseId: args.expenseId,
-        expense: args.expense,
-        expenseAmount,
-        conversion,
-        actionAccountId: args.accountId,
-        affectedParticipants: collectActivityParticipantIds({
-          expense: args.expense,
-          paidFor: expensePaidFor,
-        }),
+        sharedExpenseId: args.sharedExpenseId,
+        snapshots: storedFxSnapshots,
       })
+
+      const changeSummary = getExpenseChangeSummary(
+        existingSharedExpenseDiffShape(existing),
+        resolvedSharedExpenseDiffShape(args.expense, conversion),
+        sharedExpenseChangeContext({
+          ledger: context.sharedExpense.ledger,
+          participants: context.participants,
+        }),
+      )
+      if (changeSummary) {
+        await recordSharedExpenseWriteActivity({
+          tx,
+          sharedExpenseId: args.sharedExpenseId,
+          ledgerId: context.sharedExpense.ledgerId,
+          ledgerCurrencyCode: context.sharedExpense.ledger.currencyCode,
+          type: 'EXPENSE_UPDATED',
+          expenseId: args.expenseId,
+          expense: args.expense,
+          expenseAmount,
+          conversion,
+          actionAccountId: args.accountId,
+          affectedParticipants: collectActivityParticipantIds({
+            expense: args.expense,
+            paidFor: expensePaidFor,
+          }),
+          changedFields: changeSummary.changedFields,
+          changes: changeSummary.changes,
+          boss: notificationBoss,
+        })
+      }
 
       const stored = await tx.expense.findUnique({
         where: { id: args.expenseId },
@@ -1179,15 +1760,29 @@ export async function updateSharedExpense(args: {
         expense: stored,
         participants: context.participants,
       })
+      const newPendingGroupIds = pendingFriendGroupIds(context.participants)
       await reconcileSharedExpensePairLedgers({
         tx,
         sharedExpenseId: args.sharedExpenseId,
         currency: context.sharedExpense.ledger.currency,
         currencyCode: context.sharedExpense.ledger.currencyCode,
-        oldPairGroups,
+        oldPairGroups: [...new Set([...oldPairGroups, ...oldPendingGroupIds])],
         pairs: newPairs,
+        allowMixedCurrency: true,
+        pendingGroupIds: [
+          ...new Set([
+            ...oldPendingGroupIds,
+            ...newPendingGroupIds,
+            ...(fx?.pendingPairs.map((pair) => pair.pendingFriendGroupId) ??
+              []),
+          ]),
+        ],
       })
 
+      await assertSharedExpenseFxWriteConsistent({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
+      })
       return { expenseId: updated.id, version: updated.version }
     })
   } catch (error) {
@@ -1215,7 +1810,10 @@ export async function updateSharedExpense(args: {
 export async function deleteSharedExpense(args: {
   sharedExpenseId: string
   accountId: string
+  expectedExpenseId?: string | null
+  expectedVersion?: number | null
 }) {
+  const notificationBoss = await getApiBoss()
   const documentUrls = await prisma.$transaction(async (tx) => {
     await lockSharedExpense(tx, args.sharedExpenseId)
     const access = await requireActiveSharedExpenseAccess({
@@ -1226,7 +1824,15 @@ export async function deleteSharedExpense(args: {
     const snapshot = await tx.sharedExpense.findUnique({
       where: { id: args.sharedExpenseId },
       select: {
-        expense: { select: balanceExpenseSelect },
+        expenseId: true,
+        expense: {
+          select: {
+            ...balanceExpenseSelect,
+            version: true,
+            title: true,
+            expenseTimeZone: true,
+          },
+        },
         participants: {
           select: sharedExpenseParticipantSelect,
         },
@@ -1238,13 +1844,47 @@ export async function deleteSharedExpense(args: {
         message: 'Shared expense not found',
       })
     }
+    if (
+      args.expectedExpenseId !== undefined &&
+      (snapshot.expenseId ?? null) !== args.expectedExpenseId
+    ) {
+      throw new SharedExpenseVersionConflictError()
+    }
+    if (
+      args.expectedVersion !== undefined &&
+      (snapshot.expense?.version ?? null) !== args.expectedVersion
+    ) {
+      throw new SharedExpenseVersionConflictError()
+    }
+    await handleSharedExpenseRecurrenceDeletion(tx, {
+      sharedExpenseId: args.sharedExpenseId,
+    })
     const pairs = getRequiredPairsForStoredExpense({
       id: args.sharedExpenseId,
       expense: snapshot.expense,
       participants: snapshot.participants,
     })
     const pairGroupIds = await findFriendGroupIdsForPairs(tx, pairs)
-    await bumpGroupOfflineRevisions(tx, pairGroupIds)
+    await bumpGroupOfflineRevisions(tx, [
+      ...new Set([
+        ...pairGroupIds,
+        ...pendingFriendGroupIds(snapshot.participants),
+      ]),
+    ])
+    if (snapshot.expense) {
+      await recordSharedExpenseDeletionActivity({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
+        ledgerId: access.sharedExpense.ledgerId,
+        ledgerCurrencyCode: access.sharedExpense.ledger.currencyCode,
+        actorAccountId: args.accountId,
+        expense: snapshot.expense,
+        affectedParticipants: [
+          ...storedExpenseParticipantIds(snapshot.expense),
+        ],
+        boss: notificationBoss,
+      })
+    }
 
     const documents = await tx.expenseDocument.findMany({
       where: { ledgerId: access.sharedExpense.ledgerId },

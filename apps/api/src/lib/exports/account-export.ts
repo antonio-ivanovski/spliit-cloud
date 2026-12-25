@@ -99,6 +99,7 @@ export function createAccountExportArtifact(
     usedGroupPrefixes.add(groupPrefix)
     const { snapshot, documents } = createGroupExportSnapshot(selected.source, {
       archivePrefix: groupPrefix,
+      viewerAccountId: source.account.id,
     })
     if (!options.includeDocuments) {
       for (const document of documents) {

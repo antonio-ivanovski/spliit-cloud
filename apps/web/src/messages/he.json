@@ -714,8 +714,15 @@
         "button": "מחק פנקס חבר",
         "dialog": {
           "title": "לתזמן את מחיקת פנקס החבר הזה?",
-          "description": "פנקס החבר שלך עם {name} יהפוך לקריאה בלבד ויימחק לצמיתות בעוד שבעה ימים. כל אחד מכם יכול לבטל את המחיקה לפני כן."
-        }
+          "description": "פנקס החבר שלך עם {name} יהפוך לקריאה בלבד ויימחק לצמיתות בעוד שבעה ימים. כל אחד מכם יכול לבטל את המחיקה לפני כן.",
+          "archiveTitle": "לתזמן ארכוב של פנקס החבר הזה?",
+          "archiveDescription": "לפנקס החבר שלך עם {name} יש היסטוריית הוצאות משותפות שכבר הוסדרה. הוא הופך לקריאה בלבד למשך שבעה ימים, ואז מועבר לארכיון במקום להימחק לצמיתות. ההוצאות, ההסדרים וההיסטוריה המשותפת שלו נשמרים. כל אחד מכם יכול לבטל לפני כן.",
+          "archiveKeptTitle": "שום דבר לא יימחק לצמיתות",
+          "archiveKeptDescription": "אם הפעולה לא תבוטל, פנקס החבר עובר לארכיון ושומר על:",
+          "archivePrompt": "כדי לתזמן ארכוב של פנקס החבר שלך עם {name}, הקלידו את השם בדיוק כפי שהוא מוצג למטה.",
+          "archiveConfirm": "תזמון ארכוב"
+        },
+        "sectionDescriptionArchived": "לפנקס החבר הזה יש היסטוריית הוצאות משותפות שכבר הוסדרה. הוא הופך לקריאה בלבד למשך שבעה ימים ואז מועבר לארכיון במקום להימחק לצמיתות, תוך שמירה על ההיסטוריה וההסדרים שלו. כל אחד מכם יכול לבטל במהלך הזמן הזה."
       }
     },
     "createGroupCard": {
@@ -794,7 +801,18 @@
       "deletionCancelled": "המחיקה המתוזמנת של פנקס החבר שלך עם {name} בוטלה.",
       "deletionCancelledUnnamed": "המחיקה המתוזמנת של פנקס החבר שלך בוטלה.",
       "deletionCompleted": "פנקס החבר שלך עם {name} נמחק לצמיתות.",
-      "deletionCompletedUnnamed": "פנקס החבר שלך נמחק לצמיתות."
+      "deletionCompletedUnnamed": "פנקס החבר שלך נמחק לצמיתות.",
+      "archiveCompleted": "פנקס החבר שלך הועבר לארכיון. ההוצאות וההסדרים שלו עדיין זמינים.",
+      "archiveCancelled": "הארכוב בוטל. פנקס החבר שלך פעיל שוב."
+    },
+    "allSharedExpenses": "כל ההוצאות המשותפות",
+    "archiveSection": {
+      "friend": {
+        "title": "ארכוב פנקס חבר",
+        "description": "הארכוב מקפיא את פנקס החבר הזה בלי להסיר את היסטוריית ההוצאות המשותפות או את ההסדרים שלו. לא ניתן להוסיף או לשנות הוצאות חדשות, ואפשר לבטל את הארכוב בכל עת.",
+        "archive": "ארכוב פנקס חבר",
+        "unarchive": "ביטול ארכוב פנקס חבר"
+      }
     }
   },
   "GroupForm": {
@@ -1590,7 +1608,8 @@
     "invalidColor": "הזן צבע הקס תקין, למשל #1A2B3C.",
     "itemQuantityMaxDecimals": "כמות הפריט תומכת בעד 3 מקומות עשרוניים.",
     "itemQuantityPositive": "כמות הפריט חייבת להיות גדולה מ-0.",
-    "amountPositive": "הסכום חייב להיות גדול מאפס."
+    "amountPositive": "הסכום חייב להיות גדול מאפס.",
+    "sharedSettlementNotAllowed": "לא ניתן להשתמש בתשלומי הסדרה בהוצאות משותפות."
   },
   "Categories": {
     "search": "חפש קטגוריה...",
@@ -3625,7 +3644,13 @@
       "uploadsWriteTitle": "העלאת מסמכים",
       "uploadsWriteDescription": "לצרף תמונות של קבלות ומסמכים אחרים להוצאות בקבוצות שלך.",
       "aiScanTitle": "סריקת קבלות והודעות קוליות",
-      "aiScanDescription": "לקרוא פרטי הוצאות מתמונות של קבלות ומהקלטות קוליות. כל סריקה נספרת במגבלת השימוש בבינה מלאכותית של החשבון שלך, בדיוק כמו סריקה ישירה ב-Spliit Cloud."
+      "aiScanDescription": "לקרוא פרטי הוצאות מתמונות של קבלות ומהקלטות קוליות. כל סריקה נספרת במגבלת השימוש בבינה מלאכותית של החשבון שלך, בדיוק כמו סריקה ישירה ב-Spliit Cloud.",
+      "sharedExpensesReadTitle": "קריאת הוצאות משותפות",
+      "sharedExpensesReadDescription": "הוצאות משותפות שחולקו ישירות עם חברים, כולל סכומים, תאריכים, קטגוריות, משתתפים ואופן החלוקה של כל אחת.",
+      "sharedExpensesManageTitle": "יצירה ועריכה של הוצאות משותפות",
+      "sharedExpensesManageDescription": "להתחיל הוצאות משותפות עם חברים, לשנות טיוטות או הוצאות משותפות שפורסמו, ולעדכן מי מעורב.",
+      "sharedExpensesDeleteTitle": "מחיקת הוצאות משותפות",
+      "sharedExpensesDeleteDescription": "למחוק הוצאות משותפות לצמיתות ולוותר על טיוטות. לא ניתן לבטל."
     },
     "login": {
       "missingTitle": "בקשת הרשאה חסרה",
@@ -4149,7 +4174,10 @@
     "scopeInvitationsManage": "הזמנת אנשים",
     "scopeInvitationsAccept": "הצטרפות לקבוצות",
     "scopeUploadsWrite": "העלאת מסמכים",
-    "scopeAiScan": "סריקת קבלות"
+    "scopeAiScan": "סריקת קבלות",
+    "scopeSharedExpensesRead": "קריאת הוצאות משותפות",
+    "scopeSharedExpensesManage": "ניהול הוצאות משותפות",
+    "scopeSharedExpensesDelete": "מחיקת הוצאות משותפות"
   },
   "PwaUpdate": {
     "waitingFailed": "לא ניתן להחיל את העדכון ב-Spliit Cloud.",
@@ -4800,7 +4828,8 @@
         "title": "איך לקבל את הייצוא הבנקאי",
         "trigger": "איך אמור להיראות קובץ ה-CSV הבנקאי?"
       },
-      "otherAppImporterNote": "מייבאים הוצאות מ-Splitwise או מאפליקציה אחרת? השתמשו ב<importer>מייבא הקבוצות</importer> ובחרו קבוצה קיימת כדי לשמור על הפיצול המקורי של כל הוצאה."
+      "otherAppImporterNote": "מייבאים הוצאות מ-Splitwise או מאפליקציה אחרת? השתמשו ב<importer>מייבא הקבוצות</importer> ובחרו קבוצה קיימת כדי לשמור על הפיצול המקורי של כל הוצאה.",
+      "sharedExpenseImportHint": "מחלקים קובץ CSV עם חברים? ייבאו את השורות במקום זאת כהוצאות משותפות."
     }
   },
   "Sponsor": {
@@ -5317,7 +5346,10 @@
       "participants": "משתתפים",
       "removed": "הוסר",
       "backHome": "חזרה לדף הבית",
-      "pageTitle": "הוצאה משותפת"
+      "pageTitle": "הוצאה משותפת",
+      "duplicate": "שכפול",
+      "duplicating": "משכפל…",
+      "duplicateError": "לא ניתן היה לשכפל את ההוצאה המשותפת הזו."
     },
     "form": {
       "createTitle": "הוצאה משותפת חדשה",
@@ -5336,7 +5368,7 @@
     },
     "new": {
       "title": "חלוקה עם חברים",
-      "description": "בחר חברים שכבר יש להם איתך פנקס חבר באותו מטבע.",
+      "description": "בחרו חבר אחד כדי להוסיף הוצאה ישירות לפנקס שלו, או בחרו כמה חברים כדי לחלק הוצאה אחת.",
       "currencyLabel": "מטבע",
       "friendsLabel": "חברים",
       "selectedCount": "חברים שנבחרו: {count}",
@@ -5345,11 +5377,304 @@
       "creatingDraft": "יוצר טיוטה…",
       "selectAtLeastOne": "בחר לפחות חבר אחד כדי להמשיך.",
       "noFriendsTitle": "אין עדיין חברים לחלוק איתם",
-      "noFriendsDescription": "הוצאות משותפות משתמשות בפנקסי החבר אחד-על-אחד הקיימים שלך באותו מטבע. צור קודם פנקס חבר, ואז חזור לחלק הוצאה אחת.",
+      "noFriendsDescription": "הוצאות משותפות משתמשות בפנקסי החבר האישיים שלך. צרו קודם פנקס חבר, ואז חזרו להוסיף הוצאה.",
       "createFriend": "צור פנקס חבר",
       "loadError": "לא ניתן לטעון את החברים שלך.",
       "retry": "נסה שוב",
-      "draftError": "לא ניתן להתחיל את ההוצאה המשותפת."
+      "draftError": "לא ניתן להתחיל את ההוצאה המשותפת.",
+      "addFriend": "הוספת חבר",
+      "searchPlaceholder": "חפשו חברים",
+      "searchLabel": "חיפוש חברים",
+      "clearSearch": "ניקוי חיפוש",
+      "noSearchResults": "אין חברים שתואמים ל־„{query}”.",
+      "showAllFriends": "הצגת כל החברים",
+      "invited": "הוזמן",
+      "recentTitle": "שילובים אחרונים",
+      "expenseCurrencyLabel": "מטבע ההוצאה",
+      "directLedgerHint": "ההוצאה הזו תירשם ישירות בפנקס החבר שלך עם {name}."
+    },
+    "sharedBadge": "משותפת",
+    "pendingInvite": "הזמנה ממתינה",
+    "all": {
+      "title": "הוצאות משותפות",
+      "description": "כל הוצאה שמחולקת עם חברים, במקום אחד.",
+      "searchPlaceholder": "חפשו הוצאות משותפות…",
+      "searchLabel": "חיפוש הוצאות משותפות",
+      "clearSearch": "ניקוי חיפוש",
+      "loadError": "לא ניתן היה לטעון את ההוצאות המשותפות.",
+      "retry": "נסו שוב",
+      "emptyFiltered": "אין הוצאות משותפות שתואמות לחיפוש.",
+      "empty": "אין עדיין הוצאות משותפות.",
+      "emptyDescription": "חלקו הוצאה אחת עם חברים והיא תופיע כאן."
+    },
+    "fx": {
+      "title": "חובות מומרים",
+      "description": "השערים קופאים בעת השמירה. בדקו כל מטבע יעד לפני ההמשך.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "תאריך השער {date}",
+      "lookupDate": "תאריך חיפוש {date}",
+      "convertedTo": "מומר ל־{amount}",
+      "manualRequired": "הזינו שער ידני עבור {code} כדי להמשיך.",
+      "manualUnavailable": "טרם ידוע על פנקס יעד. נסו שוב כשספק השערים זמין.",
+      "destination": {
+        "none": "אין עדיין פנקס חבר",
+        "noneDescription": "החוב הזה נשאר בפנקס המשותף עד שייווצר פנקס החבר."
+      },
+      "manualRateLabel": "שער ידני עבור {code}",
+      "manualRateHint": "השאירו ריק כדי להשתמש בשער הנוכחי.",
+      "manualRateInvalid": "הזינו שער שגדול מאפס.",
+      "resetRate": "איפוס",
+      "resetRateAria": "איפוס שער {code}",
+      "loading": "מעדכן המרה…",
+      "loadingInitial": "טוען חובות מומרים…",
+      "previousPreview": "התצוגה המקדימה הקודמת",
+      "offline": "התחברו מחדש כדי להציג תצוגה מקדימה של חובות מומרים. השערים ייבדקו לפני שתוכלו לשמור.",
+      "invalidObligations": "השלימו חלוקה תקינה כדי להציג תצוגה מקדימה של חובות מומרים.",
+      "invalidInput": "הזינו תאריך הוצאה ומטבע כדי להציג תצוגה מקדימה של חובות מומרים.",
+      "error": {
+        "title": "לא ניתן היה לטעון שערים עדכניים",
+        "provider": "ספק שערי החליפין אינו זמין. נסו שוב, או הזינו שער ידני למטבע היעד.",
+        "generic": "לא ניתן היה להציג תצוגה מקדימה של חובות מומרים.",
+        "retry": "נסו שוב"
+      },
+      "impact": {
+        "title": "שינויים מהגרסה השמורה",
+        "description": "בהשוואה להוצאה השמורה. דבר לא משתנה עד שתשמרו.",
+        "noChanges": "אין שינויים בחובות או בשערים.",
+        "loading": "טוען המרה שמורה…",
+        "debtsTitle": "שינויי חובות",
+        "ratesTitle": "שינויי שערים",
+        "pair": "{from} → {to}",
+        "original": "מקורי",
+        "converted": "מומר",
+        "before": "שמור: {value}",
+        "after": "חדש: {value}",
+        "none": "לא הוגדר",
+        "unavailable": "לא ניתן היה לטעון את ההמרה השמורה להשוואה.",
+        "waiting": "ממתין להמרה המעודכנת להשוואה.",
+        "status": {
+          "changed": "שונה",
+          "added": "נוסף",
+          "removed": "הוסר"
+        }
+      },
+      "pending": {
+        "badge": "בהמתנה לאישור",
+        "hint": "ייווצר בפועל רק לאחר קבלת האישור מ־{name}."
+      },
+      "saved": {
+        "title": "שערי חליפין שמורים",
+        "description": "השערים האלה נשמרו עם ההוצאה. לא מתבצע חיפוש שערים עדכניים."
+      },
+      "source": {
+        "market": "שער שוק",
+        "manual": "שער ידני",
+        "sameCurrency": "אותו מטבע",
+        "unavailable": "השער אינו זמין"
+      },
+      "destinationPickerLabel": "הוספת מטבע יעד",
+      "destinationPickerPlaceholder": "בחירת מטבע",
+      "destinationPickerHint": "יש לבחור את מטבע הפנקס שאליו להמיר. מטבעות של פנקסי חבר מוצעים כשהם זמינים."
+    },
+    "import": {
+      "success": "יובאו {imported} הוצאות משותפות.",
+      "importError": "לא ניתן להשלים את הייבוא.",
+      "title": "ייבוא הוצאות משותפות",
+      "description": "הביאו ייצוא מ-Spliit, Splitwise, Cospend, Tricount או Settle Up אל הוצאות משותפות עם חברים.",
+      "successTitle": "הייבוא הושלם",
+      "offline": "התחברו לאינטרנט כדי לייבא הוצאות משותפות.",
+      "errorTitle": "הייבוא דורש תשומת לב",
+      "loadFriendsError": "לא ניתן היה לטעון את פנקסי החברים שלך.",
+      "fileLabel": "קובץ ייצוא",
+      "parsing": "קורא ייצוא…",
+      "fileHint": "CSV או JSON של Spliit. הקבצים מפוענחים במכשיר הזה.",
+      "sourceLabel": "קבוצה לייבוא",
+      "mappingTitle": "מי הוא מי",
+      "mappingDescription": "התאימו כל אדם בקובץ אליכם או לפנקס חבר. הזמנות ממתינות נתמכות.",
+      "choosePerson": "בחרו אדם",
+      "you": "אני",
+      "invitedSuffix": "הוזמן",
+      "noSelection": "בחרו לפחות הוצאה תקינה אחת.",
+      "fixSelectedRows": "תקנו שורות עם בעיות או בטלו את הסימון שלהן כדי לייבא.",
+      "done": "סיום",
+      "cancel": "סגירה",
+      "parseError": "לא ניתן לפענח את הקובץ.",
+      "duplicate": {
+        "error": "לא ניתן היה לבדוק כפילויות.",
+        "importAnyway": "ייבוא בכל זאת",
+        "checking": "בודק כפילויות…",
+        "retry": "בדיקת כפילויות מחדש"
+      },
+      "importing": "מייבא…",
+      "importButton": "ייבוא {selected} הוצאות משותפות",
+      "missingMappings": "מפו כל אדם שההוצאות שנבחרו משתמשות בו.",
+      "rowsTitle": "הוצאות לייבוא",
+      "rowsDescription": "בחרו את ההוצאות שייווצרו כהוצאות משותפות.",
+      "selectedCount": "נבחרו {selected} מתוך {total}",
+      "noRows": "לא נמצאו הוצאות בקובץ הזה.",
+      "issues": {
+        "missingTitle": "הכותרת חייבת להכיל לפחות שני תווים.",
+        "invalidAmount": "הסכום חייב להיות ערך שאינו אפס.",
+        "invalidDate": "התאריך אינו תקין.",
+        "settlementCategory": "לא ניתן לייבא שורות הסדר.",
+        "missingCurrency": "המטבע חסר.",
+        "unmappedParticipant": "מפו כל אדם בשורה הזו.",
+        "noFriend": "מפו לפחות אדם אחד לפנקס חבר.",
+        "currencyMismatch": "לא ניתן להשתמש במטבע {currency} עם מטבע פנקס החבר ({friendCurrency}).",
+        "invalidShares": "חלקי החלוקה אינם תקינים."
+      },
+      "trigger": "ייבוא הוצאות משותפות"
+    },
+    "manageParticipants": {
+      "trigger": "ניהול משתתפים",
+      "title": "ניהול משתתפים",
+      "description": "הוסיפו או הסירו אנשים מההוצאה המשותפת הזו. בדקו את החלקים המעודכנים לפני השמירה.",
+      "loading": "טוען משתתפים…",
+      "loadError": "לא ניתן היה לטעון את המשתתפים.",
+      "noAccess": "אין באפשרותכם לנהל משתתפים בהוצאה המשותפת הזו.",
+      "retry": "נסו שוב",
+      "offline": "התחברו מחדש כדי לבצע שינויים",
+      "currentTitle": "בהוצאה הזו",
+      "currentDescription": "בטלו את הסימון של כל מי שלא צריך להיות חלק מההוצאה המשותפת הזו.",
+      "creatorBadge": "יוצר",
+      "pendingBadge": "הזמנה ממתינה",
+      "removingBadge": "בהסרה",
+      "addedBadge": "בהוספה",
+      "restoredBadge": "הוספה מחדש",
+      "removeLabel": "הסרת {name}",
+      "removeShort": "הסרה",
+      "removeAddedLabel": "הסרת {name} מהתוספות",
+      "noSearchResults": "אין חברים שתואמים לחיפוש.",
+      "selectEveryone": "בחרו את כולם",
+      "balanceSummary": "שולם {paid} · חלק {share}",
+      "afterBalanceSummary": "אחרי: שולם {paid} · חלק {share}",
+      "newParticipantHint": "משתתף חדש",
+      "redirectNote": "הסכומים מחולקים באופן שווה בין האנשים שתבחרו.",
+      "addTitle": "הוספת אנשים",
+      "addDescription": "בחרו חברים שכבר יש לכם איתם פנקס חבר, כולל הזמנות ממתינות.",
+      "searchPlaceholder": "חפשו חברים…",
+      "noFriendsTitle": "אין עוד מי להוסיף",
+      "noFriendsDescription": "כל מי שאפשר לחלוק איתו כבר נמצא בהוצאה הזו.",
+      "addFriendLabel": "הוספת {name}",
+      "addPrefix": "הוספת ",
+      "friendPendingMeta": "הזמנה ממתינה · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "לכלול אנשים חדשים בחלוקה",
+      "includeAddedDescription": "החלק שלהם מחולק באופן שווה יחד עם החלוקה הנוכחית; היחסים הקיימים נשמרים.",
+      "reallocateTitle": "חלוקה מחדש של הסכומים של {name}",
+      "reallocatePaidByLabel": "שולם {amount}",
+      "reallocatePaidByHelp": "בחרו מי ייקח על עצמו את התשלום הזה. הוא יחולק באופן שווה בין האנשים שתבחרו.",
+      "reallocatePaidForLabel": "חלק {amount}",
+      "reallocatePaidForHelp": "בחרו מי יקבל את החלק הזה. הוא יחולק באופן שווה בין האנשים שתבחרו.",
+      "reallocateTargetsLegend": "בחירת מקבלים",
+      "preview": "תצוגה מקדימה של השינויים",
+      "previewing": "מציג תצוגה מקדימה…",
+      "save": "שמירת שינויים",
+      "saving": "שומר…",
+      "cancel": "ביטול",
+      "previewReady": "החלקים מוכנים לשמירה.",
+      "previewBlocked": "סיימו את החלוקות מחדש לפני השמירה.",
+      "previewHint": "הציגו תצוגה מקדימה של השינויים כדי לראות את החלקים המעודכנים במדויק לפני השמירה.",
+      "previewError": "לא ניתן היה להציג תצוגה מקדימה של השינויים האלה.",
+      "saveError": "לא ניתן היה לשמור את שינויי המשתתפים.",
+      "saved": "המשתתפים עודכנו.",
+      "conflict": "ההוצאה המשותפת הזו השתנתה בזמן שערכתם אותה. סגרו ופתחו מחדש כדי לטעון את הגרסה העדכנית.",
+      "noChanges": "בחרו לפחות אדם אחד להוספה או להסרה.",
+      "blockers": {
+        "cannotRemoveCreator": "לא ניתן להסיר את עצמכם מההוצאה המשותפת.",
+        "cannotRemoveLastParticipant": "הוצאה משותפת דורשת לפחות שני משתתפים.",
+        "paidByReallocationRequired": "בחרו מי ייקח על עצמו את הסכום ששולם על ידי {name}.",
+        "paidForReallocationRequired": "בחרו מי יקבל את החלק שהוקצה ל־{name}.",
+        "duplicateReallocationInstruction": "אפשר להגדיר חלוקה מחדש אחת בלבד לכל משתתף.",
+        "duplicateReallocationTarget": "מקבל יכול להופיע פעם אחת בלבד בחלוקה מחדש.",
+        "emptyReallocationTargets": "בחרו לפחות אדם אחד שיקבל את הסכום שחולק מחדש.",
+        "invalidReallocationTarget": "בחרו רק משתתפים שנשארים או שנוספו זה עתה.",
+        "invalidShares": "חלוקת החלקים שהתקבלה אינה תקינה.",
+        "unknownReallocationParticipant": "חלוקה מחדש מתייחסת למשתתף שאינו בהסרה.",
+        "unknownRemovedParticipant": "משתתף שנמצא בהסרה אינו פעיל עוד."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "הזינו מרווח חזרה מ־1 עד 99.",
+      "countInvalid": "הזינו לפחות מופע אחד.",
+      "endDateInvalid": "בחרו תאריך סיום.",
+      "saveError": "לא ניתן היה לשמור את לוח הזמנים החוזר.",
+      "actionError": "לא ניתן היה לעדכן את לוח הזמנים החוזר.",
+      "title": "חזרה על ההוצאה הזו",
+      "description": "הפכו את ההוצאה המשותפת הזו ללוח זמנים חוזר.",
+      "ruleSummary": "כל {interval} {frequency}",
+      "occurrenceCount": "נוצרו: {created}",
+      "nextOccurrence": "המופע הבא: {date}",
+      "completedDescription": "לוח הזמנים החוזר הזה הסתיים.",
+      "cancelledDescription": "המופעים העתידיים בוטלו.",
+      "creatorOnly": "רק היוצר יכול לנהל את לוח הזמנים החוזר.",
+      "intervalLabel": "חזרה כל",
+      "frequencyLabel": "תדירות",
+      "endLabel": "מסתיים",
+      "countLabel": "מספר המופעים",
+      "endDateLabel": "תאריך סיום",
+      "saving": "שומר…",
+      "saveSchedule": "שמירת לוח הזמנים",
+      "startRepeating": "התחלת חזרה",
+      "cancelEdit": "ביטול",
+      "pausing": "משהה…",
+      "pause": "השהיה",
+      "resuming": "ממשיך…",
+      "resume": "המשך",
+      "editSchedule": "עריכת לוח הזמנים",
+      "cancelSchedule": "ביטול לוח הזמנים",
+      "cancelConfirmTitle": "לבטל את לוח הזמנים החוזר הזה?",
+      "cancelConfirmDescription": "המופעים הקיימים נשארים בהיסטוריה שלך. לא ייווצרו מופעים חדשים.",
+      "cancelling": "מבטל…",
+      "cancelConfirmAction": "ביטול מופעים עתידיים",
+      "cancelConfirmKeep": "השאירו את לוח הזמנים",
+      "endOption": {
+        "INDEFINITE": "ללא סוף",
+        "COUNT": "אחרי מספר מופעים",
+        "DATE": "בתאריך מסוים"
+      },
+      "frequencyOption": {
+        "DAILY": "יומי",
+        "WEEKLY": "שבועי",
+        "MONTHLY": "חודשי",
+        "YEARLY": "שנתי"
+      },
+      "frequencyUnit": {
+        "DAILY": "ימים",
+        "WEEKLY": "שבועות",
+        "MONTHLY": "חודשים",
+        "YEARLY": "שנים"
+      },
+      "notScheduled": "לא מתוזמן",
+      "loadError": "לא ניתן היה לטעון את לוח הזמנים החוזר.",
+      "loading": "טוען לוח זמנים חוזר…",
+      "manageDescription": "הגדירו או נהלו כיצד ההוצאה הזו חוזרת.",
+      "manageTitle": "לוח זמנים חוזר",
+      "status": {
+        "ACTIVE": "פעיל",
+        "PAUSED": "מושהה",
+        "COMPLETED": "הושלם",
+        "CANCELLED": "בוטל"
+      }
+    },
+    "settlementAwareness": {
+      "title": "מצב ההסדרה",
+      "scopeNote": "מצב ההסדרה משקף כל פנקס חבר שלם, כולל הוצאות משותפות אחרות ותשלומי הסדרה. הוא לא מסמן את ההוצאה הזו כשולמה או כמוסדרת.",
+      "thisExpenseOwesYou": "בהוצאה הזו, {name} חייב לך {amount}.",
+      "thisExpenseYouOwe": "בהוצאה הזו, החוב שלך ל{name} הוא {amount}.",
+      "pendingBadge": "הזמנה ממתינה",
+      "ledgerSettled": "ההסדרה עם {name} בפנקס החבר הושלמה.",
+      "ledgerYouOwe": "בסך הכול בפנקס החבר, החוב שלך ל{name} הוא {amount}.",
+      "ledgerOwesYou": "בסך הכול בפנקס החבר, {name} חייב לך {amount}.",
+      "ledgerUnknown": "לא ניתן עדיין לאשר את מצב ההסדרה עם {name}.",
+      "unknownMissingFx": "לא ניתן היה להמיר את ההוצאה הזו למטבע פנקס החבר, ולכן ייתכן שהיא לא נכללת ביתרה הזו.",
+      "unknownProjection": "ההוצאה הזו עדיין לא משתקפת בפנקס החבר ההוא, ולכן ייתכן שהיא לא נכללת ביתרה הזו.",
+      "pendingNote": "זהו פנקס חבר ממתין עבור ההזמנה.",
+      "ledgerUnavailable": "אין פנקס חבר זמין לבדיקת ההסדרה עם {name}.",
+      "openLedger": "פתחו פנקס חבר",
+      "openLedgerLabel": "פתחו פנקס חבר עם {name}",
+      "openPendingLedger": "פתחו פנקס חבר ממתין",
+      "openPendingLedgerLabel": "פתחו פנקס חבר ממתין עם {name}"
     }
   }
 }

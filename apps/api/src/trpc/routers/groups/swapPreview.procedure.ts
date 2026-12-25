@@ -1,9 +1,13 @@
 import { Effect } from 'effect'
 import { z } from 'zod'
 
-import { prisma } from '@spliit/db'
+import { GroupType, prisma } from '@spliit/db'
 import { getCurrency, swapPairBaseForExpense } from '@spliit/domain'
 
+import {
+  loadFriendLedgerSharedSwapState,
+  planFriendSharedSwapRedenomination,
+} from '../../../lib/api/shared-expenses/swap'
 import {
   authorizeSwapAccess,
   mapSwapErrorToTRPC,
@@ -48,6 +52,23 @@ export const swapPreviewProcedure = apiProcedure('spliit:groups:read')
       action: 'preview',
     })
 
+    const sharedState =
+      group.groupType === GroupType.FRIEND
+        ? await loadFriendLedgerSharedSwapState({
+            client: prisma,
+            groupId: group.id,
+          })
+        : null
+    const sharedRateInputs = sharedState
+      ? planFriendSharedSwapRedenomination({
+          projections: sharedState.projections,
+          targetLedger: {
+            currency: getCurrency(newCode)?.symbol ?? newCode,
+            currencyCode: newCode,
+          },
+        }).rateInputs
+      : []
+
     const total = await prisma.expense.count({
       where: { ledgerId: ledger.id },
     })
@@ -68,7 +89,7 @@ export const swapPreviewProcedure = apiProcedure('spliit:groups:read')
     })
     const truncated = rows.length > PREVIEW_TRUNCATE
     const sliced = truncated ? rows.slice(0, PREVIEW_TRUNCATE) : rows
-    const inputs = sliced.map(toSwapExpenseInput)
+    const inputs = [...sliced.map(toSwapExpenseInput), ...sharedRateInputs]
     // Single-pair scope: keep only expenses routed through the requested
     // pair base (same rule as the pair cards). Cleared rows belong to no
     // pair and drop out. The set below is a subset of the capped page

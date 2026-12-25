@@ -4,6 +4,8 @@ import type { UseFormReturn } from 'react-hook-form'
 import { useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { SharedSavePresetButton } from '@/app/shared-expenses/shared-save-preset-button'
+import type { SharedPresetPersistence } from '@/app/shared-expenses/shared-split-presets'
 import {
   Card,
   CardContent,
@@ -57,6 +59,8 @@ export function PaidByCard(props: {
   presetsLoading?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Local personal preset persistence for shared-expense mode. */
+  sharedPresets?: SharedPresetPersistence | null
   /** Shared expenses have no group split presets. */
   hidePresets?: boolean
   initialLoadedPreset?: SplitPreset | null
@@ -75,6 +79,7 @@ export function PaidByCard(props: {
     presetsLoading,
     canManageShared,
     canManagePersonal,
+    sharedPresets,
     hidePresets,
     initialLoadedPreset,
     initialLoadedSource,
@@ -424,31 +429,56 @@ export function PaidByCard(props: {
               onSaveChanges={() => saveChangesRef.current()}
               onSelect={applyPaidByPreset}
             />
-            {canSaveCurrentPaidBy && canCreatePreset && (
-              <SavePresetButton
-                group={group}
-                groupCurrency={groupCurrency}
-                target="PAID_BY"
-                paidBy={savePaidBy}
-                splitMode={savePaidBySplitMode}
-                existingPreset={loadedPreset}
-                modified={paidByModified}
-                onSaved={() => {
-                  setLoadedPreset(null)
-                  setLoadedSource(null)
-                }}
-                onSaveChangesReady={(save) => {
-                  saveChangesRef.current = save
-                }}
-                onSaveAsReady={(saveAs) => {
-                  saveAsRef.current = saveAs
-                }}
-                onUpdated={(preset) => setLoadedPreset(preset)}
-                hideTrigger
-                canManageShared={canManageShared}
-                canManagePersonal={canManagePersonal}
-              />
-            )}
+            {canSaveCurrentPaidBy &&
+              canCreatePreset &&
+              (sharedPresets ? (
+                <SharedSavePresetButton
+                  group={group}
+                  groupCurrency={groupCurrency}
+                  target="PAID_BY"
+                  paidBy={savePaidBy}
+                  splitMode={savePaidBySplitMode}
+                  existingPreset={loadedPreset}
+                  modified={paidByModified}
+                  persistence={sharedPresets}
+                  onSaved={() => {
+                    setLoadedPreset(null)
+                    setLoadedSource(null)
+                  }}
+                  onSaveChangesReady={(save) => {
+                    saveChangesRef.current = save
+                  }}
+                  onSaveAsReady={(saveAs) => {
+                    saveAsRef.current = saveAs
+                  }}
+                  onUpdated={(preset) => setLoadedPreset(preset)}
+                  hideTrigger
+                />
+              ) : (
+                <SavePresetButton
+                  group={group}
+                  groupCurrency={groupCurrency}
+                  target="PAID_BY"
+                  paidBy={savePaidBy}
+                  splitMode={savePaidBySplitMode}
+                  existingPreset={loadedPreset}
+                  modified={paidByModified}
+                  onSaved={() => {
+                    setLoadedPreset(null)
+                    setLoadedSource(null)
+                  }}
+                  onSaveChangesReady={(save) => {
+                    saveChangesRef.current = save
+                  }}
+                  onSaveAsReady={(saveAs) => {
+                    saveAsRef.current = saveAs
+                  }}
+                  onUpdated={(preset) => setLoadedPreset(preset)}
+                  hideTrigger
+                  canManageShared={canManageShared}
+                  canManagePersonal={canManagePersonal}
+                />
+              ))}
           </div>
         )}
         <CardDescription>

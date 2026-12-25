@@ -70,6 +70,7 @@ export const offlineSnapshotProcedure = protectedProcedure
         balances: snapshot.balances,
         revision: snapshot.revision,
         expenses: snapshot.expenses,
+        sharedExpenses: snapshot.sharedExpenses,
         totalCount: snapshot.totalCount,
         downloadedCount: snapshot.downloadedCount,
         hasMore,

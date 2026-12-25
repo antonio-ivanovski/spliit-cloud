@@ -188,7 +188,11 @@ export async function loadAccountExportSource(
     )
   }
 
-  const loadedGroups = await loadGroupExportSources(selectedGroupIds, client)
+  const loadedGroups = await loadGroupExportSources(
+    selectedGroupIds,
+    client,
+    accountId,
+  )
   const sourceByGroupId = new Map(
     loadedGroups.map((source) => [source.id, source]),
   )

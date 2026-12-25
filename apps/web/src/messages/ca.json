@@ -714,8 +714,15 @@
         "button": "Suprimeix el registre d'amistat",
         "dialog": {
           "title": "Vols programar la supressió d'aquest registre d'amistat?",
-          "description": "El teu registre d'amistat amb {name} passarà a ser només de lectura i se suprimirà definitivament d'aquí a set dies. Qualsevol dels dos pot cancel·lar la supressió abans d'aleshores."
-        }
+          "description": "El teu registre d'amistat amb {name} passarà a ser només de lectura i se suprimirà definitivament d'aquí a set dies. Qualsevol dels dos pot cancel·lar la supressió abans d'aleshores.",
+          "archiveTitle": "Vols programar l'arxivament d'aquest registre d'amistat?",
+          "archiveDescription": "El teu registre d'amistat amb {name} té historial de despeses compartides liquidat. Passarà a ser només de lectura durant set dies i després s'arxivarà en lloc de suprimir-se definitivament. Les seves despeses, liquidacions i historial compartit es conservaran. Qualsevol dels dos pot cancel·lar-ho abans d'aleshores.",
+          "archiveKeptTitle": "No se suprimirà res permanentment",
+          "archiveKeptDescription": "Si no cancel·les, el registre d'amistat es mou a Arxivats i conserva:",
+          "archivePrompt": "Per programar l'arxivament del teu registre d'amistat amb {name}, escriu el nom exactament tal com es mostra a continuació.",
+          "archiveConfirm": "Programa l'arxivament"
+        },
+        "sectionDescriptionArchived": "Aquest registre d'amistat té historial de despeses compartides liquidat. Passa a ser només de lectura durant set dies i després s'arxiva en lloc de suprimir-se definitivament, conservant l'historial i les liquidacions. Qualsevol dels dos pot cancel·lar-ho durant aquest temps."
       }
     },
     "createGroupCard": {
@@ -794,7 +801,18 @@
       "deletionCancelled": "S'ha cancel·lat la supressió programada del teu registre d'amistat amb {name}.",
       "deletionCancelledUnnamed": "S'ha cancel·lat la supressió programada del teu registre d'amistat.",
       "deletionCompleted": "El teu registre d'amistat amb {name} s'ha suprimit definitivament.",
-      "deletionCompletedUnnamed": "El teu registre d'amistat s'ha suprimit definitivament."
+      "deletionCompletedUnnamed": "El teu registre d'amistat s'ha suprimit definitivament.",
+      "archiveCompleted": "S'ha arxivat el teu registre d'amistat. Les seves despeses i liquidacions encara estan disponibles.",
+      "archiveCancelled": "S'ha cancel·lat l'arxivament. El teu registre d'amistat torna a estar actiu."
+    },
+    "allSharedExpenses": "Totes les despeses compartides",
+    "archiveSection": {
+      "friend": {
+        "title": "Arxivar el registre d'amistat",
+        "description": "Arxivar congela aquest registre d'amistat sense eliminar-ne l'historial de despeses compartides ni les liquidacions. No es poden afegir ni modificar despeses noves i el pots desarxivar en qualsevol moment.",
+        "archive": "Arxiva el registre d'amistat",
+        "unarchive": "Desarxivar el registre d'amistat"
+      }
     }
   },
   "GroupForm": {
@@ -1590,7 +1608,8 @@
     "invalidColor": "Introdueix un color hexadecimal vàlid, com ara #1A2B3C.",
     "itemQuantityMaxDecimals": "La quantitat de l'element admet com a màxim tres decimals.",
     "itemQuantityPositive": "La quantitat de l'element ha de ser superior a 0.",
-    "amountPositive": "L'import ha de ser més gran que zero."
+    "amountPositive": "L'import ha de ser més gran que zero.",
+    "sharedSettlementNotAllowed": "Els pagaments de liquidació no es poden utilitzar en despeses compartides."
   },
   "Categories": {
     "search": "Cercar categoria...",
@@ -3623,7 +3642,13 @@
       "uploadsWriteTitle": "Pujar documents",
       "uploadsWriteDescription": "Adjuntar fotos de tiquets i altres documents a les despeses dels teus grups.",
       "aiScanTitle": "Escanejar tiquets i notes de veu",
-      "aiScanDescription": "Llegir les dades de les despeses a partir de fotos de tiquets i enregistraments de veu. Cada escaneig compta per al límit d'ús d'IA del teu compte, igual que quan escanejes directament a Spliit Cloud."
+      "aiScanDescription": "Llegir les dades de les despeses a partir de fotos de tiquets i enregistraments de veu. Cada escaneig compta per al límit d'ús d'IA del teu compte, igual que quan escanejes directament a Spliit Cloud.",
+      "sharedExpensesReadTitle": "Llegeix les despeses compartides",
+      "sharedExpensesReadDescription": "Despeses compartides que divideixes directament amb amics, inclosos imports, dates, categories, participants i com es divideix cadascuna.",
+      "sharedExpensesManageTitle": "Crea i edita despeses compartides",
+      "sharedExpensesManageDescription": "Inicia despeses compartides amb amics, canvia els esborranys o les despeses compartides publicades i actualitza qui hi participa.",
+      "sharedExpensesDeleteTitle": "Suprimeix les despeses compartides",
+      "sharedExpensesDeleteDescription": "Suprimeix permanentment les despeses compartides i abandona els esborranys. Aquesta acció no es pot desfer."
     },
     "login": {
       "missingTitle": "Falta la sol·licitud d'autorització",
@@ -4147,7 +4172,10 @@
     "scopeInvitationsManage": "Convidar persones",
     "scopeInvitationsAccept": "Unir-se a grups",
     "scopeUploadsWrite": "Pujar documents",
-    "scopeAiScan": "Escanejar tiquets"
+    "scopeAiScan": "Escanejar tiquets",
+    "scopeSharedExpensesRead": "Llegeix les despeses compartides",
+    "scopeSharedExpensesManage": "Gestiona les despeses compartides",
+    "scopeSharedExpensesDelete": "Suprimeix les despeses compartides"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud no ha pogut aplicar l'actualització.",
@@ -4793,7 +4821,8 @@
         "title": "Com obtenir l'exportació del banc",
         "trigger": "Com ha de ser el meu CSV bancari?"
       },
-      "otherAppImporterNote": "Importes despeses de Splitwise o d’una altra aplicació? Fes servir l’<importer>importador de grups</importer> i selecciona un grup existent per mantenir la divisió original de cada despesa."
+      "otherAppImporterNote": "Importes despeses de Splitwise o d’una altra aplicació? Fes servir l’<importer>importador de grups</importer> i selecciona un grup existent per mantenir la divisió original de cada despesa.",
+      "sharedExpenseImportHint": "Divideixes un CSV amb amics? Importa les files com a despeses compartides."
     }
   },
   "Sponsor": {
@@ -5310,7 +5339,10 @@
       "participants": "Els participants",
       "removed": "Eliminat",
       "backHome": "Tornar a l'inici",
-      "pageTitle": "Despesa compartida"
+      "pageTitle": "Despesa compartida",
+      "duplicate": "Duplica",
+      "duplicating": "Duplicant…",
+      "duplicateError": "No s'ha pogut duplicar aquesta despesa compartida."
     },
     "form": {
       "createTitle": "Nova despesa compartida",
@@ -5329,7 +5361,7 @@
     },
     "new": {
       "title": "Divideix despeses amb amics",
-      "description": "Tria amics amb qui ja tinguis un registre d'amistat en la mateixa divisa.",
+      "description": "Tria un amic per afegir una despesa directament al seu registre, o selecciona'n diversos per dividir una despesa.",
       "currencyLabel": "Divisa",
       "friendsLabel": "Amics",
       "selectedCount": "Amics seleccionats: {count}",
@@ -5338,11 +5370,304 @@
       "creatingDraft": "Creant l'esborrany…",
       "selectAtLeastOne": "Selecciona com a mínim un amic per continuar.",
       "noFriendsTitle": "Encara no tens amics amb qui dividir despeses",
-      "noFriendsDescription": "Les despeses compartides utilitzen els registres d'amistat individuals que ja tens en la mateixa divisa. Crea primer un registre d'amistat i després torna per dividir una despesa.",
+      "noFriendsDescription": "Les despeses compartides utilitzen els teus registres d'amistat individuals. Crea primer un registre d'amistat i després torna per afegir una despesa.",
       "createFriend": "Crea un registre d'amistat",
       "loadError": "No s'han pogut carregar els teus amics.",
       "retry": "Tornar-ho a intentar",
-      "draftError": "No s'ha pogut iniciar la despesa compartida."
+      "draftError": "No s'ha pogut iniciar la despesa compartida.",
+      "addFriend": "Afegeix un amic",
+      "searchPlaceholder": "Cerca amics",
+      "searchLabel": "Cerca amics",
+      "clearSearch": "Esborra la cerca",
+      "noSearchResults": "Cap amic coincideix amb \"{query}\".",
+      "showAllFriends": "Mostra tots els amics",
+      "invited": "Convidat",
+      "recentTitle": "Combinacions recents",
+      "expenseCurrencyLabel": "Moneda de la despesa",
+      "directLedgerHint": "Aquesta despesa es registrarà directament al teu registre d'amistat amb {name}."
+    },
+    "sharedBadge": "Compartida",
+    "pendingInvite": "Invitació pendent",
+    "all": {
+      "title": "Despeses compartides",
+      "description": "Totes les despeses que divideixes amb amics, en un sol lloc.",
+      "searchPlaceholder": "Cerca despeses compartides…",
+      "searchLabel": "Cerca despeses compartides",
+      "clearSearch": "Esborra la cerca",
+      "loadError": "No s'han pogut carregar les despeses compartides.",
+      "retry": "Torna-ho a provar",
+      "emptyFiltered": "Cap despesa compartida coincideix amb la cerca.",
+      "empty": "Encara no hi ha despeses compartides.",
+      "emptyDescription": "Divideix una despesa amb amics i apareixerà aquí."
+    },
+    "fx": {
+      "title": "Deutes convertits",
+      "description": "Els tipus de canvi es congelen en desar. Revisa cada moneda de destinació abans de continuar.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Data del tipus {date}",
+      "lookupDate": "Consulta {date}",
+      "convertedTo": "convertit a {amount}",
+      "manualRequired": "Introdueix un tipus manual per a {code} per continuar.",
+      "manualUnavailable": "Encara no es coneix cap llibre de destinació. Torna-ho a provar quan el proveïdor de tipus estigui disponible.",
+      "destination": {
+        "none": "Encara no hi ha cap registre entre tots dos",
+        "noneDescription": "Aquest deute es manté al llibre compartit fins que existeixi el registre entre tots dos."
+      },
+      "manualRateLabel": "Tipus manual per a {code}",
+      "manualRateHint": "Deixa-ho en blanc per utilitzar el tipus actual.",
+      "manualRateInvalid": "Introdueix un tipus més gran que zero.",
+      "resetRate": "Restableix",
+      "resetRateAria": "Restableix el tipus de {code}",
+      "loading": "S'està actualitzant la conversió…",
+      "loadingInitial": "S'estan carregant els deutes convertits…",
+      "previousPreview": "Previsualització anterior",
+      "offline": "Torna a connectar-te per previsualitzar els deutes convertits. Els tipus es comprovaran abans que puguis desar.",
+      "invalidObligations": "Completa un repartiment vàlid per previsualitzar els deutes convertits.",
+      "invalidInput": "Afegeix una data i una moneda a la despesa per previsualitzar els deutes convertits.",
+      "error": {
+        "title": "No s'han pogut carregar els tipus de canvi en directe",
+        "provider": "El proveïdor de tipus de canvi no està disponible. Torna-ho a provar o introdueix un tipus manual per a la moneda de destinació.",
+        "generic": "No s'han pogut previsualitzar els deutes convertits.",
+        "retry": "Torna-ho a provar"
+      },
+      "impact": {
+        "title": "Canvis respecte a la versió desada",
+        "description": "En comparació amb la despesa desada. No canvia res fins que desis.",
+        "noChanges": "No hi ha canvis en deutes ni tipus.",
+        "loading": "Carregant la conversió desada…",
+        "debtsTitle": "Canvis en els deutes",
+        "ratesTitle": "Canvis en els tipus",
+        "pair": "{from} → {to}",
+        "original": "Valor original",
+        "converted": "Convertit",
+        "before": "Desat: {value}",
+        "after": "Nou: {value}",
+        "none": "No definit",
+        "unavailable": "No s'ha pogut carregar la conversió desada per comparar-la.",
+        "waiting": "S'està esperant la conversió actualitzada per comparar.",
+        "status": {
+          "changed": "Canviat",
+          "added": "Afegit",
+          "removed": "Eliminat"
+        }
+      },
+      "pending": {
+        "badge": "Pendent d'acceptació",
+        "hint": "Només es materialitza després que {name} ho accepti."
+      },
+      "saved": {
+        "title": "Tipus de canvi desats",
+        "description": "Aquests tipus es van desar amb la despesa. No es fa cap consulta de tipus en directe."
+      },
+      "source": {
+        "market": "Tipus de mercat",
+        "manual": "Tipus manual",
+        "sameCurrency": "Mateixa moneda",
+        "unavailable": "Tipus no disponible"
+      },
+      "destinationPickerLabel": "Afegeix una moneda de destinació",
+      "destinationPickerPlaceholder": "Selecciona una moneda",
+      "destinationPickerHint": "Tria la moneda del registre a la qual vols convertir. Les monedes dels registres d'amistat es suggereixen quan estan disponibles."
+    },
+    "import": {
+      "success": "S'han importat {imported} despeses compartides.",
+      "importError": "No s'ha pogut completar la importació.",
+      "title": "Importa despeses compartides",
+      "description": "Porta una exportació de Spliit, Splitwise, Cospend, Tricount o Settle Up a les despeses compartides amb amics.",
+      "successTitle": "Importació completada",
+      "offline": "Connecta't a Internet per importar despeses compartides.",
+      "errorTitle": "La importació necessita atenció",
+      "loadFriendsError": "No s'han pogut carregar els teus registres d'amistat.",
+      "fileLabel": "Fitxer d'exportació",
+      "parsing": "Llegint l'exportació…",
+      "fileHint": "CSV o JSON de Spliit. Els fitxers es processen en aquest dispositiu.",
+      "sourceLabel": "Grup per importar",
+      "mappingTitle": "Qui és qui",
+      "mappingDescription": "Associa cada persona del fitxer amb tu mateix o amb un registre d'amistat. Les invitacions pendents són compatibles.",
+      "choosePerson": "Tria una persona",
+      "you": "Tu",
+      "invitedSuffix": "Convidat",
+      "noSelection": "Selecciona com a mínim una despesa vàlida.",
+      "fixSelectedRows": "Corregeix o desmarca les files amb problemes per importar.",
+      "done": "Fet",
+      "cancel": "Tanca",
+      "parseError": "No s'ha pogut analitzar el fitxer.",
+      "duplicate": {
+        "error": "No s'han pogut comprovar els duplicats.",
+        "importAnyway": "Importa igualment",
+        "checking": "S'estan comprovant els duplicats…",
+        "retry": "Torna a comprovar"
+      },
+      "importing": "Important…",
+      "importButton": "Importa {selected} despeses compartides",
+      "missingMappings": "Assigna cada persona utilitzada per les despeses seleccionades.",
+      "rowsTitle": "Despeses per importar",
+      "rowsDescription": "Selecciona les despeses que vols crear com a despeses compartides.",
+      "selectedCount": "{selected} de {total} seleccionades",
+      "noRows": "No s'han trobat despeses en aquest fitxer.",
+      "issues": {
+        "missingTitle": "El títol ha de tenir com a mínim dos caràcters.",
+        "invalidAmount": "L'import ha de ser un valor diferent de zero.",
+        "invalidDate": "La data no és vàlida.",
+        "settlementCategory": "Les files de liquidació no es poden importar.",
+        "missingCurrency": "Falta la moneda.",
+        "unmappedParticipant": "Assigna cada persona d'aquesta fila.",
+        "noFriend": "Assigna com a mínim una persona a un registre d'amistat.",
+        "currencyMismatch": "La moneda {currency} no es pot utilitzar amb la moneda del registre d'amistat ({friendCurrency}).",
+        "invalidShares": "Les parts del repartiment no són vàlides."
+      },
+      "trigger": "Importa despeses compartides"
+    },
+    "manageParticipants": {
+      "trigger": "Gestiona els participants",
+      "title": "Gestiona els participants",
+      "description": "Afegeix o elimina persones d'aquesta despesa compartida. Revisa les parts actualitzades abans de desar.",
+      "loading": "Carregant els participants…",
+      "loadError": "No s'han pogut carregar els participants.",
+      "noAccess": "No pots gestionar els participants d'aquesta despesa compartida.",
+      "retry": "Torna-ho a provar",
+      "offline": "Torna a connectar-te per fer canvis",
+      "currentTitle": "En aquesta despesa",
+      "currentDescription": "Desmarca qualsevol persona que ja no hagi de formar part d'aquesta despesa compartida.",
+      "creatorBadge": "Creador",
+      "pendingBadge": "Invitació pendent",
+      "removingBadge": "Eliminant",
+      "addedBadge": "Afegint",
+      "restoredBadge": "Tornant a afegir",
+      "removeLabel": "Elimina {name}",
+      "removeShort": "Elimina",
+      "removeAddedLabel": "Elimina {name} de les addicions",
+      "noSearchResults": "Cap amic coincideix amb la cerca.",
+      "selectEveryone": "Selecciona tothom",
+      "balanceSummary": "Pagat {paid} · Part {share}",
+      "afterBalanceSummary": "Després: Pagat {paid} · Part {share}",
+      "newParticipantHint": "Participant nou",
+      "redirectNote": "Els imports es divideixen a parts iguals entre les persones que seleccionis.",
+      "addTitle": "Afegeix persones",
+      "addDescription": "Tria amics que ja tinguin un registre d'amistat amb tu, incloses les invitacions pendents.",
+      "searchPlaceholder": "Cerca amics…",
+      "noFriendsTitle": "No hi ha ningú més per afegir",
+      "noFriendsDescription": "Tothom amb qui pots dividir ja forma part d'aquesta despesa.",
+      "addFriendLabel": "Afegeix {name}",
+      "addPrefix": "Afegeix ",
+      "friendPendingMeta": "Invitació pendent · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Inclou les persones noves en el repartiment",
+      "includeAddedDescription": "La seva part es divideix a parts iguals amb el repartiment actual; les proporcions existents es mantenen.",
+      "reallocateTitle": "Redistribueix els imports de {name}",
+      "reallocatePaidByLabel": "Pagat {amount}",
+      "reallocatePaidByHelp": "Tria qui assumeix aquest pagament. Es divideix a parts iguals entre les persones que seleccionis.",
+      "reallocatePaidForLabel": "Part {amount}",
+      "reallocatePaidForHelp": "Tria qui rep aquesta part. Es divideix a parts iguals entre les persones que seleccionis.",
+      "reallocateTargetsLegend": "Tria els destinataris",
+      "preview": "Previsualitza els canvis",
+      "previewing": "Previsualitzant…",
+      "save": "Desa els canvis",
+      "saving": "Desant…",
+      "cancel": "Cancel·la",
+      "previewReady": "Les parts estan llestes per desar.",
+      "previewBlocked": "Acaba les redistribucions abans de desar.",
+      "previewHint": "Previsualitza els canvis per veure les parts actualitzades exactes abans de desar.",
+      "previewError": "No s'han pogut previsualitzar aquests canvis.",
+      "saveError": "No s'han pogut desar els canvis dels participants.",
+      "saved": "Participants actualitzats.",
+      "conflict": "Aquesta despesa compartida ha canviat mentre l'editaves. Tanca-la i torna-la a obrir per carregar la versió més recent.",
+      "noChanges": "Selecciona com a mínim una persona per afegir o eliminar.",
+      "blockers": {
+        "cannotRemoveCreator": "No pots treure't de la despesa compartida.",
+        "cannotRemoveLastParticipant": "Una despesa compartida necessita com a mínim dos participants.",
+        "paidByReallocationRequired": "Tria qui assumeix l'import pagat per {name}.",
+        "paidForReallocationRequired": "Tria qui rep la part assignada a {name}.",
+        "duplicateReallocationInstruction": "Només es pot definir una redistribució per participant.",
+        "duplicateReallocationTarget": "Un destinatari només pot aparèixer una vegada en una redistribució.",
+        "emptyReallocationTargets": "Tria com a mínim una persona per rebre l'import redistribuït.",
+        "invalidReallocationTarget": "Tria només participants restants o afegits recentment.",
+        "invalidShares": "El repartiment de parts resultant no és vàlid.",
+        "unknownReallocationParticipant": "Una redistribució fa referència a un participant que no s'està eliminant.",
+        "unknownRemovedParticipant": "Un participant que s'està eliminant ja no està actiu."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Introdueix un interval de repetició de l'1 al 99.",
+      "countInvalid": "Introdueix com a mínim una ocurrència.",
+      "endDateInvalid": "Tria una data de finalització.",
+      "saveError": "No s'ha pogut desar la programació repetida.",
+      "actionError": "No s'ha pogut actualitzar la programació repetida.",
+      "title": "Repeteix aquesta despesa",
+      "description": "Converteix aquesta despesa compartida en una programació repetida.",
+      "ruleSummary": "Cada {interval} {frequency}",
+      "occurrenceCount": "Creades: {created}",
+      "nextOccurrence": "Pròxima ocurrència: {date}",
+      "completedDescription": "Aquesta programació repetida ha finalitzat.",
+      "cancelledDescription": "Les ocurrències futures estan cancel·lades.",
+      "creatorOnly": "Només el creador pot gestionar la programació repetida.",
+      "intervalLabel": "Repeteix cada",
+      "frequencyLabel": "Freqüència",
+      "endLabel": "Finalitza",
+      "countLabel": "Nombre d'ocurrències",
+      "endDateLabel": "Data de finalització",
+      "saving": "Desant…",
+      "saveSchedule": "Desa la programació",
+      "startRepeating": "Comença a repetir",
+      "cancelEdit": "Cancel·la",
+      "pausing": "Pausant…",
+      "pause": "Pausa",
+      "resuming": "Reprenent…",
+      "resume": "Reprèn",
+      "editSchedule": "Edita la programació",
+      "cancelSchedule": "Cancel·la la programació",
+      "cancelConfirmTitle": "Vols cancel·lar aquesta programació repetida?",
+      "cancelConfirmDescription": "Les ocurrències existents es queden al teu historial. No es crearà cap ocurrència nova.",
+      "cancelling": "Cancel·lant…",
+      "cancelConfirmAction": "Cancel·la les ocurrències futures",
+      "cancelConfirmKeep": "Mantén la programació",
+      "endOption": {
+        "INDEFINITE": "Mai",
+        "COUNT": "Després d'un nombre de vegades",
+        "DATE": "En una data"
+      },
+      "frequencyOption": {
+        "DAILY": "Diària",
+        "WEEKLY": "Setmanal",
+        "MONTHLY": "Mensual",
+        "YEARLY": "Anual"
+      },
+      "frequencyUnit": {
+        "DAILY": "dies",
+        "WEEKLY": "setmanes",
+        "MONTHLY": "mesos",
+        "YEARLY": "anys"
+      },
+      "notScheduled": "Sense programació",
+      "loadError": "No s'ha pogut carregar la programació repetida.",
+      "loading": "Carregant la programació repetida…",
+      "manageDescription": "Configura o gestiona com es repeteix aquesta despesa.",
+      "manageTitle": "Programació repetida",
+      "status": {
+        "ACTIVE": "Activa",
+        "PAUSED": "Pausada",
+        "COMPLETED": "Completada",
+        "CANCELLED": "Cancel·lada"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Estat de la liquidació",
+      "scopeNote": "L'estat de la liquidació reflecteix cada registre d'amistat sencer, incloses altres despeses compartides i pagaments de liquidació. No marca aquesta despesa individual com a pagada o liquidada.",
+      "thisExpenseOwesYou": "{name} et deu {amount} en aquesta despesa.",
+      "thisExpenseYouOwe": "Deus {amount} a {name} en aquesta despesa.",
+      "pendingBadge": "Invitació pendent",
+      "ledgerSettled": "Liquidat amb {name} al teu registre d'amistat.",
+      "ledgerYouOwe": "Al teu registre d'amistat, deus {amount} a {name}.",
+      "ledgerOwesYou": "Al teu registre d'amistat, {name} et deu {amount}.",
+      "ledgerUnknown": "Encara no es pot confirmar l'estat de la liquidació amb {name}.",
+      "unknownMissingFx": "Aquesta despesa no s'ha pogut convertir a la moneda del registre d'amistat, de manera que potser no s'inclou en aquest saldo.",
+      "unknownProjection": "Aquesta despesa encara no es reflecteix en aquell registre d'amistat, de manera que potser no s'inclou en aquest saldo.",
+      "pendingNote": "Aquest és un registre d'amistat pendent per a la invitació.",
+      "ledgerUnavailable": "No hi ha cap registre d'amistat disponible per comprovar la liquidació amb {name}.",
+      "openLedger": "Obre el registre d'amistat",
+      "openLedgerLabel": "Obre el registre d'amistat amb {name}",
+      "openPendingLedger": "Obre el registre d'amistat pendent",
+      "openPendingLedgerLabel": "Obre el registre d'amistat pendent amb {name}"
     }
   }
 }

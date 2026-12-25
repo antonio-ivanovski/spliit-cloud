@@ -1,5 +1,6 @@
 import {
   Database,
+  HandCoins,
   LogIn,
   PencilLine,
   PiggyBank,
@@ -54,6 +55,26 @@ const SCOPE_GRANTS = [
     icon: Trash,
     titleKey: 'expensesDeleteTitle',
     descriptionKey: 'expensesDeleteDescription',
+  },
+  {
+    scope: 'spliit:shared-expenses:read',
+    icon: HandCoins,
+    titleKey: 'sharedExpensesReadTitle',
+    descriptionKey: 'sharedExpensesReadDescription',
+  },
+  {
+    scope: 'spliit:shared-expenses:manage',
+    icon: PencilLine,
+    titleKey: 'sharedExpensesManageTitle',
+    descriptionKey: 'sharedExpensesManageDescription',
+  },
+  {
+    // Shared-expense deletion removes a separate friend-facing ledger record;
+    // the copy must state that it is permanent and cannot be undone.
+    scope: 'spliit:shared-expenses:delete',
+    icon: Trash,
+    titleKey: 'sharedExpensesDeleteTitle',
+    descriptionKey: 'sharedExpensesDeleteDescription',
   },
   {
     scope: 'spliit:budgets:read',
@@ -141,6 +162,12 @@ export function describeScopes(
     asked.has('spliit:expenses:delete')
   ) {
     asked.add('spliit:expenses:read')
+  }
+  if (
+    asked.has('spliit:shared-expenses:manage') ||
+    asked.has('spliit:shared-expenses:delete')
+  ) {
+    asked.add('spliit:shared-expenses:read')
   }
   if (
     asked.has('spliit:budgets:manage') ||

@@ -1194,6 +1194,138 @@ describe('planActivityNotificationDeliveries', () => {
       prismaMock.pushSubscription.findMany.mock.calls.length - pushCallsBefore,
     ).toBe(1)
   })
+  it('delivers shared-expense activity only to active participants with a shared link', async () => {
+    prismaMock.sharedExpenseParticipant.findMany.mockImplementation(((args?: {
+      select?: Record<string, unknown>
+    }) => {
+      if (args?.select && 'removedAt' in args.select) {
+        return Promise.resolve([
+          { accountId: 'account-alice', removedAt: null },
+          { accountId: 'account-bob', removedAt: null },
+          { accountId: 'account-bob', removedAt: null },
+          { accountId: 'account-removed', removedAt: new Date() },
+          { accountId: null, removedAt: null },
+        ])
+      }
+      return Promise.resolve([
+        { ledgerParticipantId: 'lp-alice', accountId: 'account-alice' },
+        { ledgerParticipantId: 'lp-bob', accountId: 'account-bob' },
+      ])
+    }) as never)
+    prismaMock.sharedExpense.findUnique.mockResolvedValue({
+      id: 'shared-1',
+      participants: [
+        {
+          accountId: 'account-bob',
+          removedAt: null,
+          account: { id: 'account-bob', name: 'Bob', email: 'bob@test' },
+        },
+        {
+          accountId: 'account-alice',
+          removedAt: null,
+          account: { id: 'account-alice', name: 'Alice', email: 'alice@test' },
+        },
+        {
+          accountId: 'account-removed',
+          removedAt: new Date(),
+          account: { id: 'account-removed', name: 'Removed', email: null },
+        },
+        { accountId: null, removedAt: null, account: null },
+      ],
+    } as never)
+    prismaMock.expense.findUnique.mockResolvedValue({
+      id: 'expense-1',
+      title: 'Dinner',
+      amount: 4500,
+      categoryId: 'general',
+      splitMode: 'BY_AMOUNT',
+      paidBySplitMode: 'BY_AMOUNT',
+      originalAmount: null,
+      originalCurrency: null,
+      conversionRate: null,
+      ledger: { currencyCode: 'EUR' },
+      paidByList: [{ ledgerParticipantId: 'lp-alice', shares: 4500 }],
+      paidFor: [
+        { ledgerParticipantId: 'lp-alice', shares: 3000 },
+        { ledgerParticipantId: 'lp-bob', shares: 1500 },
+      ],
+      items: [],
+      itemizedRemainder: null,
+    } as never)
+    prismaMock.accountNotificationPreference.findMany.mockResolvedValue([
+      {
+        accountId: 'account-bob',
+        category: NotificationCategory.EXPENSE_CREATED,
+        channels: [NotificationChannel.EMAIL],
+      },
+    ] as never)
+
+    await planActivityNotificationDeliveries({
+      event: event({
+        groupId: '',
+        sharedExpenseId: 'shared-1',
+        actor: { type: 'ACCOUNT', id: 'account-alice' },
+        subject: { type: 'EXPENSE', id: 'expense-1' },
+        data: {
+          kind: 'expense',
+          title: 'Dinner',
+          amount: 4500,
+          currencyCode: null,
+        },
+      }),
+      tx,
+      boss: null,
+    })
+
+    const rows = prismaMock.notificationDelivery.createMany.mock.calls[0]?.[0]
+      ?.data as Array<{
+      recipientAccountId: string
+      snapshot: {
+        link: string
+        group: { type: string; displayName?: string }
+        personal?: unknown
+      }
+    }>
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.recipientAccountId).toBe('account-bob')
+    expect(rows[0]?.snapshot).toMatchObject({
+      link: 'http://localhost:3000/shared-expenses/shared-1',
+      group: {
+        type: 'SHARED_EXPENSE',
+        displayName: 'shared expense with Alice',
+      },
+      personal: {
+        paid: 0,
+        owed: 1500,
+        currencyCode: 'EUR',
+        isSettlement: false,
+      },
+    })
+  })
+
+  it('suppresses shared-expense delivery when the account disables notifications', async () => {
+    prismaMock.sharedExpenseParticipant.findMany.mockResolvedValue([
+      { accountId: 'account-bob', removedAt: null },
+    ] as never)
+    prismaMock.accountPreference.findMany.mockResolvedValue([
+      { accountId: 'account-bob', notificationsEnabled: false },
+    ] as never)
+
+    const ids = await planActivityNotificationDeliveries({
+      event: event({
+        groupId: '',
+        sharedExpenseId: 'shared-1',
+        actor: { type: 'ACCOUNT', id: 'account-alice' },
+        subject: { type: 'EXPENSE', id: 'expense-1' },
+        data: { kind: 'expense', title: 'Dinner' },
+      }),
+      tx,
+      boss: null,
+    })
+
+    expect(ids).toEqual([])
+    expect(prismaMock.notificationDelivery.createMany).not.toHaveBeenCalled()
+  })
 })
 
 describe('planActivityNotificationDeliveries transaction rollback', () => {

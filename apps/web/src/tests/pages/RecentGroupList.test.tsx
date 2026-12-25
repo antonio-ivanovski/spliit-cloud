@@ -605,7 +605,7 @@ describe('RecentGroupList', () => {
 
   // ── Empty state (no groups at all) ──────────────────────────────────
 
-  it('renders friend-ledger deletion notices with the localized friend copy', () => {
+  it('renders friend-ledger lifecycle notices with localized deletion and archival copy', () => {
     mocks.mockUseOverviewQuery.mockReturnValue({
       data: {
         groups: [],
@@ -625,6 +625,22 @@ describe('RecentGroupList', () => {
             groupName: 'Alice & Carol',
             event: 'deleted',
             groupType: 'FRIEND',
+          },
+          {
+            groupId: 'friend-archive-completed',
+            groupName: 'Alice & Dana',
+            event: 'archived',
+            archive: true,
+            groupType: 'FRIEND',
+            friendName: 'Dana',
+          },
+          {
+            groupId: 'friend-archive-cancelled',
+            groupName: 'Alice & Erin',
+            event: 'cancelled',
+            archive: true,
+            groupType: 'FRIEND',
+            friendName: 'Erin',
           },
           {
             groupId: 'regular-group',
@@ -648,8 +664,21 @@ describe('RecentGroupList', () => {
       screen.getByText('Your friend ledger was permanently deleted.'),
     ).toBeInTheDocument()
     expect(
+      screen.getByText(
+        'Your friend ledger was archived. Its expenses and settlements are still available.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Archiving was cancelled. Your friend ledger is active again.',
+      ),
+    ).toBeInTheDocument()
+    expect(
       screen.getByText('Deletion of “Beach trip” was canceled.'),
     ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/Dana.*permanently deleted/i),
+    ).not.toBeInTheDocument()
   })
 
   it('shows inline create cards when no groups at all', () => {

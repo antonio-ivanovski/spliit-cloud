@@ -55,7 +55,6 @@ export const EditGroup = () => {
     { enabled: isOnline },
   )
   const updateMutation = useUpdateGroupMutation()
-  const deleteMutation = useDeleteGroupMutation()
   const { t: tGroups } = useTranslation(undefined, { keyPrefix: 'Groups' })
   const { t: tExpenses } = useTranslation(undefined, { keyPrefix: 'Expenses' })
   const [forceArchiveOpen, setForceArchiveOpen] = useState(false)
@@ -80,6 +79,16 @@ export const EditGroup = () => {
     onUnsettledBalances: () => setForceArchiveOpen(true),
   })
 
+  const friendLifecycle = data?.friendLedgerLifecycle ?? null
+  // FRIEND ledgers are archivable only once they have canonical shared history
+  // and their native + derived shared balances are settled.
+  const friendArchiveEligible =
+    group?.groupType === 'FRIEND' &&
+    friendLifecycle?.hasSharedHistory === true &&
+    friendLifecycle.isSettled
+  const archiveOnDelete = friendArchiveEligible
+  const deleteMutation = useDeleteGroupMutation({ archiveOnDelete })
+
   const showOfflineEmpty = useOfflineWithoutData(!!data)
   if (!isOnline || showOfflineEmpty) {
     // Offline read-only: group metadata already lives in the downloaded
@@ -102,7 +111,8 @@ export const EditGroup = () => {
     deletionBalancesQuery.isError || deletionBalancesQuery.isFetching
       ? null
       : hasAnyOutstandingGroupBalance(deletionBalancesQuery.data)
-  const canArchive = isAdmin && !isFriendLedger && !isPendingDeletion
+  const canArchive =
+    isAdmin && !isPendingDeletion && (!isFriendLedger || friendArchiveEligible)
   // Seven-day deletion applies to every group type (friend ledgers included).
   const canDelete = isAdmin && !isArchived && !isPendingDeletion
   // Pending deletion freezes the group, but active members keep access to
@@ -170,9 +180,15 @@ export const EditGroup = () => {
       {canArchive && (
         <Card className="mb-2">
           <CardHeader>
-            <CardTitle>{tGroups('archiveSectionTitle')}</CardTitle>
+            <CardTitle>
+              {isFriendLedger
+                ? tGroups('archiveSection.friend.title')
+                : tGroups('archiveSectionTitle')}
+            </CardTitle>
             <CardDescription>
-              {tGroups('archiveSectionDescription')}
+              {isFriendLedger
+                ? tGroups('archiveSection.friend.description')
+                : tGroups('archiveSectionDescription')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -190,12 +206,16 @@ export const EditGroup = () => {
               {isArchived ? (
                 <>
                   <ArchiveRestore className="me-2 h-4 w-4" />
-                  {tGroups('unarchiveGroup')}
+                  {isFriendLedger
+                    ? tGroups('archiveSection.friend.unarchive')
+                    : tGroups('unarchiveGroup')}
                 </>
               ) : (
                 <>
                   <Archive className="me-2 h-4 w-4" />
-                  {tGroups('archiveGroup')}
+                  {isFriendLedger
+                    ? tGroups('archiveSection.friend.archive')
+                    : tGroups('archiveGroup')}
                 </>
               )}
             </Button>
@@ -214,11 +234,11 @@ export const EditGroup = () => {
               )}
             </CardTitle>
             <CardDescription>
-              {tGroups(
-                isFriendLedger
-                  ? 'delete.friend.sectionDescription'
-                  : 'delete.sectionDescription',
-              )}
+              {isFriendLedger
+                ? archiveOnDelete
+                  ? tGroups('delete.friend.sectionDescriptionArchived')
+                  : tGroups('delete.friend.sectionDescription')
+                : tGroups('delete.sectionDescription')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -246,6 +266,7 @@ export const EditGroup = () => {
         open={deleteDialogOpen}
         groupName={displayName || group?.name || ''}
         isFriendLedger={isFriendLedger}
+        archiveOnDelete={archiveOnDelete}
         scheduling={deleteMutation.isPending}
         showDebtWarning={outstandingBalanceState !== false}
         onOpenChange={setDeleteDialogOpen}

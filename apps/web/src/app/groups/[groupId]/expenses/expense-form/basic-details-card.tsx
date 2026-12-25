@@ -84,15 +84,13 @@ import { useSuggestCategoryFromTitle } from './use-suggest-category-from-title'
 type Group = GroupShape
 
 /**
- * Shared expenses reject settlement entries and do not support income mode
- * server-side, so keep both categories out of the selector in shared mode.
+ * Shared expenses reject settlement entries; negative totals are refunds/income
+ * and can still use regular or income categories.
  */
 const SHARED_EXPENSE_CATEGORIES = DEFAULT_CATEGORIES.filter(
   (category) =>
     category.id !== SETTLEMENT_CATEGORY_ID &&
-    category.parentId !== SETTLEMENT_CATEGORY_ID &&
-    category.id !== INCOME_CATEGORY_ID &&
-    category.parentId !== INCOME_CATEGORY_ID,
+    category.parentId !== SETTLEMENT_CATEGORY_ID,
 )
 
 /**

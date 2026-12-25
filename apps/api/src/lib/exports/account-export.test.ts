@@ -6,6 +6,7 @@ import {
   spliitGroupExportManifestSchema,
 } from '@spliit/domain/export-manifest'
 
+import type { SharedSpendingRecord } from '../report/shared-spending'
 import { createAccountExportArtifact } from './account-export'
 import type { AccountExportSource } from './account-snapshot'
 import type { ExportDocumentReader, ExportDocumentRecord } from './types'
@@ -262,6 +263,68 @@ describe('createAccountExportArtifact', () => {
     expect(root.account.email).toBeNull()
     expect(root.identities).toEqual([
       { sourceId: 'acct-1', name: 'Alice', email: null },
+    ])
+  })
+
+  it('includes shared spending for the exporting account with its viewer share', async () => {
+    const createdAt = new Date('2026-08-08T12:00:00.000Z')
+    const sharedRecord: SharedSpendingRecord = {
+      groupId: 'grp-1',
+      sharedExpenseId: 'shared-1',
+      expenseId: 'exp-shared-1',
+      expense: {
+        id: 'exp-shared-1',
+        ledgerId: 'ledger-shared',
+        title: 'Shared lunch',
+        amount: 1800,
+        createdAt,
+        expenseDate: createdAt,
+        expenseTimeZone: 'UTC',
+        categoryId: 'dining-out',
+        splitMode: 'EVENLY',
+        paidBySplitMode: 'BY_AMOUNT',
+        originalAmount: null,
+        originalCurrency: null,
+        conversionRate: null,
+        conversionSource: null,
+        paidByList: [{ ledgerParticipantId: 'sp-a', shares: 1800 }],
+        paidFor: [
+          { ledgerParticipantId: 'sp-a', shares: 1 },
+          { ledgerParticipantId: 'sp-b', shares: 1 },
+        ],
+        items: [],
+        itemizedRemainder: null,
+      },
+      ledger: { currency: '€', currencyCode: 'EUR' },
+      participants: [],
+      viewerAccountId: 'acct-1',
+      viewerSharedParticipantId: 'sp-a',
+      viewerShare: 900,
+      viewerPaid: 1800,
+      activeParticipantAccountIds: ['acct-1', 'acct-2'],
+    }
+    const group = makeGroup()
+    Object.assign(group, {
+      groupType: 'FRIEND',
+      sharedExpenses: [sharedRecord],
+    })
+    const { group: exportedGroup } = await readArchive(
+      createAccountExportArtifact(makeSource(group), {
+        exportedAt: EXPORTED_AT,
+        documentReader: { read: vi.fn() },
+        includeDocuments: false,
+        includeAccountPreferences: true,
+        includeGroupPreferences: false,
+      }),
+    )
+    expect(exportedGroup.sharedExpenses).toEqual([
+      expect.objectContaining({
+        sourceId: 'shared-1',
+        amount: 1800,
+        currency: '€',
+        currencyCode: 'EUR',
+        viewerShare: 900,
+      }),
     ])
   })
 })

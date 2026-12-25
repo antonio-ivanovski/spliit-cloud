@@ -1,5 +1,6 @@
 import type {
   OfflineCatalogEntry,
+  OfflineSharedExpense,
   OfflineSnapshotOutput,
 } from '@spliit/api/offline-contract'
 import {
@@ -1909,6 +1910,91 @@ export function listShellFromRow(row: ExpenseListRow): OfflineExpenseRecord {
   }
 }
 
+export type OfflineSharedExpenseSlice = {
+  groupId: string
+  capturedAt: Date | string | null
+  sharedExpenses: readonly OfflineSharedExpense[]
+}
+
+function timestampMs(value: Date | string | null | undefined): number {
+  if (!value) return 0
+  const time =
+    value instanceof Date ? value.getTime() : new Date(value).getTime()
+  return Number.isFinite(time) ? time : 0
+}
+
+/**
+ * Collect shared-expense records from downloaded group snapshots, deduped by
+ * shared-expense id. The same shared expense can appear in several friend-group
+ * snapshots (multi-friend share); the newest capture wins, with a deterministic
+ * group-id tie-breaker. When `friendGroupId` is supplied, only that downloaded
+ * group's slice participates BEFORE dedupe, so another group's newer copy can
+ * never overwrite or leak into the scoped friend view. Output order is sorted
+ * by id for stable comparisons.
+ */
+export function collectOfflineSharedExpenses(
+  slices: readonly OfflineSharedExpenseSlice[],
+  friendGroupId?: string,
+): OfflineSharedExpense[] {
+  const scopedSlices = friendGroupId
+    ? slices.filter((slice) => slice.groupId === friendGroupId)
+    : slices
+  const byId = new Map<
+    string,
+    {
+      sharedExpense: OfflineSharedExpense
+      capturedAtMs: number
+      groupId: string
+    }
+  >()
+  for (const slice of scopedSlices) {
+    const captured = timestampMs(slice.capturedAt)
+    for (const sharedExpense of slice.sharedExpenses) {
+      const existing = byId.get(sharedExpense.id)
+      if (
+        !existing ||
+        captured > existing.capturedAtMs ||
+        (captured === existing.capturedAtMs && slice.groupId < existing.groupId)
+      ) {
+        byId.set(sharedExpense.id, {
+          sharedExpense,
+          capturedAtMs: captured,
+          groupId: slice.groupId,
+        })
+      }
+    }
+  }
+  return [...byId.values()]
+    .map((entry) => entry.sharedExpense)
+    .sort((a, b) => a.id.localeCompare(b.id))
+}
+
+/**
+ * Filter/sort deduped shared expenses for a friend-ledger list using the live
+ * `listForFriend` order (expenseDate desc, createdAt desc, id desc). Optional
+ * `friendAccountId` keeps only expenses shared with that active account.
+ */
+export function sortOfflineSharedExpensesForFriend(
+  sharedExpenses: readonly OfflineSharedExpense[],
+  friendAccountId?: string,
+): OfflineSharedExpense[] {
+  const filtered = friendAccountId
+    ? sharedExpenses.filter((sharedExpense) =>
+        sharedExpense.participants.some(
+          (participant) =>
+            !participant.removed && participant.accountId === friendAccountId,
+        ),
+      )
+    : [...sharedExpenses]
+  return filtered.sort(
+    (a, b) =>
+      timestampMs(b.expense?.expenseDate) -
+        timestampMs(a.expense?.expenseDate) ||
+      timestampMs(b.expense?.createdAt) - timestampMs(a.expense?.createdAt) ||
+      b.id.localeCompare(a.id),
+  )
+}
+
 /**
  * Lightweight group record assembled from metadata + data blobs, without
  * expense rows. Powers overview/filter-options/balances/group views in the
@@ -1940,6 +2026,9 @@ export function liteGroupRecord(
       balances: data.data.balances,
       revision: meta.serverRevision,
       expenses: [],
+      sharedExpenses:
+        (data.data as { sharedExpenses?: OfflineSharedExpense[] })
+          .sharedExpenses ?? [],
       totalCount: meta.totalCount,
       downloadedCount: 0,
       hasMore: meta.hasMore,

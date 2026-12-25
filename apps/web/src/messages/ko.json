@@ -605,8 +605,15 @@
         "button": "친구 장부 삭제",
         "dialog": {
           "title": "이 친구 장부 삭제를 예약할까요?",
-          "description": "{name}와(과)의 친구 장부가 읽기 전용이 되고 7일 후에 영구적으로 삭제됩니다. 그 전까지는 둘 중 누구나 삭제를 취소할 수 있습니다."
-        }
+          "description": "{name}와(과)의 친구 장부가 읽기 전용이 되고 7일 후에 영구적으로 삭제됩니다. 그 전까지는 둘 중 누구나 삭제를 취소할 수 있습니다.",
+          "archiveTitle": "이 친구 장부 보관을 예약할까요?",
+          "archiveDescription": "{name}와(과)의 친구 장부에는 정산된 공유 지출 기록이 있습니다. 7일 동안 읽기 전용이 된 뒤 영구 삭제되지 않고 보관됩니다. 지출, 정산 및 공유 기록은 그대로 보존됩니다. 그 전까지는 둘 중 누구나 취소할 수 있습니다.",
+          "archiveKeptTitle": "영구적으로 삭제되는 것은 없습니다",
+          "archiveKeptDescription": "취소하지 않으면 친구 장부가 보관됨으로 이동하며 다음 내용이 유지됩니다:",
+          "archivePrompt": "{name}와(과)의 친구 장부 보관을 예약하려면 아래에 표시된 이름을 정확히 입력하세요.",
+          "archiveConfirm": "보관 예약"
+        },
+        "sectionDescriptionArchived": "이 친구 장부에는 정산된 공유 지출 기록이 있습니다. 7일 동안 읽기 전용이 된 뒤 기록과 정산을 보존한 채 영구 삭제되지 않고 보관됩니다. 그동안 둘 중 누구나 취소할 수 있습니다."
       }
     },
     "createGroupCard": {
@@ -688,7 +695,18 @@
       "deletionCancelled": "{name}와(과)의 친구 장부 삭제 예약이 취소되었습니다.",
       "deletionCancelledUnnamed": "친구 장부 삭제 예약이 취소되었습니다.",
       "deletionCompleted": "{name}와(과)의 친구 장부가 영구 삭제되었습니다.",
-      "deletionCompletedUnnamed": "친구 장부가 영구 삭제되었습니다."
+      "deletionCompletedUnnamed": "친구 장부가 영구 삭제되었습니다.",
+      "archiveCompleted": "친구 장부가 보관되었습니다. 지출과 정산은 계속 확인할 수 있습니다.",
+      "archiveCancelled": "보관이 취소되었습니다. 친구 장부가 다시 활성화되었습니다."
+    },
+    "allSharedExpenses": "모든 공유 지출",
+    "archiveSection": {
+      "friend": {
+        "title": "친구 장부 보관",
+        "description": "보관하면 공유 지출 기록과 정산을 삭제하지 않고 이 친구 장부가 고정됩니다. 새 지출을 추가하거나 수정할 수 없으며, 언제든지 보관을 해제할 수 있습니다.",
+        "archive": "친구 장부 보관",
+        "unarchive": "친구 장부 보관 해제"
+      }
     }
   },
   "GroupForm": {
@@ -1400,7 +1418,8 @@
     "invalidColor": "유효한 16진수 색상을 입력해 주세요(예: #1A2B3C).",
     "itemQuantityMaxDecimals": "수량은 소수점 이하 3자리까지만 입력할 수 있어요.",
     "itemQuantityPositive": "수량은 0보다 커야 해요.",
-    "amountPositive": "금액은 0보다 커야 해요."
+    "amountPositive": "금액은 0보다 커야 해요.",
+    "sharedSettlementNotAllowed": "정산 결제는 공유 지출에 사용할 수 없어요."
   },
   "Categories": {
     "search": "카테고리 선택...",
@@ -3668,7 +3687,13 @@
       "uploadsWriteTitle": "문서 업로드",
       "uploadsWriteDescription": "그룹 지출에 영수증 사진과 기타 문서를 첨부합니다.",
       "aiScanTitle": "영수증 및 음성 메모 스캔",
-      "aiScanDescription": "영수증 사진과 음성 녹음에서 지출 정보를 읽어 옵니다. Spliit Cloud에서 직접 스캔할 때와 마찬가지로 스캔할 때마다 계정의 AI 사용 한도에 포함됩니다."
+      "aiScanDescription": "영수증 사진과 음성 녹음에서 지출 정보를 읽어 옵니다. Spliit Cloud에서 직접 스캔할 때와 마찬가지로 스캔할 때마다 계정의 AI 사용 한도에 포함됩니다.",
+      "sharedExpensesReadTitle": "공유 지출 읽기",
+      "sharedExpensesReadDescription": "친구와 직접 나누는 공유 지출로, 금액, 날짜, 카테고리, 참여자 및 각 지출의 분할 방식을 포함합니다.",
+      "sharedExpensesManageTitle": "공유 지출 생성 및 수정",
+      "sharedExpensesManageDescription": "친구와의 공유 지출을 시작하고, 초안이나 게시된 공유 지출을 변경하며, 참여자를 업데이트합니다.",
+      "sharedExpensesDeleteTitle": "공유 지출 삭제",
+      "sharedExpensesDeleteDescription": "공유 지출을 영구적으로 삭제하고 초안을 버립니다. 되돌릴 수 없습니다."
     },
     "login": {
       "missingTitle": "인증 요청 없음",
@@ -4192,7 +4217,10 @@
     "scopeInvitationsManage": "사람 초대",
     "scopeInvitationsAccept": "그룹 참여",
     "scopeUploadsWrite": "문서 업로드",
-    "scopeAiScan": "영수증 스캔"
+    "scopeAiScan": "영수증 스캔",
+    "scopeSharedExpensesRead": "공유 지출 읽기",
+    "scopeSharedExpensesManage": "공유 지출 관리",
+    "scopeSharedExpensesDelete": "공유 지출 삭제"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud에서 업데이트를 적용할 수 없습니다.",
@@ -4828,7 +4856,8 @@
         "title": "은행 내보내기 가져오는 방법",
         "trigger": "은행 CSV 파일은 어떤 형식이어야 하나요?"
       },
-      "otherAppImporterNote": "Splitwise 또는 다른 앱에서 지출을 가져오시나요? 각 지출의 원래 분할을 유지하려면 <importer>그룹 가져오기</importer>를 사용하고 기존 그룹을 선택하세요."
+      "otherAppImporterNote": "Splitwise 또는 다른 앱에서 지출을 가져오시나요? 각 지출의 원래 분할을 유지하려면 <importer>그룹 가져오기</importer>를 사용하고 기존 그룹을 선택하세요.",
+      "sharedExpenseImportHint": "친구와 CSV로 지출을 나누고 있나요? 대신 행을 공유 지출로 가져오세요."
     }
   },
   "Sponsor": {
@@ -5345,7 +5374,10 @@
       "participants": "참여자",
       "removed": "삭제됨",
       "backHome": "홈으로 돌아가기",
-      "pageTitle": "공유 지출"
+      "pageTitle": "공유 지출",
+      "duplicate": "복제",
+      "duplicating": "복제 중…",
+      "duplicateError": "이 공유 지출을 복제하지 못했어요."
     },
     "form": {
       "createTitle": "새 공유 지출",
@@ -5364,7 +5396,7 @@
     },
     "new": {
       "title": "친구와 지출 나누기",
-      "description": "이미 나와 같은 통화로 친구와의 지출 기록이 있는 친구를 선택하세요.",
+      "description": "친구 한 명을 선택해 그 친구의 장부에 지출을 바로 추가하거나, 여러 명을 선택해 지출 한 건을 나누세요.",
       "currencyLabel": "통화",
       "friendsLabel": "친구",
       "selectedCount": "선택한 친구: {count}명",
@@ -5373,11 +5405,304 @@
       "creatingDraft": "초안 만드는 중…",
       "selectAtLeastOne": "계속하려면 친구를 한 명 이상 선택하세요.",
       "noFriendsTitle": "아직 함께 나눌 친구가 없어요",
-      "noFriendsDescription": "공유 지출은 같은 통화의 기존 1대1 친구와의 지출 기록을 사용해요. 먼저 친구와의 지출 기록을 만든 다음, 지출 하나를 나누러 다시 돌아오세요.",
+      "noFriendsDescription": "공유 지출은 1대1 친구 장부를 사용해요. 먼저 친구 장부를 만든 뒤 다시 돌아와 지출을 추가하세요.",
       "createFriend": "친구와의 지출 기록 만들기",
       "loadError": "친구를 불러오지 못했어요.",
       "retry": "다시 시도",
-      "draftError": "공유 지출을 시작하지 못했어요."
+      "draftError": "공유 지출을 시작하지 못했어요.",
+      "addFriend": "친구 추가",
+      "searchPlaceholder": "친구 검색",
+      "searchLabel": "친구 검색",
+      "clearSearch": "검색 지우기",
+      "noSearchResults": "‘{query}’와 일치하는 친구가 없어요.",
+      "showAllFriends": "모든 친구 보기",
+      "invited": "초대됨",
+      "recentTitle": "최근 조합",
+      "expenseCurrencyLabel": "지출 통화",
+      "directLedgerHint": "이 지출은 {name}와(과)의 친구 장부에 바로 기록돼요."
+    },
+    "sharedBadge": "공유",
+    "pendingInvite": "대기 중인 초대",
+    "all": {
+      "title": "공유 지출",
+      "description": "친구와 나눈 모든 지출을 한곳에서 확인하세요.",
+      "searchPlaceholder": "공유 지출 검색…",
+      "searchLabel": "공유 지출 검색",
+      "clearSearch": "검색 지우기",
+      "loadError": "공유 지출을 불러오지 못했어요.",
+      "retry": "다시 시도",
+      "emptyFiltered": "검색과 일치하는 공유 지출이 없어요.",
+      "empty": "아직 공유 지출이 없어요.",
+      "emptyDescription": "친구와 지출 한 건을 나누면 여기에 표시돼요."
+    },
+    "fx": {
+      "title": "변환된 채무",
+      "description": "환율은 저장 시 고정돼요. 계속하기 전에 각 대상 통화를 확인하세요.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "환율 날짜 {date}",
+      "lookupDate": "조회일 {date}",
+      "convertedTo": "{amount}(으)로 변환",
+      "manualRequired": "계속하려면 {code} 수동 환율을 입력하세요.",
+      "manualUnavailable": "대상 장부를 아직 알 수 없어요. 환율 제공자에 연결되면 다시 시도하세요.",
+      "destination": {
+        "none": "통화 쌍 장부가 아직 없어요",
+        "noneDescription": "이 채무는 통화 쌍 장부가 생길 때까지 공유 장부에 남아 있어요."
+      },
+      "manualRateLabel": "{code} 수동 환율",
+      "manualRateHint": "비워 두면 현재 환율을 사용해요.",
+      "manualRateInvalid": "0보다 큰 환율을 입력하세요.",
+      "resetRate": "초기화",
+      "resetRateAria": "{code} 환율 초기화",
+      "loading": "변환을 업데이트하는 중…",
+      "loadingInitial": "변환된 채무를 불러오는 중…",
+      "previousPreview": "이전 미리보기",
+      "offline": "다시 연결하여 변환된 채무를 미리 보세요. 저장하기 전에 환율이 확인돼요.",
+      "invalidObligations": "변환된 채무를 미리 보려면 유효한 분할을 완료하세요.",
+      "invalidInput": "변환된 채무를 미리 보려면 지출 날짜와 통화를 추가하세요.",
+      "error": {
+        "title": "실시간 환율을 불러오지 못했어요",
+        "provider": "환율 제공자를 사용할 수 없어요. 다시 시도하거나 대상 통화의 수동 환율을 입력하세요.",
+        "generic": "변환된 채무를 미리 볼 수 없어요.",
+        "retry": "다시 시도"
+      },
+      "impact": {
+        "title": "저장된 버전과 비교한 변경 사항",
+        "description": "저장된 지출과 비교한 내용이에요. 저장하기 전까지는 아무것도 바뀌지 않아요.",
+        "noChanges": "채무나 환율 변경이 없어요.",
+        "loading": "저장된 변환을 불러오는 중…",
+        "debtsTitle": "채무 변경",
+        "ratesTitle": "환율 변경",
+        "pair": "{from} → {to}",
+        "original": "원래 금액",
+        "converted": "변환 후",
+        "before": "저장됨: {value}",
+        "after": "변경 후: {value}",
+        "none": "설정 안 됨",
+        "unavailable": "비교할 저장된 변환을 불러오지 못했어요.",
+        "waiting": "비교할 업데이트된 변환을 기다리고 있어요.",
+        "status": {
+          "changed": "변경됨",
+          "added": "추가됨",
+          "removed": "삭제됨"
+        }
+      },
+      "pending": {
+        "badge": "승인 대기 중",
+        "hint": "{name} 수락 후에만 반영돼요."
+      },
+      "saved": {
+        "title": "저장된 환율",
+        "description": "이 환율은 지출과 함께 저장되었어요. 실시간 환율 조회는 실행되지 않아요."
+      },
+      "source": {
+        "market": "시장 환율",
+        "manual": "수동 환율",
+        "sameCurrency": "같은 통화",
+        "unavailable": "환율 사용 불가"
+      },
+      "destinationPickerLabel": "대상 통화 추가",
+      "destinationPickerPlaceholder": "통화 선택",
+      "destinationPickerHint": "변환할 장부 통화를 선택하세요. 친구 장부 통화는 사용 가능한 경우 추천됩니다."
+    },
+    "import": {
+      "success": "공유 지출 {imported}건을 가져왔어요.",
+      "importError": "가져오기를 완료하지 못했어요.",
+      "title": "공유 지출 가져오기",
+      "description": "Spliit, Splitwise, Cospend, Tricount, Settle Up 내보내기를 친구와의 공유 지출로 가져오세요.",
+      "successTitle": "가져오기 완료",
+      "offline": "공유 지출을 가져오려면 인터넷에 연결하세요.",
+      "errorTitle": "가져오기에 확인 필요",
+      "loadFriendsError": "친구 장부를 불러오지 못했어요.",
+      "fileLabel": "내보내기 파일",
+      "parsing": "내보내기를 읽는 중…",
+      "fileHint": "CSV 또는 Spliit JSON. 파일은 이 기기에서 해석돼요.",
+      "sourceLabel": "가져올 그룹",
+      "mappingTitle": "누가 누구인지",
+      "mappingDescription": "파일의 각 사람을 나 자신 또는 친구 장부에 연결하세요. 대기 중인 초대도 지원돼요.",
+      "choosePerson": "사람 선택",
+      "you": "나",
+      "invitedSuffix": "초대됨",
+      "noSelection": "유효한 지출을 하나 이상 선택하세요.",
+      "fixSelectedRows": "문제가 있는 행을 수정하거나 선택 해제한 뒤 가져오세요.",
+      "done": "완료",
+      "cancel": "닫기",
+      "parseError": "파일을 해석하지 못했어요.",
+      "duplicate": {
+        "error": "중복 여부를 확인하지 못했어요.",
+        "importAnyway": "그래도 가져오기",
+        "checking": "중복 확인 중…",
+        "retry": "확인 다시 시도"
+      },
+      "importing": "가져오는 중…",
+      "importButton": "공유 지출 {selected}건 가져오기",
+      "missingMappings": "선택한 지출에 사용된 모든 사람을 연결하세요.",
+      "rowsTitle": "가져올 지출",
+      "rowsDescription": "공유 지출로 만들 지출을 선택하세요.",
+      "selectedCount": "{total}건 중 {selected}건 선택됨",
+      "noRows": "이 파일에서 지출을 찾지 못했어요.",
+      "issues": {
+        "missingTitle": "제목은 두 글자 이상이어야 해요.",
+        "invalidAmount": "금액은 0이 아닌 값이어야 해요.",
+        "invalidDate": "날짜가 유효하지 않아요.",
+        "settlementCategory": "정산 행은 가져올 수 없어요.",
+        "missingCurrency": "통화가 없어요.",
+        "unmappedParticipant": "이 행의 모든 사람을 연결하세요.",
+        "noFriend": "한 사람 이상을 친구 장부에 연결하세요.",
+        "currencyMismatch": "{currency} 통화는 친구 장부 통화({friendCurrency})와 함께 사용할 수 없어요.",
+        "invalidShares": "분할 비율이 유효하지 않아요."
+      },
+      "trigger": "공유 지출 가져오기"
+    },
+    "manageParticipants": {
+      "trigger": "참여자 관리",
+      "title": "참여자 관리",
+      "description": "이 공유 지출의 참여자를 추가하거나 삭제하세요. 저장하기 전에 업데이트된 분담액을 확인하세요.",
+      "loading": "참여자를 불러오는 중…",
+      "loadError": "참여자를 불러오지 못했어요.",
+      "noAccess": "이 공유 지출의 참여자를 관리할 수 없어요.",
+      "retry": "다시 시도",
+      "offline": "변경하려면 다시 연결하세요",
+      "currentTitle": "이 지출의 참여자",
+      "currentDescription": "이 공유 지출에서 더 이상 포함하지 않을 사람의 선택을 해제하세요.",
+      "creatorBadge": "만든 사람",
+      "pendingBadge": "대기 중인 초대",
+      "removingBadge": "삭제 예정",
+      "addedBadge": "추가 예정",
+      "restoredBadge": "다시 추가",
+      "removeLabel": "{name} 제거",
+      "removeShort": "제거",
+      "removeAddedLabel": "추가 목록에서 {name} 제거",
+      "noSearchResults": "검색과 일치하는 친구가 없어요.",
+      "selectEveryone": "모두 선택",
+      "balanceSummary": "결제 {paid} · 분담액 {share}",
+      "afterBalanceSummary": "변경 후: 결제 {paid} · 분담액 {share}",
+      "newParticipantHint": "새 참여자",
+      "redirectNote": "금액은 선택한 사람에게 균등하게 나뉘어요.",
+      "addTitle": "사람 추가",
+      "addDescription": "이미 나와 친구 장부가 있는 친구를 선택하세요. 대기 중인 초대도 포함돼요.",
+      "searchPlaceholder": "친구 검색…",
+      "noFriendsTitle": "추가할 수 있는 사람이 없어요",
+      "noFriendsDescription": "함께 나눌 수 있는 사람은 모두 이 지출에 참여하고 있어요.",
+      "addFriendLabel": "{name} 추가",
+      "addPrefix": "추가 ",
+      "friendPendingMeta": "대기 중인 초대 · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "새로 추가된 사람도 분할에 포함",
+      "includeAddedDescription": "새로 추가된 사람의 분담액은 균등하게 나뉘며, 기존 비율은 그대로 유지돼요.",
+      "reallocateTitle": "{name}의 금액 재분배",
+      "reallocatePaidByLabel": "결제 {amount}",
+      "reallocatePaidByHelp": "이 결제를 이어받을 사람을 선택하세요. 선택한 사람에게 균등하게 나뉘어요.",
+      "reallocatePaidForLabel": "분담액 {amount}",
+      "reallocatePaidForHelp": "이 분담액을 받을 사람을 선택하세요. 선택한 사람에게 균등하게 나뉘어요.",
+      "reallocateTargetsLegend": "받는 사람 선택",
+      "preview": "변경 사항 미리보기",
+      "previewing": "미리보기 중…",
+      "save": "변경 사항 저장",
+      "saving": "저장 중…",
+      "cancel": "취소",
+      "previewReady": "분담액 저장 준비가 완료됐어요.",
+      "previewBlocked": "저장하기 전에 재분배를 완료하세요.",
+      "previewHint": "변경 사항을 미리 보고 저장하기 전에 정확한 업데이트된 분담액을 확인하세요.",
+      "previewError": "이 변경 사항을 미리 보지 못했어요.",
+      "saveError": "참여자 변경 사항을 저장하지 못했어요.",
+      "saved": "참여자를 업데이트했어요.",
+      "conflict": "편집하는 동안 이 공유 지출이 변경되었어요. 닫고 다시 열어 최신 내용을 불러오세요.",
+      "noChanges": "추가하거나 삭제할 사람을 한 명 이상 선택하세요.",
+      "blockers": {
+        "cannotRemoveCreator": "공유 지출에서 나 자신을 삭제할 수 없어요.",
+        "cannotRemoveLastParticipant": "공유 지출에는 참여자가 두 명 이상 필요해요.",
+        "paidByReallocationRequired": "{name}의 결제 금액을 이어받을 사람을 선택하세요.",
+        "paidForReallocationRequired": "{name}에게 배정된 분담액을 받을 사람을 선택하세요.",
+        "duplicateReallocationInstruction": "참여자마다 재분배는 하나만 설정할 수 있어요.",
+        "duplicateReallocationTarget": "재분배에서 받는 사람은 한 번만 선택할 수 있어요.",
+        "emptyReallocationTargets": "재분배할 금액을 받을 사람을 한 명 이상 선택하세요.",
+        "invalidReallocationTarget": "남아 있는 참여자나 새로 추가한 참여자만 선택하세요.",
+        "invalidShares": "변경 후 분담 비율이 유효하지 않아요.",
+        "unknownReallocationParticipant": "재분배 대상에 삭제 대상이 아닌 참여자가 포함되어 있어요.",
+        "unknownRemovedParticipant": "삭제하려는 참여자가 더 이상 활성 상태가 아니에요."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "반복 간격은 1에서 99 사이로 입력하세요.",
+      "countInvalid": "반복 횟수를 1회 이상 입력하세요.",
+      "endDateInvalid": "종료일을 선택하세요.",
+      "saveError": "반복 일정을 저장하지 못했어요.",
+      "actionError": "반복 일정을 업데이트하지 못했어요.",
+      "title": "이 지출 반복하기",
+      "description": "이 공유 지출을 반복 일정으로 전환하세요.",
+      "ruleSummary": "{interval}{frequency}마다",
+      "occurrenceCount": "생성됨: {created}",
+      "nextOccurrence": "다음 반복: {date}",
+      "completedDescription": "이 반복 일정이 끝났어요.",
+      "cancelledDescription": "이후 반복 항목은 취소되었어요.",
+      "creatorOnly": "반복 일정은 만든 사람만 관리할 수 있어요.",
+      "intervalLabel": "반복 주기",
+      "frequencyLabel": "반복 빈도",
+      "endLabel": "종료",
+      "countLabel": "반복 횟수",
+      "endDateLabel": "종료일",
+      "saving": "저장 중…",
+      "saveSchedule": "일정 저장",
+      "startRepeating": "반복 시작",
+      "cancelEdit": "취소",
+      "pausing": "일시중지 중…",
+      "pause": "일시중지",
+      "resuming": "재개 중…",
+      "resume": "재개",
+      "editSchedule": "일정 수정",
+      "cancelSchedule": "일정 취소",
+      "cancelConfirmTitle": "이 반복 일정을 취소할까요?",
+      "cancelConfirmDescription": "기존 반복 항목은 기록에 남고 새 반복 항목은 생성되지 않아요.",
+      "cancelling": "취소하는 중…",
+      "cancelConfirmAction": "이후 반복 항목 취소",
+      "cancelConfirmKeep": "일정 유지",
+      "endOption": {
+        "INDEFINITE": "없음",
+        "COUNT": "지정한 횟수 후",
+        "DATE": "지정한 날짜"
+      },
+      "frequencyOption": {
+        "DAILY": "매일",
+        "WEEKLY": "매주",
+        "MONTHLY": "매월",
+        "YEARLY": "매년"
+      },
+      "frequencyUnit": {
+        "DAILY": "일",
+        "WEEKLY": "주",
+        "MONTHLY": "개월",
+        "YEARLY": "년"
+      },
+      "notScheduled": "일정 없음",
+      "loadError": "반복 일정을 불러오지 못했어요.",
+      "loading": "반복 일정을 불러오는 중…",
+      "manageDescription": "이 지출의 반복 방식을 설정하거나 관리하세요.",
+      "manageTitle": "반복 일정",
+      "status": {
+        "ACTIVE": "활성",
+        "PAUSED": "일시중지됨",
+        "COMPLETED": "완료됨",
+        "CANCELLED": "취소됨"
+      }
+    },
+    "settlementAwareness": {
+      "title": "정산 상태",
+      "scopeNote": "정산 상태는 다른 공유 지출과 정산 결제를 포함한 친구 장부 전체를 반영해요. 이 개별 지출을 지불 또는 정산 완료로 표시하지는 않아요.",
+      "thisExpenseOwesYou": "이 지출에서 {name}에게 받을 금액이 {amount} 있어요.",
+      "thisExpenseYouOwe": "이 지출에서 {name}에게 갚을 금액이 {amount} 있어요.",
+      "pendingBadge": "대기 중인 초대",
+      "ledgerSettled": "{name}와(과)의 친구 장부는 정산이 끝났어요.",
+      "ledgerYouOwe": "친구 장부 전체에서 {name}에게 갚을 금액이 {amount} 있어요.",
+      "ledgerOwesYou": "친구 장부 전체에서 {name}에게 받을 금액이 {amount} 있어요.",
+      "ledgerUnknown": "{name}와(과)의 정산 상태를 아직 확인할 수 없어요.",
+      "unknownMissingFx": "이 지출을 친구 장부의 통화로 변환하지 못해서 해당 잔액에 포함되지 않았을 수 있어요.",
+      "unknownProjection": "이 지출이 아직 친구 장부에 반영되지 않아서 해당 잔액에 포함되지 않았을 수 있어요.",
+      "pendingNote": "초대에 대한 대기 중인 친구 장부예요.",
+      "ledgerUnavailable": "{name}와(과)의 정산을 확인할 친구 장부가 없어요.",
+      "openLedger": "친구 장부 열기",
+      "openLedgerLabel": "{name}와(과)의 친구 장부 열기",
+      "openPendingLedger": "대기 중인 친구 장부 열기",
+      "openPendingLedgerLabel": "{name}와(과)의 대기 중인 친구 장부 열기"
     }
   }
 }

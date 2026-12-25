@@ -42,6 +42,8 @@ type Props = {
   disabled?: boolean
   onConfirm?: () => void | Promise<void>
   id?: string
+  /** Override the kind-derived prompt when the action is not a permanent delete. */
+  prompt?: ReactNode
 }
 
 export function isTypedConfirmationMatch(value: string, targetName: string) {
@@ -70,6 +72,7 @@ export function TypedDestructiveConfirmation({
   disabled = false,
   onConfirm,
   id,
+  prompt,
 }: Props) {
   const { t } = useTranslation(undefined, {
     keyPrefix: 'Common.destructiveConfirmation',
@@ -95,19 +98,21 @@ export function TypedDestructiveConfirmation({
   return (
     <div className="space-y-2.5">
       <p id={promptId} className="text-sm leading-6 text-muted-foreground">
-        <Trans
-          i18nKey={`Common.destructiveConfirmation.prompt.${kind}`}
-          values={{ name: targetName }}
-          components={{
-            target: (
-              <InlineConfirmationTarget
-                targetName={targetName}
-                copyLabel={t('copyName')}
-                copiedLabel={t('copied')}
-              />
-            ),
-          }}
-        />
+        {prompt ?? (
+          <Trans
+            i18nKey={`Common.destructiveConfirmation.prompt.${kind}`}
+            values={{ name: targetName }}
+            components={{
+              target: (
+                <InlineConfirmationTarget
+                  targetName={targetName}
+                  copyLabel={t('copyName')}
+                  copiedLabel={t('copied')}
+                />
+              ),
+            }}
+          />
+        )}
       </p>
       <label htmlFor={inputId} className="sr-only">
         {t('inputLabel')}

@@ -704,8 +704,15 @@
         "button": "刪除好友帳本",
         "dialog": {
           "title": "安排刪除此好友帳本？",
-          "description": "您與 {name} 的好友帳本將變為唯讀，並在 7 天後被永久刪除。在此之前，你們其中任何一方都可以取消刪除。"
-        }
+          "description": "您與 {name} 的好友帳本將變為唯讀，並在 7 天後被永久刪除。在此之前，你們其中任何一方都可以取消刪除。",
+          "archiveTitle": "安排封存此好友帳本？",
+          "archiveDescription": "您與 {name} 的好友帳本有已結算的共同支出歷史。它將變為唯讀七天，隨後會被封存而不是永久刪除。其支出、結算和共同歷史都會保留。在此之前，你們任何一方都可以取消。",
+          "archiveKeptTitle": "不會永久刪除任何內容",
+          "archiveKeptDescription": "如果您不取消，好友帳本將移至「已封存」並保留：",
+          "archivePrompt": "要安排封存您與 {name} 的好友帳本，請輸入與下方顯示完全一致的名稱。",
+          "archiveConfirm": "安排封存"
+        },
+        "sectionDescriptionArchived": "此好友帳本有已結算的共同支出歷史。它將變為唯讀七天，隨後會在保留其歷史和結算紀錄的情況下被封存而不是永久刪除。在此期間，你們任何一方都可以取消。"
       }
     },
     "createGroupCard": {
@@ -782,7 +789,18 @@
       "deletionCancelled": "已取消您與 {name} 的好友帳本的刪除安排。",
       "deletionCancelledUnnamed": "已取消您的好友帳本的刪除安排。",
       "deletionCompleted": "您與 {name} 的好友帳本已被永久刪除。",
-      "deletionCompletedUnnamed": "您的好友帳本已被永久刪除。"
+      "deletionCompletedUnnamed": "您的好友帳本已被永久刪除。",
+      "archiveCompleted": "您的好友帳本已封存。其支出和結算紀錄仍可查看。",
+      "archiveCancelled": "已取消封存。您的好友帳本已恢復啟用。"
+    },
+    "allSharedExpenses": "所有共同支出",
+    "archiveSection": {
+      "friend": {
+        "title": "封存好友帳本",
+        "description": "封存會凍結此好友帳本，但不會移除其共同支出歷史或結算紀錄。無法新增或修改新支出，您可以隨時取消封存。",
+        "archive": "封存好友帳本",
+        "unarchive": "取消封存好友帳本"
+      }
     }
   },
   "GroupForm": {
@@ -1575,7 +1593,8 @@
     "invalidColor": "請輸入有效的十六進位顏色，例如 #1A2B3C。",
     "itemQuantityMaxDecimals": "數量最多支援 3 位小數。",
     "itemQuantityPositive": "數量必須大於 0。",
-    "amountPositive": "金額必須大於零。"
+    "amountPositive": "金額必須大於零。",
+    "sharedSettlementNotAllowed": "結算付款不能用於共同支出。"
   },
   "Categories": {
     "search": "搜尋類別……",
@@ -3585,7 +3604,13 @@
       "uploadsWriteTitle": "上傳文件",
       "uploadsWriteDescription": "為群組中的支出附加收據照片和其他文件。",
       "aiScanTitle": "掃描收據和語音備忘",
-      "aiScanDescription": "從收據照片和語音錄音中讀取支出詳細資料。每次掃描都會計入你帳號的 AI 使用額度，與你在 Spliit Cloud 中自行掃描相同。"
+      "aiScanDescription": "從收據照片和語音錄音中讀取支出詳細資料。每次掃描都會計入你帳號的 AI 使用額度，與你在 Spliit Cloud 中自行掃描相同。",
+      "sharedExpensesReadTitle": "讀取共同支出",
+      "sharedExpensesReadDescription": "你與好友直接分攤的共同支出，包括金額、日期、分類、參與者以及每筆支出的分攤方式。",
+      "sharedExpensesManageTitle": "建立和編輯共同支出",
+      "sharedExpensesManageDescription": "與好友發起共同支出，變更草稿或已發布的共同支出，並更新參與人員。",
+      "sharedExpensesDeleteTitle": "刪除共同支出",
+      "sharedExpensesDeleteDescription": "永久刪除共同支出並捨棄草稿。此操作無法復原。"
     },
     "login": {
       "missingTitle": "缺少授權請求",
@@ -4108,7 +4133,10 @@
     "scopeInvitationsManage": "邀請他人",
     "scopeInvitationsAccept": "加入群組",
     "scopeUploadsWrite": "上傳文件",
-    "scopeAiScan": "掃描收據"
+    "scopeAiScan": "掃描收據",
+    "scopeSharedExpensesRead": "讀取共同支出",
+    "scopeSharedExpensesManage": "管理共同支出",
+    "scopeSharedExpensesDelete": "刪除共同支出"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud 無法套用更新。",
@@ -4744,7 +4772,8 @@
         "title": "如何取得銀行匯出檔",
         "trigger": "銀行 CSV 檔案應該是什麼樣子？"
       },
-      "otherAppImporterNote": "要從 Splitwise 或其他應用程式匯入支出嗎？使用<importer>群組匯入器</importer>並選擇現有群組，以保留每筆支出原有的分攤方式。"
+      "otherAppImporterNote": "要從 Splitwise 或其他應用程式匯入支出嗎？使用<importer>群組匯入器</importer>並選擇現有群組，以保留每筆支出原有的分攤方式。",
+      "sharedExpenseImportHint": "想和好友分攤 CSV 中的支出？請改為將這些列匯入為共同支出。"
     }
   },
   "Sponsor": {
@@ -5261,7 +5290,10 @@
       "participants": "參與者",
       "removed": "已移除",
       "backHome": "返回首頁",
-      "pageTitle": "共同支出"
+      "pageTitle": "共同支出",
+      "duplicate": "複製",
+      "duplicating": "正在複製…",
+      "duplicateError": "無法複製此共同支出。"
     },
     "form": {
       "createTitle": "新增共同支出",
@@ -5280,7 +5312,7 @@
     },
     "new": {
       "title": "與好友分攤",
-      "description": "選擇與您已有相同貨幣好友帳本的好友。",
+      "description": "選擇一位好友直接將支出新增到其帳本，或選擇多位好友共同分攤一筆支出。",
       "currencyLabel": "貨幣",
       "friendsLabel": "好友",
       "selectedCount": "已選好友：{count} 位",
@@ -5289,11 +5321,304 @@
       "creatingDraft": "正在建立草稿…",
       "selectAtLeastOne": "請至少選擇一位好友以繼續。",
       "noFriendsTitle": "尚無可一同分攤的好友",
-      "noFriendsDescription": "共同支出會使用您現有的同貨幣一對一好友帳本。請先建立好友帳本，再回來分攤一筆支出。",
+      "noFriendsDescription": "共同支出使用您的一對一好友帳本。請先建立好友帳本，然後回來新增支出。",
       "createFriend": "建立好友帳本",
       "loadError": "無法載入您的好友。",
       "retry": "重試",
-      "draftError": "無法開始這筆共同支出。"
+      "draftError": "無法開始這筆共同支出。",
+      "addFriend": "新增好友",
+      "searchPlaceholder": "搜尋好友",
+      "searchLabel": "搜尋好友",
+      "clearSearch": "清除搜尋",
+      "noSearchResults": "沒有與「{query}」相符的好友。",
+      "showAllFriends": "顯示所有好友",
+      "invited": "已邀請",
+      "recentTitle": "最近組合",
+      "expenseCurrencyLabel": "支出貨幣",
+      "directLedgerHint": "此支出將直接記錄在您與 {name} 的好友帳本中。"
+    },
+    "sharedBadge": "共同",
+    "pendingInvite": "待接受的邀請",
+    "all": {
+      "title": "共同支出",
+      "description": "您與好友分攤的所有支出，盡在一處。",
+      "searchPlaceholder": "搜尋共同支出…",
+      "searchLabel": "搜尋共同支出",
+      "clearSearch": "清除搜尋",
+      "loadError": "無法載入共同支出。",
+      "retry": "重試",
+      "emptyFiltered": "沒有與搜尋相符的共同支出。",
+      "empty": "尚無共同支出。",
+      "emptyDescription": "與好友分攤一筆支出後，它會顯示在這裡。"
+    },
+    "fx": {
+      "title": "換算後的欠款",
+      "description": "儲存時匯率將被凍結。繼續前請檢查每種目標貨幣。",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "匯率日期 {date}",
+      "lookupDate": "查詢日期 {date}",
+      "convertedTo": "換算為 {amount}",
+      "manualRequired": "請輸入 {code} 的手動匯率以繼續。",
+      "manualUnavailable": "尚不清楚目標帳本。請在匯率提供方可用時重試。",
+      "destination": {
+        "none": "尚無貨幣組合帳本",
+        "noneDescription": "在貨幣組合帳本建立之前，此欠款會保留在共同帳本中。"
+      },
+      "manualRateLabel": "{code} 的手動匯率",
+      "manualRateHint": "留空以使用目前匯率。",
+      "manualRateInvalid": "請輸入大於零的匯率。",
+      "resetRate": "重設",
+      "resetRateAria": "重設 {code} 匯率",
+      "loading": "正在更新換算…",
+      "loadingInitial": "正在載入換算後的欠款…",
+      "previousPreview": "先前的預覽",
+      "offline": "重新連線以預覽換算後的欠款。儲存前將檢查匯率。",
+      "invalidObligations": "請完成有效的分攤以預覽換算後的欠款。",
+      "invalidInput": "請新增支出日期與貨幣以預覽換算後的欠款。",
+      "error": {
+        "title": "無法載入即時匯率",
+        "provider": "匯率提供方無法使用。請重試，或為目標貨幣輸入手動匯率。",
+        "generic": "無法預覽換算後的欠款。",
+        "retry": "重試"
+      },
+      "impact": {
+        "title": "與已儲存版本相比的變更",
+        "description": "與已儲存的支出進行比較。儲存前不會發生任何變更。",
+        "noChanges": "沒有欠款或匯率變動。",
+        "loading": "正在載入已儲存的換算…",
+        "debtsTitle": "欠款變動",
+        "ratesTitle": "匯率變動",
+        "pair": "{from} → {to}",
+        "original": "原始金額",
+        "converted": "轉換後",
+        "before": "已儲存：{value}",
+        "after": "新值：{value}",
+        "none": "未設定",
+        "unavailable": "無法載入已儲存的換算以進行比較。",
+        "waiting": "正在等待更新後的換算結果以進行比較。",
+        "status": {
+          "changed": "變更",
+          "added": "新增",
+          "removed": "移除"
+        }
+      },
+      "pending": {
+        "badge": "待接受",
+        "hint": "{name} 接受後才會生效。"
+      },
+      "saved": {
+        "title": "已儲存的匯率",
+        "description": "這些匯率隨支出一起儲存，不會進行即時匯率查詢。"
+      },
+      "source": {
+        "market": "市場匯率",
+        "manual": "手動匯率",
+        "sameCurrency": "相同貨幣",
+        "unavailable": "匯率不可用"
+      },
+      "destinationPickerLabel": "新增目標貨幣",
+      "destinationPickerPlaceholder": "選擇一種貨幣",
+      "destinationPickerHint": "選擇要換算成的帳本貨幣。可用時會推薦好友帳本的貨幣。"
+    },
+    "import": {
+      "success": "已匯入 {imported} 筆共同支出。",
+      "importError": "無法完成匯入。",
+      "title": "匯入共同支出",
+      "description": "將 Spliit、Splitwise、Cospend、Tricount 或 Settle Up 的匯出內容匯入到與好友的共同支出中。",
+      "successTitle": "匯入完成",
+      "offline": "請連線至網際網路以匯入共同支出。",
+      "errorTitle": "匯入需要注意",
+      "loadFriendsError": "無法載入您的好友帳本。",
+      "fileLabel": "匯出檔案",
+      "parsing": "正在讀取匯出內容…",
+      "fileHint": "CSV 或 Spliit JSON。檔案會在此裝置上解析。",
+      "sourceLabel": "要匯入的群組",
+      "mappingTitle": "誰是誰",
+      "mappingDescription": "將檔案中的每個人對應到您本人或好友帳本。支援待接受的邀請。",
+      "choosePerson": "選擇人員",
+      "you": "你",
+      "invitedSuffix": "已邀請",
+      "noSelection": "請至少選擇一筆有效支出。",
+      "fixSelectedRows": "請修正或取消選取有問題的列後再匯入。",
+      "done": "完成",
+      "cancel": "關閉",
+      "parseError": "無法解析該檔案。",
+      "duplicate": {
+        "error": "無法檢查重複項目。",
+        "importAnyway": "仍要匯入",
+        "checking": "正在檢查重複項目…",
+        "retry": "重試檢查"
+      },
+      "importing": "正在匯入…",
+      "importButton": "匯入 {selected} 筆共同支出",
+      "missingMappings": "請對應所選支出中用到的每個人。",
+      "rowsTitle": "要匯入的支出",
+      "rowsDescription": "請選擇要建立為共同支出的支出。",
+      "selectedCount": "已選取 {selected}/{total}",
+      "noRows": "此檔案中未找到任何支出。",
+      "issues": {
+        "missingTitle": "標題至少需要兩個字元。",
+        "invalidAmount": "金額必須為非零值。",
+        "invalidDate": "日期無效。",
+        "settlementCategory": "結算列無法匯入。",
+        "missingCurrency": "缺少貨幣。",
+        "unmappedParticipant": "請對應此列中的每個人。",
+        "noFriend": "請至少將一位人員對應到好友帳本。",
+        "currencyMismatch": "貨幣 {currency} 不能與好友帳本貨幣（{friendCurrency}）一起使用。",
+        "invalidShares": "分攤份額無效。"
+      },
+      "trigger": "匯入共同支出"
+    },
+    "manageParticipants": {
+      "trigger": "管理參與者",
+      "title": "管理參與者",
+      "description": "新增或移除此共同支出中的人員。儲存前請檢視更新後的分攤額。",
+      "loading": "正在載入參與者…",
+      "loadError": "無法載入參與者。",
+      "noAccess": "您無法管理此共同支出的參與者。",
+      "retry": "重試",
+      "offline": "請重新連線以進行變更",
+      "currentTitle": "此支出的參與者",
+      "currentDescription": "取消勾選不應再參與此共同支出的人員。",
+      "creatorBadge": "建立者",
+      "pendingBadge": "待接受的邀請",
+      "removingBadge": "將移除",
+      "addedBadge": "將新增",
+      "restoredBadge": "加回",
+      "removeLabel": "移除 {name}",
+      "removeShort": "移除",
+      "removeAddedLabel": "將 {name} 從新增名單中移除",
+      "noSearchResults": "沒有與搜尋相符的好友。",
+      "selectEveryone": "選擇所有人",
+      "balanceSummary": "已付 {paid} · 分攤額 {share}",
+      "afterBalanceSummary": "變更後：已付 {paid} · 分攤額 {share}",
+      "newParticipantHint": "新參與者",
+      "redirectNote": "金額將在您選擇的人員之間平均分配。",
+      "addTitle": "新增人員",
+      "addDescription": "選擇已與您有好友帳本的好友，包含待接受的邀請。",
+      "searchPlaceholder": "搜尋好友…",
+      "noFriendsTitle": "沒有其他人可新增",
+      "noFriendsDescription": "所有可與您分攤的人都在此支出中。",
+      "addFriendLabel": "新增 {name}",
+      "addPrefix": "新增 ",
+      "friendPendingMeta": "待接受的邀請 · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "將新人員納入分攤",
+      "includeAddedDescription": "新加入人員的分攤額將平均分配，現有比例保持不變。",
+      "reallocateTitle": "再分配 {name} 的金額",
+      "reallocatePaidByLabel": "已付 {amount}",
+      "reallocatePaidByHelp": "請選擇誰接手這筆付款。金額將在您選擇的人員之間平均分配。",
+      "reallocatePaidForLabel": "分攤額 {amount}",
+      "reallocatePaidForHelp": "請選擇誰接收這筆分攤額。金額將在您選擇的人員之間平均分配。",
+      "reallocateTargetsLegend": "選擇接收人",
+      "preview": "預覽變更",
+      "previewing": "正在預覽…",
+      "save": "儲存變更",
+      "saving": "儲存中……",
+      "cancel": "取消",
+      "previewReady": "分攤額已可儲存。",
+      "previewBlocked": "儲存前請完成再分配。",
+      "previewHint": "預覽變更以在儲存前檢視準確的更新後分攤額。",
+      "previewError": "無法預覽這些變更。",
+      "saveError": "無法儲存參與者變更。",
+      "saved": "參與者已更新。",
+      "conflict": "編輯期間此共同支出發生了變更。請關閉並重新開啟以載入最新內容。",
+      "noChanges": "請至少選擇一位要新增或移除的人員。",
+      "blockers": {
+        "cannotRemoveCreator": "您不能將自己從共同支出中移除。",
+        "cannotRemoveLastParticipant": "共同支出至少需要兩位參與者。",
+        "paidByReallocationRequired": "請選擇誰接手 {name} 已支付的金額。",
+        "paidForReallocationRequired": "請選擇誰接收分配給 {name} 的分攤額。",
+        "duplicateReallocationInstruction": "每位參與者只能設定一項再分配。",
+        "duplicateReallocationTarget": "同一接收人在一項再分配中只能出現一次。",
+        "emptyReallocationTargets": "請至少選擇一位接收再分配金額的人。",
+        "invalidReallocationTarget": "只能選擇保留或新加入的參與者。",
+        "invalidShares": "調整後的分攤比例無效。",
+        "unknownReallocationParticipant": "再分配參照了一位未被移除的參與者。",
+        "unknownRemovedParticipant": "要移除的參與者已不再有效。"
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "請輸入 1 到 99 之間的重複間隔。",
+      "countInvalid": "請輸入至少一次重複。",
+      "endDateInvalid": "請選擇結束日期。",
+      "saveError": "無法儲存重複排程。",
+      "actionError": "無法更新重複排程。",
+      "title": "重複此支出",
+      "description": "將此共同支出設為重複排程。",
+      "ruleSummary": "每 {interval} {frequency}",
+      "occurrenceCount": "已建立：{created}",
+      "nextOccurrence": "下一次重複：{date}",
+      "completedDescription": "此重複排程已結束。",
+      "cancelledDescription": "未來的重複已取消。",
+      "creatorOnly": "只有建立者可以管理重複排程。",
+      "intervalLabel": "每隔",
+      "frequencyLabel": "重複頻率",
+      "endLabel": "結束",
+      "countLabel": "重複次數",
+      "endDateLabel": "結束日期",
+      "saving": "儲存中……",
+      "saveSchedule": "儲存排程",
+      "startRepeating": "開始重複",
+      "cancelEdit": "取消",
+      "pausing": "正在暫停…",
+      "pause": "暫停",
+      "resuming": "正在恢復…",
+      "resume": "恢復",
+      "editSchedule": "編輯排程",
+      "cancelSchedule": "取消排程",
+      "cancelConfirmTitle": "要取消此重複排程？",
+      "cancelConfirmDescription": "現有重複項目會保留在您的歷史紀錄中，不會建立新的重複項目。",
+      "cancelling": "正在取消…",
+      "cancelConfirmAction": "取消未來的重複",
+      "cancelConfirmKeep": "保留排程",
+      "endOption": {
+        "INDEFINITE": "永不",
+        "COUNT": "達到指定次數後",
+        "DATE": "在指定日期"
+      },
+      "frequencyOption": {
+        "DAILY": "每天",
+        "WEEKLY": "每週",
+        "MONTHLY": "每月",
+        "YEARLY": "每年"
+      },
+      "frequencyUnit": {
+        "DAILY": "天",
+        "WEEKLY": "週",
+        "MONTHLY": "個月",
+        "YEARLY": "年"
+      },
+      "notScheduled": "未設定排程",
+      "loadError": "無法載入重複排程。",
+      "loading": "正在載入重複排程…",
+      "manageDescription": "設定或管理此支出的重複方式。",
+      "manageTitle": "重複排程",
+      "status": {
+        "ACTIVE": "執行中",
+        "PAUSED": "已暫停",
+        "COMPLETED": "已完成",
+        "CANCELLED": "已取消"
+      }
+    },
+    "settlementAwareness": {
+      "title": "結算狀態",
+      "scopeNote": "結算狀態反映整個好友帳本，包括其他共同支出和結算付款。它不會將此筆支出單獨標記為已支付或已結算。",
+      "thisExpenseOwesYou": "{name} 在這筆支出中欠您 {amount}。",
+      "thisExpenseYouOwe": "您在這筆支出中欠 {name} {amount}。",
+      "pendingBadge": "待接受的邀請",
+      "ledgerSettled": "在好友帳本中已與 {name} 結算。",
+      "ledgerYouOwe": "在整個好友帳本中，您欠 {name} {amount}。",
+      "ledgerOwesYou": "在整個好友帳本中，{name} 欠您 {amount}。",
+      "ledgerUnknown": "尚無法確認與 {name} 的結算狀態。",
+      "unknownMissingFx": "此筆支出無法換算為好友帳本的貨幣，因此可能未計入該餘額。",
+      "unknownProjection": "此筆支出尚未反映在好友帳本中，因此可能未計入該餘額。",
+      "pendingNote": "這是待接受的邀請所對應的好友帳本。",
+      "ledgerUnavailable": "沒有可用於核對與 {name} 結算情況的好友帳本。",
+      "openLedger": "開啟好友帳本",
+      "openLedgerLabel": "開啟與 {name} 的好友帳本",
+      "openPendingLedger": "開啟待接受的好友帳本",
+      "openPendingLedgerLabel": "開啟與 {name} 的待接受好友帳本"
     }
   }
 }

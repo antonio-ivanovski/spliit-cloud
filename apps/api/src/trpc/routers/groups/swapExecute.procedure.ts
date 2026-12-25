@@ -17,7 +17,15 @@ import {
   planNotificationForActivity,
 } from '../../../lib/api/activities'
 import { getApiBoss } from '../../../lib/api/boss'
-import { friendGroupParticipatesInSharedExpense } from '../../../lib/api/shared-expenses/access'
+import { lockSharedExpense } from '../../../lib/api/shared-expenses/access'
+import { assertSharedExpenseFxWriteConsistent } from '../../../lib/api/shared-expenses/fx-write-guard'
+import {
+  assertFriendSharedSwapStateUnchanged,
+  buildFriendSharedSwapSnapshotPlans,
+  loadFriendLedgerSharedSwapState,
+  planFriendSharedSwapRedenomination,
+  sharedSwapRateSourceForPair,
+} from '../../../lib/api/shared-expenses/swap'
 import {
   authorizeSwapAccess,
   mapSwapErrorToTRPC,
@@ -35,6 +43,18 @@ import {
 } from '../../outputs/currency-swap'
 
 const EXECUTE_LIMIT = 5000
+const INT32_MIN = -2147483648
+const INT32_MAX = 2147483647
+
+function assertSwapStoredAmount(value: number, label: string): number {
+  if (!Number.isInteger(value) || value < INT32_MIN || value > INT32_MAX) {
+    throw new TRPCError({
+      code: 'BAD_REQUEST',
+      message: `Currency swap would overflow the stored amount range for ${label}`,
+    })
+  }
+  return value
+}
 
 function scaleLegsWithDrift(
   legs: Array<{ ledgerParticipantId: string; shares: number }>,
@@ -45,10 +65,18 @@ function scaleLegsWithDrift(
 ) {
   const scaled = legs.map((leg) => ({
     ...leg,
-    shares: convertMinorUnitsByRate(leg.shares, rate, oldCode, newCode),
+    shares: assertSwapStoredAmount(
+      convertMinorUnitsByRate(leg.shares, rate, oldCode, newCode),
+      'split shares',
+    ),
   }))
   const diff = targetTotal - scaled.reduce((sum, leg) => sum + leg.shares, 0)
-  if (scaled.length > 0) scaled[0]!.shares += diff
+  if (scaled.length > 0) {
+    scaled[0]!.shares = assertSwapStoredAmount(
+      scaled[0]!.shares + diff,
+      'split shares',
+    )
+  }
   return scaled
 }
 
@@ -109,17 +137,13 @@ function scaleTemplateMoneyLegs(
   }
   let itemsTotal = 0
   const items = template.items.map((item) => {
-    const newUnitPrice = convertMinorUnitsByRate(
-      item.unitPrice,
-      rate,
-      oldCode,
-      newCode,
+    const newUnitPrice = assertSwapStoredAmount(
+      convertMinorUnitsByRate(item.unitPrice, rate, oldCode, newCode),
+      'recurring item unit price',
     )
-    const newItemAmount = convertMinorUnitsByRate(
-      item.amount,
-      rate,
-      oldCode,
-      newCode,
+    const newItemAmount = assertSwapStoredAmount(
+      convertMinorUnitsByRate(item.amount, rate, oldCode, newCode),
+      'recurring item amount',
     )
     itemsTotal += newItemAmount
     return {
@@ -178,21 +202,39 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
         message: `Unsupported target currency: ${newCode}`,
       })
     }
+    const targetLedger = {
+      currency: targetCurrency.symbol,
+      currencyCode: newCode,
+    }
+    const sharedState =
+      group.groupType === GroupType.FRIEND
+        ? await loadFriendLedgerSharedSwapState({
+            client: prisma,
+            groupId: group.id,
+          })
+        : null
     if (
-      group.groupType === GroupType.FRIEND &&
-      (await friendGroupParticipatesInSharedExpense(prisma, group.id))
+      sharedState &&
+      sharedState.oldLedger.currencyCode?.toUpperCase() !== oldCode
     ) {
       throw new TRPCError({
-        code: 'PRECONDITION_FAILED',
+        code: 'CONFLICT',
         message:
-          'Cannot swap the currency of a friend ledger with active shared expenses.',
+          'Friend ledger currency changed while the swap was planning; retry the swap',
       })
     }
+    const sharedRatePlan = sharedState
+      ? planFriendSharedSwapRedenomination({
+          projections: sharedState.projections,
+          targetLedger,
+        })
+      : null
 
     const expenses = await prisma.expense.findMany({
       where: { ledgerId: ledger.id },
       select: {
         id: true,
+        version: true,
         expenseDate: true,
         amount: true,
         splitMode: true,
@@ -237,11 +279,17 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
 
     const preview = await Effect.runPromise(
       Effect.provide(
-        planSwapPreviewEffect(expenses.map(toSwapExpenseInput), {
-          oldCode,
-          newCode,
-          modes: input.modes,
-        }),
+        planSwapPreviewEffect(
+          [
+            ...expenses.map(toSwapExpenseInput),
+            ...(sharedRatePlan?.rateInputs ?? []),
+          ],
+          {
+            oldCode,
+            newCode,
+            modes: input.modes,
+          },
+        ),
         FxLive,
       ),
     ).catch((cause) => mapSwapErrorToTRPC(cause))
@@ -252,13 +300,47 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
       })
     }
     const planById = new Map(preview.rows.map((row) => [row.id, row]))
+    for (const row of preview.rows) {
+      assertSwapStoredAmount(row.newAmount, `expense ${row.id} amount`)
+      if (row.newOriginalAmount != null) {
+        assertSwapStoredAmount(
+          row.newOriginalAmount,
+          `expense ${row.id} original amount`,
+        )
+      }
+    }
+    const executionDate = new Date().toISOString().slice(0, 10)
+    const snapshotPlans = sharedRatePlan
+      ? buildFriendSharedSwapSnapshotPlans({
+          ratePlan: sharedRatePlan,
+          targetLedger,
+          plannedRowsById: new Map(
+            preview.rows.map((row) => [
+              row.id,
+              { rateUsed: row.rateUsed, rateDate: row.rateDate },
+            ]),
+          ),
+          rateSource: sharedSwapRateSourceForPair({
+            modes: input.modes,
+            oldCode,
+            newCode,
+          }),
+          todayIso: executionDate,
+        })
+      : []
+    const affectedSharedExpenseIds = [
+      ...new Set(
+        (sharedState?.projections ?? []).map(
+          (projection) => projection.sharedExpenseId,
+        ),
+      ),
+    ].sort()
     // Templates resolve at the execution date (per-pair override still wins
     // via `planSwapTemplate`). Expense rows plan per occurrence date, so a
     // perDate pair with no occurrence on the execution date needs one extra
     // fetch — otherwise execute would block on a template missing-rate that
     // preview never promised. Missing template rates still block exactly
     // like missing expense rates.
-    const executionDate = new Date().toISOString().slice(0, 10)
     const seriesRows = await prisma.recurringExpenseSeries.findMany({
       where: { ledgerId: ledger.id },
       select: { id: true, templateVersion: true, template: true },
@@ -369,19 +451,66 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
           : {}),
       })
     }
+    for (const [seriesId, plan] of templatePlans) {
+      assertSwapStoredAmount(
+        plan.newAmount,
+        `recurring template ${seriesId} amount`,
+      )
+      if (plan.newOriginalAmount != null) {
+        assertSwapStoredAmount(
+          plan.newOriginalAmount,
+          `recurring template ${seriesId} original amount`,
+        )
+      }
+    }
     const boss = await getApiBoss()
 
     let seriesTemplatesConverted = 0
     await prisma.$transaction(async (tx) => {
+      // Lock shared expenses (then the group) in the same order as shared
+      // expense writes/acceptance so concurrent edits cannot race the swap.
+      for (const sharedExpenseId of (sharedState?.projections ?? [])
+        .map((projection) => projection.sharedExpenseId)
+        .sort()) {
+        await lockSharedExpense(tx, sharedExpenseId)
+      }
       await tx.$queryRaw`SELECT "id" FROM "Group" WHERE "id" = ${group.id} FOR UPDATE`
+      // Lock native expenses in deterministic order, then revalidate the
+      // complete set and every version before any swap write so a concurrent
+      // edit/insert/delete cannot be clobbered or missed.
+      for (const expense of [...expenses].sort((left, right) =>
+        left.id.localeCompare(right.id),
+      )) {
+        await tx.$queryRaw`SELECT "id" FROM "Expense" WHERE "id" = ${expense.id} FOR UPDATE`
+      }
+      const currentExpenseVersions = await tx.expense.findMany({
+        where: { ledgerId: ledger.id },
+        select: { id: true, version: true },
+        orderBy: { id: 'asc' },
+      })
+      const plannedVersions = new Map(
+        expenses.map((expense) => [expense.id, expense.version]),
+      )
       if (
-        group.groupType === GroupType.FRIEND &&
-        (await friendGroupParticipatesInSharedExpense(tx, group.id))
+        currentExpenseVersions.length !== expenses.length ||
+        currentExpenseVersions.some(
+          (expense) => plannedVersions.get(expense.id) !== expense.version,
+        )
       ) {
         throw new TRPCError({
-          code: 'PRECONDITION_FAILED',
+          code: 'CONFLICT',
           message:
-            'Cannot swap the currency of a friend ledger with active shared expenses.',
+            'Expenses changed while the currency swap was running; retry the swap',
+        })
+      }
+      if (group.groupType === GroupType.FRIEND && sharedState) {
+        const currentSharedState = await loadFriendLedgerSharedSwapState({
+          client: tx,
+          groupId: group.id,
+        })
+        assertFriendSharedSwapStateUnchanged({
+          expected: sharedState,
+          actual: currentSharedState,
         })
       }
       for (const expense of expenses) {
@@ -445,19 +574,18 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
           }
           let newItemsTotal = 0
           for (const item of expense.items) {
-            const newUnitPrice = convertMinorUnitsByRate(
-              item.unitPrice,
-              rate,
-              oldCode,
-              newCode,
+            const newUnitPrice = assertSwapStoredAmount(
+              convertMinorUnitsByRate(item.unitPrice, rate, oldCode, newCode),
+              'item unit price',
             )
-            const newItemAmount = convertMinorUnitsByRate(
-              item.amount,
-              rate,
-              oldCode,
-              newCode,
+            const newItemAmount = assertSwapStoredAmount(
+              convertMinorUnitsByRate(item.amount, rate, oldCode, newCode),
+              'item amount',
             )
-            newItemsTotal += newItemAmount
+            newItemsTotal = assertSwapStoredAmount(
+              newItemsTotal + newItemAmount,
+              'item total',
+            )
             await tx.expenseItem.update({
               where: { id: item.id },
               data: { unitPrice: newUnitPrice, amount: newItemAmount },
@@ -513,6 +641,19 @@ export const swapExecuteProcedure = apiProcedure('spliit:groups:manage')
         where: { id: ledger.id },
         data: { currency: targetCurrency.symbol, currencyCode: newCode },
       })
+      for (const snapshotPlan of snapshotPlans) {
+        await tx.sharedExpense.update({
+          where: { id: snapshotPlan.sharedExpenseId },
+          data: { fxSnapshots: snapshotPlan.storedSnapshots },
+        })
+      }
+      for (const sharedExpenseId of affectedSharedExpenseIds) {
+        await assertSharedExpenseFxWriteConsistent({
+          tx,
+          sharedExpenseId,
+          todayIso: executionDate,
+        })
+      }
       // Convert every series template in the same transaction so future
       // occurrences materialize in the new currency. Covers all statuses:
       // PAUSED series resume later, and COMPLETED/CANCELLED templates stay

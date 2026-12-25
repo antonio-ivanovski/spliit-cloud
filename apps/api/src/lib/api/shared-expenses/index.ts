@@ -1,4 +1,12 @@
 export {
+  getSharedExpenseActivities,
+  recordSharedExpenseActivity,
+  recordSharedExpenseDeletionActivity,
+  SHARED_EXPENSE_ACTIVITY_FEED_LIMIT,
+  type SharedExpenseActivityType,
+  type SharedExpenseDeletionActivityExpense,
+} from './activity'
+export {
   getFriendLedgerSharedBalanceExpenses,
   getObligationsForStoredExpense,
   getRequiredPairsForStoredExpense,

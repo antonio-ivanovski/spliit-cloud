@@ -603,6 +603,82 @@ export function assistantProcedure(requiredScope: string) {
 }
 
 /**
+ * Procedure reachable by a signed-in session **or** an MCP-audience OAuth token
+ * carrying `requiredScope`.
+ *
+ * Shared-expense procedures still serve the web app through sessions. Their MCP
+ * tools call the same procedures with the token the MCP server forwards, which
+ * is minted for the MCP resource rather than the direct API. Keeping this
+ * builder separate from `apiProcedure` preserves RFC 8707 audience separation
+ * in both directions, and requiring the new shared-expense scopes (expanded
+ * only through the same-resource implications) keeps every existing assistant
+ * grant out of this participant-scoped data.
+ */
+export function scopedSessionOrMcpProcedure(requiredScope: SpliitScope) {
+  return baseProcedure
+    .meta({ scope: requiredScope })
+    .use(async ({ ctx, next, path, type }) => {
+      if (!ctx.auth) {
+        throw new TRPCError({
+          code: 'UNAUTHORIZED',
+          message: 'Authentication required',
+        })
+      }
+      if (isAnonymousSetupIncomplete(ctx.auth.user)) {
+        throw new TRPCError({
+          code: 'PRECONDITION_FAILED',
+          message: 'ANONYMOUS_SETUP_REQUIRED',
+        })
+      }
+      const isOAuth =
+        'credentialKind' in ctx.auth && ctx.auth.credentialKind === 'oauth'
+      if (!isOAuth) {
+        await enforceAuthenticatedMutationLimit({
+          userId: ctx.auth.user.id,
+          resHeaders: ctx.resHeaders,
+          path,
+          type,
+        })
+        return next({ ctx: { ...ctx, auth: ctx.auth as ResolvedAuth } })
+      }
+
+      if (!env.ENABLE_MCP) {
+        throw new TRPCError({
+          code: 'NOT_FOUND',
+          message: 'Assistant API is disabled',
+        })
+      }
+      const auth = ctx.auth as OAuthResolvedAuth
+      const mcpAudience = getMcpAudience()
+      const audiences = Array.isArray(auth.audiences) ? auth.audiences : []
+      if (!mcpAudience || !audiences.includes(mcpAudience)) {
+        throw new TRPCError({
+          code: 'UNAUTHORIZED',
+          message: 'Access token was not issued for the assistant resource',
+        })
+      }
+      if (!hasScope(auth.scopes, requiredScope)) {
+        throw new MissingScopeError(requiredScope)
+      }
+      const decision = assistantRequestLimiter.hit(auth.user.id)
+      if (!decision.allowed) {
+        ctx.resHeaders?.set('Retry-After', String(decision.retryAfterSeconds))
+        throw new TRPCError({
+          code: 'TOO_MANY_REQUESTS',
+          message: 'Assistant request limit exceeded; try again shortly',
+        })
+      }
+      await enforceAuthenticatedMutationLimit({
+        userId: auth.user.id,
+        resHeaders: ctx.resHeaders,
+        path,
+        type,
+      })
+      return next({ ctx: { ...ctx, auth } })
+    })
+}
+
+/**
  * Procedure that requires an active group membership for the given groupId.
  * Resolves the group, the group member row, and the ledger, and exposes them on
  * `ctx` for downstream resolvers. Optional minimum role can be passed.

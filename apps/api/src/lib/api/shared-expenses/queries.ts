@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server'
 import { GroupMemberStatus, GroupType, prisma, type Prisma } from '@spliit/db'
 import { getBalances, type BalanceExpense } from '@spliit/domain'
 
+import { getActivitiesForLedger } from '../activities'
 import { narrowCategoryId, resolveCategory } from '../expenses/helpers'
 import { toBalanceExpense } from '../selects/balance-expense'
 import {
@@ -10,20 +11,81 @@ import {
   sharedExpenseParticipantSelect,
   sharedParticipantDisplay,
 } from './access'
+import { SHARED_EXPENSE_ACTIVITY_FEED_LIMIT } from './activity'
+import { parseSharedExpenseFxSnapshots } from './fx'
+import {
+  collectPendingFriendGroupIds,
+  isPendingSharedParticipant,
+  loadPendingPublicDisplays,
+  resolvePendingPublicName,
+  type PendingPublicDisplayByGroupId,
+} from './pending-public-display'
+import {
+  resolveShareableFriendFromGroup,
+  shareableFriendGroupSelect,
+  type ShareableFriend,
+} from './shareable-friends'
 
-export type ShareableFriend = {
-  accountId: string
-  name: string
-  image: string | null
-  friendGroupId: string
+export type { ShareableFriend } from './shareable-friends'
+
+async function loadVisiblePendingGroupIds(
+  accountId: string,
+  groupIds: readonly string[],
+): Promise<Set<string>> {
+  if (groupIds.length === 0) return new Set()
+  const memberships = await prisma.groupMember.findMany({
+    where: {
+      accountId,
+      status: GroupMemberStatus.ACTIVE,
+      groupId: { in: [...new Set(groupIds)] },
+      group: { groupType: GroupType.FRIEND },
+    },
+    select: { groupId: true },
+  })
+  return new Set(memberships.map((membership) => membership.groupId))
+}
+
+function visiblePendingFriendGroupId(
+  groupId: string | null | undefined,
+  visiblePendingGroupIds: ReadonlySet<string>,
+): string | null {
+  return groupId && visiblePendingGroupIds.has(groupId) ? groupId : null
+}
+
+function sharedParticipantOutput(
+  participant: {
+    accountId: string | null
+    removedAt: Date | null
+    pendingFriendGroupId?: string | null
+    account: { id: string; name: string; image: string | null } | null
+    ledgerParticipant: { displayName: string | null }
+  },
+  pendingDisplayByGroupId: PendingPublicDisplayByGroupId,
+  visiblePendingGroupIds: ReadonlySet<string>,
+) {
+  const display = sharedParticipantDisplay(participant)
+  const pending = isPendingSharedParticipant(participant)
+  const name = pending
+    ? resolvePendingPublicName(
+        pendingDisplayByGroupId,
+        participant.pendingFriendGroupId,
+        participant.ledgerParticipant.displayName,
+        participant.account?.name,
+      )
+    : display.name
+  return {
+    ...display,
+    name,
+    pending,
+    pendingFriendGroupId: visiblePendingFriendGroupId(
+      participant.pendingFriendGroupId,
+      visiblePendingGroupIds,
+    ),
+  }
 }
 
 export async function listShareableFriends(accountId: string): Promise<{
-  groups: Array<{
-    currency: string
-    currencyCode: string | null
-    friends: ShareableFriend[]
-  }>
+  friends: ShareableFriend[]
 }> {
   const memberships = await prisma.groupMember.findMany({
     where: {
@@ -36,78 +98,42 @@ export async function listShareableFriends(accountId: string): Promise<{
       },
     },
     select: {
-      group: {
-        select: {
-          id: true,
-          ledger: { select: { currency: true, currencyCode: true } },
-          members: {
-            where: { status: GroupMemberStatus.ACTIVE },
-            select: {
-              accountId: true,
-              account: {
-                select: { id: true, name: true, image: true },
-              },
-            },
-            orderBy: [{ joinedAt: 'asc' }, { createdAt: 'asc' }],
-          },
-        },
-      },
+      group: { select: shareableFriendGroupSelect },
     },
     orderBy: [{ createdAt: 'asc' }, { groupId: 'asc' }],
   })
 
-  const groupsByCurrency = new Map<
-    string,
-    {
-      currency: string
-      currencyCode: string | null
-      friends: ShareableFriend[]
-      seenAccounts: Set<string>
-    }
-  >()
+  const now = new Date()
+  const friends: ShareableFriend[] = []
+  const seen = new Set<string>()
   for (const membership of memberships) {
-    const group = membership.group
-    const peer = group.members.find(
-      (member) => member.accountId !== accountId && member.account != null,
+    const friend = resolveShareableFriendFromGroup(
+      membership.group,
+      accountId,
+      now,
     )
-    if (!peer?.account) continue
-    const currency = group.ledger.currency
-    const currencyCode = group.ledger.currencyCode ?? null
-    const key = `${currencyCode ?? ''}:${currency}`
-    const bucket = groupsByCurrency.get(key) ?? {
-      currency,
-      currencyCode,
-      friends: [],
-      seenAccounts: new Set<string>(),
-    }
-    if (!bucket.seenAccounts.has(peer.accountId)) {
-      bucket.seenAccounts.add(peer.accountId)
-      bucket.friends.push({
-        accountId: peer.accountId,
-        name: peer.account.name,
-        image: peer.account.image ?? null,
-        friendGroupId: group.id,
-      })
-    }
-    groupsByCurrency.set(key, bucket)
+    if (!friend) continue
+    const key = friend.pending
+      ? `pending:${friend.friendGroupId}`
+      : `active:${friend.currencyCode ?? ''}:${friend.currency}:${friend.accountId}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    // The picker is scoped to the caller's own active friend ledgers, so it
+    // may use the authorized picker label (including real email fallback for
+    // unlabeled pending invites) to distinguish invites.
+    friends.push({ ...friend, name: friend.pickerName })
   }
 
-  return {
-    groups: [...groupsByCurrency.values()]
-      .map(({ seenAccounts: _seenAccounts, ...group }) => ({
-        ...group,
-        friends: [...group.friends].sort(
-          (a, b) =>
-            a.name.localeCompare(b.name) ||
-            a.accountId.localeCompare(b.accountId),
-        ),
-      }))
-      .sort(
-        (a, b) =>
-          (a.currencyCode ?? '').localeCompare(b.currencyCode ?? '') ||
-          a.currency.localeCompare(b.currency),
-      ),
-  }
+  friends.sort(
+    (a, b) =>
+      (a.currencyCode ?? '').localeCompare(b.currencyCode ?? '') ||
+      a.currency.localeCompare(b.currency) ||
+      a.name.localeCompare(b.name) ||
+      (a.accountId ?? '').localeCompare(b.accountId ?? '') ||
+      a.friendGroupId.localeCompare(b.friendGroupId),
+  )
+
+  return { friends }
 }
 
 function toPublicExpense<
@@ -146,6 +172,7 @@ export async function getSharedExpenseDetails(args: {
       ledgerId: true,
       expenseId: true,
       createdByAccountId: true,
+      fxSnapshots: true,
       ledger: { select: { currency: true, currencyCode: true } },
       participants: {
         select: sharedExpenseParticipantSelect,
@@ -170,6 +197,27 @@ export async function getSharedExpenseDetails(args: {
       message: 'Shared expense not found',
     })
   }
+  const [pendingDisplayByGroupId, visiblePendingGroupIds] = await Promise.all([
+    loadPendingPublicDisplays(
+      prisma,
+      collectPendingFriendGroupIds(sharedExpense.participants),
+    ),
+    loadVisiblePendingGroupIds(
+      args.accountId,
+      collectPendingFriendGroupIds(sharedExpense.participants),
+    ),
+  ])
+
+  const activities = sharedExpense.expenseId
+    ? (
+        await getActivitiesForLedger(sharedExpense.ledgerId, {
+          length: SHARED_EXPENSE_ACTIVITY_FEED_LIMIT,
+        })
+      ).map((activity) => ({
+        ...activity,
+        expense: activity.expense ?? null,
+      }))
+    : []
 
   let expense = null
   if (sharedExpense.expenseId) {
@@ -212,11 +260,17 @@ export async function getSharedExpenseDetails(args: {
       isDraft: sharedExpense.expenseId === null,
       canEdit: isActive,
       canDelete: isActive,
+      fxSnapshots: parseSharedExpenseFxSnapshots(sharedExpense.fxSnapshots),
       participants: sharedExpense.participants.map((participant) => ({
         id: participant.ledgerParticipantId,
-        ...sharedParticipantDisplay(participant),
+        ...sharedParticipantOutput(
+          participant,
+          pendingDisplayByGroupId,
+          visiblePendingGroupIds,
+        ),
       })),
       expense,
+      activities,
     },
   }
 }
@@ -286,6 +340,16 @@ export async function listSharedExpensesForFriend(args: {
       expense: { select: sharedListExpenseSelect },
     },
   })
+  const [pendingDisplayByGroupId, visiblePendingGroupIds] = await Promise.all([
+    loadPendingPublicDisplays(
+      prisma,
+      collectPendingFriendGroupIds(rows.flatMap((row) => row.participants)),
+    ),
+    loadVisiblePendingGroupIds(
+      args.accountId,
+      collectPendingFriendGroupIds(rows.flatMap((row) => row.participants)),
+    ),
+  ])
 
   const items = rows.flatMap((row) => {
     if (!row.expense) return []
@@ -308,18 +372,24 @@ export async function listSharedExpensesForFriend(args: {
       shares: number
     }) => {
       const participant = participantById.get(share.ledgerParticipantId)
-      const display = participant
-        ? sharedParticipantDisplay(participant)
+      const output = participant
+        ? sharedParticipantOutput(
+            participant,
+            pendingDisplayByGroupId,
+            visiblePendingGroupIds,
+          )
         : {
             accountId: null,
             name: '',
             image: null,
             removed: false,
+            pending: false,
+            pendingFriendGroupId: null,
           }
       return {
         ledgerParticipant: {
           id: share.ledgerParticipantId,
-          name: display.name,
+          name: output.name,
           account: participant?.account
             ? {
                 id: participant.account.id,
@@ -327,7 +397,9 @@ export async function listSharedExpensesForFriend(args: {
                 image: participant.account.image ?? null,
               }
             : null,
-          removed: display.removed,
+          removed: output.removed,
+          pending: output.pending,
+          pendingFriendGroupId: output.pendingFriendGroupId,
         },
         shares: share.shares,
       }
@@ -356,7 +428,11 @@ export async function listSharedExpensesForFriend(args: {
         paidFor: expense.paidFor.map(toShare),
         participants: row.participants.map((participant) => ({
           id: participant.ledgerParticipantId,
-          ...sharedParticipantDisplay(participant),
+          ...sharedParticipantOutput(
+            participant,
+            pendingDisplayByGroupId,
+            visiblePendingGroupIds,
+          ),
         })),
         ...(yourShare !== undefined ? { yourShare } : {}),
         _sort: {

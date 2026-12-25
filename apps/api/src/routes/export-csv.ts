@@ -16,7 +16,12 @@ import {
 import { expenseCsvExportSelect } from '../lib/api/selects/expense-list'
 import { participantDisplayNameSelect } from '../lib/api/selects/participant-display-name'
 import { getApplicationAuthFromRequest } from '../lib/auth/session'
+import {
+  buildSharedExpensesCsvSection,
+  guardCsvFormulaText,
+} from '../lib/exports/shared-expenses-csv'
 import { resolveParticipantDisplayName } from '../lib/invitations'
+import { loadSharedSpendingForGroup } from '../lib/report/shared-spending'
 
 const splitModeLabel = {
   EVENLY: 'Evenly',
@@ -30,22 +35,25 @@ function formatDate(dateValue: Date, timeZone: string): string {
   return utcToWallTime(new Date(dateValue), timeZone).dateIso
 }
 
-async function ensureMemberOr404(request: Request, groupId: string) {
+async function requireGroupMember(request: Request, groupId: string) {
   const { auth, response } = await getApplicationAuthFromRequest(request)
-  if (response) return response
+  if (response) return { response } as const
   const member = await prisma.groupMember.findUnique({
     where: { groupId_accountId: { groupId, accountId: auth.user.id } },
     select: { status: true },
   })
   if (!member || member.status !== 'ACTIVE') {
-    return Response.json({ error: 'Forbidden' }, { status: 403 })
+    return {
+      response: Response.json({ error: 'Forbidden' }, { status: 403 }),
+    } as const
   }
-  return null
+  return { auth } as const
 }
 
 export async function exportGroupCsv(request: Request, groupId: string) {
-  const denial = await ensureMemberOr404(request, groupId)
-  if (denial) return denial
+  const access = await requireGroupMember(request, groupId)
+  if ('response' in access) return access.response
+  const { auth } = access
 
   const group = await prisma.group.findUnique({
     where: { id: groupId },
@@ -53,7 +61,10 @@ export async function exportGroupCsv(request: Request, groupId: string) {
       ledger: { select: { currency: true, currencyCode: true } },
       members: {
         where: { status: 'ACTIVE' },
-        select: { ledgerParticipant: { select: { id: true } } },
+        select: {
+          accountId: true,
+          ledgerParticipant: { select: { id: true } },
+        },
       },
     },
   })
@@ -69,11 +80,34 @@ export async function exportGroupCsv(request: Request, groupId: string) {
   }
   const currency = getCurrencyFromGroup(groupForCurrency)
 
-  const expenses = await prisma.expense.findMany({
-    select: expenseCsvExportSelect,
-    where: { ledgerId },
-    orderBy: [{ expenseDate: 'asc' }, { createdAt: 'asc' }],
-  })
+  const activeMembers = group.members.map((member) => ({
+    accountId: member.accountId,
+    groupLedgerParticipantId: member.ledgerParticipant?.id ?? null,
+  }))
+  const [expenses, sharedSpending] = await Promise.all([
+    prisma.expense.findMany({
+      select: expenseCsvExportSelect,
+      where: { ledgerId },
+      orderBy: [{ expenseDate: 'asc' }, { createdAt: 'asc' }],
+    }),
+    loadSharedSpendingForGroup({
+      groupId: group.id,
+      groupType: group.groupType,
+      ledger: {
+        currency: group.ledger.currency,
+        currencyCode: group.ledger.currencyCode,
+      },
+      viewerAccountId: auth.user.id,
+      activeMembers,
+      client: prisma,
+    }),
+  ])
+  const expenseIds = new Set(expenses.map((expense) => expense.id))
+  const sharedRecords = sharedSpending.records.filter(
+    (record) =>
+      !expenseIds.has(record.expenseId) &&
+      !expenseIds.has(record.sharedExpenseId),
+  )
 
   const participantIds = new Set([
     ...group.members.flatMap((m) =>
@@ -113,7 +147,7 @@ export async function exportGroupCsv(request: Request, groupId: string) {
     { label: 'Is Settlement', value: 'isSettlement' },
     { label: 'Split mode', value: 'splitMode' },
     ...participants.map((participant) => ({
-      label: resolveParticipantDisplayName(participant),
+      label: guardCsvFormulaText(resolveParticipantDisplayName(participant)),
       value: participant.id,
     })),
   ]
@@ -145,9 +179,13 @@ export async function exportGroupCsv(request: Request, groupId: string) {
 
     return {
       date: formatDate(expense.expenseDate, expense.expenseTimeZone),
-      title: expense.title,
-      categoryName: getCategoryById(expense.categoryId as never)?.name ?? '',
-      currency: group.ledger?.currencyCode ?? group.ledger?.currency ?? '',
+      title: guardCsvFormulaText(expense.title),
+      categoryName: guardCsvFormulaText(
+        getCategoryById(expense.categoryId)?.name ?? '',
+      ),
+      currency: guardCsvFormulaText(
+        group.ledger?.currencyCode ?? group.ledger?.currency ?? '',
+      ),
       amount: formatAmountAsDecimal(expense.amount, currency),
       originalAmount: expense.originalAmount
         ? formatAmountAsDecimal(
@@ -157,13 +195,17 @@ export async function exportGroupCsv(request: Request, groupId: string) {
               : currency,
           )
         : null,
-      originalCurrency: expense.originalCurrency,
+      originalCurrency: expense.originalCurrency
+        ? guardCsvFormulaText(expense.originalCurrency)
+        : null,
       conversionRate: expense.conversionRate
         ? expense.conversionRate.toString()
         : null,
-      conversionSource: expense.conversionSource,
+      conversionSource: expense.conversionSource
+        ? guardCsvFormulaText(expense.conversionSource)
+        : null,
       isSettlement: isSettlementCategory(expense.categoryId) ? 'Yes' : 'No',
-      splitMode: splitModeLabel[expense.splitMode],
+      splitMode: guardCsvFormulaText(splitModeLabel[expense.splitMode]),
       ...Object.fromEntries(
         participants.map((participant) => {
           const netAmount =
@@ -176,10 +218,12 @@ export async function exportGroupCsv(request: Request, groupId: string) {
   })
 
   const csv = new Parser({ fields }).parse(rows)
+  const sharedCsv = buildSharedExpensesCsvSection(sharedRecords)
+  const body = sharedCsv ? `${csv}\n\n${sharedCsv}` : csv
   const date = new Date().toISOString().split('T')[0]
   const filename = `Spliit Cloud Export - ${group.name} - ${date}.csv`
 
-  return new Response(`\uFEFF${csv}`, {
+  return new Response(`\uFEFF${body}`, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
       'Content-Disposition': contentDisposition(filename),

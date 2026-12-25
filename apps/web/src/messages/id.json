@@ -704,8 +704,15 @@
         "button": "Hapus catatan keuangan teman",
         "dialog": {
           "title": "Jadwalkan catatan keuangan teman ini untuk dihapus?",
-          "description": "Catatan keuangan Anda dengan {name} akan menjadi hanya-baca dan dihapus permanen dalam tujuh hari. Salah satu dari Anda dapat membatalkan penghapusan sebelum itu."
-        }
+          "description": "Catatan keuangan Anda dengan {name} akan menjadi hanya-baca dan dihapus permanen dalam tujuh hari. Salah satu dari Anda dapat membatalkan penghapusan sebelum itu.",
+          "archiveTitle": "Jadwalkan catatan keuangan teman ini untuk diarsipkan?",
+          "archiveDescription": "Catatan keuangan Anda dengan {name} memiliki riwayat pengeluaran bersama yang sudah dilunasi. Catatan ini menjadi hanya-baca selama tujuh hari, lalu diarsipkan alih-alih dihapus permanen. Pengeluaran, pelunasan, dan riwayat bersamanya tetap tersimpan. Salah satu dari Anda dapat membatalkannya sebelum itu.",
+          "archiveKeptTitle": "Tidak ada yang akan dihapus permanen",
+          "archiveKeptDescription": "Jika Anda tidak membatalkan, catatan keuangan teman ini akan dipindahkan ke Arsip dan tetap menyimpan:",
+          "archivePrompt": "Untuk menjadwalkan pengarsipan catatan keuangan Anda dengan {name}, ketik namanya persis seperti yang ditampilkan di bawah.",
+          "archiveConfirm": "Jadwalkan pengarsipan"
+        },
+        "sectionDescriptionArchived": "Catatan keuangan teman ini memiliki riwayat pengeluaran bersama yang sudah dilunasi. Catatan ini menjadi hanya-baca selama tujuh hari dan kemudian diarsipkan alih-alih dihapus permanen, sehingga riwayat dan pelunasannya tetap terjaga. Salah satu dari Anda dapat membatalkannya selama waktu tersebut."
       }
     },
     "createGroupCard": {
@@ -782,7 +789,18 @@
       "deletionCancelled": "Penghapusan yang dijadwalkan untuk catatan keuangan Anda dengan {name} telah dibatalkan.",
       "deletionCancelledUnnamed": "Penghapusan yang dijadwalkan untuk catatan keuangan teman Anda telah dibatalkan.",
       "deletionCompleted": "Catatan keuangan Anda dengan {name} telah dihapus permanen.",
-      "deletionCompletedUnnamed": "Catatan keuangan teman Anda telah dihapus permanen."
+      "deletionCompletedUnnamed": "Catatan keuangan teman Anda telah dihapus permanen.",
+      "archiveCompleted": "Catatan keuangan teman Anda telah diarsipkan. Pengeluaran dan pelunasannya masih dapat diakses.",
+      "archiveCancelled": "Pengarsipan dibatalkan. Catatan keuangan teman Anda aktif kembali."
+    },
+    "allSharedExpenses": "Semua pengeluaran bersama",
+    "archiveSection": {
+      "friend": {
+        "title": "Arsipkan catatan keuangan teman",
+        "description": "Pengarsipan membekukan catatan keuangan teman ini tanpa menghapus riwayat pengeluaran bersama atau pelunasannya. Tidak ada pengeluaran baru yang dapat ditambahkan atau diubah, dan Anda dapat membatalkan pengarsipannya kapan saja.",
+        "archive": "Arsipkan catatan keuangan teman",
+        "unarchive": "Batalkan pengarsipan catatan keuangan teman"
+      }
     }
   },
   "GroupForm": {
@@ -1884,7 +1902,8 @@
     "invalidColor": "Masukkan warna hex yang valid, seperti #1A2B3C.",
     "itemQuantityMaxDecimals": "Jumlah item mendukung maksimal 3 angka desimal.",
     "itemQuantityPositive": "Jumlah item harus lebih besar dari 0.",
-    "amountPositive": "Jumlah harus lebih besar dari nol."
+    "amountPositive": "Jumlah harus lebih besar dari nol.",
+    "sharedSettlementNotAllowed": "Pembayaran pelunasan tidak dapat digunakan dalam pengeluaran bersama."
   },
   "Categories": {
     "search": "Cari kategori...",
@@ -3583,7 +3602,13 @@
       "uploadsWriteTitle": "Mengunggah dokumen",
       "uploadsWriteDescription": "Melampirkan foto struk dan dokumen lain ke pengeluaran di grup Anda.",
       "aiScanTitle": "Memindai struk dan catatan suara",
-      "aiScanDescription": "Membaca detail pengeluaran dari foto struk dan rekaman suara. Setiap pemindaian dihitung dalam batas penggunaan AI akun Anda, sama seperti saat Anda memindai sendiri di Spliit Cloud."
+      "aiScanDescription": "Membaca detail pengeluaran dari foto struk dan rekaman suara. Setiap pemindaian dihitung dalam batas penggunaan AI akun Anda, sama seperti saat Anda memindai sendiri di Spliit Cloud.",
+      "sharedExpensesReadTitle": "Membaca pengeluaran bersama",
+      "sharedExpensesReadDescription": "Pengeluaran bersama yang Anda bagi langsung dengan teman, termasuk jumlah, tanggal, kategori, peserta, dan cara setiap pengeluaran dibagi.",
+      "sharedExpensesManageTitle": "Membuat dan mengedit pengeluaran bersama",
+      "sharedExpensesManageDescription": "Memulai pengeluaran bersama dengan teman, mengubah draf atau pengeluaran bersama yang sudah diterbitkan, dan memperbarui siapa saja yang terlibat.",
+      "sharedExpensesDeleteTitle": "Menghapus pengeluaran bersama",
+      "sharedExpensesDeleteDescription": "Menghapus pengeluaran bersama secara permanen dan membuang draf. Tidak dapat dibatalkan."
     },
     "login": {
       "missingTitle": "Permintaan otorisasi tidak ditemukan",
@@ -4107,7 +4132,10 @@
     "scopeInvitationsManage": "Mengundang orang",
     "scopeInvitationsAccept": "Bergabung ke grup",
     "scopeUploadsWrite": "Mengunggah dokumen",
-    "scopeAiScan": "Memindai struk"
+    "scopeAiScan": "Memindai struk",
+    "scopeSharedExpensesRead": "Membaca pengeluaran bersama",
+    "scopeSharedExpensesManage": "Mengelola pengeluaran bersama",
+    "scopeSharedExpensesDelete": "Menghapus pengeluaran bersama"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud tidak dapat menerapkan pembaruan.",
@@ -4743,7 +4771,8 @@
         "title": "Cara mendapatkan ekspor bank Anda",
         "trigger": "Seperti apa seharusnya CSV bank saya?"
       },
-      "otherAppImporterNote": "Mengimpor pengeluaran dari Splitwise atau aplikasi lain? Gunakan <importer>pengimpor grup</importer> dan pilih grup yang ada agar pembagian setiap pengeluaran tetap sama."
+      "otherAppImporterNote": "Mengimpor pengeluaran dari Splitwise atau aplikasi lain? Gunakan <importer>pengimpor grup</importer> dan pilih grup yang ada agar pembagian setiap pengeluaran tetap sama.",
+      "sharedExpenseImportHint": "Sedang membagi pengeluaran dari CSV dengan teman? Impor barisnya sebagai pengeluaran bersama."
     }
   },
   "Sponsor": {
@@ -5260,7 +5289,10 @@
       "participants": "Peserta",
       "removed": "Dihapus",
       "backHome": "Kembali ke beranda",
-      "pageTitle": "Pengeluaran bersama"
+      "pageTitle": "Pengeluaran bersama",
+      "duplicate": "Buat duplikat",
+      "duplicating": "Membuat duplikat…",
+      "duplicateError": "Gagal membuat duplikat pengeluaran bersama ini."
     },
     "form": {
       "createTitle": "Pengeluaran bersama baru",
@@ -5279,7 +5311,7 @@
     },
     "new": {
       "title": "Bagi pengeluaran dengan teman",
-      "description": "Pilih teman yang sudah memiliki catatan keuangan dengan mata uang yang sama dengan Anda.",
+      "description": "Pilih satu teman untuk menambahkan pengeluaran langsung ke catatan keuangannya, atau pilih beberapa untuk membagi satu pengeluaran.",
       "currencyLabel": "Mata uang",
       "friendsLabel": "Teman",
       "selectedCount": "Teman dipilih: {count}",
@@ -5288,11 +5320,304 @@
       "creatingDraft": "Membuat draf…",
       "selectAtLeastOne": "Pilih setidaknya satu teman untuk melanjutkan.",
       "noFriendsTitle": "Belum ada teman untuk diajak membagi pengeluaran",
-      "noFriendsDescription": "Pengeluaran bersama menggunakan catatan keuangan satu lawan satu yang sudah ada dengan mata uang yang sama. Buat catatan keuangan teman terlebih dahulu, lalu kembali untuk membagi satu pengeluaran.",
+      "noFriendsDescription": "Pengeluaran bersama menggunakan catatan keuangan teman satu lawan satu. Buat catatan keuangan teman terlebih dahulu, lalu kembali untuk menambahkan pengeluaran.",
       "createFriend": "Buat catatan keuangan teman",
       "loadError": "Tidak dapat memuat daftar teman Anda.",
       "retry": "Coba lagi",
-      "draftError": "Tidak dapat memulai pengeluaran bersama."
+      "draftError": "Tidak dapat memulai pengeluaran bersama.",
+      "addFriend": "Tambah teman",
+      "searchPlaceholder": "Cari teman",
+      "searchLabel": "Cari teman",
+      "clearSearch": "Hapus pencarian",
+      "noSearchResults": "Tidak ada teman yang cocok dengan \"{query}\".",
+      "showAllFriends": "Tampilkan semua teman",
+      "invited": "Diundang",
+      "recentTitle": "Kombinasi terbaru",
+      "expenseCurrencyLabel": "Mata uang pengeluaran",
+      "directLedgerHint": "Pengeluaran ini akan dicatat langsung di catatan keuangan Anda dengan {name}."
+    },
+    "sharedBadge": "Bersama",
+    "pendingInvite": "Undangan tertunda",
+    "all": {
+      "title": "Pengeluaran bersama",
+      "description": "Setiap pengeluaran yang Anda bagi dengan teman, semuanya di satu tempat.",
+      "searchPlaceholder": "Cari pengeluaran bersama…",
+      "searchLabel": "Cari pengeluaran bersama",
+      "clearSearch": "Hapus pencarian",
+      "loadError": "Gagal memuat pengeluaran bersama.",
+      "retry": "Coba lagi",
+      "emptyFiltered": "Tidak ada pengeluaran bersama yang cocok dengan pencarian Anda.",
+      "empty": "Belum ada pengeluaran bersama.",
+      "emptyDescription": "Bagi satu pengeluaran dengan teman dan pengeluaran itu akan muncul di sini."
+    },
+    "fx": {
+      "title": "Utang terkonversi",
+      "description": "Kurs dikunci saat Anda menyimpan. Periksa setiap mata uang tujuan sebelum melanjutkan.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Tanggal kurs {date}",
+      "lookupDate": "Pencarian {date}",
+      "convertedTo": "dikonversi ke {amount}",
+      "manualRequired": "Masukkan kurs manual untuk {code} agar dapat melanjutkan.",
+      "manualUnavailable": "Catatan keuangan tujuan belum diketahui. Coba lagi saat penyedia kurs dapat dijangkau.",
+      "destination": {
+        "none": "Belum ada catatan keuangan pasangan",
+        "noneDescription": "Utang ini tetap ada di catatan keuangan bersama sampai catatan keuangan pasangan tersedia."
+      },
+      "manualRateLabel": "Kurs manual untuk {code}",
+      "manualRateHint": "Biarkan kosong untuk menggunakan kurs saat ini.",
+      "manualRateInvalid": "Masukkan kurs yang lebih besar dari nol.",
+      "resetRate": "Atur ulang",
+      "resetRateAria": "Atur ulang kurs {code}",
+      "loading": "Memperbarui konversi…",
+      "loadingInitial": "Memuat utang terkonversi…",
+      "previousPreview": "Pratinjau sebelumnya",
+      "offline": "Sambungkan kembali untuk melihat pratinjau utang terkonversi. Kurs akan diperiksa sebelum Anda dapat menyimpan.",
+      "invalidObligations": "Lengkapi pembagian yang valid untuk melihat pratinjau utang terkonversi.",
+      "invalidInput": "Tambahkan tanggal dan mata uang pengeluaran untuk melihat pratinjau utang terkonversi.",
+      "error": {
+        "title": "Gagal memuat kurs terkini",
+        "provider": "Penyedia kurs tidak tersedia. Coba lagi, atau masukkan kurs manual untuk mata uang tujuan.",
+        "generic": "Gagal menampilkan pratinjau utang terkonversi.",
+        "retry": "Coba lagi"
+      },
+      "impact": {
+        "title": "Perubahan dari versi tersimpan",
+        "description": "Dibandingkan dengan pengeluaran tersimpan. Tidak ada yang berubah sampai Anda menyimpan.",
+        "noChanges": "Tidak ada perubahan utang atau kurs.",
+        "loading": "Memuat konversi tersimpan…",
+        "debtsTitle": "Perubahan utang",
+        "ratesTitle": "Perubahan kurs",
+        "pair": "{from} → {to}",
+        "original": "Asli",
+        "converted": "Dikonversi",
+        "before": "Tersimpan: {value}",
+        "after": "Baru: {value}",
+        "none": "Belum diatur",
+        "unavailable": "Gagal memuat konversi tersimpan untuk perbandingan.",
+        "waiting": "Menunggu konversi yang diperbarui untuk dibandingkan.",
+        "status": {
+          "changed": "Diubah",
+          "added": "Ditambahkan",
+          "removed": "Dihapus"
+        }
+      },
+      "pending": {
+        "badge": "Menunggu diterima",
+        "hint": "Baru akan terbentuk setelah {name} menerima."
+      },
+      "saved": {
+        "title": "Kurs tersimpan",
+        "description": "Kurs ini disimpan bersama pengeluaran. Tidak ada pencarian kurs langsung."
+      },
+      "source": {
+        "market": "Kurs pasar",
+        "manual": "Kurs manual",
+        "sameCurrency": "Mata uang sama",
+        "unavailable": "Kurs tidak tersedia"
+      },
+      "destinationPickerLabel": "Tambahkan mata uang tujuan",
+      "destinationPickerPlaceholder": "Pilih mata uang",
+      "destinationPickerHint": "Pilih mata uang catatan keuangan untuk dikonversi. Mata uang catatan keuangan teman akan disarankan jika tersedia."
+    },
+    "import": {
+      "success": "{imported} pengeluaran bersama berhasil diimpor.",
+      "importError": "Impor tidak dapat diselesaikan.",
+      "title": "Impor pengeluaran bersama",
+      "description": "Masukkan ekspor Spliit, Splitwise, Cospend, Tricount, atau Settle Up ke pengeluaran bersama dengan teman.",
+      "successTitle": "Impor selesai",
+      "offline": "Hubungkan ke internet untuk mengimpor pengeluaran bersama.",
+      "errorTitle": "Impor memerlukan perhatian",
+      "loadFriendsError": "Gagal memuat catatan keuangan teman Anda.",
+      "fileLabel": "File ekspor",
+      "parsing": "Membaca file ekspor…",
+      "fileHint": "CSV atau JSON Spliit. File diproses di perangkat ini.",
+      "sourceLabel": "Grup yang akan diimpor",
+      "mappingTitle": "Siapa siapa",
+      "mappingDescription": "Cocokkan setiap orang dalam file dengan Anda sendiri atau catatan keuangan teman. Undangan tertunda didukung.",
+      "choosePerson": "Pilih orang",
+      "you": "Anda",
+      "invitedSuffix": "Diundang",
+      "noSelection": "Pilih setidaknya satu pengeluaran yang valid.",
+      "fixSelectedRows": "Perbaiki atau batal pilih baris bermasalah agar dapat mengimpor.",
+      "done": "Selesai",
+      "cancel": "Tutup",
+      "parseError": "File tidak dapat diurai.",
+      "duplicate": {
+        "error": "Gagal memeriksa duplikat.",
+        "importAnyway": "Tetap impor",
+        "checking": "Memeriksa duplikat…",
+        "retry": "Coba periksa lagi"
+      },
+      "importing": "Mengimpor…",
+      "importButton": "Impor {selected} pengeluaran bersama",
+      "missingMappings": "Petakan setiap orang yang digunakan dalam pengeluaran terpilih.",
+      "rowsTitle": "Pengeluaran yang akan diimpor",
+      "rowsDescription": "Pilih pengeluaran yang akan dibuat sebagai pengeluaran bersama.",
+      "selectedCount": "{selected} dari {total} dipilih",
+      "noRows": "Tidak ditemukan pengeluaran dalam file ini.",
+      "issues": {
+        "missingTitle": "Judul harus minimal dua karakter.",
+        "invalidAmount": "Jumlah tidak boleh nol.",
+        "invalidDate": "Tanggal tidak valid.",
+        "settlementCategory": "Baris pelunasan tidak dapat diimpor.",
+        "missingCurrency": "Mata uang belum diisi.",
+        "unmappedParticipant": "Petakan setiap orang di baris ini.",
+        "noFriend": "Petakan setidaknya satu orang ke catatan keuangan teman.",
+        "currencyMismatch": "Mata uang {currency} tidak dapat digunakan dengan mata uang catatan keuangan teman ({friendCurrency}).",
+        "invalidShares": "Bagian pembagian tidak valid."
+      },
+      "trigger": "Impor pengeluaran bersama"
+    },
+    "manageParticipants": {
+      "trigger": "Kelola peserta",
+      "title": "Kelola peserta",
+      "description": "Tambahkan atau hapus orang pada pengeluaran bersama ini. Tinjau bagian yang diperbarui sebelum menyimpan.",
+      "loading": "Memuat peserta…",
+      "loadError": "Gagal memuat peserta.",
+      "noAccess": "Anda tidak dapat mengelola peserta pada pengeluaran bersama ini.",
+      "retry": "Coba lagi",
+      "offline": "Sambungkan kembali untuk membuat perubahan",
+      "currentTitle": "Pada pengeluaran ini",
+      "currentDescription": "Hapus centang siapa pun yang tidak lagi menjadi bagian dari pengeluaran bersama ini.",
+      "creatorBadge": "Pembuat",
+      "pendingBadge": "Undangan tertunda",
+      "removingBadge": "Dihapus",
+      "addedBadge": "Ditambahkan",
+      "restoredBadge": "Dikembalikan",
+      "removeLabel": "Hapus {name}",
+      "removeShort": "Hapus",
+      "removeAddedLabel": "Hapus {name} dari daftar tambahan",
+      "noSearchResults": "Tidak ada teman yang cocok dengan pencarian Anda.",
+      "selectEveryone": "Pilih semua orang",
+      "balanceSummary": "Dibayar {paid} · Bagian {share}",
+      "afterBalanceSummary": "Setelah: Dibayar {paid} · Bagian {share}",
+      "newParticipantHint": "Peserta baru",
+      "redirectNote": "Jumlah dibagi rata di antara orang yang Anda pilih.",
+      "addTitle": "Tambahkan orang",
+      "addDescription": "Pilih teman yang sudah memiliki catatan keuangan dengan Anda, termasuk undangan tertunda.",
+      "searchPlaceholder": "Cari teman…",
+      "noFriendsTitle": "Tidak ada orang lain untuk ditambahkan",
+      "noFriendsDescription": "Semua orang yang dapat Anda ajak berbagi sudah ada di pengeluaran ini.",
+      "addFriendLabel": "Tambahkan {name}",
+      "addPrefix": "Tambah ",
+      "friendPendingMeta": "Undangan tertunda · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Sertakan orang baru dalam pembagian",
+      "includeAddedDescription": "Bagian mereka dibagi rata dengan pembagian saat ini; rasio yang ada tetap sama.",
+      "reallocateTitle": "Distribusikan ulang jumlah milik {name}",
+      "reallocatePaidByLabel": "Dibayar {amount}",
+      "reallocatePaidByHelp": "Pilih siapa yang mengambil alih pembayaran ini. Jumlahnya dibagi rata di antara orang yang Anda pilih.",
+      "reallocatePaidForLabel": "Bagian {amount}",
+      "reallocatePaidForHelp": "Pilih siapa yang menerima bagian ini. Bagian dibagi rata di antara orang yang Anda pilih.",
+      "reallocateTargetsLegend": "Pilih penerima",
+      "preview": "Pratinjau perubahan",
+      "previewing": "Menampilkan pratinjau…",
+      "save": "Simpan perubahan",
+      "saving": "Menyimpan…",
+      "cancel": "Batal",
+      "previewReady": "Bagian sudah siap disimpan.",
+      "previewBlocked": "Selesaikan redistribusi sebelum menyimpan.",
+      "previewHint": "Pratinjau perubahan untuk melihat bagian terbaru secara tepat sebelum menyimpan.",
+      "previewError": "Gagal menampilkan pratinjau perubahan ini.",
+      "saveError": "Gagal menyimpan perubahan peserta.",
+      "saved": "Peserta telah diperbarui.",
+      "conflict": "Pengeluaran bersama ini berubah saat Anda mengeditnya. Tutup dan buka kembali untuk memuat versi terbaru.",
+      "noChanges": "Pilih setidaknya satu orang untuk ditambahkan atau dihapus.",
+      "blockers": {
+        "cannotRemoveCreator": "Anda tidak dapat mengeluarkan diri sendiri dari pengeluaran bersama ini.",
+        "cannotRemoveLastParticipant": "Pengeluaran bersama memerlukan setidaknya dua peserta.",
+        "paidByReallocationRequired": "Pilih siapa yang akan mengambil alih jumlah yang dibayar {name}.",
+        "paidForReallocationRequired": "Pilih siapa yang menerima bagian yang ditetapkan untuk {name}.",
+        "duplicateReallocationInstruction": "Hanya satu redistribusi yang dapat diatur untuk setiap peserta.",
+        "duplicateReallocationTarget": "Penerima hanya dapat muncul satu kali dalam redistribusi.",
+        "emptyReallocationTargets": "Pilih setidaknya satu orang untuk menerima jumlah yang didistribusikan ulang.",
+        "invalidReallocationTarget": "Pilih hanya peserta yang tetap ada atau baru ditambahkan.",
+        "invalidShares": "Pembagian bagian yang dihasilkan tidak valid.",
+        "unknownReallocationParticipant": "Redistribusi merujuk ke peserta yang tidak sedang dihapus.",
+        "unknownRemovedParticipant": "Peserta yang sedang dihapus sudah tidak aktif."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Masukkan interval pengulangan dari 1 hingga 99.",
+      "countInvalid": "Masukkan setidaknya satu kejadian.",
+      "endDateInvalid": "Pilih tanggal berakhir.",
+      "saveError": "Gagal menyimpan jadwal pengulangan.",
+      "actionError": "Gagal memperbarui jadwal pengulangan.",
+      "title": "Ulangi pengeluaran ini",
+      "description": "Ubah pengeluaran bersama ini menjadi jadwal pengulangan.",
+      "ruleSummary": "Setiap {interval} {frequency}",
+      "occurrenceCount": "Dibuat: {created}",
+      "nextOccurrence": "Kejadian berikutnya: {date}",
+      "completedDescription": "Jadwal pengulangan ini telah selesai.",
+      "cancelledDescription": "Kejadian mendatang telah dibatalkan.",
+      "creatorOnly": "Hanya pembuat yang dapat mengelola jadwal pengulangan.",
+      "intervalLabel": "Ulangi setiap",
+      "frequencyLabel": "Frekuensi",
+      "endLabel": "Berakhir",
+      "countLabel": "Jumlah kejadian",
+      "endDateLabel": "Tanggal berakhir",
+      "saving": "Menyimpan…",
+      "saveSchedule": "Simpan jadwal",
+      "startRepeating": "Mulai pengulangan",
+      "cancelEdit": "Batal",
+      "pausing": "Menjeda…",
+      "pause": "Jeda",
+      "resuming": "Melanjutkan…",
+      "resume": "Lanjutkan",
+      "editSchedule": "Edit jadwal",
+      "cancelSchedule": "Batalkan jadwal",
+      "cancelConfirmTitle": "Batalkan jadwal pengulangan ini?",
+      "cancelConfirmDescription": "Kejadian yang sudah ada tetap di riwayat Anda. Tidak ada kejadian baru yang akan dibuat.",
+      "cancelling": "Membatalkan…",
+      "cancelConfirmAction": "Batalkan kejadian mendatang",
+      "cancelConfirmKeep": "Pertahankan jadwal",
+      "endOption": {
+        "INDEFINITE": "Tidak pernah",
+        "COUNT": "Setelah sejumlah kali",
+        "DATE": "Pada tanggal tertentu"
+      },
+      "frequencyOption": {
+        "DAILY": "Harian",
+        "WEEKLY": "Mingguan",
+        "MONTHLY": "Bulanan",
+        "YEARLY": "Tahunan"
+      },
+      "frequencyUnit": {
+        "DAILY": "hari",
+        "WEEKLY": "minggu",
+        "MONTHLY": "bulan",
+        "YEARLY": "tahun"
+      },
+      "notScheduled": "Tidak dijadwalkan",
+      "loadError": "Gagal memuat jadwal pengulangan.",
+      "loading": "Memuat jadwal pengulangan…",
+      "manageDescription": "Atur atau kelola cara pengeluaran ini diulang.",
+      "manageTitle": "Jadwal pengulangan",
+      "status": {
+        "ACTIVE": "Aktif",
+        "PAUSED": "Dijeda",
+        "COMPLETED": "Selesai",
+        "CANCELLED": "Dibatalkan"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Status pelunasan",
+      "scopeNote": "Status pelunasan mencerminkan keseluruhan setiap catatan keuangan teman, termasuk pengeluaran bersama lain dan pembayaran pelunasan. Status ini tidak menandai pengeluaran ini sebagai sudah dibayar atau dilunasi.",
+      "thisExpenseOwesYou": "{name} berutang {amount} kepada Anda untuk pengeluaran ini.",
+      "thisExpenseYouOwe": "Anda berutang {amount} kepada {name} untuk pengeluaran ini.",
+      "pendingBadge": "Undangan tertunda",
+      "ledgerSettled": "Sudah lunas dengan {name} di catatan keuangan teman Anda.",
+      "ledgerYouOwe": "Di catatan keuangan teman Anda secara keseluruhan, Anda berutang {amount} kepada {name}.",
+      "ledgerOwesYou": "Di catatan keuangan teman Anda secara keseluruhan, {name} berutang {amount} kepada Anda.",
+      "ledgerUnknown": "Status pelunasan dengan {name} belum dapat dipastikan.",
+      "unknownMissingFx": "Pengeluaran ini tidak dapat dikonversi ke mata uang catatan keuangan teman, sehingga mungkin tidak termasuk dalam saldo tersebut.",
+      "unknownProjection": "Pengeluaran ini belum tercermin di catatan keuangan teman tersebut, sehingga mungkin tidak termasuk dalam saldo tersebut.",
+      "pendingNote": "Ini adalah catatan keuangan teman yang tertunda untuk undangan tersebut.",
+      "ledgerUnavailable": "Tidak ada catatan keuangan teman yang tersedia untuk memeriksa pelunasan dengan {name}.",
+      "openLedger": "Buka catatan keuangan teman",
+      "openLedgerLabel": "Buka catatan keuangan teman dengan {name}",
+      "openPendingLedger": "Buka catatan keuangan teman yang tertunda",
+      "openPendingLedgerLabel": "Buka catatan keuangan teman yang masih tertunda dengan {name}"
     }
   }
 }

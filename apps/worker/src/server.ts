@@ -95,6 +95,12 @@ async function main() {
     {},
     { retryLimit: 0, key: 'group-deletion-sweep' },
   )
+  await boss.schedule(
+    JOB_NAMES.SHARED_EXPENSE_DRAFT_CLEANUP,
+    '0 * * * *',
+    {},
+    { retryLimit: 0, key: 'shared-expense-draft-cleanup' },
+  )
 
   const admin = Bun.serve({
     hostname: env.JOBS_ADMIN_HOST,

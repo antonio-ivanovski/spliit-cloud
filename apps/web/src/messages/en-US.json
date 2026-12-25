@@ -402,8 +402,15 @@
         "button": "Delete friend ledger",
         "dialog": {
           "title": "Schedule this friend ledger for deletion?",
-          "description": "Your friend ledger with {name} will become read-only and be permanently deleted in seven days. Either of you can cancel the deletion before then."
-        }
+          "description": "Your friend ledger with {name} will become read-only and be permanently deleted in seven days. Either of you can cancel the deletion before then.",
+          "archiveTitle": "Schedule this friend ledger for archival?",
+          "archiveDescription": "Your friend ledger with {name} has settled shared-expense history. It becomes read-only for seven days, then is archived instead of permanently deleted. Its expenses, settlements, and shared history stay preserved. Either of you can cancel before then.",
+          "archiveKeptTitle": "Nothing will be permanently deleted",
+          "archiveKeptDescription": "If you don't cancel, the friend ledger moves to Archived and keeps:",
+          "archivePrompt": "To schedule archival of your friend ledger with {name}, type the name exactly as shown below.",
+          "archiveConfirm": "Schedule archival"
+        },
+        "sectionDescriptionArchived": "This friend ledger has settled shared-expense history. It becomes read-only for seven days and is then archived instead of permanently deleted, preserving its history and settlements. Either of you can cancel during that time."
       }
     },
     "archivedBadge": "Archived",
@@ -896,7 +903,18 @@
       "deletionCancelled": "Scheduled deletion canceled for your friend ledger with {name}.",
       "deletionCancelledUnnamed": "Scheduled deletion canceled for your friend ledger.",
       "deletionCompleted": "Your friend ledger with {name} was permanently deleted.",
-      "deletionCompletedUnnamed": "Your friend ledger was permanently deleted."
+      "deletionCompletedUnnamed": "Your friend ledger was permanently deleted.",
+      "archiveCompleted": "Your friend ledger was archived. Its expenses and settlements are still available.",
+      "archiveCancelled": "Archiving was cancelled. Your friend ledger is active again."
+    },
+    "allSharedExpenses": "All shared expenses",
+    "archiveSection": {
+      "friend": {
+        "title": "Archive friend ledger",
+        "description": "Archiving freezes this friend ledger without removing its shared-expense history or settlements. No new expenses can be added or modified, and you can unarchive it at any time.",
+        "archive": "Archive friend ledger",
+        "unarchive": "Unarchive friend ledger"
+      }
     }
   },
   "Auth": {
@@ -1486,7 +1504,10 @@
     "scopeInvitationsManage": "Invite people",
     "scopeInvitationsAccept": "Join groups",
     "scopeUploadsWrite": "Upload documents",
-    "scopeAiScan": "Scan receipts"
+    "scopeAiScan": "Scan receipts",
+    "scopeSharedExpensesRead": "Read shared expenses",
+    "scopeSharedExpensesManage": "Manage shared expenses",
+    "scopeSharedExpensesDelete": "Delete shared expenses"
   },
   "CompleteProfile": {
     "title": "Complete your profile",
@@ -2335,7 +2356,8 @@
     "invalidColor": "Enter a valid hex color, like #1A2B3C.",
     "itemQuantityMaxDecimals": "Item quantity supports at most 3 decimals.",
     "itemQuantityPositive": "Item quantity must be greater than 0.",
-    "amountPositive": "The amount must be greater than zero."
+    "amountPositive": "The amount must be greater than zero.",
+    "sharedSettlementNotAllowed": "Settlement payments cannot be used in shared expenses."
   },
   "Categories": {
     "search": "Search category...",
@@ -3711,7 +3733,13 @@
       "uploadsWriteTitle": "Upload documents",
       "uploadsWriteDescription": "Attach receipt photos and other documents to expenses in your groups.",
       "aiScanTitle": "Scan receipts and voice notes",
-      "aiScanDescription": "Read expense details from receipt photos and voice recordings. Each scan counts against your account's AI usage limit, just like scanning in Spliit Cloud yourself."
+      "aiScanDescription": "Read expense details from receipt photos and voice recordings. Each scan counts against your account's AI usage limit, just like scanning in Spliit Cloud yourself.",
+      "sharedExpensesReadTitle": "Read shared expenses",
+      "sharedExpensesReadDescription": "Shared expenses you split directly with friends, including amounts, dates, categories, participants and how each one is split.",
+      "sharedExpensesManageTitle": "Create and edit shared expenses",
+      "sharedExpensesManageDescription": "Start shared expenses with friends, change drafts or published shared expenses, and update who is involved.",
+      "sharedExpensesDeleteTitle": "Delete shared expenses",
+      "sharedExpensesDeleteDescription": "Permanently delete shared expenses and abandon drafts. This cannot be undone."
     },
     "login": {
       "missingTitle": "Authorization request missing",
@@ -4441,7 +4469,8 @@
         "title": "How to get your bank export",
         "trigger": "What should my bank CSV look like?"
       },
-      "otherAppImporterNote": "Importing expenses from Splitwise or another app? Use the <importer>group importer</importer> and select an existing group to keep each expense’s original split."
+      "otherAppImporterNote": "Importing expenses from Splitwise or another app? Use the <importer>group importer</importer> and select an existing group to keep each expense’s original split.",
+      "sharedExpenseImportHint": "Splitting a CSV with friends? Import the rows as shared expenses instead."
     },
     "mapping": {
       "addFallbackColumn": "Add fallback column",
@@ -5369,7 +5398,7 @@
   "SharedExpenses": {
     "new": {
       "title": "Split with friends",
-      "description": "Choose friends who already have a same-currency friend ledger with you.",
+      "description": "Pick one friend to add an expense directly to their ledger, or select several to split one expense.",
       "currencyLabel": "Currency",
       "friendsLabel": "Friends",
       "selectedCount": "Selected friends: {count}",
@@ -5378,11 +5407,21 @@
       "creatingDraft": "Creating draft…",
       "selectAtLeastOne": "Select at least one friend to continue.",
       "noFriendsTitle": "No friends to split with yet",
-      "noFriendsDescription": "Shared expenses use your existing one-on-one friend ledgers in the same currency. Create a friend ledger first, then come back to split one expense.",
+      "noFriendsDescription": "Shared expenses use your one-on-one friend ledgers. Create a friend ledger first, then come back to add an expense.",
       "createFriend": "Create a friend ledger",
       "loadError": "Couldn't load your friends.",
       "retry": "Try again",
-      "draftError": "Couldn't start the shared expense."
+      "draftError": "Couldn't start the shared expense.",
+      "addFriend": "Add friend",
+      "searchPlaceholder": "Search friends",
+      "searchLabel": "Search friends",
+      "clearSearch": "Clear search",
+      "noSearchResults": "No friends match \"{query}\".",
+      "showAllFriends": "Show all friends",
+      "invited": "Invited",
+      "recentTitle": "Recent combinations",
+      "expenseCurrencyLabel": "Expense currency",
+      "directLedgerHint": "This expense will be recorded directly in your friend ledger with {name}."
     },
     "form": {
       "createTitle": "New shared expense",
@@ -5402,7 +5441,10 @@
       "participants": "Participants",
       "removed": "Removed",
       "backHome": "Back to home",
-      "pageTitle": "Shared expense"
+      "pageTitle": "Shared expense",
+      "duplicate": "Duplicate",
+      "duplicating": "Duplicating…",
+      "duplicateError": "Couldn't duplicate this shared expense."
     },
     "debts": {
       "title": "Who owes whom",
@@ -5416,6 +5458,289 @@
       "description": "One-off expenses split with this friend. Their balances are included in the ledger above.",
       "splitWith": "Split with {names}",
       "yourShare": "Your share: {amount}"
+    },
+    "sharedBadge": "Shared",
+    "pendingInvite": "Pending invite",
+    "all": {
+      "title": "Shared expenses",
+      "description": "Every expense you split with friends, all in one place.",
+      "searchPlaceholder": "Search shared expenses…",
+      "searchLabel": "Search shared expenses",
+      "clearSearch": "Clear search",
+      "loadError": "Couldn't load shared expenses.",
+      "retry": "Try again",
+      "emptyFiltered": "No shared expenses match your search.",
+      "empty": "No shared expenses yet.",
+      "emptyDescription": "Split one expense with friends and it will show up here."
+    },
+    "fx": {
+      "title": "Converted debts",
+      "description": "Rates are frozen when you save. Review each destination currency before continuing.",
+      "saved": {
+        "title": "Saved exchange rates",
+        "description": "These rates were saved with the expense. No live rate lookup runs."
+      },
+      "source": {
+        "market": "Market rate",
+        "manual": "Manual rate",
+        "sameCurrency": "Same currency",
+        "unavailable": "Rate unavailable"
+      },
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Rate date {date}",
+      "lookupDate": "Lookup {date}",
+      "convertedTo": "converted to {amount}",
+      "manualRateLabel": "Manual rate for {code}",
+      "manualRateHint": "Leave blank to use the current rate.",
+      "manualRateInvalid": "Enter a rate greater than zero.",
+      "resetRate": "Reset",
+      "resetRateAria": "Reset {code} rate",
+      "loading": "Updating conversion…",
+      "loadingInitial": "Loading converted debts…",
+      "previousPreview": "Previous preview",
+      "offline": "Reconnect to preview converted debts. Rates will be checked before you can save.",
+      "invalidObligations": "Complete a valid split to preview converted debts.",
+      "invalidInput": "Add an expense date and currency to preview converted debts.",
+      "error": {
+        "title": "Couldn't load live rates",
+        "provider": "The exchange rate provider is unavailable. Retry, or enter a manual rate for the destination currency.",
+        "generic": "Couldn't preview converted debts.",
+        "retry": "Try again"
+      },
+      "manualRequired": "Enter a manual rate for {code} to continue.",
+      "manualUnavailable": "No destination ledger is known yet. Retry when the rate provider is reachable.",
+      "destination": {
+        "none": "No pair ledger yet",
+        "noneDescription": "This debt stays in the shared ledger until the pair ledger exists."
+      },
+      "pending": {
+        "badge": "Pending acceptance",
+        "hint": "Only materialized after {name} accepts."
+      },
+      "impact": {
+        "title": "Changes from saved version",
+        "description": "Compared with the saved expense. Nothing changes until you save.",
+        "noChanges": "No debt or rate changes.",
+        "loading": "Loading saved conversion…",
+        "unavailable": "Couldn't load the saved conversion for comparison.",
+        "waiting": "Waiting for the updated conversion to compare.",
+        "status": {
+          "changed": "Changed",
+          "added": "Added",
+          "removed": "Removed"
+        },
+        "debtsTitle": "Debt changes",
+        "ratesTitle": "Rate changes",
+        "pair": "{from} → {to}",
+        "original": "Original",
+        "converted": "Converted",
+        "before": "Saved: {value}",
+        "after": "New: {value}",
+        "none": "Not set"
+      },
+      "destinationPickerLabel": "Add destination currency",
+      "destinationPickerPlaceholder": "Select a currency",
+      "destinationPickerHint": "Pick the ledger currency to convert into. Friend ledger currencies are suggested when available."
+    },
+    "manageParticipants": {
+      "trigger": "Manage participants",
+      "title": "Manage participants",
+      "description": "Add or remove people on this shared expense. Review the updated shares before saving.",
+      "loading": "Loading participants…",
+      "loadError": "Couldn't load participants.",
+      "noAccess": "You can't manage participants on this shared expense.",
+      "retry": "Try again",
+      "offline": "Reconnect to make changes",
+      "currentTitle": "On this expense",
+      "currentDescription": "Uncheck anyone who should no longer be part of this shared expense.",
+      "creatorBadge": "Creator",
+      "pendingBadge": "Pending invite",
+      "removingBadge": "Removing",
+      "addedBadge": "Adding",
+      "restoredBadge": "Adding back",
+      "removeLabel": "Remove {name}",
+      "removeShort": "Remove",
+      "removeAddedLabel": "Remove {name} from additions",
+      "noSearchResults": "No friends match your search.",
+      "selectEveryone": "Select everyone",
+      "balanceSummary": "Paid {paid} · Share {share}",
+      "afterBalanceSummary": "After: Paid {paid} · Share {share}",
+      "newParticipantHint": "New participant",
+      "redirectNote": "Amounts are split evenly across the people you select.",
+      "addTitle": "Add people",
+      "addDescription": "Choose friends who already have a friend ledger with you, including pending invites.",
+      "searchPlaceholder": "Search friends…",
+      "noFriendsTitle": "No one else to add",
+      "noFriendsDescription": "Everyone you can split with is already on this expense.",
+      "addFriendLabel": "Add {name}",
+      "addPrefix": "Add ",
+      "friendPendingMeta": "Pending invite · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Include new people in the split",
+      "includeAddedDescription": "Their share is split evenly with the current split; existing ratios stay the same.",
+      "reallocateTitle": "Redistribute {name}'s amounts",
+      "reallocatePaidByLabel": "Paid {amount}",
+      "reallocatePaidByHelp": "Choose who takes over this payment. It is split evenly across the people you select.",
+      "reallocatePaidForLabel": "Share {amount}",
+      "reallocatePaidForHelp": "Choose who receives this share. It is split evenly across the people you select.",
+      "reallocateTargetsLegend": "Choose recipients",
+      "preview": "Preview changes",
+      "previewing": "Previewing…",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "previewReady": "Shares are ready to save.",
+      "previewBlocked": "Finish the redistributions before saving.",
+      "previewHint": "Preview changes to see the exact updated shares before saving.",
+      "previewError": "Couldn't preview these changes.",
+      "saveError": "Couldn't save participant changes.",
+      "saved": "Participants updated.",
+      "conflict": "This shared expense changed while you were editing it. Close and reopen to load the latest.",
+      "noChanges": "Select at least one person to add or remove.",
+      "blockers": {
+        "cannotRemoveCreator": "You can't remove yourself from the shared expense.",
+        "cannotRemoveLastParticipant": "A shared expense needs at least two participants.",
+        "paidByReallocationRequired": "Choose who takes over {name}'s paid amount.",
+        "paidForReallocationRequired": "Choose who receives {name}'s assigned share.",
+        "duplicateReallocationInstruction": "Only one redistribution can be set per participant.",
+        "duplicateReallocationTarget": "A recipient can only appear once in a redistribution.",
+        "emptyReallocationTargets": "Choose at least one person to receive the redistributed amount.",
+        "invalidReallocationTarget": "Choose only remaining or newly added participants.",
+        "invalidShares": "The resulting share split is not valid.",
+        "unknownReallocationParticipant": "A redistribution refers to a participant who is not being removed.",
+        "unknownRemovedParticipant": "A participant being removed is no longer active."
+      }
+    },
+    "recurrence": {
+      "frequencyOption": {
+        "DAILY": "Daily",
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly",
+        "YEARLY": "Yearly"
+      },
+      "frequencyUnit": {
+        "DAILY": "days",
+        "WEEKLY": "weeks",
+        "MONTHLY": "months",
+        "YEARLY": "years"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "PAUSED": "Paused",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+      },
+      "endOption": {
+        "INDEFINITE": "Never",
+        "COUNT": "After a number of times",
+        "DATE": "On a date"
+      },
+      "intervalInvalid": "Enter a repeat interval from 1 to 99.",
+      "countInvalid": "Enter at least one occurrence.",
+      "endDateInvalid": "Choose an end date.",
+      "saveError": "Couldn't save the repeating schedule.",
+      "actionError": "Couldn't update the repeating schedule.",
+      "title": "Repeat this expense",
+      "description": "Turn this shared expense into a repeating schedule.",
+      "ruleSummary": "Every {interval} {frequency}",
+      "occurrenceCount": "Created: {created}",
+      "nextOccurrence": "Next occurrence: {date}",
+      "completedDescription": "This repeating schedule has finished.",
+      "cancelledDescription": "Future occurrences are cancelled.",
+      "creatorOnly": "Only the creator can manage the repeating schedule.",
+      "intervalLabel": "Repeat every",
+      "frequencyLabel": "Frequency",
+      "endLabel": "Ends",
+      "countLabel": "Number of occurrences",
+      "endDateLabel": "End date",
+      "saving": "Saving…",
+      "saveSchedule": "Save schedule",
+      "startRepeating": "Start repeating",
+      "cancelEdit": "Cancel",
+      "pausing": "Pausing…",
+      "pause": "Pause",
+      "resuming": "Resuming…",
+      "resume": "Resume",
+      "editSchedule": "Edit schedule",
+      "cancelSchedule": "Cancel schedule",
+      "cancelConfirmTitle": "Cancel this repeating schedule?",
+      "cancelConfirmDescription": "Existing occurrences stay in your history. No new occurrences will be created.",
+      "cancelling": "Cancelling…",
+      "cancelConfirmAction": "Cancel future occurrences",
+      "cancelConfirmKeep": "Keep schedule",
+      "notScheduled": "Not scheduled",
+      "loadError": "Couldn't load the repeating schedule.",
+      "loading": "Loading repeating schedule…",
+      "manageDescription": "Set up or manage how this expense repeats.",
+      "manageTitle": "Repeating schedule"
+    },
+    "import": {
+      "parseError": "The file could not be parsed.",
+      "duplicate": {
+        "error": "Couldn't check for duplicates.",
+        "importAnyway": "Import anyway",
+        "checking": "Checking for duplicates…",
+        "retry": "Retry check"
+      },
+      "success": "{imported} shared expenses imported.",
+      "importError": "The import could not be completed.",
+      "title": "Import shared expenses",
+      "description": "Bring a Spliit, Splitwise, Cospend, Tricount, or Settle Up export into shared expenses with friends.",
+      "successTitle": "Import complete",
+      "offline": "Connect to the internet to import shared expenses.",
+      "errorTitle": "Import needs attention",
+      "loadFriendsError": "Couldn't load your friend ledgers.",
+      "fileLabel": "Export file",
+      "parsing": "Reading export…",
+      "fileHint": "CSV or Spliit JSON. Files are parsed on this device.",
+      "sourceLabel": "Group to import",
+      "mappingTitle": "Who is who",
+      "mappingDescription": "Match each person in the file to yourself or a friend ledger. Pending invitations are supported.",
+      "choosePerson": "Choose person",
+      "you": "You",
+      "invitedSuffix": "Invited",
+      "missingMappings": "Map every person used by the selected expenses.",
+      "rowsTitle": "Expenses to import",
+      "rowsDescription": "Select the expenses to create as shared expenses.",
+      "selectedCount": "{selected} of {total} selected",
+      "noRows": "No expenses were found in this file.",
+      "issues": {
+        "missingTitle": "Title needs at least two characters.",
+        "invalidAmount": "Amount must be a non-zero value.",
+        "invalidDate": "Date is invalid.",
+        "settlementCategory": "Settlement rows cannot be imported.",
+        "missingCurrency": "Currency is missing.",
+        "unmappedParticipant": "Map every person on this row.",
+        "noFriend": "Map at least one person to a friend ledger.",
+        "currencyMismatch": "Currency {currency} cannot be used with the friend ledger currency ({friendCurrency}).",
+        "invalidShares": "Split shares are invalid."
+      },
+      "noSelection": "Select at least one valid expense.",
+      "fixSelectedRows": "Fix or unselect rows with issues to import.",
+      "done": "Done",
+      "cancel": "Close",
+      "importing": "Importing…",
+      "importButton": "Import {selected} shared expenses",
+      "trigger": "Import shared expenses"
+    },
+    "settlementAwareness": {
+      "title": "Settlement status",
+      "scopeNote": "Settlement status reflects each whole friend ledger, including other shared expenses and settlement payments. It doesn't mark this individual expense as paid or settled.",
+      "thisExpenseOwesYou": "{name} owes you {amount} on this expense.",
+      "thisExpenseYouOwe": "You owe {name} {amount} on this expense.",
+      "pendingBadge": "Pending invite",
+      "ledgerSettled": "Settled up with {name} in your friend ledger.",
+      "ledgerYouOwe": "Across your friend ledger, you owe {name} {amount}.",
+      "ledgerOwesYou": "Across your friend ledger, {name} owes you {amount}.",
+      "ledgerUnknown": "Settlement status with {name} can't be confirmed yet.",
+      "unknownMissingFx": "This expense couldn't be converted into the friend ledger's currency, so it may not be included in that balance.",
+      "unknownProjection": "This expense isn't reflected in that friend ledger yet, so it may not be included in that balance.",
+      "pendingNote": "This is a pending friend ledger for the invite.",
+      "ledgerUnavailable": "No friend ledger is available to check settlement with {name}.",
+      "openLedger": "Open friend ledger",
+      "openLedgerLabel": "Open friend ledger with {name}",
+      "openPendingLedger": "Open pending friend ledger",
+      "openPendingLedgerLabel": "Open pending friend ledger with {name}"
     }
   }
 }

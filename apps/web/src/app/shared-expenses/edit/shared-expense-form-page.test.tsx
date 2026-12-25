@@ -1,3 +1,4 @@
+import type * as TanstackQuery from '@tanstack/react-query'
 import { act, fireEvent } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -6,6 +7,12 @@ import {
   resetOfflineWriteBlockedToastForTests,
 } from '@/lib/offline/write-guard'
 import { render, screen, waitFor } from '@/test/test-utils'
+
+import {
+  clearSharedExpenseDuplicateDraft,
+  readSharedExpenseDuplicateDraft,
+  writeSharedExpenseDuplicateDraft,
+} from '../shared-expense-duplicate'
 
 type BlockerState =
   | {
@@ -60,11 +67,20 @@ const mocks = vi.hoisted(() => {
       | null
       | ((args: unknown) => boolean | Promise<boolean>),
     requestLeave: (_pathname: string) => {},
-    getSetData: vi.fn(),
+    getRemoveQueries: vi.fn(),
     getInvalidate: vi.fn(),
+    listInvalidate: vi.fn(),
     listForFriendInvalidate: vi.fn(),
     friendsInvalidate: vi.fn(),
     invalidateAll: vi.fn(),
+  }
+})
+
+vi.mock('@tanstack/react-query', async (importOriginal) => {
+  const actual = await importOriginal<typeof TanstackQuery>()
+  return {
+    ...actual,
+    useQueryClient: () => ({ removeQueries: mocks.getRemoveQueries }),
   }
 })
 
@@ -111,32 +127,50 @@ vi.mock('@/trpc/client', () => ({
       sharedExpenses: {
         get: {
           invalidate: mocks.getInvalidate,
-          setData: mocks.getSetData,
         },
+        list: { invalidate: mocks.listInvalidate },
         listForFriend: { invalidate: mocks.listForFriendInvalidate },
         friends: { invalidate: mocks.friendsInvalidate },
       },
       invalidate: mocks.invalidateAll,
     }),
     sharedExpenses: {
-      get: { useQuery: mocks.getQuery },
+      get: {
+        useQuery: mocks.getQuery,
+        _def: () => ({ path: ['sharedExpenses', 'get'] }),
+      },
       create: {
         useMutation: (opts?: {
+          onSuccess?: () => void | Promise<void>
           onError?: (error: {
             message: string
             data?: { code?: string } | null
           }) => void
-        }) => ({ mutateAsync: mocks.create, onError: opts?.onError }),
+        }) => ({
+          mutateAsync: async (input: unknown) => {
+            const result = await mocks.create(input)
+            await opts?.onSuccess?.()
+            return result
+          },
+          onError: opts?.onError,
+        }),
       },
       update: {
         useMutation: (opts?: {
+          onSuccess?: () => void | Promise<void>
           onError?: (error: {
             message: string
             data?: { code?: string } | null
           }) => void
         }) => {
           mocks.updateOnError = opts?.onError ?? null
-          return { mutateAsync: mocks.update }
+          return {
+            mutateAsync: async (input: unknown) => {
+              const result = await mocks.update(input)
+              await opts?.onSuccess?.()
+              return result
+            },
+          }
         },
       },
       deleteDraft: { useMutation: () => ({ mutateAsync: mocks.deleteDraft }) },
@@ -267,6 +301,13 @@ function setQuery(shared: ReturnType<typeof sharedExpense>) {
   })
 }
 
+function expectedDetailQueryKey(sharedExpenseId: string) {
+  return [
+    ['sharedExpenses', 'get'],
+    { input: { sharedExpenseId }, type: 'query' },
+  ]
+}
+
 function renderPage(sharedExpenseId = 'shared-1') {
   return render(
     <SharedExpenseFormPage
@@ -295,8 +336,10 @@ describe('SharedExpenseFormPage draft cleanup', () => {
     mocks.updateOnError = null
     mocks.navigate.mockResolvedValue(undefined)
     mocks.deleteDraft.mockResolvedValue({})
-    mocks.getSetData.mockReset()
+    mocks.getRemoveQueries.mockReset()
     resetOfflineWriteBlockedToastForTests()
+    window.sessionStorage.clear()
+    clearSharedExpenseDuplicateDraft()
     mocks.requestLeave = (pathname: string) => {
       const current = { pathname: '/shared-expenses/shared-1/edit' }
       const next = { pathname }
@@ -358,10 +401,16 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         resolveDelete = resolve
       }),
     )
+    writeSharedExpenseDuplicateDraft('me', 'shared-draft', {
+      ...sharedExpense().expense,
+      id: 'shared-draft',
+      documents: [],
+    } as never)
     const { user } = renderPage('shared-draft')
 
     expect(mocks.formProps?.cancelLink).toEqual({ to: '/shared-expenses/new' })
     expect(mocks.formProps?.sharedExpenseExpenseId).toBe('shared-draft')
+    expect(readSharedExpenseDuplicateDraft('me', 'shared-draft')).not.toBeNull()
     await user.click(screen.getByRole('link', { name: 'Cancel' }))
 
     await waitFor(() =>
@@ -382,62 +431,15 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         to: '/shared-expenses/new',
       }),
     )
-    expect(mocks.getSetData).toHaveBeenCalledWith(
-      { sharedExpenseId: 'shared-draft' },
-      expect.any(Function),
-    )
-    expect(mocks.getSetData.mock.invocationCallOrder[0]).toBeLessThan(
+    expect(mocks.getRemoveQueries).toHaveBeenCalledTimes(1)
+    expect(mocks.getRemoveQueries).toHaveBeenCalledWith({
+      queryKey: expectedDetailQueryKey('shared-draft'),
+      exact: true,
+    })
+    expect(mocks.getRemoveQueries.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.navigate.mock.invocationCallOrder[0]!,
     )
-  })
-
-  it('clears stale draft cache so browser Back cannot resurrect it', async () => {
-    mocks.search = { returnTo: '/shared-expenses/new' }
-    const draft = sharedExpense({
-      id: 'shared-draft',
-      expenseId: null,
-      isDraft: true,
-      expense: null,
-    })
-    setQuery(draft)
-    mocks.getSetData.mockImplementation((_input: unknown, updater: unknown) => {
-      const next =
-        typeof updater === 'function'
-          ? (updater as (old: unknown) => unknown)({
-              sharedExpense: draft,
-            })
-          : updater
-      if (next === undefined) {
-        mocks.getQuery.mockReturnValue({
-          data: undefined,
-          isLoading: false,
-          isPending: false,
-          isPaused: false,
-          fetchStatus: 'idle',
-          error: {
-            data: { code: 'NOT_FOUND' },
-            message: 'Shared expense not found',
-          },
-          refetch: mocks.refetch,
-        })
-      }
-    })
-    const { user, unmount } = renderPage('shared-draft')
-
-    await user.click(screen.getByRole('link', { name: 'Cancel' }))
-    await waitFor(() => expect(mocks.navigate).toHaveBeenCalled())
-    expect(mocks.getSetData).toHaveBeenCalledWith(
-      { sharedExpenseId: 'shared-draft' },
-      expect.any(Function),
-    )
-    const updater = mocks.getSetData.mock.calls[0]?.[1] as (
-      old: unknown,
-    ) => unknown
-    expect(updater({ sharedExpense: draft })).toBeUndefined()
-
-    unmount()
-    renderPage('shared-draft')
-    expect(screen.getByText('Shared expense not found')).toBeInTheDocument()
+    expect(readSharedExpenseDuplicateDraft('me', 'shared-draft')).toBeNull()
   })
 
   it('treats NOT_FOUND during cleanup as already deleted and allows navigation', async () => {
@@ -464,14 +466,14 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         to: '/shared-expenses/new',
       }),
     )
-    expect(mocks.getSetData).toHaveBeenCalledWith(
-      { sharedExpenseId: 'shared-draft' },
-      expect.any(Function),
-    )
+    expect(mocks.getRemoveQueries).toHaveBeenCalledWith({
+      queryKey: expectedDetailQueryKey('shared-draft'),
+      exact: true,
+    })
     expect(mocks.toast).not.toHaveBeenCalled()
   })
 
-  it('allows leaving a draft offline without attempting deletion', async () => {
+  it('allows leaving a draft offline without attempting deletion and clears its clone', async () => {
     mocks.online.mockReturnValue(false)
     mocks.search = { returnTo: '/shared-expenses/new' }
     setQuery(
@@ -482,6 +484,11 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         expense: null,
       }),
     )
+    writeSharedExpenseDuplicateDraft('me', 'shared-draft', {
+      ...sharedExpense().expense,
+      id: 'shared-draft',
+      documents: [],
+    } as never)
     renderPage('shared-draft')
 
     fireEvent.click(screen.getByRole('link', { name: 'Cancel' }))
@@ -492,7 +499,9 @@ describe('SharedExpenseFormPage draft cleanup', () => {
       }),
     )
     expect(mocks.deleteDraft).not.toHaveBeenCalled()
+    expect(mocks.getRemoveQueries).not.toHaveBeenCalled()
     expect(mocks.toast).not.toHaveBeenCalled()
+    expect(readSharedExpenseDuplicateDraft('me', 'shared-draft')).toBeNull()
   })
 
   it('allows navigation when cleanup loses connectivity (OfflineWriteError)', async () => {
@@ -515,6 +524,7 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         to: '/shared-expenses/new',
       }),
     )
+    expect(mocks.getRemoveQueries).not.toHaveBeenCalled()
     expect(mocks.toast).toHaveBeenCalled()
     await waitFor(() =>
       expect(screen.getByRole('link', { name: 'Cancel' })).not.toHaveAttribute(
@@ -546,6 +556,7 @@ describe('SharedExpenseFormPage draft cleanup', () => {
       }),
     )
     expect(mocks.navigate).not.toHaveBeenCalled()
+    expect(mocks.getRemoveQueries).not.toHaveBeenCalled()
     await waitFor(() =>
       expect(screen.getByRole('link', { name: 'Cancel' })).not.toHaveAttribute(
         'aria-disabled',
@@ -608,6 +619,85 @@ describe('SharedExpenseFormPage draft cleanup', () => {
         expectedVersion: 2,
       }),
     )
+  })
+
+  it('initializes a draft form from a cloned duplicate payload and clears it after create', async () => {
+    mocks.search = { returnTo: '/shared-expenses/new' }
+    setQuery(
+      sharedExpense({
+        id: 'shared-dup',
+        expenseId: null,
+        isDraft: true,
+        expense: null,
+      }),
+    )
+    writeSharedExpenseDuplicateDraft('me', 'shared-dup', {
+      ...sharedExpense().expense,
+      id: 'shared-dup',
+      title: 'Copied dinner',
+      documents: [],
+    } as never)
+    renderPage('shared-dup')
+
+    expect(mocks.formProps?.expense).toMatchObject({
+      id: 'shared-dup',
+      title: 'Copied dinner',
+      documents: [],
+    })
+    expect(mocks.formProps?.isCopy).toBe(true)
+    expect(mocks.formProps?.sharedExpenseAccountId).toBe('me')
+    expect(
+      readSharedExpenseDuplicateDraft('another-account', 'shared-dup'),
+    ).toBeNull()
+
+    mocks.create.mockResolvedValue({ expenseId: 'shared-dup', version: 1 })
+    const onSubmit = mocks.formProps?.onSubmit as
+      | ((expense: unknown) => Promise<unknown>)
+      | undefined
+    await act(async () => {
+      if (onSubmit) await onSubmit({})
+    })
+    expect(mocks.create).toHaveBeenCalled()
+    expect(readSharedExpenseDuplicateDraft('me', 'shared-dup')).toBeNull()
+  })
+
+  it('forwards manualRates and invalidates shared-expense lists and scoped caches after save', async () => {
+    setQuery(sharedExpense())
+    renderPage()
+    expect(mocks.formProps?.sharedExpenseFxFallbackDestinations).toEqual([])
+    const onSubmit = mocks.formProps?.onSubmit as
+      | ((
+          expense: unknown,
+          options?: { manualRates?: unknown[] },
+        ) => Promise<unknown>)
+      | undefined
+    expect(onSubmit).toBeDefined()
+    const manualRates = [
+      {
+        destination: { currency: '€', currencyCode: 'EUR' },
+        rate: 0.5,
+      },
+    ]
+    mocks.update.mockResolvedValue({ expenseId: 'shared-1', version: 3 })
+    await act(async () => {
+      if (onSubmit) await onSubmit({ title: 'Dinner' }, { manualRates })
+    })
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        sharedExpenseId: 'shared-1',
+        expenseId: 'shared-1',
+        expectedVersion: 1,
+        manualRates,
+      }),
+    )
+    expect(mocks.getInvalidate).toHaveBeenCalledWith({
+      sharedExpenseId: 'shared-1',
+    })
+    expect(mocks.listInvalidate).toHaveBeenCalledTimes(1)
+    expect(mocks.listForFriendInvalidate).toHaveBeenCalledTimes(1)
+    expect(mocks.friendsInvalidate).toHaveBeenCalledTimes(1)
+    expect(mocks.invalidateAll).toHaveBeenCalledTimes(1)
   })
 
   it('keeps local edits when choosing Keep my draft', async () => {

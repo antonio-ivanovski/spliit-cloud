@@ -507,4 +507,168 @@ describe('buildExpenseReport', () => {
     expect(carol.removed).toBe(true)
     expect(carol.periodShare).toBe(500)
   })
+
+  it('integrates shared spending into period analytics without double counting balances', () => {
+    const shared = row({
+      id: 'shared-1',
+      sharedExpenseId: 'shared-1',
+      amount: 2000,
+      categoryId: 'food',
+      title: 'Shared dinner',
+      paidByList: [{ ledgerParticipantId: 'alice', shares: 2000 }],
+      paidFor: [
+        { ledgerParticipantId: 'alice', shares: 1 },
+        { ledgerParticipantId: 'bob', shares: 1 },
+      ],
+    })
+    const model = buildExpenseReport({
+      ...baseInput,
+      rows: [row({ id: 'e1', amount: 1000 })],
+      sharedExpenses: [
+        shared,
+        // Duplicate native/shared ids must not double count.
+        row({ id: 'e1', amount: 5000 }),
+        shared,
+      ],
+      balanceAdjustments: [
+        {
+          id: 'shared:shared-1:alice:bob',
+          amount: 1000,
+          splitMode: 'EVENLY',
+          paidBySplitMode: 'BY_AMOUNT',
+          paidByList: [{ participant: { id: 'alice' }, shares: 1000 }],
+          paidFor: [{ participant: { id: 'bob' }, shares: 1 }],
+          originalAmount: null,
+          originalCurrency: null,
+          conversionRate: null,
+          conversionSource: null,
+          items: [],
+          itemizedRemainder: null,
+        },
+      ],
+    })
+
+    expect(model.period.total).toBe(3000)
+    expect(model.period.expenseCount).toBe(2)
+    expect(model.period.categories).toEqual([
+      { categoryId: 'food', amount: 2000 },
+      { categoryId: 'general', amount: 1000 },
+    ])
+    expect(
+      model.expenses.map((expense) => [expense.id, expense.amount]),
+    ).toEqual([
+      ['e1', 1000],
+      ['shared-1', 2000],
+    ])
+    const alice = model.participants.find((p) => p.id === 'alice')!
+    const bob = model.participants.find((p) => p.id === 'bob')!
+    expect(alice.periodPaid).toBe(3000)
+    expect(alice.periodShare).toBe(1500)
+    // As-of balance uses native rows + synthetic adjustment only: native +500
+    // and shared projection +1000, never the canonical shared row again.
+    expect(alice.balanceAsOf).toBe(1500)
+    expect(bob.balanceAsOf).toBe(-1500)
+  })
+
+  it('counts signed shared refunds in period analytics but excludes synthetic adjustments from spending', () => {
+    const model = buildExpenseReport({
+      ...baseInput,
+      rows: [row({ id: 'e1', amount: 1000 })],
+      sharedExpenses: [
+        row({
+          id: 'shared-refund',
+          sharedExpenseId: 'shared-refund',
+          amount: -3000,
+          categoryId: 'food',
+          title: 'Shared refund',
+          paidBySplitMode: 'BY_AMOUNT',
+          paidByList: [{ ledgerParticipantId: 'alice', shares: -3000 }],
+          paidFor: [
+            { ledgerParticipantId: 'alice', shares: 1 },
+            { ledgerParticipantId: 'bob', shares: 1 },
+          ],
+        }),
+      ],
+      balanceAdjustments: [
+        {
+          id: 'shared:shared-refund:alice:bob',
+          amount: 1000,
+          splitMode: 'EVENLY',
+          paidBySplitMode: 'BY_AMOUNT',
+          paidByList: [{ participant: { id: 'bob' }, shares: 1000 }],
+          paidFor: [{ participant: { id: 'alice' }, shares: 1 }],
+          originalAmount: null,
+          originalCurrency: null,
+          conversionRate: null,
+          conversionSource: null,
+          items: [],
+          itemizedRemainder: null,
+        },
+      ],
+    })
+
+    expect(model.period.total).toBe(-2000)
+    expect(model.period.expenseCount).toBe(2)
+    expect(
+      model.expenses.find((expense) => expense.id === 'shared-refund'),
+    ).toMatchObject({
+      amount: -3000,
+      payers: [{ participantId: 'alice', amount: -3000 }],
+      shares: [
+        { participantId: 'alice', amount: -1500 },
+        { participantId: 'bob', amount: -1500 },
+      ],
+    })
+    const alice = model.participants.find((p) => p.id === 'alice')!
+    const bob = model.participants.find((p) => p.id === 'bob')!
+    // Native 1000 + shared refund -3000; synthetic adjustment is not spending.
+    expect(alice.periodPaid).toBe(-2000)
+    expect(alice.periodShare).toBe(-1000)
+    expect(bob.periodShare).toBe(-1000)
+    // As-of balance uses native rows + synthetic adjustment only.
+    expect(alice.balanceAsOf).toBe(-500)
+    expect(bob.balanceAsOf).toBe(500)
+  })
+
+  it('keeps display conversion metadata separate from shared row math', () => {
+    const model = buildExpenseReport({
+      ...baseInput,
+      sharedExpenses: [
+        row({
+          id: 'shared-converted',
+          sharedExpenseId: 'shared-converted',
+          amount: 9200,
+          splitMode: 'BY_SHARES',
+          paidBySplitMode: 'BY_SHARES',
+          title: 'Converted shared dinner',
+          paidByList: [{ ledgerParticipantId: 'alice', shares: 9200 }],
+          paidFor: [
+            { ledgerParticipantId: 'alice', shares: 4600 },
+            { ledgerParticipantId: 'bob', shares: 4600 },
+          ],
+          originalAmount: null,
+          originalCurrency: null,
+          conversionRate: null,
+          conversionSource: null,
+          displayOriginalAmount: 10000,
+          displayOriginalCurrency: 'USD',
+          displayConversionRate: 0.92,
+          displayConversionSource: 'EXCHANGE',
+        }),
+      ],
+    })
+
+    expect(model.expenses[0]).toMatchObject({
+      id: 'shared-converted',
+      amount: 9200,
+      originalAmount: 10000,
+      originalCurrency: 'USD',
+      conversionRate: 0.92,
+      conversionSource: 'EXCHANGE',
+      payers: [{ participantId: 'alice', amount: 9200 }],
+    })
+    expect(
+      model.expenses[0].shares.reduce((sum, share) => sum + share.amount, 0),
+    ).toBe(9200)
+  })
 })

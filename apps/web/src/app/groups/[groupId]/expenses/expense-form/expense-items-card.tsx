@@ -4,6 +4,7 @@ import type { FieldPath, UseFormReturn } from 'react-hook-form'
 import { useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { type SharedPresetPersistence } from '@/app/shared-expenses/shared-split-presets'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -118,6 +119,7 @@ export function ExpenseItemsCard({
   canManage,
   canManageShared,
   canManagePersonal,
+  sharedPresets,
   renderItemParticipantsModal,
 }: {
   form: UseFormReturn<ExpenseFormInputValues>
@@ -135,6 +137,8 @@ export function ExpenseItemsCard({
   canManage: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Local personal preset persistence for shared-expense mode. */
+  sharedPresets?: SharedPresetPersistence | null
   renderItemParticipantsModal?: (props: {
     itemIndex: number
     item: ExpenseFormItemValues
@@ -157,6 +161,7 @@ export function ExpenseItemsCard({
     canManage: boolean
     canManageShared?: boolean
     canManagePersonal?: boolean
+    sharedPresets?: SharedPresetPersistence | null
   }) => ReactNode
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'ExpenseForm' })
@@ -708,6 +713,7 @@ export function ExpenseItemsCard({
           canManage,
           canManageShared,
           canManagePersonal,
+          sharedPresets,
         })}
       {editingTarget?.kind === 'filler' &&
         fillerItem &&
@@ -735,6 +741,7 @@ export function ExpenseItemsCard({
           canManage,
           canManageShared,
           canManagePersonal,
+          sharedPresets,
         })}
       {editingTarget?.kind === 'default' &&
         renderItemParticipantsModal?.({
@@ -751,6 +758,7 @@ export function ExpenseItemsCard({
           canManage,
           canManageShared,
           canManagePersonal,
+          sharedPresets,
         })}
       <ResponsiveDialog
         open={!!pendingItemizedEdit}

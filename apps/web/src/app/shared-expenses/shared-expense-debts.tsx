@@ -1,19 +1,27 @@
-import { useMemo } from 'react'
-import { useWatch, type UseFormReturn } from 'react-hook-form'
+import { useCallback, useState } from 'react'
+import type { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { useLocale } from '@/i18n/react'
 import { cn, formatCurrency } from '@/lib/utils'
 import {
-  getExpenseObligations,
+  getCurrency,
   type Currency,
   type ExpenseFormInputValues,
   type SuggestedSettlement,
 } from '@spliit/domain'
 
-import { buildSharedExpenseBalanceExpense } from './shared-expense-balance'
+import {
+  SharedExpenseFxPreview,
+  isIdentityOnlySharedExpenseFxPreview,
+  useSharedExpenseFxPreviewInput,
+  type SharedExpenseFxCurrency,
+  type SharedExpenseFxParticipant,
+  type SharedExpenseFxPreviewState,
+  type SharedExpenseFxStoredExpense,
+} from './fx'
 
-export type SharedDebtParticipant = { id: string; name: string }
+export type SharedDebtParticipant = SharedExpenseFxParticipant
 
 /**
  * Direct-debt rows for one shared expense, rendered from participant ids. Uses
@@ -100,6 +108,10 @@ export function SharedExpenseDebtSummary({
   participantIds,
   expenseId,
   currentParticipantId,
+  sharedExpenseId,
+  baselineExpense,
+  fallbackDestinations,
+  onFxStateChange,
 }: {
   form: UseFormReturn<ExpenseFormInputValues>
   currency: Currency
@@ -109,65 +121,64 @@ export function SharedExpenseDebtSummary({
   /** Canonical Expense id used to seed cent remainder allocation. */
   expenseId: string
   currentParticipantId?: string | null
+  /** Shared expense id enables the live converted-debt preview. */
+  sharedExpenseId?: string
+  /** Previously saved expense for the explicit edit impact comparison. */
+  baselineExpense?: SharedExpenseFxStoredExpense | null
+  /** Known destination currencies for provider-unavailable fallback. */
+  fallbackDestinations?: readonly SharedExpenseFxCurrency[]
+  onFxStateChange?: (state: SharedExpenseFxPreviewState) => void
 }) {
-  const amount = useWatch({ control: form.control, name: 'amount' })
-  const splitMode = useWatch({ control: form.control, name: 'splitMode' })
-  const paidBySplitMode = useWatch({
-    control: form.control,
-    name: 'paidBySplitMode',
-  })
-  const paidByList = useWatch({ control: form.control, name: 'paidByList' })
-  const paidFor = useWatch({ control: form.control, name: 'paidFor' })
-  const items = useWatch({ control: form.control, name: 'items' })
-  const itemizedRemainder = useWatch({
-    control: form.control,
-    name: 'itemizedRemainder',
-  })
-
-  const obligations = useMemo(() => {
-    const numericAmount = Number(amount) || 0
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) return []
-    try {
-      const balanceExpense = buildSharedExpenseBalanceExpense({
-        values: {
-          amount: numericAmount,
-          splitMode: splitMode ?? 'EVENLY',
-          paidBySplitMode: paidBySplitMode ?? 'BY_AMOUNT',
-          paidByList: paidByList ?? [],
-          paidFor: paidFor ?? [],
-          items,
-          itemizedRemainder,
-        },
-        currency,
-        participantIds:
-          participantIds ?? participants.map((participant) => participant.id),
-        expenseId,
-      })
-      return getExpenseObligations(balanceExpense)
-    } catch {
-      return []
-    }
-  }, [
-    amount,
-    currency,
+  const fxInput = useSharedExpenseFxPreviewInput({
+    form,
+    sharedExpenseId: sharedExpenseId ?? '',
     expenseId,
-    itemizedRemainder,
-    items,
-    paidByList,
-    paidBySplitMode,
-    paidFor,
-    participantIds,
+    ledgerCurrency: currency,
     participants,
-    splitMode,
-  ])
+    ...(participantIds ? { participantIds } : {}),
+    baselineExpense: baselineExpense ?? null,
+    fallbackDestinations,
+    currentParticipantId: currentParticipantId ?? null,
+  })
+  const [fxState, setFxState] = useState<SharedExpenseFxPreviewState | null>(
+    null,
+  )
+  const handleFxStateChange = useCallback(
+    (state: SharedExpenseFxPreviewState) => {
+      setFxState(state)
+      onFxStateChange?.(state)
+    },
+    [onFxStateChange],
+  )
+  const fxEnabled = Boolean(sharedExpenseId)
+  const identityOnly =
+    fxEnabled &&
+    fxState?.status === 'ready' &&
+    fxState.preview != null &&
+    isIdentityOnlySharedExpenseFxPreview(fxState.preview, participants)
+  const showDebtList = !fxEnabled || identityOnly
+  // Obligations are computed in the form's input currency; only fall back to
+  // the ledger currency when no known original currency is selected.
+  const debtCurrency = getCurrency(fxInput.originalCurrencyCode) ?? currency
 
   return (
-    <SharedExpenseDebtList
-      obligations={obligations}
-      participants={participants}
-      currentParticipantId={currentParticipantId}
-      currency={currency}
-      className="mt-4 rounded-lg border bg-card px-4 py-4"
-    />
+    <>
+      {fxEnabled ? (
+        <SharedExpenseFxPreview
+          {...fxInput}
+          onChange={handleFxStateChange}
+          className="mt-4"
+        />
+      ) : null}
+      {showDebtList ? (
+        <SharedExpenseDebtList
+          obligations={fxInput.obligations}
+          participants={participants}
+          currentParticipantId={currentParticipantId}
+          currency={debtCurrency}
+          className="mt-4 rounded-lg border bg-card px-4 py-4"
+        />
+      ) : null}
+    </>
   )
 }

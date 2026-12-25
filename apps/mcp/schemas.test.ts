@@ -46,9 +46,17 @@ describe('MCP tool output schemas', () => {
   it('defines an output schema for every exposed tool', () => {
     expect(Object.keys(mcpToolOutputSchemas).sort()).toEqual([
       'create-expense',
+      'create-shared-expense',
+      'delete-shared-expense',
       'get-expense-context',
       'get-group-summary',
+      'get-shared-expense',
+      'get-shared-expense-context',
+      'list-shared-expenses',
+      'prepare-delete-shared-expense',
       'prepare-expense',
+      'prepare-shared-expense',
+      'update-shared-expense',
     ])
   })
 

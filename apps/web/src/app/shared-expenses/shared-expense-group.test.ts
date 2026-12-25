@@ -16,6 +16,7 @@ function sharedExpense(
     isDraft: true,
     canEdit: true,
     canDelete: true,
+    fxSnapshots: [],
     participants: [
       {
         id: 'lp-1',
@@ -23,6 +24,7 @@ function sharedExpense(
         name: 'Alex',
         image: 'https://example.com/alex.png',
         removed: false,
+        pending: false,
       },
       {
         id: 'lp-2',
@@ -30,9 +32,11 @@ function sharedExpense(
         name: 'Sam',
         image: null,
         removed: false,
+        pending: false,
       },
     ],
     expense: null,
+    activities: [],
     ...overrides,
   }
 }
@@ -57,6 +61,7 @@ describe('buildSharedExpenseGroup', () => {
           image: 'https://example.com/alex.png',
         },
         pending: false,
+        pendingFriendGroupId: null,
         unlinked: false,
         removed: false,
         canAssign: true,
@@ -70,6 +75,7 @@ describe('buildSharedExpenseGroup', () => {
           image: null,
         },
         pending: false,
+        pendingFriendGroupId: null,
         unlinked: false,
         removed: false,
         canAssign: true,
@@ -87,6 +93,7 @@ describe('buildSharedExpenseGroup', () => {
             name: 'Deleted member',
             image: null,
             removed: true,
+            pending: false,
           },
         ],
       }),
@@ -100,6 +107,56 @@ describe('buildSharedExpenseGroup', () => {
       removed: true,
       canAssign: false,
     })
+  })
+
+  it('preserves pending invitee identity and keeps active pending invitees assignable', () => {
+    const group = buildSharedExpenseGroup(
+      sharedExpense({
+        participants: [
+          {
+            id: 'lp-pending',
+            accountId: null,
+            name: 'Invited friend',
+            image: null,
+            removed: false,
+            pending: true,
+            pendingFriendGroupId: 'pending-group-1',
+          },
+          {
+            id: 'lp-removed-pending',
+            accountId: null,
+            name: 'Former invitee',
+            image: null,
+            removed: true,
+            pending: true,
+            pendingFriendGroupId: 'pending-group-2',
+          },
+        ],
+      }),
+    )
+
+    expect(group.participants).toEqual([
+      {
+        id: 'lp-pending',
+        name: 'Invited friend',
+        account: null,
+        pending: true,
+        pendingFriendGroupId: 'pending-group-1',
+        unlinked: false,
+        removed: false,
+        canAssign: true,
+      },
+      {
+        id: 'lp-removed-pending',
+        name: 'Former invitee',
+        account: null,
+        pending: true,
+        pendingFriendGroupId: 'pending-group-2',
+        unlinked: false,
+        removed: true,
+        canAssign: false,
+      },
+    ])
   })
 
   it('keeps removed participants assignable only when stored on the expense rows', () => {
@@ -119,6 +176,7 @@ describe('buildSharedExpenseGroup', () => {
             name: 'Alex',
             image: null,
             removed: false,
+            pending: false,
           },
           {
             id: 'lp-stored',
@@ -126,6 +184,7 @@ describe('buildSharedExpenseGroup', () => {
             name: 'Former member',
             image: null,
             removed: true,
+            pending: false,
           },
           {
             id: 'lp-unused',
@@ -133,6 +192,7 @@ describe('buildSharedExpenseGroup', () => {
             name: 'Gone member',
             image: null,
             removed: true,
+            pending: false,
           },
         ],
       }),

@@ -36,7 +36,15 @@ import {
   type BalanceExpenseRow,
 } from './selects/balance-expense'
 import { participantDisplayNameSelect } from './selects/participant-display-name'
+import { sharedParticipantDisplay } from './shared-expenses/access'
 import { getFriendLedgerSharedBalanceExpenses } from './shared-expenses/balances'
+import {
+  collectPendingFriendGroupIds,
+  isPendingSharedParticipant,
+  loadPendingPublicDisplays,
+  resolvePendingPublicName,
+  type PendingPublicDisplayByGroupId,
+} from './shared-expenses/pending-public-display'
 import { scopeKeyFor } from './split-presets'
 import { mapSubgroup, subgroupWithMembersSelect } from './subgroups'
 
@@ -933,6 +941,267 @@ function toOfflineDetail(
   }
 }
 
+const offlineSharedExpenseParticipantSelect = {
+  ledgerParticipantId: true,
+  accountId: true,
+  removedAt: true,
+  pendingFriendGroupId: true,
+  account: { select: { id: true, name: true, image: true } },
+  ledgerParticipant: { select: { displayName: true } },
+} satisfies Prisma.SharedExpenseParticipantSelect
+
+const offlineSharedExpenseSelect = {
+  id: true,
+  ledgerId: true,
+  expenseId: true,
+  createdByAccountId: true,
+  ledger: { select: { currency: true, currencyCode: true } },
+  participants: {
+    select: offlineSharedExpenseParticipantSelect,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  },
+  expense: { select: offlineExpenseBulkSelect },
+} satisfies Prisma.SharedExpenseSelect
+
+type OfflineSharedExpenseRow = Prisma.SharedExpenseGetPayload<{
+  select: typeof offlineSharedExpenseSelect
+}>
+
+function toOfflineSharedExpenseExpense(row: OfflineExpenseBulkRow) {
+  const base = toOfflineDetail(
+    row,
+    { role: 'MEMBER' },
+    '',
+    false,
+    { previousExpenseId: null, nextExpenseId: null },
+    [],
+  )
+  const { comments: _comments, ...expense } = base
+  return {
+    ...expense,
+    createdByAccountId: row.createdByAccountId,
+    permissions: {
+      canEdit: true,
+      canDelete: true,
+      canManageRecurrence: false,
+    },
+    recurrenceSequence: null,
+    recurringSeriesId: null,
+    recurringSeries: null,
+    recurrence: null,
+    previousExpenseId: null,
+    nextExpenseId: null,
+  }
+}
+
+function toOfflineSharedExpense(
+  row: OfflineSharedExpenseRow,
+  comments: OfflineCommentProjection[],
+  pendingDisplayByGroupId: PendingPublicDisplayByGroupId,
+) {
+  if (row.expenseId === null || row.expense === null) {
+    throw new TRPCError({
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'Shared expense relation mismatch',
+    })
+  }
+  return {
+    id: row.id,
+    ledgerId: row.ledgerId,
+    expenseId: row.expenseId,
+    currency: row.ledger.currency,
+    currencyCode: row.ledger.currencyCode ?? null,
+    createdByAccountId: row.createdByAccountId ?? null,
+    isDraft: false,
+    // Captured permissions, never an offline write grant: the UI and write
+    // guard keep offline mutations disabled.
+    canEdit: true,
+    canDelete: true,
+    participants: row.participants.map((participant) => {
+      const display = sharedParticipantDisplay(participant)
+      const pending = isPendingSharedParticipant(participant)
+      return {
+        id: participant.ledgerParticipantId,
+        ...display,
+        name: pending
+          ? resolvePendingPublicName(
+              pendingDisplayByGroupId,
+              participant.pendingFriendGroupId,
+              participant.ledgerParticipant.displayName,
+              participant.account?.name,
+            )
+          : display.name,
+        pending,
+      }
+    }),
+    expense: toOfflineSharedExpenseExpense(row.expense),
+    comments,
+    activities: [],
+  }
+}
+
+/**
+ * Load shared-expense details + comment history relevant to a FRIEND group
+ * snapshot. Only canonical shared expenses (an expense exists) where the viewer
+ * is an active participant and the group's peer/pending invite is also involved
+ * are eligible. Rows are deduped by shared-expense id because a multi-friend
+ * expense can match several relation branches.
+ */
+async function loadOfflineSharedExpenses(
+  tx: TxClient,
+  accountId: string,
+  group: {
+    id: string
+    groupType: GroupType
+    members: Array<{ accountId: string }>
+    invitations: Array<{ ledgerParticipantId: string | null }>
+  },
+) {
+  if (group.groupType !== GroupType.FRIEND) return []
+  const peerAccountIds = [
+    ...new Set(
+      group.members
+        .map((member) => member.accountId)
+        .filter((memberAccountId) => memberAccountId !== accountId),
+    ),
+  ]
+  const hasPendingInvite = group.invitations.some(
+    (invitation) => invitation.ledgerParticipantId != null,
+  )
+  if (peerAccountIds.length === 0 && !hasPendingInvite) return []
+
+  const relationBranches: Prisma.SharedExpenseWhereInput[] = []
+  if (peerAccountIds.length > 0) {
+    relationBranches.push({
+      participants: {
+        some: {
+          accountId: { in: peerAccountIds },
+          removedAt: null,
+        },
+      },
+    })
+  }
+  if (hasPendingInvite) {
+    relationBranches.push({
+      participants: {
+        some: {
+          pendingFriendGroupId: group.id,
+          removedAt: null,
+        },
+      },
+    })
+  }
+  const where: Prisma.SharedExpenseWhereInput = {
+    expenseId: { not: null },
+    AND: [
+      {
+        participants: {
+          some: { accountId, removedAt: null },
+        },
+      },
+      { OR: relationBranches },
+    ],
+  }
+
+  const rows = await tx.sharedExpense.findMany({
+    where,
+    select: offlineSharedExpenseSelect,
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  })
+
+  const byId = new Map<string, OfflineSharedExpenseRow>()
+  for (const row of rows) {
+    if (!byId.has(row.id)) byId.set(row.id, row)
+  }
+  const selected = [...byId.values()].filter((row) => {
+    if (row.expenseId === null) return false
+    const viewerActive = row.participants.some(
+      (participant) =>
+        participant.accountId === accountId && participant.removedAt === null,
+    )
+    if (!viewerActive) return false
+    const peerMatch =
+      peerAccountIds.length > 0 &&
+      row.participants.some(
+        (participant) =>
+          participant.accountId != null &&
+          participant.removedAt === null &&
+          peerAccountIds.includes(participant.accountId),
+      )
+    const pendingMatch =
+      hasPendingInvite &&
+      row.participants.some(
+        (participant) =>
+          participant.pendingFriendGroupId === group.id &&
+          participant.removedAt === null,
+      )
+    return peerMatch || pendingMatch
+  })
+  if (selected.length === 0) return []
+
+  const pendingDisplayByGroupId = await loadPendingPublicDisplays(
+    tx,
+    collectPendingFriendGroupIds(
+      selected.flatMap((row) =>
+        row.participants.filter(isPendingSharedParticipant),
+      ),
+    ),
+  )
+
+  const expenseIds = selected
+    .map((row) => row.expenseId)
+    .filter((id): id is string => id !== null)
+  const selectedExpenseIds = new Set(expenseIds)
+  const commentRows =
+    expenseIds.length === 0
+      ? []
+      : await tx.expenseComment.findMany({
+          where: { expenseId: { in: expenseIds } },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+          select: {
+            id: true,
+            expenseId: true,
+            authorAccountId: true,
+            authorName: true,
+            authorAccount: { select: { image: true } },
+            text: true,
+            createdAt: true,
+          },
+        })
+  const commentsByExpenseId = new Map<string, OfflineCommentProjection[]>()
+  for (const comment of commentRows) {
+    const list = commentsByExpenseId.get(comment.expenseId) ?? []
+    list.push({
+      id: comment.id,
+      body: comment.text,
+      createdAt: comment.createdAt,
+      author: {
+        accountId: comment.authorAccountId,
+        name: comment.authorName,
+        image: comment.authorAccount?.image ?? null,
+      },
+      canDelete: comment.authorAccountId === accountId,
+    })
+    commentsByExpenseId.set(comment.expenseId, list)
+  }
+  for (const expenseId of commentsByExpenseId.keys()) {
+    if (!selectedExpenseIds.has(expenseId)) {
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Shared comment expense relation mismatch',
+      })
+    }
+  }
+
+  return selected.map((row) =>
+    toOfflineSharedExpense(
+      row,
+      row.expenseId ? (commentsByExpenseId.get(row.expenseId) ?? []) : [],
+      pendingDisplayByGroupId,
+    ),
+  )
+}
+
 async function loadOfflineBalances(
   tx: TxClient,
   group: { id: string; subgroupsEnabled: boolean },
@@ -1008,6 +1277,11 @@ export async function loadOfflineSnapshot(
 
   const displayName = resolveSnapshotDisplayName(fullGroup, accountId)
   const readOnly = groupRow.archived || !!groupRow.scheduledDeletionAt
+  const sharedExpenses = await loadOfflineSharedExpenses(
+    tx,
+    accountId,
+    fullGroup,
+  )
 
   const groupOutput = {
     group: fullGroup,
@@ -1380,6 +1654,7 @@ export async function loadOfflineSnapshot(
     balances,
     revision,
     expenses,
+    sharedExpenses,
     totalCount,
     downloadedCount: downloadedRows.length,
     budgets,

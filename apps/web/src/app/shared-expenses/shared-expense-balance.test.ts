@@ -177,4 +177,27 @@ describe('buildSharedExpenseBalanceExpense', () => {
       { participant: 'jo', shares: 334 },
     ])
   })
+
+  it('reverses obligations for negative refund/income totals', () => {
+    const balanceExpense = buildSharedExpenseBalanceExpense({
+      values: {
+        amount: -60,
+        splitMode: 'EVENLY',
+        paidBySplitMode: 'BY_AMOUNT',
+        paidByList: [{ participant: 'alex', shares: -60 }],
+        paidFor: [
+          { participant: 'alex', shares: 1 },
+          { participant: 'sam', shares: 1 },
+        ],
+      },
+      currency: usd,
+      participantIds: ['alex', 'sam'],
+      expenseId: 'shared-refund',
+    })
+
+    expect(balanceExpense.amount).toBe(-6000)
+    expect(getExpenseObligations(balanceExpense)).toEqual([
+      { from: 'alex', to: 'sam', amount: 3000 },
+    ])
+  })
 })

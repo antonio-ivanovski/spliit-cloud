@@ -33,9 +33,9 @@ function storedExpenseParticipantIds(
  * group procedure.
  *
  * Removed participants stay in the list so stored rows referencing them remain
- * visible, but `canAssign` mirrors the server rule: a removed participant is
- * only usable when they are already stored on the expense's rows (or active in
- * the ledger).
+ * visible, but `canAssign` mirrors the server rule: active account members and
+ * active pending invitees are assignable, while a removed participant is only
+ * usable when they are already stored on the expense's rows.
  */
 export function buildSharedExpenseGroup(
   sharedExpense: SharedExpenseDetails,
@@ -79,12 +79,14 @@ export function buildSharedExpenseGroup(
             image: participant.image,
           }
         : null,
-      pending: false,
-      unlinked: participant.accountId === null,
+      pending: participant.pending,
+      pendingFriendGroupId: participant.pendingFriendGroupId ?? null,
+      unlinked: participant.accountId === null && !participant.pending,
       removed: participant.removed,
       canAssign:
         storedIds.has(participant.id) ||
-        (!participant.removed && participant.accountId != null),
+        (!participant.removed &&
+          (participant.accountId != null || participant.pending)),
     })),
   }
 }

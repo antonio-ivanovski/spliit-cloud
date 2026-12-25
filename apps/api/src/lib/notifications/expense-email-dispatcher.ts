@@ -31,6 +31,7 @@ import {
   type ExpenseNotificationGroup,
   type ExpenseNotificationParticipant,
 } from './expense-notification-shared'
+import { activityExpenseLink } from './shared-expense'
 import type {
   ActivityNotificationDispatcher,
   ActivityNotificationEvent,
@@ -120,7 +121,12 @@ export class ExpenseEmailActivityNotificationDispatcher implements ActivityNotif
           : []
         : (affectedParticipants ?? [])
 
-    if (participantIds.length === 0 && !event.includeActorAsRecipient) return
+    if (
+      participantIds.length === 0 &&
+      !event.includeActorAsRecipient &&
+      !event.sharedExpenseId
+    )
+      return
 
     const {
       participants: initialParticipants,
@@ -130,6 +136,7 @@ export class ExpenseEmailActivityNotificationDispatcher implements ActivityNotif
       groupId: event.groupId,
       participantIds,
       actor: event.actor,
+      sharedExpenseId: event.sharedExpenseId,
     })
 
     if (!group) return
@@ -147,15 +154,16 @@ export class ExpenseEmailActivityNotificationDispatcher implements ActivityNotif
           groupId: event.groupId,
           participants: initialParticipants,
           accountId: targetedAccountId,
+          sharedExpenseId: event.sharedExpenseId,
         })
       : initialParticipants
 
     const actorName = fetchedActorName
 
-    const expenseUrl =
-      event.type !== 'EXPENSE_DELETED' && event.subject?.id
-        ? `${getWebBaseUrl()}/groups/${event.groupId}/expenses/${event.subject.id}`
-        : `${getWebBaseUrl()}/groups/${event.groupId}`
+    const expenseUrl = activityExpenseLink(
+      event,
+      event.type !== 'EXPENSE_DELETED' ? event.subject?.id : null,
+    )
 
     const amountStr =
       amount != null
@@ -565,10 +573,12 @@ export class ExpenseEmailActivityNotificationDispatcher implements ActivityNotif
         loadActivityGroupAndActor({
           groupId: event.groupId,
           actor: event.actor,
+          sharedExpenseId: event.sharedExpenseId,
         }),
         loadActivityRecipientMember({
           groupId: event.groupId,
           recipientAccountId,
+          sharedExpenseId: event.sharedExpenseId,
         }),
       ],
     )
@@ -581,7 +591,7 @@ export class ExpenseEmailActivityNotificationDispatcher implements ActivityNotif
       recipientAccountId,
       group.invitations[0]?.temporaryName ?? undefined,
     )
-    const expenseUrl = `${getWebBaseUrl()}/groups/${event.groupId}/expenses/${event.subject.id}`
+    const expenseUrl = activityExpenseLink(event, event.subject.id)
     const excerpt = payload.excerpt?.trim() ?? ''
     const subject = `[Spliit Cloud] ${actorName} commented on "${title}" in ${displayName}`
     const text = [

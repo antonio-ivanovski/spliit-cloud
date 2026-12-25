@@ -25,6 +25,7 @@ function sharedExpense(
     isDraft: true,
     canEdit: true,
     canDelete: true,
+    fxSnapshots: [],
     participants: [
       {
         id: 'lp-1',
@@ -32,6 +33,7 @@ function sharedExpense(
         name: 'Alex',
         image: null,
         removed: false,
+        pending: false,
       },
       {
         id: 'lp-2',
@@ -39,6 +41,7 @@ function sharedExpense(
         name: 'Sam',
         image: null,
         removed: false,
+        pending: false,
       },
       {
         id: 'lp-removed',
@@ -46,9 +49,11 @@ function sharedExpense(
         name: 'Former member',
         image: null,
         removed: true,
+        pending: false,
       },
     ],
     expense: null,
+    activities: [],
     ...overrides,
   }
 }
@@ -83,7 +88,7 @@ describe('shared expense form defaults and validation', () => {
     ).toBe(true)
   })
 
-  it('rejects negative amounts with shared-mode field validation', () => {
+  it('accepts negative refund/income amounts in shared mode', () => {
     const schema = createSharedExpenseFormInputSchema(usd)
     const group = buildSharedExpenseGroup(sharedExpense())
     const defaults = buildExpenseFormDefaults({
@@ -108,13 +113,35 @@ describe('shared expense form defaults and validation', () => {
       ],
     })
 
-    expect(result.success).toBe(false)
-    if (!result.success) {
-      expect(result.error.issues).toEqual(
+    expect(result.success).toBe(true)
+  })
+
+  it('accepts the income category but rejects settlements in shared mode', () => {
+    const schema = createSharedExpenseFormInputSchema(usd)
+    const group = buildSharedExpenseGroup(sharedExpense())
+    const defaults = buildExpenseFormDefaults({
+      isCreate: true,
+      searchParams: { amount: '1200', title: 'Dinner' } as never,
+      group,
+      groupCurrency: usd,
+      currentLedgerParticipantId: 'lp-1',
+      settlementTitle: 'Settlement',
+      today: new Date('2026-06-01T12:00:00.000Z'),
+      now: new Date('2026-06-01T12:00:00.000Z'),
+      timeZone: 'UTC',
+    })
+
+    expect(schema.safeParse({ ...defaults, category: 'income' }).success).toBe(
+      true,
+    )
+    const settlement = schema.safeParse({ ...defaults, category: 'settlement' })
+    expect(settlement.success).toBe(false)
+    if (!settlement.success) {
+      expect(settlement.error.issues).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
-            path: ['amount'],
-            message: 'amountPositive',
+            path: ['category'],
+            message: 'sharedSettlementNotAllowed',
           }),
         ]),
       )

@@ -10,6 +10,7 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import { ExportGuideTrigger } from '@/app/groups/import/export-guide'
 import { FileUploadCard } from '@/app/groups/import/file-upload-card'
+import { SharedExpenseImportButton } from '@/app/shared-expense-import/shared-expense-import-dialog'
 import { useSyncedAccountPreferences } from '@/components/account-preferences-sync'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -1638,6 +1639,12 @@ export function ExpenseFileImportPage({
                   }}
                 />
               </p>
+              <div className="flex flex-col items-start gap-3 rounded-lg border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm text-muted-foreground">
+                  {t('ExpenseImport.wizard.sharedExpenseImportHint')}
+                </p>
+                <SharedExpenseImportButton />
+              </div>
               {isParsing ? (
                 <output className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Loader2 className="size-4 animate-spin" />

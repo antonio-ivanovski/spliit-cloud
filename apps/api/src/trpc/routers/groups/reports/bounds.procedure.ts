@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { prisma } from '@spliit/db'
 
 import { formatIsoDate, todayInTimeZone } from '../../../../lib/report/dates'
+import { loadSharedSpendingForGroup } from '../../../../lib/report/shared-spending'
 import { loadGroupMutationContext, protectedProcedure } from '../../../init'
 
 /**
@@ -17,22 +18,50 @@ export const groupReportsBoundsProcedure = protectedProcedure
     }),
   )
   .query(async ({ input: { groupId, timeZone }, ctx }) => {
-    const { ledger } = await loadGroupMutationContext({
+    const { group, ledger, member } = await loadGroupMutationContext({
       groupId,
       accountId: ctx.auth.user.id,
     })
 
-    const earliestRow = await prisma.expense.findFirst({
-      where: { ledgerId: ledger.id },
-      orderBy: { expenseDate: 'asc' },
-      select: { expenseDate: true },
-    })
+    const pairAccounts = (group.friendPairKey ?? '')
+      .split(':')
+      .filter((accountId) => accountId.length > 0)
+    const activeMembers =
+      pairAccounts.length === 2
+        ? pairAccounts.map((accountId) => ({
+            accountId,
+            groupLedgerParticipantId:
+              accountId === member.accountId
+                ? (member.ledgerParticipant?.id ?? null)
+                : null,
+          }))
+        : undefined
+    const [earliestRow, sharedSpending] = await Promise.all([
+      prisma.expense.findFirst({
+        where: { ledgerId: ledger.id },
+        orderBy: { expenseDate: 'asc' },
+        select: { expenseDate: true },
+      }),
+      loadSharedSpendingForGroup({
+        groupId: group.id,
+        groupType: group.groupType,
+        ledger: group.ledger,
+        viewerAccountId: member.accountId,
+        activeMembers,
+        client: prisma,
+      }),
+    ])
+    const earliestShared = sharedSpending.records[0]?.expense.expenseDate
+    const earliestDate =
+      earliestRow && earliestShared
+        ? earliestRow.expenseDate.getTime() <= earliestShared.getTime()
+          ? earliestRow.expenseDate
+          : earliestShared
+        : (earliestRow?.expenseDate ?? earliestShared)
 
     const today = todayInTimeZone(timeZone)
     return {
-      from: earliestRow
-        ? formatIsoDate(earliestRow.expenseDate)
-        : formatIsoDate(today),
+      from: earliestDate ? formatIsoDate(earliestDate) : formatIsoDate(today),
       to: formatIsoDate(today),
     }
   })

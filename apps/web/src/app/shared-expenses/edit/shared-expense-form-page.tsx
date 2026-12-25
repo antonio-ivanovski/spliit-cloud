@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import {
   Link,
   useBlocker,
@@ -30,6 +31,10 @@ import {
   clearCachedSharedExpense,
   isSharedExpenseNotFoundError,
 } from '../shared-expense-cache'
+import {
+  clearSharedExpenseDuplicateDraft,
+  readSharedExpenseDuplicateDraft,
+} from '../shared-expense-duplicate'
 import { buildSharedExpenseGroup } from '../shared-expense-group'
 
 type SaveError = {
@@ -49,9 +54,11 @@ export function SharedExpenseFormPage({
   const { t: tOffline } = useTranslation()
   const navigate = useNavigate()
   const location = useLocation()
+  const queryClient = useQueryClient()
   const utils = trpc.useUtils()
   const { toast } = useToast()
   const { data: account } = useCurrentAccount()
+  const accountId = account?.id ?? null
   const isOnline = useOnlineStatus()
   const createAttempt = useIdempotentCreate()
 
@@ -67,6 +74,14 @@ export function SharedExpenseFormPage({
     ? (sharedExpense.expenseId ?? sharedExpense.id)
     : null
   const isDraft = sharedExpense?.isDraft === true
+  const duplicateDraftExpense = useMemo(
+    () =>
+      isDraft && !sharedExpense?.expense
+        ? readSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
+        : null,
+    [accountId, isDraft, sharedExpense?.expense, sharedExpenseId],
+  )
+  const formExpense = sharedExpense?.expense ?? duplicateDraftExpense
 
   const [baseVersion, setBaseVersion] = useState<{
     expenseId: string
@@ -105,6 +120,7 @@ export function SharedExpenseFormPage({
   const invalidateShared = async () => {
     await Promise.all([
       utils.sharedExpenses.get.invalidate({ sharedExpenseId }),
+      utils.sharedExpenses.list.invalidate(),
       utils.sharedExpenses.listForFriend.invalidate(),
       utils.sharedExpenses.friends.invalidate(),
     ])
@@ -151,12 +167,11 @@ export function SharedExpenseFormPage({
       current: { pathname: string }
       next: { pathname: string }
     }) =>
-      isOnline &&
       isDraft &&
       sharedExpense?.canEdit === true &&
       !allowLeaveRef.current &&
       current.pathname !== next.pathname,
-    [isOnline, isDraft, sharedExpense?.canEdit],
+    [isDraft, sharedExpense?.canEdit],
   )
   const blocker = useBlocker({
     shouldBlockFn: shouldBlockDraftLeave,
@@ -169,9 +184,9 @@ export function SharedExpenseFormPage({
   const deleteDraftMutateAsync = deleteDraftMutation.mutateAsync
 
   // Explicit Cancel/back and any other in-app leave from a draft discard it
-  // before navigation while online. Offline leaves are allowed without
-  // deletion (see `shouldBlockDraftLeave`) so Back/Cancel never traps the user.
-  // Browser close cannot run async cleanup and is not blocked here.
+  // online before navigating. Offline leaves are allowed without deletion so
+  // Back/Cancel never traps the user, while still dropping the account-scoped
+  // duplicate clone. Browser close cannot run async cleanup and is not blocked.
   useEffect(() => {
     if (blockerStatus !== 'blocked') {
       draftCleanupStartedRef.current = false
@@ -179,6 +194,13 @@ export function SharedExpenseFormPage({
     }
     if (!isDraft || draftCleanupStartedRef.current) return
     draftCleanupStartedRef.current = true
+    if (!isOnline) {
+      clearSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
+      allowLeaveRef.current = true
+      blockerProceed?.()
+      return
+    }
+    // oxlint-disable-next-line react/set-state-in-effect -- show the pending discard state while the draft deletion is in flight
     setDeletingDraft(true)
     void (async () => {
       try {
@@ -186,6 +208,7 @@ export function SharedExpenseFormPage({
       } catch (error) {
         if (isSharedExpenseNotFoundError(error)) {
           // Another tab/device already deleted the draft; treat as cleaned up.
+          clearSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
         } else if (isOfflineWriteError(error)) {
           notifyOfflineWriteBlocked((message) =>
             toast({
@@ -195,6 +218,7 @@ export function SharedExpenseFormPage({
           )
           // Connectivity dropped after blocking started: let the navigation
           // proceed without deleting so the user is not trapped.
+          clearSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
           allowLeaveRef.current = true
           blockerProceed?.()
           return
@@ -210,23 +234,26 @@ export function SharedExpenseFormPage({
           return
         }
       }
-      clearCachedSharedExpense(utils, sharedExpenseId)
+      clearCachedSharedExpense(queryClient, sharedExpenseId)
+      clearSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
       allowLeaveRef.current = true
       blockerProceed?.()
     })().finally(() => {
       setDeletingDraft(false)
     })
   }, [
+    accountId,
     blockerProceed,
     blockerReset,
     blockerStatus,
     deleteDraftMutateAsync,
     isDraft,
+    isOnline,
+    queryClient,
     sharedExpenseId,
     t,
     tOffline,
     toast,
-    utils,
   ])
 
   const currentParticipantId = useMemo(() => {
@@ -407,9 +434,10 @@ export function SharedExpenseFormPage({
       )}
       <fieldset disabled={offlineWithData} className="min-w-0">
         <ExpenseForm
-          key={`${sharedExpense.id}:${canonicalExpenseId ?? 'draft'}:${formRevision}`}
+          key={`${sharedExpense.id}:${canonicalExpenseId ?? 'draft'}:${formRevision}:${duplicateDraftExpense ? 'copy' : 'plain'}`}
           group={pseudoGroup}
-          {...(sharedExpense.expense ? { expense: sharedExpense.expense } : {})}
+          {...(formExpense ? { expense: formExpense } : {})}
+          isCopy={duplicateDraftExpense != null}
           cancelLink={cancelLink}
           cancelDisabled={deletingDraft}
           currentLedgerParticipantId={currentParticipantId}
@@ -417,18 +445,27 @@ export function SharedExpenseFormPage({
           heading={heading}
           sharedExpenseMode
           sharedExpenseExpenseId={canonicalExpenseId ?? sharedExpense.id}
+          sharedExpenseAccountId={accountId}
+          sharedExpenseFxFallbackDestinations={
+            sharedExpense.fxSnapshots?.map((snapshot) => snapshot.to) ?? []
+          }
           runtimeFeatureFlags={sharedRuntimeFeatureFlags}
-          onSubmit={async (expense) => {
+          onSubmit={async (expense, options) => {
             if (!isOnline) throw new OfflineWriteError()
+            const manualRates = options?.manualRates?.length
+              ? options.manualRates
+              : undefined
             if (isDraft) {
               const result = await createAttempt.run((requestId) =>
                 createMutation.mutateAsync({
                   sharedExpenseId,
                   requestId,
                   expense,
+                  ...(manualRates ? { manualRates } : {}),
                 }),
               )
               if (!result) return 'deferred'
+              clearSharedExpenseDuplicateDraft(accountId, sharedExpenseId)
               allowLeaveRef.current = true
               return 'saved'
             }
@@ -444,6 +481,7 @@ export function SharedExpenseFormPage({
               expenseId: canonicalExpenseId,
               expectedVersion,
               expense,
+              ...(manualRates ? { manualRates } : {}),
             })
             return 'saved'
           }}

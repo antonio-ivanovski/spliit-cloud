@@ -22,6 +22,8 @@ export function isFocusedMobilePath(pathname: string) {
     pathname === '/friends/create' ||
     pathname === '/expenses' ||
     pathname === '/account/settings' ||
+    pathname === '/shared-expenses' ||
+    pathname === '/shared-expenses/' ||
     pathname === '/shared-expenses/new' ||
     pathname.startsWith('/groups/bulk-categorize/') ||
     /^\/groups\/[^/]+\/edit$/.test(pathname) ||
@@ -86,6 +88,9 @@ export function getFocusedRouteMeta(
       to: '/groups/$groupId/expenses',
       params: { groupId },
     }
+  }
+  if (pathname === '/shared-expenses' || pathname === '/shared-expenses/') {
+    return { title: t('SharedExpenses.friendLedger.title'), to: '/' }
   }
   if (pathname === '/shared-expenses/new') {
     return { title: t('SharedExpenses.new.title'), to: '/' }

@@ -12,6 +12,7 @@ import { useOnlineStatus } from '@/lib/use-online-status'
 import { trpc } from '@/trpc/client'
 
 import type { CatalogRecord, GroupRecord } from './contract'
+import { hasRevokedMarker } from './lifecycle'
 import { mergeExpenseLists, type MergeableExpense } from './merge-expenses'
 import { usePendingExpenses } from './pending-expenses'
 import { useOfflineSession, useOptionalOfflineStorage } from './provider'
@@ -1844,6 +1845,311 @@ export function useOfflineExpenseComments(
     }
   }
   return { data: undefined, meta: detail.meta }
+}
+
+// --- Shared expenses -----------------------------------------------------------
+
+/**
+ * Server access denial for shared-expense endpoints: 403/404 HTTP shapes and
+ * tRPC FORBIDDEN/NOT_FOUND codes (including nested causes). Callers must not
+ * serve cached network data or downloaded snapshots on a denial.
+ */
+export function isSharedExpenseAccessDeniedError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false
+  const record = error as {
+    data?: { code?: unknown; httpStatus?: unknown } | null
+    status?: unknown
+    statusCode?: unknown
+    cause?: unknown
+  }
+  if (isSharedExpenseAccessDeniedError(record.cause)) return true
+  if (record.data?.code === 'NOT_FOUND' || record.data?.code === 'FORBIDDEN') {
+    return true
+  }
+  for (const status of [
+    record.status,
+    record.statusCode,
+    record.data?.httpStatus,
+  ]) {
+    if (status === 403 || status === 404) return true
+  }
+  return false
+}
+
+/**
+ * Shared-expense detail adapter (read-only): live `sharedExpenses.get` wins
+ * when available, otherwise the authorized record downloaded into a group
+ * snapshot renders by id. Namespace/generation scoping keeps account switches
+ * and revocations fenced through the shared worker query path; server access
+ * denials and revoked namespaces always resolve as missing.
+ */
+export function useOfflineSharedExpense(
+  sharedExpenseId: string,
+): OfflineHookResult<{
+  sharedExpense: unknown
+}> {
+  const isOnline = useOnlineStatus()
+  const network = trpc.sharedExpenses.get.useQuery(
+    { sharedExpenseId },
+    { retry: false, enabled: isOnline, placeholderData: keepPreviousData },
+  )
+  const { namespace, generation } = useOfflineSession()
+  const repository = useOfflineRepository()
+  const accessDenied = isSharedExpenseAccessDeniedError(network.error)
+  const namespaceRevoked = namespace ? hasRevokedMarker(namespace) : false
+  const networkReady =
+    !accessDenied && !!network.data?.sharedExpense && !network.error
+  const lookupQueryKey = useMemo(
+    () =>
+      offlineQueryKey(
+        namespace ?? '',
+        generation,
+        'shared-expense',
+        sharedExpenseId,
+      ),
+    [namespace, generation, sharedExpenseId],
+  )
+  const lookupInvalidateKeys = useMemo(() => [lookupQueryKey], [lookupQueryKey])
+  useInvalidateOnCommit(lookupInvalidateKeys)
+  const local = useQuery({
+    queryKey: lookupQueryKey,
+    queryFn: async () => {
+      if (!repository || !namespace) return null
+      // Synchronous revocation marker fences reads while IDB cleanup runs.
+      if (hasRevokedMarker(namespace)) return null
+      const client = getDefaultOfflineQueryClient()
+      return (await client.query({
+        generation,
+        namespace,
+        kind: 'shared-expense-detail',
+        sharedExpenseId,
+      })) as
+        | {
+            status: 'found'
+            sharedExpense: unknown
+            capturedAt?: Date | null
+          }
+        | { status: 'missing' }
+    },
+    enabled:
+      !!repository &&
+      !!namespace &&
+      !!sharedExpenseId &&
+      !networkReady &&
+      !accessDenied &&
+      !namespaceRevoked,
+    // Effect-owned local bridge: TanStack retry stays OFF so service retries
+    // never double with query retries (EFFECT_BRIDGE_QUERY_DEFAULTS).
+    ...EFFECT_BRIDGE_QUERY_DEFAULTS,
+    staleTime: 30_000,
+  })
+  if (accessDenied || namespaceRevoked) {
+    return {
+      data: undefined,
+      meta: {
+        source: 'download',
+        capturedAt: null,
+        availability: 'missing',
+        refreshing: false,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  if (networkReady && network.data) {
+    return {
+      data: { sharedExpense: network.data.sharedExpense },
+      meta: {
+        source: 'network',
+        capturedAt: null,
+        availability: 'ready',
+        refreshing: network.isFetching,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  const localResult = local.data ?? null
+  if (localResult?.status === 'found') {
+    return {
+      data: { sharedExpense: localResult.sharedExpense },
+      meta: {
+        source: 'download',
+        capturedAt: localResult.capturedAt ?? null,
+        availability: 'ready',
+        refreshing: network.isFetching,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  const localMissing =
+    localResult?.status === 'missing' ||
+    local.isError ||
+    (!local.isLoading && !localResult)
+  const selection = metaFor({
+    networkData: false,
+    networkError: !!network.error,
+    networkFetching: network.isFetching,
+    networkPaused: network.isPaused ?? false,
+    localReady: false,
+    localMissing,
+    capturedAt: null,
+  })
+  return { data: undefined, meta: selection }
+}
+
+/**
+ * Downloaded comment history for a shared expense. Returns comments only when
+ * the shared-expense detail came from the local download; live comment lists
+ * stay authoritative online.
+ */
+export function useOfflineSharedExpenseComments(
+  sharedExpenseId: string,
+): OfflineHookResult<{
+  comments: unknown[]
+}> {
+  const detail = useOfflineSharedExpense(sharedExpenseId)
+  if (
+    detail.meta.source === 'download' &&
+    detail.meta.availability === 'ready'
+  ) {
+    const comments = (
+      detail.data as { sharedExpense?: { comments?: unknown[] } } | undefined
+    )?.sharedExpense?.comments
+    if (Array.isArray(comments)) {
+      return { data: { comments }, meta: detail.meta }
+    }
+  }
+  return { data: undefined, meta: detail.meta }
+}
+
+export type OfflineSharedExpensesOptions = {
+  /**
+   * Exact downloaded group snapshot to read; takes precedence over account
+   * scope.
+   */
+  friendGroupId?: string
+  friendAccountId?: string
+  enabled?: boolean
+}
+
+/**
+ * Reusable shared-expenses list adapter for list/timeline consumers. Scoped to
+ * an exact `friendGroupId`, it reads only that downloaded group's snapshot
+ * (including pending invitees) and scopes BEFORE cross-group dedupe; scoped to
+ * a `friendAccountId`, live `listForFriend` wins; otherwise downloaded
+ * snapshots are merged and ordered like the live list. Account-scoped and
+ * invalidated by the same offline commit lifecycle.
+ */
+export function useOfflineSharedExpenses(
+  options?: OfflineSharedExpensesOptions,
+): OfflineHookResult<{
+  sharedExpenses: unknown[]
+}> {
+  const friendGroupId = options?.friendGroupId
+  const friendAccountId = options?.friendAccountId
+  const enabled = options?.enabled ?? true
+  const network = trpc.sharedExpenses.listForFriend.useQuery(
+    { friendAccountId: friendAccountId ?? '' },
+    {
+      retry: false,
+      enabled: !!friendAccountId && !friendGroupId && enabled,
+    },
+  )
+  const { namespace, generation } = useOfflineSession()
+  const repository = useOfflineRepository()
+  const accessDenied =
+    !friendGroupId && isSharedExpenseAccessDeniedError(network.error)
+  const namespaceRevoked = namespace ? hasRevokedMarker(namespace) : false
+  const networkReady =
+    !friendGroupId &&
+    !accessDenied &&
+    !network.isPlaceholderData &&
+    !!network.data?.sharedExpenses &&
+    !network.error
+  const listQueryKey = useMemo(
+    () =>
+      offlineQueryKey(
+        namespace ?? '',
+        generation,
+        'shared-expenses',
+        friendGroupId ? 'group' : 'account',
+        friendGroupId ?? friendAccountId ?? 'all',
+      ),
+    [namespace, generation, friendGroupId, friendAccountId],
+  )
+  const listInvalidateKeys = useMemo(() => [listQueryKey], [listQueryKey])
+  useInvalidateOnCommit(listInvalidateKeys)
+  const local = useQuery({
+    queryKey: listQueryKey,
+    queryFn: async () => {
+      if (!repository || !namespace) return null
+      if (hasRevokedMarker(namespace)) return null
+      const client = getDefaultOfflineQueryClient()
+      return (await client.query({
+        generation,
+        namespace,
+        kind: 'shared-expenses',
+        ...(friendGroupId ? { friendGroupId } : {}),
+        ...(friendAccountId ? { friendAccountId } : {}),
+      })) as { sharedExpenses: unknown[] }
+    },
+    enabled:
+      !!repository &&
+      !!namespace &&
+      enabled &&
+      !networkReady &&
+      !accessDenied &&
+      !namespaceRevoked,
+    // Effect-owned local bridge: TanStack retry stays OFF so service retries
+    // never double with query retries (EFFECT_BRIDGE_QUERY_DEFAULTS).
+    ...EFFECT_BRIDGE_QUERY_DEFAULTS,
+    staleTime: 30_000,
+  })
+  if (accessDenied || namespaceRevoked) {
+    return {
+      data: undefined,
+      meta: {
+        source: 'download',
+        capturedAt: null,
+        availability: 'missing',
+        refreshing: false,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  if (networkReady && network.data) {
+    return {
+      data: { sharedExpenses: network.data.sharedExpenses as unknown[] },
+      meta: {
+        source: 'network',
+        capturedAt: null,
+        availability: 'ready',
+        refreshing: network.isFetching,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  if (local.data) {
+    return {
+      data: { sharedExpenses: local.data.sharedExpenses },
+      meta: {
+        source: 'download',
+        capturedAt: null,
+        availability: 'ready',
+        refreshing: network.isFetching,
+        incompleteGroupCount: 0,
+      },
+    }
+  }
+  const selection = metaFor({
+    networkData: false,
+    networkError: !!network.error,
+    networkFetching: network.isFetching,
+    networkPaused: network.isPaused ?? false,
+    localReady: false,
+    localMissing: local.isError || (!local.isLoading && !local.data),
+    capturedAt: null,
+  })
+  return { data: undefined, meta: selection }
 }
 
 // --- Activities ----------------------------------------------------------------

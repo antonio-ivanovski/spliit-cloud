@@ -1,20 +1,19 @@
 import { createExpenseFormInputSchema } from '@/lib/schemas'
-import type { Currency } from '@spliit/domain'
+import { isSettlementCategory, type Currency } from '@spliit/domain'
 
 /**
- * Shared expenses only support positive amounts: the server rejects zero and
- * negative amounts. Keep the existing form schema and add the shared-mode
- * constraint so negative input is blocked by normal field validation before any
- * request is sent.
+ * Shared expenses can carry positive purchases or negative refunds/income, but
+ * never settlement entries. Zero amounts remain invalid through the base form
+ * schema.
  */
 export function createSharedExpenseFormInputSchema(fallbackCurrency: Currency) {
   return createExpenseFormInputSchema(fallbackCurrency).superRefine(
     (values, ctx) => {
-      if (Number(values.amount) < 0) {
+      if (isSettlementCategory(values.category)) {
         ctx.addIssue({
           code: 'custom',
-          message: 'amountPositive',
-          path: ['amount'],
+          message: 'sharedSettlementNotAllowed',
+          path: ['category'],
         })
       }
     },

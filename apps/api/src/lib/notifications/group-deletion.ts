@@ -37,12 +37,18 @@ export type GroupDeletionNotificationEvent =
   | 'scheduled'
   | 'cancelled'
   | 'deleted'
+  | 'archived'
 
 export type PlanGroupDeletionNotificationsArgs = {
   groupId: string
   actorAccountId: string | null
   event: GroupDeletionNotificationEvent
   scheduledDeletionAt: Date
+  /**
+   * True for the settled FRIEND-ledger lifecycle where the deadline archives
+   * the ledger instead of permanently deleting it.
+   */
+  archive?: boolean
 }
 
 type GroupDeletionBalanceEntry = {
@@ -280,6 +286,9 @@ async function loadGroupDeletionBalances(
  * - `deleted`: final balance email plus the same IN_APP outcome row. Must run
  *   before the group row is removed; delivery rows have no group FK, and the
  *   snapshot carries everything the sender needs.
+ * - `archived`: final balance email plus IN_APP outcome for ledgers preserved by
+ *   the group-deletion lifecycle. Carries `archive: true`; scheduled and
+ *   cancelled milestones use the same flag to keep every notice aligned.
  *
  * Email rows are persisted PENDING and, when a queue is available, atomically
  * enqueued for delivery in the same transaction. IN_APP rows are terminal and
@@ -292,6 +301,7 @@ export async function planGroupDeletionNotifications(
   options?: { boss?: SpliitBoss | null },
 ): Promise<string[]> {
   const { groupId, actorAccountId, event, scheduledDeletionAt } = args
+  const archive = args.archive === true || event === 'archived'
   const group = await tx.group.findUnique({
     where: { id: groupId },
     select: {
@@ -388,7 +398,7 @@ export async function planGroupDeletionNotifications(
   const eventKey = groupDeletionEventKey(groupId, event, scheduledDeletionAt)
   const baseUrl = getWebBaseUrl()
   const groupLink = `${baseUrl}/groups/${groupId}`
-  const link = event === 'deleted' ? `${baseUrl}/groups` : groupLink
+  const link = event === 'deleted' && !archive ? `${baseUrl}/groups` : groupLink
 
   const drafts: DraftDelivery[] = []
   for (const member of activeMembers) {
@@ -440,6 +450,7 @@ export async function planGroupDeletionNotifications(
         },
         link,
         event,
+        ...(archive ? { archive: true } : {}),
         scheduledDeletionAt: scheduledDeletionAtIso,
         ...(balances
           ? {
@@ -508,6 +519,7 @@ export async function planGroupDeletionNotifications(
           groupName: groupDisplayName,
           groupType,
           ...(friendName ? { friendName } : {}),
+          ...(archive ? { archive: true } : {}),
         } as Prisma.InputJsonValue,
         status: 'SENT',
         sentAt: occurredAt,

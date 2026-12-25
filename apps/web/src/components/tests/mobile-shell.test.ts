@@ -23,7 +23,8 @@ describe('mobile shell route policy', () => {
     expect(isFocusedMobilePath('/shared-expenses/shared-1/edit')).toBe(true)
     expect(isFocusedMobilePath('/groups/demo/expenses')).toBe(false)
     expect(isFocusedMobilePath('/groups/demo/stats')).toBe(false)
-    expect(isFocusedMobilePath('/shared-expenses')).toBe(false)
+    expect(isFocusedMobilePath('/shared-expenses')).toBe(true)
+    expect(isFocusedMobilePath('/shared-expenses/')).toBe(true)
   })
 
   it('keeps the mobile group navigation on settings', () => {
@@ -88,6 +89,10 @@ describe('mobile shell route policy', () => {
       title: 'BulkCategorize.title',
       to: '/groups/$groupId/expenses',
       params: { groupId: 'demo' },
+    })
+    expect(getFocusedRouteMeta('/shared-expenses', translate)).toEqual({
+      title: 'SharedExpenses.friendLedger.title',
+      to: '/',
     })
     expect(getFocusedRouteMeta('/shared-expenses/new', translate)).toEqual({
       title: 'SharedExpenses.new.title',

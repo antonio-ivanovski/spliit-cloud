@@ -27,10 +27,7 @@ import {
 } from '../webhooks/planner'
 import { loadExpenseSnapshotsChunked } from '../webhooks/snapshot'
 import { getApiBoss } from './boss'
-import { friendGroupHasActiveSharedExpense } from './shared-expenses/access'
-
-const FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE =
-  'This friend ledger has shared expenses and cannot be deleted. Delete the shared expenses first.'
+import { assertFriendLedgerDeletionAllowed } from './friend-ledger-lifecycle'
 
 /** Grace period between scheduling group deletion and permanent removal. */
 export const GROUP_DELETION_GRACE_MS = 7 * 24 * 60 * 60 * 1000
@@ -63,6 +60,8 @@ async function loadLockedGroupForMutation(args: {
     select: {
       id: true,
       archived: true,
+      ledgerId: true,
+      friendPairKey: true,
       scheduledDeletionAt: true,
       deletionRequestedAt: true,
       deletionRequestedById: true,
@@ -91,7 +90,7 @@ async function loadLockedGroupForMutation(args: {
           : 'Only admins can cancel group deletion',
     })
   }
-  if (group.archived) {
+  if (group.archived && !group.scheduledDeletionAt) {
     throw new TRPCError({
       code: 'FORBIDDEN',
       message: 'This group is already archived',
@@ -121,16 +120,25 @@ export async function scheduleGroupDeletion(opts: {
         actorAccountId,
         action: 'delete',
       })
-      if (
-        group.groupType === GroupType.FRIEND &&
-        (await friendGroupHasActiveSharedExpense(tx, groupId))
-      ) {
-        throw new TRPCError({
-          code: 'PRECONDITION_FAILED',
-          message: FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE,
-        })
-      }
+      const lifecycle = await assertFriendLedgerDeletionAllowed({
+        client: tx,
+        group: {
+          id: group.id,
+          groupType: group.groupType,
+          ledgerId: group.ledgerId,
+          friendPairKey: group.friendPairKey,
+        },
+      })
+      const archiveIntent = lifecycle.archiveOnFinalize
       if (group.scheduledDeletionAt) {
+        if (archiveIntent && !group.archived) {
+          // Persist archive intent for schedules created before this marker
+          // existed, without re-notifying or extending the deadline.
+          await tx.group.update({
+            where: { id: groupId },
+            data: { archived: true },
+          })
+        }
         return { scheduledDeletionAt: group.scheduledDeletionAt }
       }
 
@@ -159,6 +167,11 @@ export async function scheduleGroupDeletion(opts: {
       await tx.group.update({
         where: { id: groupId },
         data: {
+          // A FRIEND ledger with settled shared history will be archived, not
+          // hard-deleted. Record that intent in `archived` for the whole grace
+          // period so deleting the last shared expense mid-grace cannot turn
+          // the pending archival into an irreversible deletion.
+          ...(archiveIntent ? { archived: true } : {}),
           deletionRequestedAt: now,
           deletionRequestedById: actorAccountId,
           scheduledDeletionAt,
@@ -169,6 +182,7 @@ export async function scheduleGroupDeletion(opts: {
         actorAccountId,
         event: 'scheduled',
         scheduledDeletionAt,
+        ...(archiveIntent ? { archive: true } : {}),
       })
       return { scheduledDeletionAt }
     }, GROUP_DELETION_TX_OPTIONS)
@@ -210,6 +224,7 @@ export async function cancelGroupDeletion(opts: {
       }
       return { cancelled: true as const }
     }
+    const archiveIntent = group.groupType === GroupType.FRIEND && group.archived
     const now = opts.now ?? new Date()
     if (scheduledDeletionAt.getTime() <= now.getTime()) {
       throw new TRPCError({
@@ -222,6 +237,7 @@ export async function cancelGroupDeletion(opts: {
     await tx.group.update({
       where: { id: groupId },
       data: {
+        ...(archiveIntent ? { archived: false } : {}),
         deletionRequestedAt: null,
         deletionRequestedById: null,
         scheduledDeletionAt: null,
@@ -232,6 +248,7 @@ export async function cancelGroupDeletion(opts: {
       actorAccountId,
       event: 'cancelled',
       scheduledDeletionAt,
+      ...(archiveIntent ? { archive: true } : {}),
     })
     return { cancelled: true as const }
   }, GROUP_DELETION_TX_OPTIONS)
@@ -239,6 +256,7 @@ export async function cancelGroupDeletion(opts: {
 
 type FinalizeGroupDeletionResult =
   | { status: 'deleted'; directDocumentUrls: string[] }
+  | { status: 'archived' }
   | { status: 'not-found' }
   | { status: 'not-scheduled' }
   | { status: 'not-due' }
@@ -260,6 +278,8 @@ async function finalizeGroupDeletion(opts: {
       select: {
         id: true,
         ledgerId: true,
+        friendPairKey: true,
+        archived: true,
         scheduledDeletionAt: true,
         deletionRequestedById: true,
         groupType: true,
@@ -269,16 +289,26 @@ async function finalizeGroupDeletion(opts: {
       if (requireDue) return { status: 'not-found' as const }
       throw new Error('Invalid group ID')
     }
-    if (
-      !opts.onlyIfLastActiveMember &&
-      group.groupType === GroupType.FRIEND &&
-      (await friendGroupHasActiveSharedExpense(tx, groupId))
-    ) {
-      throw new TRPCError({
-        code: 'PRECONDITION_FAILED',
-        message: FRIEND_LEDGER_SHARED_EXPENSE_MESSAGE,
-      })
-    }
+    const lifecycle = await assertFriendLedgerDeletionAllowed({
+      client: tx,
+      group: {
+        id: group.id,
+        groupType: group.groupType,
+        ledgerId: group.ledgerId,
+        friendPairKey: group.friendPairKey,
+      },
+      // Account erasure cannot be blocked by an unsettled pair; its forced
+      // path reports final deletion while preserving shared-history ledgers.
+      allowUnsettled: opts.onlyIfLastActiveMember,
+    })
+    // `archived` is the durable archive-intent marker for scheduled FRIEND
+    // archival; it survives even if the last shared expense is deleted during
+    // the grace period. Never hard-delete a group carrying that intent.
+    const archiveInsteadOfDelete =
+      lifecycle.archiveOnFinalize ||
+      (group.groupType === GroupType.FRIEND &&
+        group.archived &&
+        group.scheduledDeletionAt != null)
 
     if (opts.onlyIfLastActiveMember) {
       const actorAccountId = opts.actor?.accountId
@@ -315,10 +345,12 @@ async function finalizeGroupDeletion(opts: {
       }
     }
 
-    const documents = await tx.expenseDocument.findMany({
-      where: { ledgerId: group.ledgerId },
-      select: { url: true },
-    })
+    const documents = archiveInsteadOfDelete
+      ? []
+      : await tx.expenseDocument.findMany({
+          where: { ledgerId: group.ledgerId },
+          select: { url: true },
+        })
     const documentUrls = documents.map((doc) => doc.url)
     const actorAccountId =
       opts.actor?.accountId ?? group.deletionRequestedById ?? null
@@ -331,8 +363,9 @@ async function finalizeGroupDeletion(opts: {
         {
           groupId,
           actorAccountId,
-          event: 'deleted',
+          event: archiveInsteadOfDelete ? 'archived' : 'deleted',
           scheduledDeletionAt: group.scheduledDeletionAt ?? now,
+          ...(archiveInsteadOfDelete ? { archive: true } : {}),
         },
         { boss },
       )
@@ -367,8 +400,9 @@ async function finalizeGroupDeletion(opts: {
 
     // When a queue exists, attachment cleanup rides in this transaction so a
     // rolled-back deletion never enqueues S3 deletes. Without a queue, the
-    // caller deletes directly only after commit.
-    if (boss) {
+    // caller deletes directly only after commit. Settled shared-history friend
+    // ledgers are archived below, so their documents stay with the ledger.
+    if (!archiveInsteadOfDelete && boss) {
       const db = bossTransactionDb(tx)
       for (const url of documentUrls) {
         const jobId = await sendJob(
@@ -381,6 +415,32 @@ async function finalizeGroupDeletion(opts: {
           throw new Error('Unable to enqueue group attachment deletion')
         }
       }
+    }
+
+    if (archiveInsteadOfDelete) {
+      // Keep the group, ledger, expenses, and native settlement rows so the
+      // next pair reuse restores the same accounting context instead of
+      // projecting historical shared obligations onto an empty ledger.
+      // Clear the pending-deletion marker before touching recurring rows:
+      // the database guard rejects financial writes while the deadline is set.
+      await tx.group.update({
+        where: { id: groupId },
+        data: {
+          archived: true,
+          deletionRequestedAt: null,
+          deletionRequestedById: null,
+          scheduledDeletionAt: null,
+        },
+      })
+      await tx.recurringExpenseSeries.updateMany({
+        where: { ledgerId: group.ledgerId, status: 'ACTIVE' },
+        data: {
+          status: 'PAUSED',
+          version: { increment: 1 },
+          templateVersion: { increment: 1 },
+        },
+      })
+      return { status: 'archived' as const }
     }
 
     // Clear the pending-deletion marker after the locked deadline recheck and
@@ -451,7 +511,7 @@ export async function deleteGroup(opts: {
     actor: opts.actor,
     onlyIfLastActiveMember: true,
   })
-  if (result.status !== 'deleted') {
+  if (result.status !== 'deleted' && result.status !== 'archived') {
     throw new Error('Invalid group ID')
   }
   return { deleted: true }
@@ -476,7 +536,9 @@ export async function finalizeDueGroupDeletion(
     requireDue: true,
     boss,
   })
-  if (result.status === 'deleted') return { finalized: true }
+  if (result.status === 'deleted' || result.status === 'archived') {
+    return { finalized: true }
+  }
   return { finalized: false, reason: result.status }
 }
 

@@ -7,6 +7,8 @@ import 'fake-indexeddb/auto'
 import { Dexie } from 'dexie'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { OfflineSharedExpense } from '@spliit/api/offline-contract'
+
 import {
   OFFLINE_CONTRACT_VERSION,
   OFFLINE_DB_NAME,
@@ -163,11 +165,13 @@ function makeSnapshot(
   opts?: {
     capturedAt?: Date
     expenses?: ReturnType<typeof makeExpenseRecord>[]
+    sharedExpenses?: OfflineSharedExpense[]
   },
 ) {
   const entry = overviewEntry(groupId)
   const capturedAt = opts?.capturedAt ?? new Date()
   const expenses = opts?.expenses ?? []
+  const sharedExpenses = opts?.sharedExpenses ?? []
   const stamp = new Date(capturedAt)
   return {
     schemaVersion: OFFLINE_CONTRACT_VERSION,
@@ -252,6 +256,7 @@ function makeSnapshot(
     activities: [],
     activityTotalCount: 0,
     activityHasMore: false,
+    sharedExpenses,
   }
 }
 
@@ -330,6 +335,80 @@ describe('offline repository', () => {
     )
     expect(group.record.commitNonce).toMatch(/.+/)
     expect(group.record.dirtySince).toBeNull()
+  })
+
+  it('round-trips shared-expense details in group data and clears them on eviction', async () => {
+    const repo = await openRepo()
+    const namespace = namespaceFor(ACCOUNT_A)
+    await repo.ensureControl(namespace)
+    await repo.replaceCatalog({
+      namespace,
+      generation: 0,
+      expectedDataRevision: 0,
+      catalog: makeCatalog(ACCOUNT_A, ['g1']),
+    })
+    const sharedExpense: OfflineSharedExpense = {
+      id: 'shared-1',
+      ledgerId: 'shared-ledger-1',
+      expenseId: 'shared-exp-1',
+      currency: 'USD',
+      currencyCode: 'USD',
+      createdByAccountId: ACCOUNT_A,
+      isDraft: false,
+      canEdit: true,
+      canDelete: true,
+      participants: [
+        {
+          id: 'lp-a',
+          accountId: ACCOUNT_A,
+          name: 'Alice',
+          image: null,
+          removed: false,
+          pending: false,
+        },
+        {
+          id: 'lp-b',
+          accountId: ACCOUNT_B,
+          name: 'Bob',
+          image: null,
+          removed: false,
+          pending: false,
+        },
+      ],
+      expense: null,
+      comments: [
+        {
+          id: 'shared-comment',
+          body: 'Remember this',
+          createdAt: new Date('2026-09-01T13:00:00.000Z'),
+          author: { accountId: ACCOUNT_B, name: 'Bob', image: null },
+          canDelete: false,
+        },
+      ],
+      activities: [],
+    }
+    await repo.commitGroup({
+      namespace,
+      generation: 0,
+      expectedDataRevision: 0,
+      snapshot: makeSnapshot(ACCOUNT_A, 'g1', {
+        sharedExpenses: [sharedExpense],
+      }),
+    })
+    const group = await repo.readGroup(namespace, 'g1')
+    expect(group.status).toBe('ready')
+    if (group.status !== 'ready') throw new Error('expected group')
+    expect(group.record.payload.sharedExpenses).toEqual([sharedExpense])
+
+    const control = await repo.readControl(namespace)
+    await repo.evictGroup({
+      namespace,
+      generation: control!.generation,
+      groupId: 'g1',
+    })
+    expect(await repo.readGroup(namespace, 'g1')).toEqual({
+      status: 'missing',
+    })
   })
 
   it('preserves the old snapshot when a commit is rejected (rollback)', async () => {

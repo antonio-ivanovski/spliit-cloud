@@ -9,12 +9,14 @@ import {
   type CatalogRecord,
   type GroupRecord,
 } from './contract'
+import { clearRevokedMarker, writeRevokedMarkerSync } from './lifecycle'
 import * as queryWorkerModule from './query-worker'
 import {
   createInlineOfflineWorkerForTests,
   createOfflineQueryClient,
 } from './query-worker'
 import {
+  isSharedExpenseAccessDeniedError,
   useOfflineActivities,
   useOfflineBudget,
   useOfflineBudgets,
@@ -24,6 +26,9 @@ import {
   useOfflineGlobalExpenses,
   useOfflineGroup,
   useOfflineOverview,
+  useOfflineSharedExpense,
+  useOfflineSharedExpenseComments,
+  useOfflineSharedExpenses,
   useOfflineSplitPresets,
   useOfflineSubgroups,
 } from './read-hooks'
@@ -46,6 +51,8 @@ const mocks = vi.hoisted(() => ({
   trpcGroupsSplitPresetsList: vi.fn(),
   trpcGroupsBudgetsList: vi.fn(),
   trpcGroupsBudgetsGet: vi.fn(),
+  trpcSharedExpensesGet: vi.fn(),
+  trpcSharedExpensesListForFriend: vi.fn(),
 }))
 
 vi.mock('./provider', () => ({
@@ -91,6 +98,10 @@ vi.mock('@/trpc/client', () => ({
     expenses: {
       list: { useInfiniteQuery: mocks.trpcExpensesList },
       filterOptions: { useQuery: mocks.trpcFilterOptions },
+    },
+    sharedExpenses: {
+      get: { useQuery: mocks.trpcSharedExpensesGet },
+      listForFriend: { useQuery: mocks.trpcSharedExpensesListForFriend },
     },
   },
 }))
@@ -295,6 +306,7 @@ function snapshotPayload(groupId: string, ids: string[]) {
     activities: [],
     activityTotalCount: 0,
     activityHasMore: false,
+    sharedExpenses: [],
   } as never
 }
 
@@ -361,6 +373,49 @@ function catalogWith(ids: string[]): CatalogRecord {
   } as unknown as CatalogRecord
 }
 
+function sharedExpenseFixture() {
+  return {
+    id: 'shared-1',
+    ledgerId: 'shared-ledger',
+    expenseId: 'shared-exp-1',
+    currency: 'USD',
+    currencyCode: 'USD',
+    createdByAccountId: 'account-alice',
+    isDraft: false,
+    canEdit: true,
+    canDelete: true,
+    participants: [
+      {
+        id: 'lp-a',
+        accountId: 'account-alice',
+        name: 'Alice',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+      {
+        id: 'lp-b',
+        accountId: 'account-bob',
+        name: 'Bob',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+    ],
+    expense: null,
+    comments: [
+      {
+        id: 'shared-cmt-1',
+        body: 'Offline shared note',
+        createdAt: new Date('2026-03-02T00:00:00.000Z'),
+        author: { accountId: 'account-bob', name: 'Bob', image: null },
+        canDelete: false,
+      },
+    ],
+    activities: [],
+  }
+}
+
 function makeRepository(options: {
   catalog: CatalogRecord | null
   groups: Map<string, GroupRecord>
@@ -420,6 +475,9 @@ function makeRepository(options: {
             activities: record.payload.activities,
             activityTotalCount: record.payload.activityTotalCount,
             activityHasMore: record.payload.activityHasMore,
+            sharedExpenses:
+              (record.payload as { sharedExpenses?: unknown[] })
+                .sharedExpenses ?? [],
           },
         },
       }
@@ -480,6 +538,8 @@ async function seedEngine(
           activities: record.payload.activities,
           activityTotalCount: record.payload.activityTotalCount,
           activityHasMore: record.payload.activityHasMore,
+          sharedExpenses: ((record.payload as { sharedExpenses?: unknown[] })
+            .sharedExpenses ?? []) as never,
         },
       })
       await db.expenseList.bulkPut(
@@ -539,6 +599,7 @@ function makeWrapper() {
 describe('offline read hooks', () => {
   beforeEach(async () => {
     const { deleteOfflineDatabaseForTests } = await import('./database')
+    clearRevokedMarker(NAMESPACE)
     await deleteOfflineDatabaseForTests()
     queryWorkerModule.dropWorkerWorkingSet()
     vi.clearAllMocks()
@@ -613,6 +674,16 @@ describe('offline read hooks', () => {
       error: undefined,
       isFetching: false,
     })
+    mocks.trpcSharedExpensesGet.mockReturnValue({
+      data: undefined,
+      error: undefined,
+      isFetching: false,
+    })
+    mocks.trpcSharedExpensesListForFriend.mockReturnValue({
+      data: undefined,
+      error: undefined,
+      isFetching: false,
+    })
     // Worker is mandatory in production; happy-dom has no real Worker, so
     // hook tests run the real worker protocol through an inline stand-in.
     // Tests that need a failing/custom client override this per test.
@@ -626,6 +697,7 @@ describe('offline read hooks', () => {
 
   afterEach(async () => {
     const { deleteOfflineDatabaseForTests } = await import('./database')
+    clearRevokedMarker(NAMESPACE)
     queryWorkerModule.dropWorkerWorkingSet()
     await deleteOfflineDatabaseForTests()
   })
@@ -1566,5 +1638,265 @@ describe('offline read hooks', () => {
     expect(
       (result.current.data?.comments[0] as { body?: string } | undefined)?.body,
     ).toBe('First!')
+  })
+
+  it('reads downloaded shared-expense detail and comments by id', async () => {
+    const catalog = catalogWith(['g1'])
+    const record = groupRecord('g1', ['a'])
+    const sharedExpense = sharedExpenseFixture()
+    ;(record.payload as { sharedExpenses?: unknown[] }).sharedExpenses = [
+      sharedExpense,
+      sharedExpense,
+    ]
+    await setupLocal({
+      catalog,
+      groups: new Map([['g1', record]]),
+    })
+    mocks.trpcSharedExpensesGet.mockReturnValue({
+      data: undefined,
+      error: new Error('offline'),
+      isFetching: false,
+    })
+    const { Wrapper } = makeWrapper()
+    const detail = renderHook(() => useOfflineSharedExpense('shared-1'), {
+      wrapper: Wrapper,
+    })
+    await waitFor(() => {
+      expect(detail.result.current.meta.availability).toBe('ready')
+    })
+    expect(detail.result.current.meta.source).toBe('download')
+    expect(detail.result.current.data?.sharedExpense).toMatchObject({
+      id: 'shared-1',
+    })
+    const comments = renderHook(
+      () => useOfflineSharedExpenseComments('shared-1'),
+      { wrapper: Wrapper },
+    )
+    await waitFor(() => {
+      expect(comments.result.current.data?.comments).toHaveLength(1)
+    })
+    expect(
+      (
+        comments.result.current.data?.comments[0] as
+          | { body?: string }
+          | undefined
+      )?.body,
+    ).toBe('Offline shared note')
+
+    const list = renderHook(
+      () => useOfflineSharedExpenses({ friendAccountId: 'account-bob' }),
+      { wrapper: Wrapper },
+    )
+    await waitFor(() => {
+      expect(list.result.current.meta.availability).toBe('ready')
+    })
+    expect(list.result.current.meta.source).toBe('download')
+    expect(list.result.current.data?.sharedExpenses).toHaveLength(1)
+  })
+
+  it('scopes downloaded shared expenses to the exact friendGroupId for same-named pending invitees', async () => {
+    const sharedForPending = (id: string, pendingName: string) => ({
+      ...sharedExpenseFixture(),
+      id,
+      ledgerId: `ledger-${id}`,
+      expenseId: `expense-${id}`,
+      participants: [
+        sharedExpenseFixture().participants[0]!,
+        {
+          id: `lp-${id}-pending`,
+          accountId: null,
+          name: pendingName,
+          image: null,
+          removed: false,
+          pending: true,
+        },
+      ],
+    })
+    const g1 = groupRecord('g1', [])
+    const g2 = groupRecord('g2', [])
+    ;(g1.payload as { sharedExpenses?: unknown[] }).sharedExpenses = [
+      sharedForPending('shared-g1', 'Same Pending Name'),
+    ]
+    ;(g2.payload as { sharedExpenses?: unknown[] }).sharedExpenses = [
+      sharedForPending('shared-g2', 'Same Pending Name'),
+    ]
+    await setupLocal({
+      catalog: catalogWith(['g1', 'g2']),
+      groups: new Map([
+        ['g1', g1],
+        ['g2', g2],
+      ]),
+    })
+    const { Wrapper } = makeWrapper()
+    const g1List = renderHook(
+      () => useOfflineSharedExpenses({ friendGroupId: 'g1' }),
+      { wrapper: Wrapper },
+    )
+    const g2List = renderHook(
+      () => useOfflineSharedExpenses({ friendGroupId: 'g2' }),
+      { wrapper: Wrapper },
+    )
+    await waitFor(() => {
+      expect(g1List.result.current.meta.availability).toBe('ready')
+      expect(g2List.result.current.meta.availability).toBe('ready')
+    })
+    expect(
+      (
+        g1List.result.current.data?.sharedExpenses as
+          | Array<{ id: string }>
+          | undefined
+      )?.map((entry) => entry.id),
+    ).toEqual(['shared-g1'])
+    expect(
+      (
+        g2List.result.current.data?.sharedExpenses as
+          | Array<{ id: string }>
+          | undefined
+      )?.map((entry) => entry.id),
+    ).toEqual(['shared-g2'])
+  })
+
+  it('does not serve a previous friend placeholder after friendAccountId changes', async () => {
+    mocks.useStorage.mockReturnValue(undefined)
+    const previousFriendRow = sharedExpenseFixture()
+    mocks.trpcSharedExpensesListForFriend.mockImplementation(
+      (input: { friendAccountId: string }) =>
+        input.friendAccountId === 'account-bob'
+          ? {
+              data: { sharedExpenses: [previousFriendRow] },
+              error: undefined,
+              isFetching: false,
+              isPlaceholderData: false,
+            }
+          : {
+              data: { sharedExpenses: [previousFriendRow] },
+              error: undefined,
+              isFetching: true,
+              isPlaceholderData: true,
+            },
+    )
+    const { Wrapper } = makeWrapper()
+    const { result, rerender } = renderHook(
+      ({ friendAccountId }) => useOfflineSharedExpenses({ friendAccountId }),
+      { wrapper: Wrapper, initialProps: { friendAccountId: 'account-bob' } },
+    )
+    await waitFor(() => {
+      expect(result.current.meta.availability).toBe('ready')
+    })
+    expect(result.current.data?.sharedExpenses).toHaveLength(1)
+
+    rerender({ friendAccountId: 'account-carol' })
+    await waitFor(() => {
+      expect(mocks.trpcSharedExpensesListForFriend).toHaveBeenLastCalledWith(
+        { friendAccountId: 'account-carol' },
+        expect.objectContaining({ enabled: true }),
+      )
+    })
+    expect(result.current.data).toBeUndefined()
+  })
+
+  it('recognizes shared-expense access denial codes and HTTP statuses', () => {
+    expect(
+      isSharedExpenseAccessDeniedError({ data: { code: 'FORBIDDEN' } }),
+    ).toBe(true)
+    expect(
+      isSharedExpenseAccessDeniedError({ data: { code: 'NOT_FOUND' } }),
+    ).toBe(true)
+    expect(isSharedExpenseAccessDeniedError({ status: 403 })).toBe(true)
+    expect(isSharedExpenseAccessDeniedError({ statusCode: 404 })).toBe(true)
+    expect(
+      isSharedExpenseAccessDeniedError({ data: { httpStatus: 404 } }),
+    ).toBe(true)
+    expect(
+      isSharedExpenseAccessDeniedError({
+        cause: { data: { code: 'FORBIDDEN' } },
+      }),
+    ).toBe(true)
+    expect(isSharedExpenseAccessDeniedError({ cause: { status: 403 } })).toBe(
+      true,
+    )
+    expect(
+      isSharedExpenseAccessDeniedError({
+        data: { code: 'INTERNAL_SERVER_ERROR' },
+      }),
+    ).toBe(false)
+    expect(isSharedExpenseAccessDeniedError(new Error('network'))).toBe(false)
+  })
+
+  it('prefers server denial over cached network and downloaded shared-expense data', async () => {
+    const catalog = catalogWith(['g1'])
+    const record = groupRecord('g1', ['a'])
+    ;(record.payload as { sharedExpenses?: unknown[] }).sharedExpenses = [
+      sharedExpenseFixture(),
+    ]
+    await setupLocal({
+      catalog,
+      groups: new Map([['g1', record]]),
+    })
+    mocks.useOnlineStatus.mockReturnValue(true)
+    mocks.trpcSharedExpensesGet.mockReturnValue({
+      data: { sharedExpense: sharedExpenseFixture() },
+      error: { data: { code: 'FORBIDDEN' } },
+      isFetching: false,
+    })
+    mocks.trpcSharedExpensesListForFriend.mockReturnValue({
+      data: { sharedExpenses: [sharedExpenseFixture()] },
+      error: { status: 404 },
+      isFetching: false,
+    })
+    const { Wrapper } = makeWrapper()
+    const detail = renderHook(() => useOfflineSharedExpense('shared-1'), {
+      wrapper: Wrapper,
+    })
+    const comments = renderHook(
+      () => useOfflineSharedExpenseComments('shared-1'),
+      { wrapper: Wrapper },
+    )
+    const list = renderHook(
+      () => useOfflineSharedExpenses({ friendAccountId: 'account-bob' }),
+      { wrapper: Wrapper },
+    )
+
+    expect(detail.result.current.data).toBeUndefined()
+    expect(detail.result.current.meta.availability).toBe('missing')
+    expect(comments.result.current.data).toBeUndefined()
+    expect(list.result.current.data).toBeUndefined()
+    expect(list.result.current.meta.availability).toBe('missing')
+  })
+
+  it('never serves downloaded shared-expense data for a revoked namespace marker', async () => {
+    const catalog = catalogWith(['g1'])
+    const record = groupRecord('g1', ['a'])
+    ;(record.payload as { sharedExpenses?: unknown[] }).sharedExpenses = [
+      sharedExpenseFixture(),
+    ]
+    await setupLocal({
+      catalog,
+      groups: new Map([['g1', record]]),
+    })
+    mocks.trpcSharedExpensesGet.mockReturnValue({
+      data: undefined,
+      error: new Error('offline'),
+      isFetching: false,
+    })
+    expect(writeRevokedMarkerSync(NAMESPACE, 'revoke-test')).toBe(true)
+    const { Wrapper } = makeWrapper()
+    const detail = renderHook(() => useOfflineSharedExpense('shared-1'), {
+      wrapper: Wrapper,
+    })
+    const comments = renderHook(
+      () => useOfflineSharedExpenseComments('shared-1'),
+      { wrapper: Wrapper },
+    )
+    const list = renderHook(
+      () => useOfflineSharedExpenses({ friendAccountId: 'account-bob' }),
+      { wrapper: Wrapper },
+    )
+
+    expect(detail.result.current.data).toBeUndefined()
+    expect(detail.result.current.meta.availability).toBe('missing')
+    expect(comments.result.current.data).toBeUndefined()
+    expect(list.result.current.data).toBeUndefined()
+    expect(list.result.current.meta.availability).toBe('missing')
   })
 })

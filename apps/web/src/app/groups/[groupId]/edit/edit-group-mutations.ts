@@ -21,7 +21,9 @@ function useDeleteTranslations() {
   const { t } = useTranslation(undefined, { keyPrefix: 'Groups' })
   return {
     scheduledToast: t('delete.toast.scheduled'),
+    archiveScheduledToast: t('delete.friend.sectionDescriptionArchived'),
     cancelSuccess: t('deletion.cancelSuccess'),
+    archiveCancelled: t('friend.archiveCancelled'),
   }
 }
 
@@ -77,7 +79,11 @@ export function useArchiveGroupMutation({
   })
 }
 
-export function useDeleteGroupMutation() {
+export function useDeleteGroupMutation({
+  archiveOnDelete = false,
+}: {
+  archiveOnDelete?: boolean
+} = {}) {
   const utils = trpc.useUtils()
   const { toast } = useToast()
   const labels = useDeleteTranslations()
@@ -89,7 +95,11 @@ export function useDeleteGroupMutation() {
       // and its member data stay available (read-only) until then. The global
       // offline mutation hook stamps the snapshot dirty for a targeted refresh.
       mascot.react('acknowledge')
-      toast({ description: labels.scheduledToast })
+      toast({
+        description: archiveOnDelete
+          ? labels.archiveScheduledToast
+          : labels.scheduledToast,
+      })
       await invalidateGroupDeletionQueries(utils, variables.groupId)
     },
     onError: (error) => {
@@ -106,8 +116,10 @@ export function useDeleteGroupMutation() {
 
 export function useCancelGroupDeletionMutation({
   onCancelled,
+  pendingArchive = false,
 }: {
   onCancelled?: () => void
+  pendingArchive?: boolean
 } = {}) {
   const utils = trpc.useUtils()
   const { toast } = useToast()
@@ -116,7 +128,11 @@ export function useCancelGroupDeletionMutation({
   return trpc.groups.cancelDeletion.useMutation({
     onSuccess: async (_data, variables) => {
       onCancelled?.()
-      toast({ description: labels.cancelSuccess })
+      toast({
+        description: pendingArchive
+          ? labels.archiveCancelled
+          : labels.cancelSuccess,
+      })
       await invalidateGroupDeletionQueries(utils, variables.groupId)
     },
     onError: (error) => {

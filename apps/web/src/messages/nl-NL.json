@@ -725,8 +725,15 @@
         "button": "Vriendensaldo verwijderen",
         "dialog": {
           "title": "Verwijdering van dit vriendensaldo plannen?",
-          "description": "Je vriendensaldo met {name} wordt alleen-lezen en over zeven dagen permanent verwijderd. Jullie kunnen de verwijdering tot dan allebei annuleren."
-        }
+          "description": "Je vriendensaldo met {name} wordt alleen-lezen en over zeven dagen permanent verwijderd. Jullie kunnen de verwijdering tot dan allebei annuleren.",
+          "archiveTitle": "Dit vriendensaldo voor archivering plannen?",
+          "archiveDescription": "Je vriendensaldo met {name} heeft een verrekende geschiedenis van gedeelde uitgaven. Het wordt zeven dagen alleen-lezen en daarna gearchiveerd in plaats van permanent verwijderd. De uitgaven, verrekeningen en gedeelde geschiedenis blijven bewaard. Jullie kunnen allebei daarvoor annuleren.",
+          "archiveKeptTitle": "Er wordt niets permanent verwijderd",
+          "archiveKeptDescription": "Als je niet annuleert, verhuist het vriendensaldo naar Gearchiveerd en behoudt het:",
+          "archivePrompt": "Om de archivering van je vriendensaldo met {name} te plannen, typ je de naam precies zoals hieronder weergegeven.",
+          "archiveConfirm": "Archivering plannen"
+        },
+        "sectionDescriptionArchived": "Dit vriendensaldo heeft een verrekende geschiedenis van gedeelde uitgaven. Het wordt zeven dagen alleen-lezen en daarna gearchiveerd in plaats van permanent verwijderd, waarbij de geschiedenis en verrekeningen bewaard blijven. Jullie kunnen allebei in die periode annuleren."
       }
     },
     "createGroupCard": {
@@ -808,7 +815,18 @@
       "deletionCancelled": "De geplande verwijdering van je vriendensaldo met {name} is geannuleerd.",
       "deletionCancelledUnnamed": "De geplande verwijdering van je vriendensaldo is geannuleerd.",
       "deletionCompleted": "Je vriendensaldo met {name} is permanent verwijderd.",
-      "deletionCompletedUnnamed": "Je vriendensaldo is permanent verwijderd."
+      "deletionCompletedUnnamed": "Je vriendensaldo is permanent verwijderd.",
+      "archiveCompleted": "Je vriendensaldo is gearchiveerd. De uitgaven en verrekeningen zijn nog beschikbaar.",
+      "archiveCancelled": "Archivering is geannuleerd. Je vriendensaldo is weer actief."
+    },
+    "allSharedExpenses": "Alle gedeelde uitgaven",
+    "archiveSection": {
+      "friend": {
+        "title": "Vriendensaldo archiveren",
+        "description": "Archiveren bevriest dit vriendensaldo zonder de geschiedenis van gedeelde uitgaven of verrekeningen te verwijderen. Er kunnen geen nieuwe uitgaven worden toegevoegd of gewijzigd, en je kunt het op elk moment uit het archief halen.",
+        "archive": "Vriendensaldo archiveren",
+        "unarchive": "Vriendensaldo uit archief halen"
+      }
     }
   },
   "GroupForm": {
@@ -1610,7 +1628,8 @@
     "invalidColor": "Vul een geldige hex-kleur in, zoals #1A2B3C.",
     "itemQuantityMaxDecimals": "Het aantal van het item mag maximaal 3 decimalen hebben.",
     "itemQuantityPositive": "Het aantal van het item moet groter zijn dan 0.",
-    "amountPositive": "Het bedrag moet groter dan nul zijn."
+    "amountPositive": "Het bedrag moet groter dan nul zijn.",
+    "sharedSettlementNotAllowed": "Verrekeningsbetalingen kunnen niet in gedeelde uitgaven worden gebruikt."
   },
   "Categories": {
     "search": "Categorie zoeken…",
@@ -3662,7 +3681,13 @@
       "uploadsWriteTitle": "Documenten uploaden",
       "uploadsWriteDescription": "Foto's van bonnen en andere documenten toevoegen aan uitgaven in je groepen.",
       "aiScanTitle": "Bonnen en spraakberichten scannen",
-      "aiScanDescription": "Uitgavegegevens uitlezen uit foto's van bonnen en spraakopnames. Elke scan telt mee voor de AI-gebruikslimiet van je account, net als wanneer je zelf in Spliit Cloud scant."
+      "aiScanDescription": "Uitgavegegevens uitlezen uit foto's van bonnen en spraakopnames. Elke scan telt mee voor de AI-gebruikslimiet van je account, net als wanneer je zelf in Spliit Cloud scant.",
+      "sharedExpensesReadTitle": "Gedeelde uitgaven lezen",
+      "sharedExpensesReadDescription": "Gedeelde uitgaven die je direct met vrienden verdeelt, inclusief bedragen, datums, categorieën, deelnemers en hoe elke uitgave wordt verdeeld.",
+      "sharedExpensesManageTitle": "Gedeelde uitgaven maken en bewerken",
+      "sharedExpensesManageDescription": "Gedeelde uitgaven met vrienden starten, concepten of gepubliceerde gedeelde uitgaven wijzigen en bijwerken wie erbij betrokken is.",
+      "sharedExpensesDeleteTitle": "Gedeelde uitgaven verwijderen",
+      "sharedExpensesDeleteDescription": "Gedeelde uitgaven definitief verwijderen en concepten opgeven. Dit kan niet ongedaan worden gemaakt."
     },
     "login": {
       "missingTitle": "Autorisatieverzoek ontbreekt",
@@ -4194,7 +4219,10 @@
     "scopeInvitationsManage": "Mensen uitnodigen",
     "scopeInvitationsAccept": "Lid worden van groepen",
     "scopeUploadsWrite": "Documenten uploaden",
-    "scopeAiScan": "Bonnen scannen"
+    "scopeAiScan": "Bonnen scannen",
+    "scopeSharedExpensesRead": "Gedeelde uitgaven lezen",
+    "scopeSharedExpensesManage": "Gedeelde uitgaven beheren",
+    "scopeSharedExpensesDelete": "Gedeelde uitgaven verwijderen"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud kon de update niet toepassen.",
@@ -4835,7 +4863,8 @@
         "title": "Zo kom je aan je bankexport",
         "trigger": "Hoe moet mijn bank-CSV eruitzien?"
       },
-      "otherAppImporterNote": "Importeer je uitgaven uit Splitwise of een andere app? Gebruik de <importer>groepsimporter</importer> en kies een bestaande groep om de oorspronkelijke verdeling van elke uitgave te behouden."
+      "otherAppImporterNote": "Importeer je uitgaven uit Splitwise of een andere app? Gebruik de <importer>groepsimporter</importer> en kies een bestaande groep om de oorspronkelijke verdeling van elke uitgave te behouden.",
+      "sharedExpenseImportHint": "Deel je een CSV met vrienden? Importeer de rijen in plaats daarvan als gedeelde uitgaven."
     }
   },
   "Sponsor": {
@@ -5352,7 +5381,10 @@
       "participants": "Deelnemers",
       "removed": "Verwijderd",
       "backHome": "Terug naar startpagina",
-      "pageTitle": "Gedeelde uitgave"
+      "pageTitle": "Gedeelde uitgave",
+      "duplicate": "Dupliceren",
+      "duplicating": "Dupliceren…",
+      "duplicateError": "Deze gedeelde uitgave kon niet worden gedupliceerd."
     },
     "form": {
       "createTitle": "Nieuwe gedeelde uitgave",
@@ -5371,7 +5403,7 @@
     },
     "new": {
       "title": "Verdeel met vrienden",
-      "description": "Kies vrienden met wie je al een vriendensaldo in dezelfde valuta hebt.",
+      "description": "Kies één vriend om een uitgave direct aan hun saldo toe te voegen, of selecteer er meerdere om één uitgave te verdelen.",
       "currencyLabel": "Valuta",
       "friendsLabel": "Vrienden",
       "selectedCount": "Geselecteerde vrienden: {count}",
@@ -5380,11 +5412,304 @@
       "creatingDraft": "Concept aanmaken…",
       "selectAtLeastOne": "Selecteer ten minste één vriend om verder te gaan.",
       "noFriendsTitle": "Nog geen vrienden om mee te verdelen",
-      "noFriendsDescription": "Gedeelde uitgaven gebruiken je bestaande één-op-één-vriendensaldi in dezelfde valuta. Maak eerst een vriendensaldo aan en kom dan terug om één uitgave te verdelen.",
+      "noFriendsDescription": "Gedeelde uitgaven gebruiken je één-op-één-vriendensaldi. Maak eerst een vriendensaldo aan en kom dan terug om een uitgave toe te voegen.",
       "createFriend": "Vriendensaldo aanmaken",
       "loadError": "Je vrienden konden niet worden geladen.",
       "retry": "Opnieuw proberen",
-      "draftError": "De gedeelde uitgave kon niet worden gestart."
+      "draftError": "De gedeelde uitgave kon niet worden gestart.",
+      "addFriend": "Vriend toevoegen",
+      "searchPlaceholder": "Vrienden zoeken",
+      "searchLabel": "Vrienden zoeken",
+      "clearSearch": "Zoekopdracht wissen",
+      "noSearchResults": "Geen vrienden gevonden voor \"{query}\".",
+      "showAllFriends": "Alle vrienden tonen",
+      "invited": "Uitgenodigd",
+      "recentTitle": "Recente combinaties",
+      "expenseCurrencyLabel": "Valuta van de uitgave",
+      "directLedgerHint": "Deze uitgave wordt direct vastgelegd in je vriendensaldo met {name}."
+    },
+    "sharedBadge": "Gedeeld",
+    "pendingInvite": "Openstaande uitnodiging",
+    "all": {
+      "title": "Gedeelde uitgaven",
+      "description": "Elke uitgave die je met vrienden verdeelt, op één plek.",
+      "searchPlaceholder": "Gedeelde uitgaven zoeken…",
+      "searchLabel": "Gedeelde uitgaven zoeken",
+      "clearSearch": "Zoekopdracht wissen",
+      "loadError": "Gedeelde uitgaven konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "emptyFiltered": "Geen gedeelde uitgaven voldoen aan je zoekopdracht.",
+      "empty": "Nog geen gedeelde uitgaven.",
+      "emptyDescription": "Verdeel één uitgave met vrienden en deze verschijnt hier."
+    },
+    "fx": {
+      "title": "Omgezette schulden",
+      "description": "Koersen worden vastgezet wanneer je opslaat. Controleer elke doelvaluta voordat je doorgaat.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Koersdatum {date}",
+      "lookupDate": "Opzoekdatum {date}",
+      "convertedTo": "omgezet naar {amount}",
+      "manualRequired": "Voer een handmatige koers voor {code} in om door te gaan.",
+      "manualUnavailable": "Er is nog geen vriendensaldo voor de doelvaluta bekend. Probeer het opnieuw wanneer de koersaanbieder bereikbaar is.",
+      "destination": {
+        "none": "Nog geen vriendensaldo voor dit paar",
+        "noneDescription": "Deze schuld blijft in het gedeelde saldo tot het vriendensaldo voor het paar bestaat."
+      },
+      "manualRateLabel": "Handmatige koers voor {code}",
+      "manualRateHint": "Laat leeg om de huidige koers te gebruiken.",
+      "manualRateInvalid": "Voer een koers groter dan nul in.",
+      "resetRate": "Herstellen",
+      "resetRateAria": "Koers voor {code} herstellen",
+      "loading": "Omzetting wordt bijgewerkt…",
+      "loadingInitial": "Omgezette schulden worden geladen…",
+      "previousPreview": "Vorig voorbeeld",
+      "offline": "Maak opnieuw verbinding om omgezette schulden te bekijken. Koersen worden gecontroleerd voordat je kunt opslaan.",
+      "invalidObligations": "Voltooi een geldige verdeling om omgezette schulden te bekijken.",
+      "invalidInput": "Voeg een uitgavedatum en valuta toe om omgezette schulden te bekijken.",
+      "error": {
+        "title": "Live koersen konden niet worden geladen",
+        "provider": "De wisselkoersaanbieder is niet beschikbaar. Probeer het opnieuw of voer een handmatige koers in voor de doelvaluta.",
+        "generic": "Omgezette schulden konden niet worden voorvertoond.",
+        "retry": "Opnieuw proberen"
+      },
+      "impact": {
+        "title": "Wijzigingen ten opzichte van de opgeslagen versie",
+        "description": "Vergeleken met de opgeslagen uitgave. Er verandert niets tot je opslaat.",
+        "noChanges": "Geen wijzigingen in schulden of koersen.",
+        "loading": "Opgeslagen omzetting wordt geladen…",
+        "debtsTitle": "Wijzigingen in schulden",
+        "ratesTitle": "Koerswijzigingen",
+        "pair": "{from} → {to}",
+        "original": "Origineel",
+        "converted": "Omgezet",
+        "before": "Opgeslagen: {value}",
+        "after": "Nieuw: {value}",
+        "none": "Niet ingesteld",
+        "unavailable": "De opgeslagen omzetting kon niet ter vergelijking worden geladen.",
+        "waiting": "Wachten op de bijgewerkte omzetting om te vergelijken.",
+        "status": {
+          "changed": "Gewijzigd",
+          "added": "Toegevoegd",
+          "removed": "Verwijderd"
+        }
+      },
+      "pending": {
+        "badge": "In afwachting van acceptatie",
+        "hint": "Wordt pas aangemaakt nadat {name} accepteert."
+      },
+      "saved": {
+        "title": "Opgeslagen wisselkoersen",
+        "description": "Deze koersen zijn met de uitgave opgeslagen. Er wordt geen live koers opgezocht."
+      },
+      "source": {
+        "market": "Marktkoers",
+        "manual": "Handmatige koers",
+        "sameCurrency": "Dezelfde valuta",
+        "unavailable": "Koers niet beschikbaar"
+      },
+      "destinationPickerLabel": "Doelvaluta toevoegen",
+      "destinationPickerPlaceholder": "Kies een valuta",
+      "destinationPickerHint": "Kies de valuta van het vriendensaldo waarnaar je wilt omrekenen. Valuta's van vriendensaldi worden voorgesteld wanneer ze beschikbaar zijn."
+    },
+    "import": {
+      "success": "{imported} gedeelde uitgaven geïmporteerd.",
+      "importError": "De import kon niet worden voltooid.",
+      "title": "Gedeelde uitgaven importeren",
+      "description": "Breng een export uit Spliit, Splitwise, Cospend, Tricount of Settle Up in gedeelde uitgaven met vrienden.",
+      "successTitle": "Import voltooid",
+      "offline": "Maak verbinding met het internet om gedeelde uitgaven te importeren.",
+      "errorTitle": "Import heeft aandacht nodig",
+      "loadFriendsError": "Je vriendensaldi konden niet worden geladen.",
+      "fileLabel": "Exportbestand",
+      "parsing": "Export lezen…",
+      "fileHint": "CSV of Spliit JSON. Bestanden worden op dit apparaat gelezen.",
+      "sourceLabel": "Groep om te importeren",
+      "mappingTitle": "Wie is wie",
+      "mappingDescription": "Koppel elke persoon in het bestand aan jezelf of een vriendensaldo. Openstaande uitnodigingen worden ondersteund.",
+      "choosePerson": "Persoon kiezen",
+      "you": "Jij",
+      "invitedSuffix": "Uitgenodigd",
+      "noSelection": "Selecteer minstens één geldige uitgave.",
+      "fixSelectedRows": "Herstel rijen met problemen of deselecteer ze om te importeren.",
+      "done": "Gereed",
+      "cancel": "Sluiten",
+      "parseError": "Het bestand kon niet worden gelezen.",
+      "duplicate": {
+        "error": "Duplicaten konden niet worden gecontroleerd.",
+        "importAnyway": "Toch importeren",
+        "checking": "Duplicaten controleren…",
+        "retry": "Controle opnieuw proberen"
+      },
+      "importing": "Importeren…",
+      "importButton": "{selected} gedeelde uitgaven importeren",
+      "missingMappings": "Koppel elke persoon die door de geselecteerde uitgaven wordt gebruikt.",
+      "rowsTitle": "Uitgaven om te importeren",
+      "rowsDescription": "Selecteer de uitgaven die als gedeelde uitgaven moeten worden aangemaakt.",
+      "selectedCount": "{selected} van {total} geselecteerd",
+      "noRows": "Geen uitgaven gevonden in dit bestand.",
+      "issues": {
+        "missingTitle": "Titel moet minstens twee tekens bevatten.",
+        "invalidAmount": "Bedrag mag niet nul zijn.",
+        "invalidDate": "Datum is ongeldig.",
+        "settlementCategory": "Verrekeningsrijen kunnen niet worden geïmporteerd.",
+        "missingCurrency": "Valuta ontbreekt.",
+        "unmappedParticipant": "Koppel elke persoon op deze rij.",
+        "noFriend": "Koppel minstens één persoon aan een vriendensaldo.",
+        "currencyMismatch": "Valuta {currency} kan niet worden gebruikt met de valuta van het vriendensaldo ({friendCurrency}).",
+        "invalidShares": "Verdelingsaandelen zijn ongeldig."
+      },
+      "trigger": "Gedeelde uitgaven importeren"
+    },
+    "manageParticipants": {
+      "trigger": "Deelnemers beheren",
+      "title": "Deelnemers beheren",
+      "description": "Voeg mensen toe aan of verwijder ze uit deze gedeelde uitgave. Controleer de bijgewerkte aandelen voordat je opslaat.",
+      "loading": "Deelnemers laden…",
+      "loadError": "Deelnemers konden niet worden geladen.",
+      "noAccess": "Je kunt de deelnemers van deze gedeelde uitgave niet beheren.",
+      "retry": "Opnieuw proberen",
+      "offline": "Maak opnieuw verbinding om wijzigingen aan te brengen",
+      "currentTitle": "In deze uitgave",
+      "currentDescription": "Vink iedereen uit die geen deel meer zou moeten uitmaken van deze gedeelde uitgave.",
+      "creatorBadge": "Maker",
+      "pendingBadge": "Openstaande uitnodiging",
+      "removingBadge": "Wordt verwijderd",
+      "addedBadge": "Wordt toegevoegd",
+      "restoredBadge": "Weer toevoegen",
+      "removeLabel": "{name} verwijderen",
+      "removeShort": "Verwijderen",
+      "removeAddedLabel": "{name} uit toevoegingen verwijderen",
+      "noSearchResults": "Geen vrienden voldoen aan je zoekopdracht.",
+      "selectEveryone": "Iedereen selecteren",
+      "balanceSummary": "Betaald {paid} · Aandeel {share}",
+      "afterBalanceSummary": "Hierna: Betaald {paid} · Aandeel {share}",
+      "newParticipantHint": "Nieuwe deelnemer",
+      "redirectNote": "Bedragen worden gelijkmatig verdeeld over de mensen die je selecteert.",
+      "addTitle": "Mensen toevoegen",
+      "addDescription": "Kies vrienden die al een vriendensaldo met je hebben, inclusief openstaande uitnodigingen.",
+      "searchPlaceholder": "Vrienden zoeken…",
+      "noFriendsTitle": "Niemand anders om toe te voegen",
+      "noFriendsDescription": "Iedereen met wie je kunt verdelen, staat al op deze uitgave.",
+      "addFriendLabel": "{name} toevoegen",
+      "addPrefix": "Toevoegen ",
+      "friendPendingMeta": "Openstaande uitnodiging · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Nieuwe mensen opnemen in de verdeling",
+      "includeAddedDescription": "Hun aandeel wordt gelijkmatig verdeeld met de huidige verdeling; bestaande verhoudingen blijven gelijk.",
+      "reallocateTitle": "Bedragen van {name} herverdelen",
+      "reallocatePaidByLabel": "Betaald {amount}",
+      "reallocatePaidByHelp": "Kies wie deze betaling overneemt. Deze wordt gelijkmatig verdeeld over de mensen die je selecteert.",
+      "reallocatePaidForLabel": "Aandeel {amount}",
+      "reallocatePaidForHelp": "Kies wie dit aandeel ontvangt. Het wordt gelijkmatig verdeeld over de mensen die je selecteert.",
+      "reallocateTargetsLegend": "Ontvangers kiezen",
+      "preview": "Voorbeeld bekijken",
+      "previewing": "Voorbeeld wordt gemaakt…",
+      "save": "Wijzigingen opslaan",
+      "saving": "Opslaan…",
+      "cancel": "Annuleren",
+      "previewReady": "De aandelen zijn klaar om op te slaan.",
+      "previewBlocked": "Voltooi de herverdelingen voordat je opslaat.",
+      "previewHint": "Bekijk de wijzigingen als voorbeeld om de exacte bijgewerkte aandelen te zien voordat je opslaat.",
+      "previewError": "Deze wijzigingen konden niet als voorbeeld worden bekeken.",
+      "saveError": "Wijzigingen aan deelnemers konden niet worden opgeslagen.",
+      "saved": "Deelnemers bijgewerkt.",
+      "conflict": "Deze gedeelde uitgave is gewijzigd terwijl je deze bewerkte. Sluit en open opnieuw om de nieuwste versie te laden.",
+      "noChanges": "Selecteer minstens één persoon om toe te voegen of te verwijderen.",
+      "blockers": {
+        "cannotRemoveCreator": "Je kunt jezelf niet uit de gedeelde uitgave verwijderen.",
+        "cannotRemoveLastParticipant": "Een gedeelde uitgave heeft minstens twee deelnemers nodig.",
+        "paidByReallocationRequired": "Kies wie het betaalde bedrag van {name} overneemt.",
+        "paidForReallocationRequired": "Kies wie het toegewezen aandeel van {name} ontvangt.",
+        "duplicateReallocationInstruction": "Er kan slechts één herverdeling per deelnemer worden ingesteld.",
+        "duplicateReallocationTarget": "Een ontvanger kan maar één keer in een herverdeling voorkomen.",
+        "emptyReallocationTargets": "Kies minstens één persoon die het herverdeelde bedrag ontvangt.",
+        "invalidReallocationTarget": "Kies alleen resterende of nieuw toegevoegde deelnemers.",
+        "invalidShares": "De resulterende aandelenverdeling is ongeldig.",
+        "unknownReallocationParticipant": "Een herverdeling verwijst naar een deelnemer die niet wordt verwijderd.",
+        "unknownRemovedParticipant": "Een deelnemer die wordt verwijderd, is niet langer actief."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Voer een herhalingsinterval van 1 tot 99 in.",
+      "countInvalid": "Voer minstens één voorkomen in.",
+      "endDateInvalid": "Kies een einddatum.",
+      "saveError": "De terugkerende planning kon niet worden opgeslagen.",
+      "actionError": "De terugkerende planning kon niet worden bijgewerkt.",
+      "title": "Deze uitgave herhalen",
+      "description": "Maak van deze gedeelde uitgave een terugkerende planning.",
+      "ruleSummary": "Elke {interval} {frequency}",
+      "occurrenceCount": "Aangemaakt: {created}",
+      "nextOccurrence": "Volgend voorkomen: {date}",
+      "completedDescription": "Deze terugkerende planning is voltooid.",
+      "cancelledDescription": "Toekomstige voorkomens zijn geannuleerd.",
+      "creatorOnly": "Alleen de maker kan de terugkerende planning beheren.",
+      "intervalLabel": "Herhalen elke",
+      "frequencyLabel": "Frequentie",
+      "endLabel": "Eindigt",
+      "countLabel": "Aantal voorkomens",
+      "endDateLabel": "Einddatum",
+      "saving": "Opslaan…",
+      "saveSchedule": "Planning opslaan",
+      "startRepeating": "Herhaling starten",
+      "cancelEdit": "Annuleren",
+      "pausing": "Pauzeren…",
+      "pause": "Pauzeren",
+      "resuming": "Hervatten…",
+      "resume": "Hervatten",
+      "editSchedule": "Planning bewerken",
+      "cancelSchedule": "Planning annuleren",
+      "cancelConfirmTitle": "Deze terugkerende planning annuleren?",
+      "cancelConfirmDescription": "Bestaande voorkomens blijven in je geschiedenis. Er worden geen nieuwe voorkomens aangemaakt.",
+      "cancelling": "Annuleren…",
+      "cancelConfirmAction": "Toekomstige voorkomens annuleren",
+      "cancelConfirmKeep": "Planning behouden",
+      "endOption": {
+        "INDEFINITE": "Nooit",
+        "COUNT": "Na een aantal voorkomens",
+        "DATE": "Op een datum"
+      },
+      "frequencyOption": {
+        "DAILY": "Dagelijks",
+        "WEEKLY": "Wekelijks",
+        "MONTHLY": "Maandelijks",
+        "YEARLY": "Jaarlijks"
+      },
+      "frequencyUnit": {
+        "DAILY": "dagen",
+        "WEEKLY": "weken",
+        "MONTHLY": "maanden",
+        "YEARLY": "jaren"
+      },
+      "notScheduled": "Niet gepland",
+      "loadError": "De terugkerende planning kon niet worden geladen.",
+      "loading": "Terugkerende planning laden…",
+      "manageDescription": "Stel in of beheer hoe deze uitgave zich herhaalt.",
+      "manageTitle": "Terugkerende planning",
+      "status": {
+        "ACTIVE": "Actief",
+        "PAUSED": "Gepauzeerd",
+        "COMPLETED": "Voltooid",
+        "CANCELLED": "Geannuleerd"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Verrekenstatus",
+      "scopeNote": "De verrekenstatus heeft betrekking op elk volledig vriendensaldo, inclusief andere gedeelde uitgaven en verrekeningen. Hij markeert deze afzonderlijke uitgave niet als betaald of verrekend.",
+      "thisExpenseOwesYou": "{name} is je {amount} verschuldigd op deze uitgave.",
+      "thisExpenseYouOwe": "Je bent {name} {amount} verschuldigd op deze uitgave.",
+      "pendingBadge": "Openstaande uitnodiging",
+      "ledgerSettled": "Verrekend met {name} in je vriendensaldo.",
+      "ledgerYouOwe": "Over je hele vriendensaldo ben je {name} {amount} verschuldigd.",
+      "ledgerOwesYou": "Over je hele vriendensaldo is {name} je {amount} verschuldigd.",
+      "ledgerUnknown": "De verrekenstatus met {name} kan nog niet worden bevestigd.",
+      "unknownMissingFx": "Deze uitgave kon niet worden omgezet naar de valuta van het vriendensaldo en is daarom mogelijk niet opgenomen in dat saldo.",
+      "unknownProjection": "Deze uitgave wordt nog niet getoond in dat vriendensaldo en zit daarom mogelijk niet in dat saldo.",
+      "pendingNote": "Dit is een openstaand vriendensaldo voor de uitnodiging.",
+      "ledgerUnavailable": "Er is geen vriendensaldo beschikbaar om de verrekening met {name} te controleren.",
+      "openLedger": "Vriendensaldo openen",
+      "openLedgerLabel": "Vriendensaldo met {name} openen",
+      "openPendingLedger": "Openstaand vriendensaldo openen",
+      "openPendingLedgerLabel": "Openstaand vriendensaldo met {name} openen"
     }
   }
 }

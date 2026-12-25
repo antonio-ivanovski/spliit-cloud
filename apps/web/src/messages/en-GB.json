@@ -186,5 +186,12 @@
         "description": "Categorise imported expenses in bulk with a System One decision model such as TypeSafe Jev, using your group's history and reviewed choices as hints. Every suggestion shows its confidence before you apply it."
       }
     }
+  },
+  "SharedExpenses": {
+    "fx": {
+      "pending": {
+        "hint": "Only materialised after {name} accepts."
+      }
+    }
   }
 }

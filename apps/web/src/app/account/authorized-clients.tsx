@@ -40,6 +40,12 @@ const SCOPE_LABELS = {
   'spliit:expenses:read': 'AccountAuthorizedClients.scopeExpensesRead',
   'spliit:expenses:manage': 'AccountAuthorizedClients.scopeExpensesManage',
   'spliit:expenses:delete': 'AccountAuthorizedClients.scopeExpensesDelete',
+  'spliit:shared-expenses:read':
+    'AccountAuthorizedClients.scopeSharedExpensesRead',
+  'spliit:shared-expenses:manage':
+    'AccountAuthorizedClients.scopeSharedExpensesManage',
+  'spliit:shared-expenses:delete':
+    'AccountAuthorizedClients.scopeSharedExpensesDelete',
   'spliit:budgets:read': 'AccountAuthorizedClients.scopeBudgetsRead',
   'spliit:budgets:manage': 'AccountAuthorizedClients.scopeBudgetsManage',
   'spliit:budgets:delete': 'AccountAuthorizedClients.scopeBudgetsDelete',

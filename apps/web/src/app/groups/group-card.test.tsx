@@ -211,6 +211,27 @@ describe('GroupCard pending deletion', () => {
     expect(indicator).toBeVisible()
     expect(indicator).toHaveTextContent(/^Deleting /)
   })
+
+  it('shows an archived badge instead of a deletion promise for pending archival', () => {
+    render(
+      <ul>
+        <GroupCard
+          group={viewOnlyGroup({
+            access: 'MEMBER',
+            viewKey: null,
+            groupType: 'FRIEND',
+            archived: true,
+            scheduledDeletionAt: new Date('2026-12-31T12:00:00.000Z'),
+          })}
+        />
+      </ul>,
+    )
+
+    const indicator = screen.getByTestId('group-card-deletion-group-1')
+    expect(indicator).toBeVisible()
+    expect(indicator).toHaveTextContent('Archived')
+    expect(indicator).not.toHaveTextContent(/deleting/i)
+  })
 })
 
 /** Shape returned by `account.groups`, without summary or access grant. */

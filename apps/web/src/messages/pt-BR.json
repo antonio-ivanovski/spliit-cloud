@@ -391,8 +391,15 @@
         "button": "Excluir registro com um amigo",
         "dialog": {
           "title": "Agendar a exclusão deste registro com um amigo?",
-          "description": "Seu registro com {name} ficará somente leitura e será excluído permanentemente em sete dias. Qualquer um de vocês pode cancelar a exclusão antes disso."
-        }
+          "description": "Seu registro com {name} ficará somente leitura e será excluído permanentemente em sete dias. Qualquer um de vocês pode cancelar a exclusão antes disso.",
+          "archiveTitle": "Agendar o arquivamento deste registro com um amigo?",
+          "archiveDescription": "Seu registro com {name} tem histórico de despesas compartilhadas acertado. Ele fica somente leitura por sete dias e depois é arquivado em vez de excluído permanentemente. As despesas, os acertos e o histórico compartilhado são preservados. Qualquer um de vocês pode cancelar antes disso.",
+          "archiveKeptTitle": "Nada será excluído permanentemente",
+          "archiveKeptDescription": "Se você não cancelar, o registro com um amigo vai para Arquivados e mantém:",
+          "archivePrompt": "Para agendar o arquivamento do seu registro com {name}, digite o nome exatamente como mostrado abaixo.",
+          "archiveConfirm": "Agendar arquivamento"
+        },
+        "sectionDescriptionArchived": "Este registro com um amigo tem histórico de despesas compartilhadas acertado. Ele fica somente leitura por sete dias e depois é arquivado em vez de excluído permanentemente, preservando o histórico e os acertos. Qualquer um de vocês pode cancelar durante esse período."
       }
     },
     "createGroupCard": {
@@ -454,7 +461,18 @@
       "deletionCancelled": "Exclusão agendada cancelada para seu registro com {name}.",
       "deletionCancelledUnnamed": "Exclusão agendada cancelada para seu registro.",
       "deletionCompleted": "Seu registro com {name} foi excluído permanentemente.",
-      "deletionCompletedUnnamed": "Seu registro foi excluído permanentemente."
+      "deletionCompletedUnnamed": "Seu registro foi excluído permanentemente.",
+      "archiveCompleted": "Seu registro com um amigo foi arquivado. As despesas e os acertos ainda estão disponíveis.",
+      "archiveCancelled": "O arquivamento foi cancelado. Seu registro com um amigo está ativo novamente."
+    },
+    "allSharedExpenses": "Todas as despesas compartilhadas",
+    "archiveSection": {
+      "friend": {
+        "title": "Arquivar registro com um amigo",
+        "description": "Arquivar congela este registro com um amigo sem remover o histórico de despesas compartilhadas nem os acertos. Não é possível adicionar ou modificar novas despesas e você pode desarquivá-lo a qualquer momento.",
+        "archive": "Arquivar registro com um amigo",
+        "unarchive": "Desarquivar registro com um amigo"
+      }
     }
   },
   "GroupForm": {
@@ -892,7 +910,8 @@
     "max32": "Digite no máximo 32 caracteres.",
     "invalidEmoji": "Digite um único emoji.",
     "invalidColor": "Digite uma cor hexadecimal válida, como #1A2B3C.",
-    "amountPositive": "O valor deve ser maior que zero."
+    "amountPositive": "O valor deve ser maior que zero.",
+    "sharedSettlementNotAllowed": "Pagamentos de acerto não podem ser usados em despesas compartilhadas."
   },
   "Categories": {
     "Entertainment": {
@@ -2013,7 +2032,13 @@
       "uploadsWriteTitle": "Enviar documentos",
       "uploadsWriteDescription": "Anexar fotos de recibos e outros documentos às despesas dos seus grupos.",
       "aiScanTitle": "Escanear recibos e mensagens de voz",
-      "aiScanDescription": "Ler os dados das despesas a partir de fotos de recibos e gravações de voz. Cada leitura conta no limite de uso de IA da sua conta, como quando você escaneia direto no Spliit Cloud."
+      "aiScanDescription": "Ler os dados das despesas a partir de fotos de recibos e gravações de voz. Cada leitura conta no limite de uso de IA da sua conta, como quando você escaneia direto no Spliit Cloud.",
+      "sharedExpensesReadTitle": "Ler despesas compartilhadas",
+      "sharedExpensesReadDescription": "Despesas compartilhadas que você divide diretamente com amigos, incluindo valores, datas, categorias, participantes e como cada uma é dividida.",
+      "sharedExpensesManageTitle": "Criar e editar despesas compartilhadas",
+      "sharedExpensesManageDescription": "Comece despesas compartilhadas com amigos, altere rascunhos ou despesas compartilhadas publicadas e atualize quem está envolvido.",
+      "sharedExpensesDeleteTitle": "Excluir despesas compartilhadas",
+      "sharedExpensesDeleteDescription": "Exclui permanentemente despesas compartilhadas e abandona rascunhos. Esta ação não pode ser desfeita."
     },
     "login": {
       "missingTitle": "Solicitação de autorização ausente",
@@ -2293,7 +2318,10 @@
     "scopeBudgetsDelete": "Excluir orçamentos",
     "scopeInvitationsAccept": "Entrar em grupos",
     "scopeUploadsWrite": "Enviar documentos",
-    "scopeAiScan": "Escanear recibos"
+    "scopeAiScan": "Escanear recibos",
+    "scopeSharedExpensesRead": "Ler despesas compartilhadas",
+    "scopeSharedExpensesManage": "Gerenciar despesas compartilhadas",
+    "scopeSharedExpensesDelete": "Excluir despesas compartilhadas"
   },
   "PwaUpdate": {
     "waitingFailed": "O Spliit Cloud não conseguiu aplicar a atualização.",
@@ -2572,7 +2600,8 @@
         "title": "Como obter sua exportação bancária",
         "trigger": "Como deve ser meu CSV do banco?"
       },
-      "otherAppImporterNote": "Importando despesas do Splitwise ou de outro aplicativo? Use o <importer>importador de grupos</importer> e selecione um grupo existente para manter a divisão original de cada despesa."
+      "otherAppImporterNote": "Importando despesas do Splitwise ou de outro aplicativo? Use o <importer>importador de grupos</importer> e selecione um grupo existente para manter a divisão original de cada despesa.",
+      "sharedExpenseImportHint": "Dividindo um CSV com amigos? Importe as linhas como despesas compartilhadas."
     },
     "parseErrors": {
       "CSV_MISSING_PARTICIPANT_COLUMNS": "Faltam colunas de participantes no CSV",
@@ -2932,7 +2961,9 @@
       "loadError": "Não foi possível carregar esta despesa compartilhada.",
       "deleted": "Despesa compartilhada excluída.",
       "deleteError": "Não foi possível excluir a despesa compartilhada.",
-      "pageTitle": "Despesa compartilhada"
+      "pageTitle": "Despesa compartilhada",
+      "duplicating": "Duplicando…",
+      "duplicateError": "Não foi possível duplicar esta despesa compartilhada."
     },
     "form": {
       "createTitle": "Nova despesa compartilhada",
@@ -2948,14 +2979,196 @@
     },
     "new": {
       "title": "Divida despesas com amigos",
-      "description": "Escolha amigos com quem você já tenha um registro na mesma moeda.",
+      "description": "Escolha um amigo para adicionar uma despesa diretamente ao registro dele, ou selecione vários para dividir uma despesa.",
       "creatingDraft": "Criando o rascunho…",
       "selectAtLeastOne": "Selecione pelo menos um amigo para continuar.",
       "noFriendsTitle": "Você ainda não tem amigos com quem dividir",
-      "noFriendsDescription": "As despesas compartilhadas usam os registros individuais com um amigo que você já tem na mesma moeda. Crie primeiro um registro com um amigo e depois volte para dividir uma despesa.",
+      "noFriendsDescription": "As despesas compartilhadas usam seus registros individuais com amigos. Crie um registro com um amigo primeiro e depois volte para adicionar uma despesa.",
       "createFriend": "Criar um registro com um amigo",
       "loadError": "Não foi possível carregar seus amigos.",
-      "draftError": "Não foi possível iniciar a despesa compartilhada."
+      "draftError": "Não foi possível iniciar a despesa compartilhada.",
+      "directLedgerHint": "Esta despesa será registrada diretamente no seu registro com {name}."
+    },
+    "sharedBadge": "Compartilhada",
+    "all": {
+      "title": "Despesas compartilhadas",
+      "description": "Todas as despesas que você divide com amigos, em um só lugar.",
+      "searchPlaceholder": "Pesquisar despesas compartilhadas…",
+      "searchLabel": "Pesquisar despesas compartilhadas",
+      "loadError": "Não foi possível carregar as despesas compartilhadas.",
+      "emptyFiltered": "Nenhuma despesa compartilhada corresponde à sua pesquisa.",
+      "empty": "Ainda não há despesas compartilhadas.",
+      "emptyDescription": "Divida uma despesa com amigos e ela aparecerá aqui."
+    },
+    "fx": {
+      "description": "As taxas ficam fixas ao salvar. Revise cada moeda de destino antes de continuar.",
+      "manualRequired": "Insira uma taxa manual para {code} para continuar.",
+      "manualUnavailable": "Nenhum livro de destino é conhecido ainda. Tente novamente quando o provedor de taxas estiver disponível.",
+      "destination": {
+        "none": "Ainda não há registro entre os dois",
+        "noneDescription": "Esta dívida permanece no livro compartilhado até o registro entre os dois existir."
+      },
+      "manualRateHint": "Deixe em branco para usar a taxa atual.",
+      "manualRateInvalid": "Insira uma taxa maior que zero.",
+      "resetRate": "Redefinir",
+      "resetRateAria": "Redefinir a taxa de {code}",
+      "loading": "Atualizando conversão…",
+      "loadingInitial": "Carregando dívidas convertidas…",
+      "offline": "Conecte-se novamente para pré-visualizar as dívidas convertidas. As taxas serão verificadas antes de você poder salvar.",
+      "invalidObligations": "Conclua uma divisão válida para pré-visualizar as dívidas convertidas.",
+      "invalidInput": "Adicione uma data e uma moeda à despesa para pré-visualizar as dívidas convertidas.",
+      "error": {
+        "title": "Não foi possível carregar as taxas ao vivo",
+        "provider": "O provedor de taxas de câmbio está indisponível. Tente novamente ou insira uma taxa manual para a moeda de destino."
+      },
+      "impact": {
+        "title": "Alterações em relação à versão salva",
+        "description": "Em comparação com a despesa salva. Nada muda até você salvar.",
+        "noChanges": "Sem alterações nas dívidas ou taxas.",
+        "loading": "Carregando a conversão salva…",
+        "unavailable": "Não foi possível carregar a conversão salva para comparação.",
+        "waiting": "Aguardando a conversão atualizada para comparação.",
+        "debtsTitle": "Alterações nas dívidas",
+        "ratesTitle": "Alterações nas taxas",
+        "before": "Salvo: {value}"
+      },
+      "pending": {
+        "hint": "Só é materializado depois que {name} aceitar."
+      },
+      "saved": {
+        "title": "Taxas de câmbio salvas",
+        "description": "Estas taxas foram salvas com a despesa. Nenhuma consulta de taxa ao vivo é executada."
+      },
+      "destinationPickerHint": "Escolha a moeda do registro para a qual converter. As moedas dos registros com amigos são sugeridas quando disponíveis."
+    },
+    "import": {
+      "success": "{imported} despesas compartilhadas importadas.",
+      "title": "Importar despesas compartilhadas",
+      "description": "Traga uma exportação do Spliit, Splitwise, Cospend, Tricount ou Settle Up para as despesas compartilhadas com amigos.",
+      "parseError": "Não foi possível analisar o arquivo.",
+      "duplicate": {
+        "checking": "Verificando duplicados…",
+        "retry": "Tentar verificação novamente"
+      },
+      "offline": "Conecte-se à internet para importar despesas compartilhadas.",
+      "loadFriendsError": "Não foi possível carregar seus registros com amigos.",
+      "fileLabel": "Arquivo de exportação",
+      "parsing": "Lendo exportação…",
+      "fileHint": "CSV ou JSON do Spliit. Os arquivos são processados neste dispositivo.",
+      "noSelection": "Selecione pelo menos uma despesa válida.",
+      "fixSelectedRows": "Corrija ou desmarque as linhas com problemas para importar.",
+      "importing": "Importando…",
+      "importButton": "Importar {selected} despesas compartilhadas",
+      "sourceLabel": "Grupo para importar",
+      "mappingDescription": "Associe cada pessoa do arquivo a você ou a um registro com um amigo. Convites pendentes são compatíveis.",
+      "you": "Você",
+      "missingMappings": "Mapeie cada pessoa usada pelas despesas selecionadas.",
+      "rowsTitle": "Despesas para importar",
+      "rowsDescription": "Selecione as despesas a criar como despesas compartilhadas.",
+      "noRows": "Nenhuma despesa foi encontrada neste arquivo.",
+      "issues": {
+        "missingTitle": "O título precisa ter pelo menos dois caracteres.",
+        "invalidDate": "A data é inválida.",
+        "settlementCategory": "Linhas de acerto não podem ser importadas.",
+        "missingCurrency": "A moeda está faltando.",
+        "unmappedParticipant": "Mapeie cada pessoa nesta linha.",
+        "noFriend": "Mapeie pelo menos uma pessoa para um registro com um amigo.",
+        "currencyMismatch": "A moeda {currency} não pode ser usada com a moeda do registro com um amigo ({friendCurrency}).",
+        "invalidShares": "As cotas da divisão são inválidas."
+      },
+      "trigger": "Importar despesas compartilhadas"
+    },
+    "manageParticipants": {
+      "trigger": "Gerenciar participantes",
+      "title": "Gerenciar participantes",
+      "description": "Adicione ou remova pessoas desta despesa compartilhada. Revise as cotas atualizadas antes de salvar.",
+      "loading": "Carregando participantes…",
+      "noAccess": "Você não pode gerenciar os participantes nesta despesa compartilhada.",
+      "offline": "Conecte-se novamente para fazer alterações",
+      "currentDescription": "Desmarque quem não deve mais fazer parte desta despesa compartilhada.",
+      "removingBadge": "Removendo",
+      "addedBadge": "Adicionando",
+      "restoredBadge": "Adicionando novamente",
+      "noSearchResults": "Nenhum amigo corresponde à sua pesquisa.",
+      "balanceSummary": "Pago {paid} · Cota {share}",
+      "afterBalanceSummary": "Depois: Pago {paid} · Cota {share}",
+      "redirectNote": "Os valores são divididos igualmente entre as pessoas que você selecionar.",
+      "addDescription": "Escolha amigos com quem você já tem um registro com um amigo, incluindo convites pendentes.",
+      "noFriendsTitle": "Ninguém mais para adicionar",
+      "noFriendsDescription": "Todas as pessoas com quem você pode dividir já estão nesta despesa.",
+      "includeAddedLabel": "Incluir novas pessoas na divisão",
+      "includeAddedDescription": "A cota delas é dividida igualmente com a divisão atual; as proporções existentes permanecem as mesmas.",
+      "reallocatePaidByHelp": "Escolha quem assume este pagamento. Ele é dividido igualmente entre as pessoas que você selecionar.",
+      "reallocatePaidForLabel": "Cota {amount}",
+      "reallocatePaidForHelp": "Escolha quem recebe esta cota. Ela é dividida igualmente entre as pessoas que você selecionar.",
+      "previewing": "Pré-visualizando…",
+      "save": "Salvar alterações",
+      "saving": "Salvando…",
+      "previewReady": "As cotas estão prontas para salvar.",
+      "previewBlocked": "Conclua as redistribuições antes de salvar.",
+      "previewHint": "Pré-visualize as alterações para ver as cotas atualizadas exatas antes de salvar.",
+      "saveError": "Não foi possível salvar as alterações dos participantes.",
+      "conflict": "Esta despesa compartilhada mudou enquanto você a editava. Feche e reabra para carregar a versão mais recente.",
+      "noChanges": "Selecione pelo menos uma pessoa para adicionar ou remover.",
+      "blockers": {
+        "cannotRemoveCreator": "Você não pode se remover da despesa compartilhada.",
+        "cannotRemoveLastParticipant": "Uma despesa compartilhada precisa de pelo menos dois participantes.",
+        "paidByReallocationRequired": "Escolha quem assume o valor pago por {name}.",
+        "paidForReallocationRequired": "Escolha quem recebe a cota atribuída a {name}.",
+        "duplicateReallocationInstruction": "Só é possível definir uma redistribuição por participante.",
+        "duplicateReallocationTarget": "Um destinatário só pode aparecer uma vez em uma redistribuição.",
+        "emptyReallocationTargets": "Escolha pelo menos uma pessoa para receber o valor redistribuído.",
+        "invalidReallocationTarget": "Escolha apenas participantes restantes ou adicionados recentemente.",
+        "invalidShares": "A divisão de cotas resultante não é válida.",
+        "unknownReallocationParticipant": "Uma redistribuição se refere a um participante que não está sendo removido.",
+        "unknownRemovedParticipant": "Um participante sendo removido não está mais ativo."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Insira um intervalo de repetição de 1 a 99.",
+      "countInvalid": "Insira pelo menos uma ocorrência.",
+      "endDateInvalid": "Escolha uma data de término.",
+      "saveError": "Não foi possível salvar a programação recorrente.",
+      "actionError": "Não foi possível atualizar a programação recorrente.",
+      "description": "Transforme esta despesa compartilhada em uma programação recorrente.",
+      "completedDescription": "Esta programação recorrente terminou.",
+      "creatorOnly": "Só o criador pode gerenciar a programação recorrente.",
+      "endDateLabel": "Data de término",
+      "saving": "Salvando…",
+      "saveSchedule": "Salvar programação",
+      "pausing": "Pausando…",
+      "resuming": "Retomando…",
+      "cancelConfirmTitle": "Cancelar esta programação recorrente?",
+      "cancelConfirmDescription": "As ocorrências existentes ficam no seu histórico. Nenhuma nova ocorrência será criada.",
+      "cancelling": "Cancelando…",
+      "endOption": {
+        "DATE": "Em uma data"
+      },
+      "loadError": "Não foi possível carregar a programação recorrente.",
+      "loading": "Carregando programação recorrente…",
+      "manageDescription": "Configure ou gerencie como esta despesa se repete.",
+      "manageTitle": "Programação recorrente",
+      "status": {
+        "PAUSED": "Pausada"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Status de acerto",
+      "scopeNote": "O status de acerto reflete cada registro com um amigo inteiro, incluindo outras despesas compartilhadas e pagamentos de acerto. Ele não marca esta despesa individual como paga ou acertada.",
+      "thisExpenseOwesYou": "{name} deve {amount} a você nesta despesa.",
+      "thisExpenseYouOwe": "Você deve {amount} a {name} nesta despesa.",
+      "ledgerSettled": "Acertado com {name} no seu registro com um amigo.",
+      "ledgerYouOwe": "No seu registro com um amigo, você deve {amount} a {name}.",
+      "ledgerOwesYou": "No seu registro com um amigo, {name} deve {amount} a você.",
+      "ledgerUnknown": "Ainda não é possível confirmar o status de acerto com {name}.",
+      "unknownMissingFx": "Não foi possível converter esta despesa para a moeda do registro com um amigo, então ela pode não estar incluída nesse saldo.",
+      "unknownProjection": "Esta despesa ainda não aparece nesse registro com um amigo, então ela pode não estar incluída nesse saldo.",
+      "pendingNote": "Este é um registro com um amigo pendente para o convite.",
+      "ledgerUnavailable": "Nenhum registro com um amigo está disponível para verificar o acerto com {name}.",
+      "openLedger": "Abrir registro com um amigo",
+      "openLedgerLabel": "Abrir registro com {name}",
+      "openPendingLedger": "Abrir registro com um amigo pendente",
+      "openPendingLedgerLabel": "Abrir registro pendente com {name}"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { unzipSync } from 'fflate'
 import { describe, expect, it, vi } from 'vitest'
 
+import type { SharedSpendingRecord } from '../report/shared-spending'
 import { createExportBundleStream } from './archive'
 import { createGroupExportArtifact } from './group-export'
 import {
@@ -495,5 +496,172 @@ describe('createGroupExportArtifact', () => {
 
     await expect(pendingRead).rejects.toThrow('worker stopping')
     expect(readSignal?.aborted).toBe(true)
+  })
+})
+
+function makeSharedRecord(
+  overrides: Partial<SharedSpendingRecord> = {},
+): SharedSpendingRecord {
+  const createdAt = new Date('2026-08-08T12:00:00.000Z')
+  return {
+    groupId: 'grp-1',
+    sharedExpenseId: 'shared-1',
+    expenseId: 'exp-shared-1',
+    expense: {
+      id: 'exp-shared-1',
+      ledgerId: 'ledger-shared-1',
+      title: 'Shared dinner',
+      amount: 2400,
+      createdAt,
+      expenseDate: createdAt,
+      expenseTimeZone: 'UTC',
+      categoryId: 'dining-out',
+      splitMode: 'EVENLY',
+      paidBySplitMode: 'BY_AMOUNT',
+      originalAmount: null,
+      originalCurrency: null,
+      conversionRate: null,
+      conversionSource: null,
+      paidByList: [{ ledgerParticipantId: 'sp-a', shares: 2400 }],
+      paidFor: [
+        { ledgerParticipantId: 'sp-a', shares: 1 },
+        { ledgerParticipantId: 'sp-b', shares: 1 },
+      ],
+      items: [],
+      itemizedRemainder: null,
+    },
+    ledger: { currency: '$', currencyCode: 'USD' },
+    participants: [],
+    viewerAccountId: 'acct-me',
+    viewerSharedParticipantId: 'sp-a',
+    viewerShare: 1200,
+    viewerPaid: 2400,
+    activeParticipantAccountIds: ['acct-me', 'acct-peer'],
+    fxSnapshots: null,
+    ...overrides,
+  }
+}
+
+function makeFriendGroupWithShared(
+  records: SharedSpendingRecord[],
+  document: ExportDocumentRecord | null = null,
+) {
+  const group = makeGroup(document)
+  group.groupType = 'FRIEND'
+  group.sharedExpenses = records
+  return group
+}
+
+describe('shared expense export snapshots', () => {
+  it('includes original shared ids, amounts/currency, and the viewer share separately from expenses', async () => {
+    const group = makeFriendGroupWithShared(
+      [makeSharedRecord()],
+      makeDocument(),
+    )
+    const artifact = createGroupExportArtifact(group, {
+      exportedAt: EXPORTED_AT,
+      documentReader: documentReader(),
+      viewerAccountId: 'acct-me',
+    })
+
+    const { manifest } = await readArtifact(artifact)
+    expect(
+      manifest.expenses.map(
+        (expense: { sourceId: string }) => expense.sourceId,
+      ),
+    ).toEqual(['exp-1'])
+    expect(manifest.sharedExpenses).toEqual([
+      {
+        sourceId: 'shared-1',
+        expenseId: 'exp-shared-1',
+        title: 'Shared dinner',
+        expenseDate: '2026-08-08T12:00:00.000Z',
+        expenseTimeZone: 'UTC',
+        categoryId: 'dining-out',
+        amount: 2400,
+        currency: '$',
+        currencyCode: 'USD',
+        originalAmount: null,
+        originalCurrency: null,
+        conversionRate: null,
+        conversionSource: null,
+        splitMode: 'EVENLY',
+        viewerShare: 1200,
+        viewerPaid: 2400,
+      },
+    ])
+  })
+
+  it('exports signed shared refunds through manifest validation', async () => {
+    const refund = makeSharedRecord({
+      viewerShare: -1200,
+      viewerPaid: -2400,
+    })
+    refund.expense = {
+      ...refund.expense,
+      title: 'Shared refund',
+      amount: -2400,
+      paidByList: [{ ledgerParticipantId: 'sp-a', shares: -2400 }],
+    }
+    const artifact = createGroupExportArtifact(
+      makeFriendGroupWithShared([refund]),
+      {
+        exportedAt: EXPORTED_AT,
+        documentReader: documentReader(),
+        viewerAccountId: 'acct-me',
+      },
+    )
+
+    const { manifest } = await readArtifact(artifact)
+    expect(manifest.sharedExpenses).toEqual([
+      expect.objectContaining({
+        sourceId: 'shared-1',
+        title: 'Shared refund',
+        amount: -2400,
+        viewerShare: -1200,
+        viewerPaid: -2400,
+      }),
+    ])
+  })
+
+  it('omits shared expenses for other viewers, groups, nonparticipants, or native-id collisions', async () => {
+    const cases = [
+      makeSharedRecord({ viewerAccountId: 'acct-other' }),
+      makeSharedRecord({ groupId: 'grp-other' }),
+      makeSharedRecord({
+        activeParticipantAccountIds: ['acct-peer'],
+      }),
+      makeSharedRecord({ expenseId: 'exp-1' }),
+      makeSharedRecord({ sharedExpenseId: 'exp-1' }),
+    ]
+    for (const record of cases) {
+      const { snapshot } = createGroupExportSnapshot(
+        makeFriendGroupWithShared([record], makeDocument()),
+        { viewerAccountId: 'acct-me' },
+      )
+      expect(snapshot).not.toHaveProperty('sharedExpenses')
+    }
+    const { snapshot } = createGroupExportSnapshot(
+      makeFriendGroupWithShared([makeSharedRecord()]),
+      {},
+    )
+    expect(snapshot).not.toHaveProperty('sharedExpenses')
+
+    for (const groupType of ['GROUP', undefined] as const) {
+      const group = makeFriendGroupWithShared([makeSharedRecord()])
+      Reflect.set(group, 'groupType', groupType)
+      const { snapshot } = createGroupExportSnapshot(group, {
+        viewerAccountId: 'acct-me',
+      })
+      expect(snapshot).not.toHaveProperty('sharedExpenses')
+    }
+  })
+
+  it('dedupes repeated shared expense rows in the snapshot', () => {
+    const { snapshot } = createGroupExportSnapshot(
+      makeFriendGroupWithShared([makeSharedRecord(), makeSharedRecord()]),
+      { viewerAccountId: 'acct-me' },
+    )
+    expect(snapshot.sharedExpenses).toHaveLength(1)
   })
 })

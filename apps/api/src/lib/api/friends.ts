@@ -21,7 +21,13 @@ import {
 } from '../invitations'
 import { getInvitationDisplayName } from '../invitations/display'
 import { buildInvitationActivityData, logActivity } from './activities'
+import { restoreArchivedFriendLedgerOnReuse } from './friend-ledger-reuse'
 import { randomId } from './shared'
+import { reconcileSharedExpensePendingAcceptance } from './shared-expenses/access'
+import {
+  assertSafePendingFriendAcceptance,
+  removeDuplicatePendingFriendGroup,
+} from './shared-expenses/pending-acceptance'
 
 type TxClient = PrismaType.TransactionClient
 
@@ -58,6 +64,7 @@ class DuplicateFriendLedgerError extends Error {
     readonly invitationId: string,
     readonly groupId: string,
     readonly pairKey: string,
+    readonly accountId: string,
   ) {
     super('Duplicate friend ledger')
   }
@@ -72,17 +79,22 @@ function isUniqueConstraintError(err: unknown): boolean {
 async function removeDuplicatePendingFriendLedger(
   err: DuplicateFriendLedgerError,
 ): Promise<void> {
-  await prisma.group
-    .delete({ where: { id: err.groupId } })
-    .catch(async (deleteErr) => {
-      await prisma.groupInvitation
-        .delete({ where: { id: err.invitationId } })
-        .catch(() => {})
-      console.warn(
-        `[friends] failed to remove duplicate friend ledger group ${err.groupId} for pair ${err.pairKey}.`,
-        deleteErr,
-      )
-    })
+  await removeDuplicatePendingFriendGroup({
+    invitationId: err.invitationId,
+    groupId: err.groupId,
+    pairKey: err.pairKey,
+    acceptedAccountId: err.accountId,
+    kind: 'email',
+  })
+}
+
+async function reuseExistingFriendLedger(args: {
+  client: TxClient
+  groupId: string
+  callerAccountId: string
+}): Promise<CreateFriendLedgerResult> {
+  await restoreArchivedFriendLedgerOnReuse(args)
+  return { groupId: args.groupId, existed: true }
 }
 
 async function findExistingFriendGroupByPair(
@@ -191,7 +203,13 @@ export async function createFriendLedger(
       callerAccountId,
       resolvedPeer.accountId,
     )
-    if (existing) return { groupId: existing, existed: true }
+    if (existing) {
+      return reuseExistingFriendLedger({
+        client,
+        groupId: existing,
+        callerAccountId,
+      })
+    }
     // The peer may have already created a friend ledger for THIS pair
     // from their direction (e.g. they created it, the caller signed up
     // later, and auto-accept hasn't run yet). The peer's side has a
@@ -203,7 +221,13 @@ export async function createFriendLedger(
         callerAccountId,
         resolvedPeer.accountId,
       )
-      if (existing) return { groupId: existing, existed: true }
+      if (existing) {
+        return reuseExistingFriendLedger({
+          client,
+          groupId: existing,
+          callerAccountId,
+        })
+      }
     }
     if (!existing) {
       const callerAccount = await client.user.findUnique({
@@ -216,7 +240,13 @@ export async function createFriendLedger(
           resolvedPeer.accountId,
           callerAccount.email,
         )
-        if (existing) return { groupId: existing, existed: true }
+        if (existing) {
+          return reuseExistingFriendLedger({
+            client,
+            groupId: existing,
+            callerAccountId,
+          })
+        }
       }
     }
   } else if ('email' in resolvedPeer) {
@@ -229,7 +259,13 @@ export async function createFriendLedger(
       callerAccountId,
       resolvedPeer.email,
     )
-    if (existing) return { groupId: existing, existed: true }
+    if (existing) {
+      return reuseExistingFriendLedger({
+        client,
+        groupId: existing,
+        callerAccountId,
+      })
+    }
   }
 
   const run = async (tx: TxClient) => {
@@ -449,6 +485,13 @@ export async function autoAcceptPendingFriendInvitationsForAccount(opts: {
         })
         if (flipped.count === 0) return
 
+        await assertSafePendingFriendAcceptance({
+          tx,
+          pendingFriendGroupId: invitation.groupId,
+          acceptedAccountId: accountId,
+          invitedById,
+        })
+
         const member = await tx.groupMember.upsert({
           where: {
             groupId_accountId: {
@@ -496,10 +539,17 @@ export async function autoAcceptPendingFriendInvitationsForAccount(opts: {
               invitation.id,
               invitation.groupId,
               pairKey,
+              accountId,
             )
           }
           throw err
         }
+
+        await reconcileSharedExpensePendingAcceptance({
+          tx,
+          pendingFriendGroupId: invitation.groupId,
+          acceptedAccountId: accountId,
+        })
 
         await logActivity(
           invitation.groupId,

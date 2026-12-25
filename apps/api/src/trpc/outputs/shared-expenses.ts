@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { categoryIdSchema } from '@spliit/domain'
 
+import { activityListItemSchema } from './activities'
 import { expenseGetResponseSchema } from './expenses'
 
 export const sharedExpenseParticipantSchema = z.object({
@@ -10,28 +11,52 @@ export const sharedExpenseParticipantSchema = z.object({
   name: z.string(),
   image: z.string().nullable(),
   removed: z.boolean(),
+  pending: z.boolean(),
+  pendingFriendGroupId: z.string().nullable().optional(),
 })
 
 export const sharedExpenseDraftParticipantSchema = z.object({
   id: z.string(),
-  accountId: z.string(),
+  accountId: z.string().nullable(),
   name: z.string(),
   image: z.string().nullable(),
+  pending: z.boolean(),
+  pendingFriendGroupId: z.string().nullable().optional(),
+})
+
+export const sharedExpenseCurrencySchema = z.object({
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+})
+
+export const sharedExpenseFxProviderSourceSchema = z.object({
+  provider: z.enum(['frankfurter', 'coinbase', 'fixed']),
+  base: z.string(),
+  target: z.string(),
+  inverted: z.boolean().optional(),
+})
+
+export const sharedExpenseFxSnapshotSchema = z.object({
+  from: sharedExpenseCurrencySchema,
+  to: sharedExpenseCurrencySchema,
+  rate: z.number(),
+  source: z.enum(['EXCHANGE', 'CUSTOM']),
+  lookupDate: z.string(),
+  asOfDate: z.string(),
+  providerSources: z.array(sharedExpenseFxProviderSourceSchema).optional(),
+  via: z.array(z.string()).optional(),
 })
 
 export const listShareableFriendsOutputSchema = z.object({
-  groups: z.array(
+  friends: z.array(
     z.object({
+      friendGroupId: z.string(),
+      accountId: z.string().nullable(),
+      name: z.string(),
+      image: z.string().nullable(),
       currency: z.string(),
       currencyCode: z.string().nullable(),
-      friends: z.array(
-        z.object({
-          accountId: z.string(),
-          name: z.string(),
-          image: z.string().nullable(),
-          friendGroupId: z.string(),
-        }),
-      ),
+      pending: z.boolean(),
     }),
   ),
 })
@@ -59,8 +84,10 @@ export const getSharedExpenseOutputSchema = z.object({
     isDraft: z.boolean(),
     canEdit: z.boolean(),
     canDelete: z.boolean(),
+    fxSnapshots: z.array(sharedExpenseFxSnapshotSchema),
     participants: z.array(sharedExpenseParticipantSchema),
     expense: sharedExpenseExpenseSchema.nullable(),
+    activities: z.array(activityListItemSchema),
   }),
 })
 
@@ -87,6 +114,8 @@ const sharedListParticipantDisplaySchema = z.object({
     })
     .nullable(),
   removed: z.boolean(),
+  pending: z.boolean(),
+  pendingFriendGroupId: z.string().nullable(),
 })
 
 const sharedListShareSchema = z.object({

@@ -5,6 +5,11 @@ import {
   materializeRecurringExpense,
   reconcileDueRecurringExpenses,
 } from '@spliit/api/lib/api/recurrence-series'
+import { runSharedExpenseDraftCleanup } from '@spliit/api/lib/api/shared-expenses/draft-cleanup'
+import {
+  materializeSharedExpenseRecurrence,
+  reconcileDueSharedExpenseRecurrences,
+} from '@spliit/api/lib/api/shared-expenses/recurrence'
 import { executeAccountDeletion } from '@spliit/api/lib/auth/account-deletion'
 import { runAnonymousAccountCleanup } from '@spliit/api/lib/auth/anonymous-account-cleanup'
 import { evaluateBudgets } from '@spliit/api/lib/budgets/evaluate'
@@ -107,6 +112,30 @@ export const handlers: JobHandlers = {
   },
   [JOB_NAMES.GROUP_DOCUMENT_DELETE]: async (payload) => {
     await deleteS3ObjectStrict(payload.url)
+  },
+  [JOB_NAMES.SHARED_EXPENSE_DRAFT_CLEANUP]: async () => {
+    const result = await runSharedExpenseDraftCleanup()
+    console.log(
+      JSON.stringify({
+        component: 'shared-expense-draft-cleanup',
+        due: result.due,
+        expired: result.expired,
+        skipped: result.skipped,
+        failed: result.failed,
+      }),
+    )
+  },
+  [JOB_NAMES.MATERIALIZE_SHARED_EXPENSE_RECURRENCE]: async (
+    payload,
+    context,
+  ) => {
+    await materializeSharedExpenseRecurrence(payload, context.boss)
+  },
+  [JOB_NAMES.RECONCILE_SHARED_EXPENSE_RECURRENCES]: async (
+    payload,
+    context,
+  ) => {
+    await reconcileDueSharedExpenseRecurrences(context.boss, payload)
   },
   [JOB_NAMES.EVALUATE_BUDGETS]: async (payload, context) => {
     const results = await evaluateBudgets(payload.groupId, context.boss)

@@ -139,10 +139,17 @@ export const getGroupOutputSchema = z.object({
   hasSavedView: z.boolean().default(false),
 })
 
+export const friendLedgerLifecycleSchema = z.object({
+  hasSharedHistory: z.boolean(),
+  isSettled: z.boolean(),
+})
+
 export const getGroupDetailsOutputSchema = z.object({
   group: groupSchema,
   participantsWithExpenses: z.array(z.string()),
   hasExpenses: z.boolean(),
+  /** Present for ACTIVE viewers of FRIEND ledgers; null otherwise. */
+  friendLedgerLifecycle: friendLedgerLifecycleSchema.nullable(),
 })
 
 export const listGroupsOutputSchema = z.object({

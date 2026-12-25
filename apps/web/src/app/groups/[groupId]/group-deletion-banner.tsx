@@ -1,4 +1,4 @@
-import { Loader2, Trash2 } from 'lucide-react'
+import { Archive, Loader2, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -17,9 +17,10 @@ import { useCurrentGroup } from './current-group-context'
 import { useCancelGroupDeletionMutation } from './edit/edit-group-mutations'
 
 /**
- * Group-wide pending-deletion banner. Rendered only while `scheduledDeletionAt`
- * is set, above the group tabs so every tab shows the read-only state, the
- * scheduled date, the requester, and the admin-only cancel action.
+ * Group-wide pending-lifecycle banner. Rendered while `scheduledDeletionAt` is
+ * set, above the group tabs so every tab shows the read-only state and the
+ * admin-only cancel action. FRIEND ledgers entering archival are already
+ * `archived`, so they use neutral archive copy instead of deletion wording.
  */
 export function GroupDeletionBanner() {
   const { group, groupId, currentMember } = useCurrentGroup()
@@ -27,9 +28,14 @@ export function GroupDeletionBanner() {
   const { t: tOffline } = useTranslation()
   const { toast } = useToast()
   const isOnline = useOnlineStatus()
-  const cancelMutation = useCancelGroupDeletionMutation()
-
   const scheduledDeletionAt = getGroupScheduledDeletionAt(group)
+  const isFriendLedger = group?.groupType === 'FRIEND'
+  const isPendingArchive = Boolean(
+    isFriendLedger && group?.archived && scheduledDeletionAt,
+  )
+  const cancelMutation = useCancelGroupDeletionMutation({
+    pendingArchive: isPendingArchive,
+  })
   const [deadlinePassed, setDeadlinePassed] = useState(() => {
     const deadline = getGroupScheduledDeletionAt(group)?.getTime()
     return deadline != null && deadline <= Date.now()
@@ -61,7 +67,6 @@ export function GroupDeletionBanner() {
 
   if (!group || !scheduledDeletionAt) return null
 
-  const isFriendLedger = group.groupType === 'FRIEND'
   const requester =
     getGroupDeletionRequesterName(group) ?? t('deletion.unknownRequester')
   const date = formatGroupDeletionDateTime(scheduledDeletionAt, i18n.language)
@@ -82,24 +87,45 @@ export function GroupDeletionBanner() {
   }
 
   return (
-    <Alert variant="destructive" data-testid="group-deletion-banner">
-      <Trash2 className="size-4" aria-hidden="true" />
+    <Alert
+      variant={isPendingArchive ? 'default' : 'destructive'}
+      data-testid="group-deletion-banner"
+    >
+      {isPendingArchive ? (
+        <Archive className="size-4" aria-hidden="true" />
+      ) : (
+        <Trash2 className="size-4" aria-hidden="true" />
+      )}
       <AlertTitle>
-        {t(
-          isFriendLedger
-            ? 'deletion.friend.bannerTitle'
-            : 'deletion.bannerTitle',
-        )}
+        {isPendingArchive
+          ? t('archiveSection.friend.title')
+          : t(
+              isFriendLedger
+                ? 'deletion.friend.bannerTitle'
+                : 'deletion.bannerTitle',
+            )}
       </AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-2">
-        <span>
-          {t(
-            isFriendLedger
-              ? 'deletion.friend.bannerDescription'
-              : 'deletion.bannerDescription',
-            { date, requester },
-          )}
-        </span>
+        {isPendingArchive ? (
+          <>
+            <span>{t('delete.friend.sectionDescriptionArchived')}</span>
+            <time
+              dateTime={scheduledDeletionAt.toISOString()}
+              className="text-xs text-muted-foreground"
+            >
+              {date}
+            </time>
+          </>
+        ) : (
+          <span>
+            {t(
+              isFriendLedger
+                ? 'deletion.friend.bannerDescription'
+                : 'deletion.bannerDescription',
+              { date, requester },
+            )}
+          </span>
+        )}
         {canCancel ? (
           <div className="flex flex-col items-start gap-1.5">
             <Button
@@ -112,7 +138,11 @@ export function GroupDeletionBanner() {
               {cancelling ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
               ) : null}
-              {cancelling ? t('deletion.cancelling') : t('deletion.cancel')}
+              {cancelling
+                ? t('deletion.cancelling')
+                : isPendingArchive
+                  ? t('delete.dialog.cancel')
+                  : t('deletion.cancel')}
             </Button>
             {!isOnline ? (
               <output className="text-xs text-muted-foreground">

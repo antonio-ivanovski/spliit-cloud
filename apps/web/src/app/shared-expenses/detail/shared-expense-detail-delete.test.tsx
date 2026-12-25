@@ -1,3 +1,4 @@
+import type * as TanstackQuery from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { render, screen, waitFor } from '@/test/test-utils'
@@ -10,14 +11,24 @@ const mocks = vi.hoisted(() => ({
   online: vi.fn(() => true),
   offlineWithoutData: vi.fn(() => false),
   serverUnreachableWithoutData: vi.fn(() => false),
-  getSetData: vi.fn(),
+  getRemoveQueries: vi.fn(),
   getInvalidate: vi.fn(),
+  listInvalidate: vi.fn(),
   listForFriendInvalidate: vi.fn(),
   friendsInvalidate: vi.fn(),
   groupsInvalidate: vi.fn(),
   accountGroupsInvalidate: vi.fn(),
   overviewGetInvalidate: vi.fn(),
+  recurrenceGet: vi.fn(),
 }))
+
+vi.mock('@tanstack/react-query', async (importOriginal) => {
+  const actual = await importOriginal<typeof TanstackQuery>()
+  return {
+    ...actual,
+    useQueryClient: () => ({ removeQueries: mocks.getRemoveQueries }),
+  }
+})
 
 vi.mock('@/trpc/client', () => ({
   trpc: {
@@ -26,18 +37,42 @@ vi.mock('@/trpc/client', () => ({
       sharedExpenses: {
         get: {
           invalidate: mocks.getInvalidate,
-          setData: mocks.getSetData,
         },
+        list: { invalidate: mocks.listInvalidate },
         listForFriend: { invalidate: mocks.listForFriendInvalidate },
-        friends: { invalidate: mocks.friendsInvalidate },
+        friends: {
+          invalidate: mocks.friendsInvalidate,
+          fetch: vi.fn(),
+        },
+        recurrence: { get: { invalidate: vi.fn() } },
       },
       groups: { invalidate: mocks.groupsInvalidate },
       account: { groups: { invalidate: mocks.accountGroupsInvalidate } },
       overview: { get: { invalidate: mocks.overviewGetInvalidate } },
     }),
     sharedExpenses: {
-      get: { useQuery: mocks.getQuery },
+      get: {
+        useQuery: mocks.getQuery,
+        _def: () => ({ path: ['sharedExpenses', 'get'] }),
+      },
       delete: { useMutation: () => ({ mutateAsync: mocks.deleteMutation }) },
+      startDraft: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+      deleteDraft: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+      recurrence: {
+        get: { useQuery: mocks.recurrenceGet },
+        set: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+        pause: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+        resume: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+        cancel: { useMutation: () => ({ mutateAsync: vi.fn() }) },
+      },
+      settlementAwareness: {
+        useQuery: () => ({
+          data: undefined,
+          isLoading: false,
+          isError: false,
+          error: null,
+        }),
+      },
     },
   },
 }))
@@ -163,7 +198,7 @@ describe('SharedExpenseDetail delete cache cleanup', () => {
     mocks.serverUnreachableWithoutData.mockReturnValue(false)
     mocks.deleteMutation.mockResolvedValue({})
     mocks.navigate.mockResolvedValue(undefined)
-    mocks.getSetData.mockReset()
+    mocks.getRemoveQueries.mockReset()
     const fixture = savedSharedExpense()
     mocks.getQuery.mockReturnValue({
       data: { sharedExpense: fixture.sharedExpense },
@@ -174,10 +209,18 @@ describe('SharedExpenseDetail delete cache cleanup', () => {
       error: null,
       refetch: vi.fn(),
     })
+    mocks.recurrenceGet.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      isPending: true,
+      isFetching: false,
+      isError: false,
+      error: null,
+      refetch: vi.fn(),
+    })
   })
 
-  it('clears the cached detail and invalidates lists before navigating home after delete', async () => {
-    const fixture = savedSharedExpense()
+  it('removes the cached detail and invalidates lists before navigating home after delete', async () => {
     const { user } = render(<SharedExpenseDetail sharedExpenseId="shared-1" />)
 
     await user.click(screen.getByRole('button', { name: 'Delete' }))
@@ -192,21 +235,22 @@ describe('SharedExpenseDetail delete cache cleanup', () => {
       expect(mocks.navigate).toHaveBeenCalledWith({ to: '/', replace: true }),
     )
 
-    expect(mocks.getSetData).toHaveBeenCalledWith(
-      { sharedExpenseId: 'shared-1' },
-      expect.any(Function),
-    )
-    const updater = mocks.getSetData.mock.calls[0]?.[1] as (
-      old: unknown,
-    ) => unknown
-    expect(updater({ sharedExpense: fixture.sharedExpense })).toBeUndefined()
+    expect(mocks.getRemoveQueries).toHaveBeenCalledTimes(1)
+    expect(mocks.getRemoveQueries).toHaveBeenCalledWith({
+      queryKey: [
+        ['sharedExpenses', 'get'],
+        { input: { sharedExpenseId: 'shared-1' }, type: 'query' },
+      ],
+      exact: true,
+    })
+    expect(mocks.listInvalidate).toHaveBeenCalled()
     expect(mocks.listForFriendInvalidate).toHaveBeenCalled()
     expect(mocks.friendsInvalidate).toHaveBeenCalled()
     expect(mocks.groupsInvalidate).toHaveBeenCalled()
     expect(mocks.accountGroupsInvalidate).toHaveBeenCalled()
     expect(mocks.overviewGetInvalidate).toHaveBeenCalled()
     expect(mocks.getInvalidate).not.toHaveBeenCalled()
-    expect(mocks.getSetData.mock.invocationCallOrder[0]).toBeLessThan(
+    expect(mocks.getRemoveQueries.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.navigate.mock.invocationCallOrder[0]!,
     )
   })

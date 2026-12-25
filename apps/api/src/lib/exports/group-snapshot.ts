@@ -1,10 +1,16 @@
 import { type Prisma, prisma } from '@spliit/db'
+import type { SplitMode } from '@spliit/domain'
 import type {
   SpliitExportDocument,
   SpliitGroupExportSnapshot,
 } from '@spliit/domain/export-manifest'
 
 import { isPlaceholderEmail } from '../invitations/display'
+import {
+  loadSharedSpendingForGroup,
+  type SharedSpendingActiveMember,
+  type SharedSpendingRecord,
+} from '../report/shared-spending'
 import { safeArchivePrefix, safeArchiveSegment } from './archive-path'
 import type { ExportDocumentRecord, ExportSnapshotDocument } from './types'
 
@@ -80,6 +86,27 @@ function compareText(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0
 }
 
+function isSplitMode(value: string): value is SplitMode {
+  return (
+    value === 'EVENLY' ||
+    value === 'BY_SHARES' ||
+    value === 'BY_PERCENTAGE' ||
+    value === 'BY_AMOUNT' ||
+    value === 'ITEMIZED'
+  )
+}
+
+function toSplitMode(value: string): SplitMode {
+  if (isSplitMode(value)) return value
+  throw new Error(`Invalid recurring expense split mode: ${value}`)
+}
+
+function readLegacyIsReimbursement(template: object): boolean | undefined {
+  if (!('isReimbursement' in template)) return undefined
+  const value = Reflect.get(template, 'isReimbursement')
+  return typeof value === 'boolean' ? value : undefined
+}
+
 function byId<T extends { id: string }>(left: T, right: T): number {
   return compareText(left.id, right.id)
 }
@@ -151,31 +178,127 @@ function newDocumentEntry(
   }
 }
 
+function activeSharedMembers(group: {
+  friendPairKey?: string | null
+  members?: ReadonlyArray<{ accountId: string }>
+  ledger: {
+    participants: Array<{
+      id: string
+      groupMember: {
+        accountId?: string | null
+        status?: string | null
+        account?: { id: string } | null
+      } | null
+    }>
+  }
+}): SharedSpendingActiveMember[] {
+  const fromParticipants = group.ledger.participants.flatMap((participant) => {
+    const member = participant.groupMember
+    if (!member) return []
+    if (member.status != null && member.status !== 'ACTIVE') return []
+    const accountId = member.accountId ?? member.account?.id ?? null
+    return accountId
+      ? [{ accountId, groupLedgerParticipantId: participant.id }]
+      : []
+  })
+  if (fromParticipants.length > 0) return fromParticipants
+  const fromMembers = (group.members ?? [])
+    .filter((member) => member.accountId)
+    .map((member) => ({
+      accountId: member.accountId,
+      groupLedgerParticipantId: null,
+    }))
+  if (fromMembers.length > 0) return fromMembers
+  const pairAccounts = (group.friendPairKey ?? '')
+    .split(':')
+    .filter((accountId) => accountId.length > 0)
+  return pairAccounts.length === 2
+    ? pairAccounts.map((accountId) => ({
+        accountId,
+        groupLedgerParticipantId: null,
+      }))
+    : []
+}
+
+async function attachSharedExpenses<
+  T extends {
+    id: string
+    groupType: string
+    friendPairKey?: string | null
+    members?: ReadonlyArray<{ accountId: string }>
+    ledger: {
+      currency: string
+      currencyCode: string | null
+      participants: Array<{
+        id: string
+        groupMember: {
+          accountId?: string | null
+          status?: string | null
+          account?: { id: string } | null
+        } | null
+      }>
+      expenses: Array<{ id: string }>
+    } | null
+  },
+>(
+  group: T,
+  viewerAccountId: string | undefined,
+  client: Prisma.TransactionClient | typeof prisma,
+): Promise<T & { sharedExpenses?: SharedSpendingRecord[] }> {
+  const ledger = group.ledger
+  if (group.groupType !== 'FRIEND' || !ledger || !viewerAccountId) {
+    return group
+  }
+  const shared = await loadSharedSpendingForGroup({
+    groupId: group.id,
+    groupType: group.groupType,
+    ledger,
+    viewerAccountId,
+    activeMembers: activeSharedMembers({
+      ledger,
+      friendPairKey: group.friendPairKey,
+      members: group.members,
+    }),
+    client,
+    excludeExpenseIds: ledger.expenses.map((expense) => expense.id),
+  })
+  return shared.records.length > 0
+    ? { ...group, sharedExpenses: shared.records }
+    : group
+}
+
 export async function loadGroupExportSource(
   groupId: string,
   client: Prisma.TransactionClient | typeof prisma = prisma,
+  viewerAccountId?: string,
 ) {
-  return client.group.findUnique({
+  const group = await client.group.findUnique({
     where: { id: groupId },
     include: groupExportInclude,
   })
+  if (!group) return null
+  return attachSharedExpenses(group, viewerAccountId, client)
 }
 
 export async function loadGroupExportSources(
   groupIds: ReadonlyArray<string>,
   client: Prisma.TransactionClient | typeof prisma = prisma,
+  viewerAccountId?: string,
 ) {
   if (groupIds.length === 0) return []
-  return client.group.findMany({
+  const groups = await client.group.findMany({
     where: { id: { in: [...groupIds] } },
     orderBy: { id: 'asc' },
     include: groupExportInclude,
   })
+  return Promise.all(
+    groups.map((group) => attachSharedExpenses(group, viewerAccountId, client)),
+  )
 }
 
 export type GroupExportSource = NonNullable<
   Awaited<ReturnType<typeof loadGroupExportSource>>
->
+> & { sharedExpenses?: SharedSpendingRecord[] }
 type GroupExportParticipant =
   GroupExportSource['ledger']['participants'][number]
 
@@ -226,7 +349,7 @@ function participantIdentity(participant: GroupExportParticipant) {
 
 export function createGroupExportSnapshot(
   group: GroupExportSource,
-  options: { archivePrefix?: string } = {},
+  options: { archivePrefix?: string; viewerAccountId?: string } = {},
 ): {
   snapshot: SpliitGroupExportSnapshot
   documents: ExportSnapshotDocument[]
@@ -317,6 +440,63 @@ export function createGroupExportSnapshot(
       expense.documents.map((document) => document.sourceId),
     ),
   )
+
+  const expenseIds = new Set(expenses.map((expense) => expense.sourceId))
+  const sharedExpenses: NonNullable<
+    SpliitGroupExportSnapshot['sharedExpenses']
+  > = []
+  if (group.groupType === 'FRIEND' && options.viewerAccountId) {
+    const viewerAccountId = options.viewerAccountId
+    const seenSharedIds = new Set<string>()
+    const records = sorted(group.sharedExpenses ?? [], (left, right) => {
+      return (
+        left.expense.expenseDate.getTime() -
+          right.expense.expenseDate.getTime() ||
+        left.expense.createdAt.getTime() - right.expense.createdAt.getTime() ||
+        (left.sharedExpenseId < right.sharedExpenseId
+          ? -1
+          : left.sharedExpenseId > right.sharedExpenseId
+            ? 1
+            : 0)
+      )
+    })
+    for (const record of records) {
+      if (record.groupId != null && record.groupId !== group.id) continue
+      if (record.viewerAccountId !== viewerAccountId) continue
+      if (
+        record.activeParticipantAccountIds &&
+        !record.activeParticipantAccountIds.includes(viewerAccountId)
+      ) {
+        continue
+      }
+      if (
+        expenseIds.has(record.sharedExpenseId) ||
+        expenseIds.has(record.expenseId)
+      ) {
+        continue
+      }
+      if (seenSharedIds.has(record.sharedExpenseId)) continue
+      seenSharedIds.add(record.sharedExpenseId)
+      sharedExpenses.push({
+        sourceId: record.sharedExpenseId,
+        expenseId: record.expenseId,
+        title: record.expense.title,
+        expenseDate: record.expense.expenseDate.toISOString(),
+        expenseTimeZone: record.expense.expenseTimeZone,
+        categoryId: record.expense.categoryId,
+        amount: record.expense.amount,
+        currency: record.ledger.currency,
+        currencyCode: record.ledger.currencyCode ?? null,
+        originalAmount: record.expense.originalAmount,
+        originalCurrency: record.expense.originalCurrency,
+        conversionRate: record.expense.conversionRate,
+        conversionSource: record.expense.conversionSource,
+        splitMode: record.expense.splitMode,
+        viewerShare: record.viewerShare,
+        viewerPaid: record.viewerPaid,
+      })
+    }
+  }
 
   const snapshot: SpliitGroupExportSnapshot = {
     complete: true,
@@ -428,12 +608,51 @@ export function createGroupExportSnapshot(
       endDate: series.endDate ? dateOnly(series.endDate) : null,
       occurrencesCreated: series.occurrencesCreated,
       status: series.status,
-      template: series.template as never,
+      template: {
+        title: series.template.title,
+        categoryId: series.template.categoryId,
+        amount: series.template.amount,
+        originalAmount: series.template.originalAmount,
+        originalCurrency: series.template.originalCurrency,
+        conversionRate: series.template.conversionRate,
+        conversionSource: series.template.conversionSource,
+        ...(series.template.exactAmount !== undefined
+          ? { exactAmount: series.template.exactAmount }
+          : {}),
+        paidBySplitMode: toSplitMode(series.template.paidBySplitMode),
+        paidByList: series.template.paidByList,
+        paidFor: series.template.paidFor,
+        splitMode: toSplitMode(series.template.splitMode),
+        ...(readLegacyIsReimbursement(series.template) !== undefined
+          ? {
+              isReimbursement: readLegacyIsReimbursement(series.template),
+            }
+          : {}),
+        notes: series.template.notes,
+        items: series.template.items.map((item) => ({
+          title: item.title,
+          unitPrice: item.unitPrice,
+          quantity: item.quantity,
+          amount: item.amount,
+          splitMode: toSplitMode(item.splitMode),
+          paidFor: item.paidFor,
+        })),
+        itemizedRemainder: series.template.itemizedRemainder
+          ? {
+              splitMode: toSplitMode(
+                series.template.itemizedRemainder.splitMode,
+              ),
+              paidFor: series.template.itemizedRemainder.paidFor,
+              allocationMode: series.template.itemizedRemainder.allocationMode,
+            }
+          : null,
+      },
       version: series.version,
       createdAt: series.createdAt.toISOString(),
       updatedAt: series.updatedAt.toISOString(),
     })),
     expenses,
+    ...(sharedExpenses.length > 0 ? { sharedExpenses } : {}),
     orphanDocuments: sorted(group.ledger.documents, byId)
       .filter((document) => !attachedDocumentIds.has(document.id))
       .map((document) => mapDocument(document, null)),

@@ -434,7 +434,13 @@ describe('executeAccountDeletion claim guards', () => {
     })
     expect(prismaMock.accountDeletionRequest.update).toHaveBeenCalledWith({
       where: { accountId: account.id, generation: null, status: 'EXECUTING' },
-      data: { status: 'EXECUTED', executedAt: NOW },
+      data: {
+        status: 'EXECUTED',
+        executedAt: NOW,
+        emailSnapshot: 'deleted@account.placeholder.local',
+        displayNameSnapshot: 'Deleted member',
+        displayNameOverride: null,
+      },
     })
   })
 })
@@ -483,7 +489,14 @@ describe('executeAccountDeletion success (account without groups)', () => {
     })
     expect(prismaMock.accountDeletionRequest.update).toHaveBeenCalledWith({
       where: { accountId: account.id, generation: null, status: 'EXECUTING' },
-      data: { status: 'EXECUTED', executedAt: NOW, jobId: null },
+      data: {
+        status: 'EXECUTED',
+        executedAt: NOW,
+        jobId: null,
+        emailSnapshot: 'deleted@account.placeholder.local',
+        displayNameSnapshot: 'Deleted member',
+        displayNameOverride: null,
+      },
     })
     expect(sendEmailMock).toHaveBeenCalledTimes(1)
     expect(sendEmailMock.mock.calls[0]?.[0]).toMatchObject({

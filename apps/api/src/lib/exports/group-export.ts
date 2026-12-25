@@ -26,7 +26,9 @@ export function createGroupExportArtifact(
   },
 ): ExportArtifact {
   const exportedAt = options.exportedAt.toISOString()
-  const { snapshot, documents } = createGroupExportSnapshot(group)
+  const { snapshot, documents } = createGroupExportSnapshot(group, {
+    viewerAccountId: options.viewerAccountId,
+  })
   const manifest: SpliitGroupExportManifest = {
     format: 'spliit.cloud/export' as const,
     version: 2 as const,

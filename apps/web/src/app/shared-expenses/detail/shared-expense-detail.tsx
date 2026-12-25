@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -36,6 +37,10 @@ import { detectDeviceTimeZone } from '@/lib/account-preferences'
 import { formatExpenseClosed } from '@/lib/expense-display'
 import { invalidateAccountGroupLists } from '@/lib/invalidate-account-groups'
 import {
+  isSharedExpenseAccessDeniedError,
+  useOfflineSharedExpense,
+} from '@/lib/offline/read-hooks'
+import {
   isOfflineWriteError,
   notifyOfflineWriteBlocked,
 } from '@/lib/offline/write-guard'
@@ -54,9 +59,19 @@ import {
   type SplitMode,
 } from '@spliit/domain'
 
+import { DuplicateSharedExpense } from '../duplicate-shared-expense'
+import { SharedExpenseFxStoredPreview } from '../fx/shared-expense-fx-stored-preview'
+import {
+  sharedExpenseCurrencyFromCode,
+  type SharedExpenseFxCurrency,
+} from '../fx/types'
+import { ManageParticipantsButton } from '../manage-participants/manage-participants-button'
+import { SharedExpenseActivityList } from '../shared-expense-activity'
 import { clearCachedSharedExpense } from '../shared-expense-cache'
 import { SharedExpenseComments } from '../shared-expense-comments'
 import { SharedExpenseDebtList } from '../shared-expense-debts'
+import { SharedExpenseSettlementAwareness } from '../shared-expense-settlement-awareness'
+import { SharedExpenseRecurrenceSection } from './shared-expense-recurrence-section'
 
 // react-doctor-disable-next-line react-doctor/no-giant-component -- cohesive shared expense detail with split, debts, receipts and comments
 export function SharedExpenseDetail({
@@ -80,6 +95,7 @@ export function SharedExpenseDetail({
   const { data: account } = useCurrentAccount()
   const isOnline = useOnlineStatus()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const utils = trpc.useUtils()
   const { toast } = useToast()
 
@@ -88,7 +104,27 @@ export function SharedExpenseDetail({
     { retry: false, enabled: isOnline },
   )
   const deleteMutation = trpc.sharedExpenses.delete.useMutation()
-  const sharedExpense = query.data?.sharedExpense
+  const offline = useOfflineSharedExpense(sharedExpenseId)
+  // Server denial wins over both cached network rows and downloaded snapshots:
+  // a revoked/deleted shared expense must never render from stale data.
+  const accessDenied = isSharedExpenseAccessDeniedError(query.error)
+  const networkSharedExpense = accessDenied
+    ? undefined
+    : query.data?.sharedExpense
+  const offlineRecord = accessDenied
+    ? undefined
+    : (offline.data?.sharedExpense as
+        | NonNullable<typeof networkSharedExpense>
+        | undefined)
+  const useOfflineSource = Boolean(
+    !networkSharedExpense &&
+    !accessDenied &&
+    offline.meta.source === 'download' &&
+    offline.meta.availability === 'ready' &&
+    offlineRecord,
+  )
+  const sharedExpense =
+    networkSharedExpense ?? (useOfflineSource ? offlineRecord : undefined)
   const showOfflineEmpty = useOfflineWithoutData(!!sharedExpense)
   const showServerEmpty = useServerUnreachableWithoutData(!!sharedExpense)
   const queryPaused =
@@ -98,12 +134,42 @@ export function SharedExpenseDetail({
     void query.refetch()
   }
 
+  if (accessDenied) {
+    return (
+      <NotFoundPage
+        variant="card"
+        title={t('detail.notFoundTitle')}
+        description={t('detail.notFoundDescription')}
+      />
+    )
+  }
+
   if (!sharedExpense && showServerEmpty) {
     return (
       <SharedExpenseUnavailableCard
         variant="unreachable"
         onRetry={refetchSharedExpense}
       />
+    )
+  }
+
+  if (
+    !sharedExpense &&
+    !isOnline &&
+    !showOfflineEmpty &&
+    offline.meta.availability === 'loading'
+  ) {
+    return (
+      <Card>
+        <CardHeader className="hidden sm:flex">
+          <CardTitle>{t('new.title')}</CardTitle>
+        </CardHeader>
+        <CardContent spacing="standalone" className="flex flex-col gap-3">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-24 w-full" />
+        </CardContent>
+      </Card>
     )
   }
 
@@ -327,19 +393,24 @@ export function SharedExpenseDetail({
     accountTimeZone,
     tForm('dateTimePicker.yourTime' as never),
   )
+  const showOnlineControls = isOnline && !useOfflineSource
+  const originalCurrency = resolveSharedExpenseOriginalCurrency(
+    sharedExpense,
+    expense,
+  )
 
   const handleDelete = async () => {
     if (!isOnline) return
     try {
       await deleteMutation.mutateAsync({ sharedExpenseId })
-      clearCachedSharedExpense(utils, sharedExpenseId)
       await Promise.all([
+        utils.sharedExpenses.list.invalidate(),
         utils.sharedExpenses.listForFriend.invalidate(),
         utils.sharedExpenses.friends.invalidate(),
         utils.groups.invalidate(),
         invalidateAccountGroupLists(utils),
       ])
-      clearCachedSharedExpense(utils, sharedExpenseId)
+      clearCachedSharedExpense(queryClient, sharedExpenseId)
       toast({ description: t('detail.deleted'), variant: 'success' })
       await navigate({ to: '/', replace: true })
     } catch (error) {
@@ -466,6 +537,19 @@ export function SharedExpenseDetail({
             className="border-t pt-4"
           />
 
+          {showOnlineControls && !sharedExpense.isDraft ? (
+            <SharedExpenseSettlementAwareness
+              sharedExpenseId={sharedExpenseId}
+            />
+          ) : null}
+
+          <SharedExpenseFxStoredPreview
+            snapshots={sharedExpense.fxSnapshots ?? []}
+            originalCurrency={originalCurrency}
+            participants={participants}
+            currentParticipantId={currentParticipantId}
+          />
+
           {expense.notes?.trim() && (
             <section className="space-y-1 border-t pt-4">
               <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -495,44 +579,145 @@ export function SharedExpenseDetail({
             expenseSplitMode={expense.splitMode}
           />
 
-          <ExpenseAttachmentsPreview documents={expense.documents} />
+          {useOfflineSource ? (
+            <OfflineSharedExpenseAttachments
+              documents={
+                expense.documents as Array<{
+                  id: string
+                  fileName: string | null
+                  contentType: string | null
+                }>
+              }
+            />
+          ) : (
+            <ExpenseAttachmentsPreview documents={expense.documents} />
+          )}
+
+          <SharedExpenseActivityList
+            sharedExpenseId={sharedExpenseId}
+            activities={sharedExpense.activities ?? []}
+            currency={currency}
+            viewerParticipantId={currentParticipantId}
+          />
+
+          <SharedExpenseRecurrenceSection
+            sharedExpenseId={sharedExpenseId}
+            enabled={!useOfflineSource}
+          />
 
           <SharedExpenseComments
             sharedExpenseId={sharedExpenseId}
-            readOnly={!sharedExpense.canEdit}
+            readOnly={!sharedExpense.canEdit || useOfflineSource}
           />
         </CardContent>
-        {(!isOnline || sharedExpense.canDelete || sharedExpense.canEdit) && (
+        {(!isOnline ||
+          useOfflineSource ||
+          sharedExpense.canDelete ||
+          sharedExpense.canEdit) && (
           <CardFooter className="flex flex-wrap items-center gap-2 border-t pt-4">
-            {!isOnline && (
+            {(!isOnline || useOfflineSource) && (
               <output className="block w-full text-sm text-muted-foreground">
                 {tOffline('OfflineReadOnly.reconnectToEdit')}
               </output>
             )}
-            {isOnline && sharedExpense.canDelete && (
+            {showOnlineControls && sharedExpense.canDelete && (
               <DeletePopup
                 onDelete={handleDelete}
                 confirmationTarget={expense.title}
                 className="me-auto shrink-0 px-3 sm:px-4"
               />
             )}
-            {isOnline && sharedExpense.canEdit && (
-              <EditButton
-                label={tPreview('edit')}
-                className="ms-auto min-w-0 px-3 sm:px-4"
-                nativeButton={false}
-                render={
-                  <Link
-                    to="/shared-expenses/$sharedExpenseId/edit"
-                    params={{ sharedExpenseId }}
+            {showOnlineControls && (
+              <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2">
+                <DuplicateSharedExpense
+                  sharedExpense={sharedExpense}
+                  className="min-w-0 px-3 sm:px-4"
+                />
+                {sharedExpense.canEdit &&
+                  account?.id != null &&
+                  sharedExpense.createdByAccountId === account.id && (
+                    <ManageParticipantsButton
+                      sharedExpenseId={sharedExpenseId}
+                      className="min-w-0 px-3 sm:px-4"
+                    />
+                  )}
+                {sharedExpense.canEdit && (
+                  <EditButton
+                    label={tPreview('edit')}
+                    className="min-w-0 px-3 sm:px-4"
+                    nativeButton={false}
+                    render={
+                      <Link
+                        to="/shared-expenses/$sharedExpenseId/edit"
+                        params={{ sharedExpenseId }}
+                      />
+                    }
                   />
-                }
-              />
+                )}
+              </div>
             )}
           </CardFooter>
         )}
       </Card>
     </div>
+  )
+}
+
+function resolveSharedExpenseOriginalCurrency(
+  sharedExpense: { currency: string; currencyCode: string | null },
+  expense: { originalCurrency: string | null; conversionRate: number | null },
+): SharedExpenseFxCurrency {
+  const code = expense.originalCurrency?.trim()
+  if (code && expense.conversionRate) {
+    return sharedExpenseCurrencyFromCode(code)
+  }
+  const currencyCode = sharedExpense.currencyCode?.trim()
+  return {
+    currency: sharedExpense.currency,
+    currencyCode: currencyCode ? currencyCode : null,
+  }
+}
+
+/**
+ * Offline shared-expense attachments: metadata only, never a URL fetch. The
+ * downloaded snapshot does not carry receipt binaries.
+ */
+function OfflineSharedExpenseAttachments({
+  documents,
+}: {
+  documents: Array<{
+    id: string
+    fileName: string | null
+    contentType: string | null
+  }>
+}) {
+  const { t } = useTranslation(undefined, { keyPrefix: 'ExpensePreview' })
+  const { t: tOffline } = useTranslation()
+  if (documents.length === 0) return null
+  return (
+    <section className="space-y-2">
+      <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        {t('attachments', { count: documents.length })}
+      </h3>
+      <ul className="grid gap-1.5">
+        {documents.map((document) => (
+          <li
+            key={document.id}
+            className="rounded-md bg-muted/35 px-3 py-2 text-sm text-muted-foreground"
+          >
+            <span className="font-medium text-foreground">
+              {document.fileName ?? t('attachments', { count: 1 })}
+            </span>
+            {document.contentType && (
+              <span className="ms-2 text-xs">· {document.contentType}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="text-xs text-muted-foreground" role="note">
+        {tOffline('OfflineReadOnly.attachmentsNeedConnection')}
+      </p>
+    </section>
   )
 }
 

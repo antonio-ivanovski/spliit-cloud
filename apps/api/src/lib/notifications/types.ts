@@ -36,7 +36,14 @@ export type EventIdentity =
  */
 export type ActivityNotificationEvent = EventIdentity & {
   type: ActivityType
+  /** Empty string for group-less shared-expense activities. */
   groupId: string
+  /**
+   * Set when the activity belongs to a shared-expense ledger instead of a
+   * Group. Delivery recipients, snapshot labels, and links resolve through the
+   * shared expense scope rather than the group scope.
+   */
+  sharedExpenseId?: string
   actor: { type: ActivityActorType; id: string } | null
   subject: { type: ActivitySubjectType; id: string } | null
   data: ActivityData

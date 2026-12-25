@@ -14,6 +14,7 @@ import {
   hasUnsettledBalances,
 } from '../../../lib/api/balances'
 import { getApiBoss } from '../../../lib/api/boss'
+import { loadFriendLedgerLifecycleState } from '../../../lib/api/friend-ledger-lifecycle'
 import { resumeRecurringExpenseSeries } from '../../../lib/api/recurrence-series'
 import { SPLIIT_SCOPES } from '../../../lib/auth/scopes'
 import { assertGroupNotPendingDeletion } from '../../../lib/group-write-lock'
@@ -36,6 +37,11 @@ import { archiveGroupOutputSchema } from '../../outputs/groups'
  * the same transaction as the archive flip) so the new `Group.archived = true`
  * state matches a zeroed-out ledger. OAuth callers using `force` therefore also
  * need `spliit:expenses:manage` when settlement expenses are required.
+ *
+ * FRIEND ledgers with canonical shared-expense history can be archived only
+ * after their native and derived shared balances are settled. They are never
+ * force-settled into native settlement rows: synthetic shared obligations do
+ * not belong in the pair ledger as fabricated transfers.
  */
 export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
   conditionalScopes: [
@@ -57,7 +63,7 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
   )
   .output(archiveGroupOutputSchema)
   .mutation(async ({ input: { groupId, archived, force = false }, ctx }) => {
-    const { group, member } = await loadGroupWriteContext({
+    const { member } = await loadGroupWriteContext({
       groupId,
       accountId: ctx.auth.user.id,
     })
@@ -67,13 +73,6 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
         message: 'Only admins can archive a group',
       })
     }
-    if (group.groupType === GroupType.FRIEND) {
-      throw new TRPCError({
-        code: 'FORBIDDEN',
-        message: 'friendLedgerNotArchivable',
-      })
-    }
-
     // Every archive decision is made while holding the group row lock. The
     // materializer follows the same Group -> RecurringExpenseSeries order,
     // so a due occurrence cannot be created between the balance precheck and
@@ -89,6 +88,8 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
           ledgerId: true,
           archived: true,
           scheduledDeletionAt: true,
+          groupType: true,
+          friendPairKey: true,
         },
       })
       if (!lockedGroup) {
@@ -99,8 +100,43 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
       const wasAlreadyArchived = lockedGroup.archived
       const willArchive = archived && !wasAlreadyArchived
       const willUnarchive = !archived && wasAlreadyArchived
+      const isFriendLedger = lockedGroup.groupType === GroupType.FRIEND
 
-      if (willArchive && !force) {
+      if (isFriendLedger) {
+        // Preserve the historical rejection for ordinary friend ledgers while
+        // allowing settled shared-history ledgers to be archived/reused.
+        if (!willArchive && !willUnarchive && !wasAlreadyArchived) {
+          throw new TRPCError({
+            code: 'FORBIDDEN',
+            message: 'friendLedgerNotArchivable',
+          })
+        }
+        if (willArchive) {
+          const lifecycle = await loadFriendLedgerLifecycleState(tx, {
+            id: lockedGroup.id,
+            groupType: lockedGroup.groupType,
+            ledgerId: lockedGroup.ledgerId,
+            friendPairKey: lockedGroup.friendPairKey,
+          })
+          if (!lifecycle.hasSharedHistory) {
+            throw new TRPCError({
+              code: 'FORBIDDEN',
+              message: 'friendLedgerNotArchivable',
+            })
+          }
+          if (!lifecycle.isSettled) {
+            // Never fabricate settlement rows from derived shared projections.
+            // Force-archiving still requires a genuinely settled ledger.
+            throw new TRPCError({
+              code: 'PRECONDITION_FAILED',
+              message:
+                'Friend ledger has unsettled shared balances. Settle them before archiving.',
+            })
+          }
+        }
+      }
+
+      if (!isFriendLedger && willArchive && !force) {
         const balances = await getGroupBalances(groupId)
         if (hasUnsettledBalances(balances)) {
           throw new TRPCError({
@@ -114,7 +150,7 @@ export const archiveGroupProcedure = apiProcedure('spliit:groups:delete', {
       let settlementActivities: Awaited<
         ReturnType<typeof createSettlementExpensesForArchive>
       >['activities'] = []
-      if (willArchive && force) {
+      if (!isFriendLedger && willArchive && force) {
         const balances = await getGroupBalances(groupId)
         if (hasUnsettledBalances(balances)) {
           // Force-archive materializes settlement expenses. A group-delete

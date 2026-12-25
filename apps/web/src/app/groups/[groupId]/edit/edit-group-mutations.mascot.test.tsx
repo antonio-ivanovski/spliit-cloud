@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { render } from '@/test/test-utils'
 
 const react = vi.hoisted(() => vi.fn())
+const toast = vi.hoisted(() => vi.fn())
 const captured = vi.hoisted(() => ({
   archive: undefined as
     | {
@@ -27,7 +28,7 @@ vi.mock('@tanstack/react-router', () => ({
 }))
 
 vi.mock('@/components/ui/use-toast', () => ({
-  useToast: () => ({ toast: vi.fn() }),
+  useToast: () => ({ toast }),
 }))
 
 vi.mock('@/lib/invalidate-account-groups', () => ({
@@ -68,9 +69,9 @@ import {
   useDeleteGroupMutation,
 } from './edit-group-mutations'
 
-function HookProbe() {
+function HookProbe({ archiveOnDelete = false }: { archiveOnDelete?: boolean }) {
   useArchiveGroupMutation({ onUnsettledBalances: () => undefined })
-  useDeleteGroupMutation()
+  useDeleteGroupMutation({ archiveOnDelete })
   return null
 }
 
@@ -105,5 +106,28 @@ describe('group mutation mascot reactions', () => {
       } as never,
     )
     expect(react).toHaveBeenCalledWith('acknowledge')
+    expect(toast).toHaveBeenLastCalledWith({
+      description: 'Deletion scheduled in seven days.',
+    })
+  })
+
+  it('uses the archival description instead of a permanent deletion toast when scheduling archival', async () => {
+    toast.mockClear()
+    render(<HookProbe archiveOnDelete />)
+
+    await captured.remove?.onSuccess?.(
+      undefined as never,
+      {
+        groupId: 'group-1',
+      } as never,
+    )
+
+    expect(toast).toHaveBeenCalledWith({
+      description:
+        'This friend ledger has settled shared-expense history. It becomes read-only for seven days and is then archived instead of permanently deleted, preserving its history and settlements. Either of you can cancel during that time.',
+    })
+    expect(toast).not.toHaveBeenCalledWith({
+      description: 'Deletion scheduled in seven days.',
+    })
   })
 })

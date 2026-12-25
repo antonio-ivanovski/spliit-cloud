@@ -239,6 +239,32 @@ export const exportWarningSchema = z.object({
 })
 
 /**
+ * Shared expenses are listed separately from group-ledger `expenses` so a
+ * restore/import never double-counts them as regular group expenses. Each row
+ * keeps the original SharedExpense id, its own currency identity, and the
+ * requesting viewer's share in that currency.
+ */
+const sharedExpense = z.object({
+  sourceId,
+  expenseId: sourceId.nullable().optional(),
+  title: z.string(),
+  expenseDate: z.union([dateOnly, isoDateTime]),
+  expenseTimeZone: z.string().optional(),
+  categoryId: z.string(),
+  // Signed minor units: shared refunds/income are stored as negative amounts.
+  amount: z.number().int(),
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+  originalAmount: z.number().int().nullable(),
+  originalCurrency: z.string().nullable(),
+  conversionRate: z.number().nullable(),
+  conversionSource: z.enum(['EXCHANGE', 'CUSTOM', 'EXACT']).nullable(),
+  splitMode: splitMode.optional(),
+  viewerShare: z.number().int(),
+  viewerPaid: z.number().int().optional(),
+})
+
+/**
  * The portable data for one group, independent of the container that carries
  * it. Account-wide exports can reuse this shape while applying a group-specific
  * archive path prefix to its documents.
@@ -281,6 +307,7 @@ export const spliitGroupExportSnapshotSchema = z.object({
   budgets: z.array(budget),
   recurrenceSeries: z.array(recurrenceSeries),
   expenses: z.array(expense),
+  sharedExpenses: z.array(sharedExpense).optional(),
   orphanDocuments: z.array(exportDocumentSchema),
 })
 

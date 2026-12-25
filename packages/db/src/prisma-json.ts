@@ -29,6 +29,7 @@ import type {
 } from '@spliit/domain/activities'
 import type { NotificationChannel as DomainNotificationChannel } from '@spliit/domain/notifications'
 import type { RecurringExpenseTemplate as DomainRecurringExpenseTemplate } from '@spliit/domain/recurring-expenses'
+import type { SharedExpenseRecurrenceTemplate as DomainSharedExpenseRecurrenceTemplate } from '@spliit/domain/shared-expense-recurrence'
 
 declare global {
   // oxlint-disable-next-line typescript/no-namespace
@@ -39,6 +40,7 @@ declare global {
     type ActivityData = DomainActivityData
     type NotificationChannel = DomainNotificationChannel
     type RecurringExpenseTemplate = DomainRecurringExpenseTemplate
+    type SharedExpenseRecurrenceTemplate = DomainSharedExpenseRecurrenceTemplate
   }
 
   // The generator emits bare (ActivityType) for string-annotated fields

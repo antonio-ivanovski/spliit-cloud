@@ -32,6 +32,12 @@ type Props = {
    */
   viewerParticipantId?: string | null
   currency?: Currency | null
+  /**
+   * When set, the row belongs to a shared expense detail view. Shared expenses
+   * have no group activity route, so no group-expense overlay link is
+   * rendered.
+   */
+  sharedExpenseId?: string
 }
 
 /**
@@ -394,13 +400,14 @@ export function ActivityItem({
   dateStyle,
   viewerParticipantId,
   currency,
+  sharedExpenseId,
 }: Props) {
   const accountPreferences = useSyncedAccountPreferences()
   const accountTimeZone =
     accountPreferences?.timeZone ?? detectDeviceTimeZone() ?? 'UTC'
   const locale = useLocale()
   const { t } = useTranslation(undefined, { keyPrefix: 'Activities' })
-  const expenseExists = activity.expense != null
+  const expenseExists = activity.expense != null && !sharedExpenseId
   const { message, changes } = useMessage(activity)
   const emptyValue = t('expense.changeEmptyValue')
 

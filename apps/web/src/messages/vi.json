@@ -398,8 +398,15 @@
         "button": "Xóa sổ bạn bè",
         "dialog": {
           "title": "Lên lịch xóa sổ bạn bè này?",
-          "description": "Sổ bạn bè với {name} sẽ trở thành chỉ đọc và bị xóa vĩnh viễn sau bảy ngày. Một trong hai bạn có thể hủy việc xóa trước thời hạn đó."
-        }
+          "description": "Sổ bạn bè với {name} sẽ trở thành chỉ đọc và bị xóa vĩnh viễn sau bảy ngày. Một trong hai bạn có thể hủy việc xóa trước thời hạn đó.",
+          "archiveTitle": "Lên lịch lưu trữ sổ bạn bè này?",
+          "archiveDescription": "Sổ bạn bè của bạn với {name} có lịch sử chi phí chia sẻ đã tất toán. Sổ sẽ chuyển sang chỉ đọc trong bảy ngày, rồi được lưu trữ thay vì bị xóa vĩnh viễn. Chi phí, các khoản tất toán và lịch sử chung vẫn được giữ lại. Một trong hai bạn có thể hủy trước thời hạn đó.",
+          "archiveKeptTitle": "Không có gì bị xóa vĩnh viễn",
+          "archiveKeptDescription": "Nếu bạn không hủy, sổ bạn bè sẽ chuyển vào mục Đã lưu trữ và giữ lại:",
+          "archivePrompt": "Để lên lịch lưu trữ sổ bạn bè của bạn với {name}, hãy nhập tên chính xác như hiển thị bên dưới.",
+          "archiveConfirm": "Lên lịch lưu trữ"
+        },
+        "sectionDescriptionArchived": "Sổ bạn bè này có lịch sử chi phí chia sẻ đã tất toán. Sổ sẽ chuyển sang chỉ đọc trong bảy ngày rồi được lưu trữ thay vì bị xóa vĩnh viễn, đồng thời giữ lại lịch sử và các khoản tất toán. Một trong hai bạn có thể hủy trong thời gian đó."
       }
     },
     "archivedBadge": "Đã lưu trữ",
@@ -892,7 +899,18 @@
       "deletionCancelled": "Đã hủy lịch xóa sổ bạn bè với {name}.",
       "deletionCancelledUnnamed": "Đã hủy lịch xóa sổ bạn bè.",
       "deletionCompleted": "Sổ bạn bè với {name} đã bị xóa vĩnh viễn.",
-      "deletionCompletedUnnamed": "Sổ bạn bè đã bị xóa vĩnh viễn."
+      "deletionCompletedUnnamed": "Sổ bạn bè đã bị xóa vĩnh viễn.",
+      "archiveCompleted": "Sổ bạn bè của bạn đã được lưu trữ. Chi phí và các khoản tất toán vẫn có thể xem được.",
+      "archiveCancelled": "Đã hủy lưu trữ. Sổ bạn bè của bạn đã hoạt động trở lại."
+    },
+    "allSharedExpenses": "Tất cả chi phí chia sẻ",
+    "archiveSection": {
+      "friend": {
+        "title": "Lưu trữ sổ bạn bè",
+        "description": "Lưu trữ sẽ đóng băng sổ bạn bè này mà không xóa lịch sử chi phí chia sẻ hay các khoản tất toán. Không thể thêm hoặc sửa chi phí mới, và bạn có thể bỏ lưu trữ bất cứ lúc nào.",
+        "archive": "Lưu trữ sổ bạn bè",
+        "unarchive": "Bỏ lưu trữ sổ bạn bè"
+      }
     }
   },
   "Auth": {
@@ -2301,7 +2319,8 @@
     "invalidColor": "Nhập mã màu hex hợp lệ, ví dụ #1A2B3C.",
     "itemQuantityMaxDecimals": "Số lượng mục hỗ trợ tối đa 3 chữ số thập phân.",
     "itemQuantityPositive": "Số lượng mục phải lớn hơn 0.",
-    "amountPositive": "Số tiền phải lớn hơn 0."
+    "amountPositive": "Số tiền phải lớn hơn 0.",
+    "sharedSettlementNotAllowed": "Không thể sử dụng các khoản tất toán trong chi phí chia sẻ."
   },
   "Categories": {
     "search": "Tìm danh mục…",
@@ -3669,7 +3688,13 @@
       "uploadsWriteTitle": "Tải lên tài liệu",
       "uploadsWriteDescription": "Đính kèm ảnh biên lai và tài liệu khác vào chi tiêu trong các nhóm.",
       "aiScanTitle": "Quét biên lai và ghi chú thoại",
-      "aiScanDescription": "Đọc thông tin chi tiêu từ ảnh biên lai và bản ghi âm giọng nói. Mỗi lần quét đều được tính vào hạn mức sử dụng AI của tài khoản, giống như khi bạn tự quét trong Spliit Cloud."
+      "aiScanDescription": "Đọc thông tin chi tiêu từ ảnh biên lai và bản ghi âm giọng nói. Mỗi lần quét đều được tính vào hạn mức sử dụng AI của tài khoản, giống như khi bạn tự quét trong Spliit Cloud.",
+      "sharedExpensesReadTitle": "Đọc chi phí chia sẻ",
+      "sharedExpensesReadDescription": "Những chi phí chia sẻ bạn chia trực tiếp với bạn bè, bao gồm số tiền, ngày, danh mục, người tham gia và cách chia từng khoản.",
+      "sharedExpensesManageTitle": "Tạo và sửa chi phí chia sẻ",
+      "sharedExpensesManageDescription": "Bắt đầu chi phí chia sẻ với bạn bè, thay đổi bản nháp hoặc chi phí chia sẻ đã xuất bản, và cập nhật những người tham gia.",
+      "sharedExpensesDeleteTitle": "Xóa chi phí chia sẻ",
+      "sharedExpensesDeleteDescription": "Xóa vĩnh viễn chi phí chia sẻ và bỏ các bản nháp. Không thể hoàn tác."
     },
     "login": {
       "missingTitle": "Thiếu yêu cầu cấp quyền",
@@ -4193,7 +4218,10 @@
     "scopeInvitationsManage": "Mời người khác",
     "scopeInvitationsAccept": "Tham gia nhóm",
     "scopeUploadsWrite": "Tải lên tài liệu",
-    "scopeAiScan": "Quét biên lai"
+    "scopeAiScan": "Quét biên lai",
+    "scopeSharedExpensesRead": "Đọc chi phí chia sẻ",
+    "scopeSharedExpensesManage": "Quản lý chi phí chia sẻ",
+    "scopeSharedExpensesDelete": "Xóa chi phí chia sẻ"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud không thể áp dụng bản cập nhật.",
@@ -4834,7 +4862,8 @@
         "title": "Cách lấy dữ liệu xuất ngân hàng",
         "trigger": "CSV ngân hàng của tôi nên trông như thế nào?"
       },
-      "otherAppImporterNote": "Đang nhập chi phí từ Splitwise hoặc ứng dụng khác? Hãy dùng <importer>trình nhập nhóm</importer> và chọn nhóm hiện có để giữ cách chia ban đầu của từng khoản chi."
+      "otherAppImporterNote": "Đang nhập chi phí từ Splitwise hoặc ứng dụng khác? Hãy dùng <importer>trình nhập nhóm</importer> và chọn nhóm hiện có để giữ cách chia ban đầu của từng khoản chi.",
+      "sharedExpenseImportHint": "Đang chia chi phí từ CSV với bạn bè? Hãy nhập các dòng thành chi phí chia sẻ."
     }
   },
   "Sponsor": {
@@ -5351,7 +5380,10 @@
       "participants": "Thành viên",
       "removed": "Đã xóa",
       "backHome": "Về trang chủ",
-      "pageTitle": "Chi phí chia sẻ"
+      "pageTitle": "Chi phí chia sẻ",
+      "duplicate": "Nhân bản",
+      "duplicating": "Đang nhân bản…",
+      "duplicateError": "Không thể nhân bản chi phí chia sẻ này."
     },
     "form": {
       "createTitle": "Chi phí chia sẻ mới",
@@ -5370,7 +5402,7 @@
     },
     "new": {
       "title": "Chia chi phí với bạn bè",
-      "description": "Chọn những người bạn đã có sổ ghi chép một-một với bạn bằng cùng loại tiền tệ.",
+      "description": "Chọn một người bạn để thêm chi phí trực tiếp vào sổ của họ, hoặc chọn nhiều người để chia một chi phí.",
       "currencyLabel": "Tiền tệ",
       "friendsLabel": "Bạn bè",
       "selectedCount": "Bạn bè đã chọn: {count}",
@@ -5379,11 +5411,304 @@
       "creatingDraft": "Đang tạo bản nháp…",
       "selectAtLeastOne": "Chọn ít nhất một người bạn để tiếp tục.",
       "noFriendsTitle": "Chưa có bạn bè để chia chi phí",
-      "noFriendsDescription": "Chi phí chia sẻ sử dụng các sổ ghi chép một-một hiện có giữa bạn và bạn bè với cùng loại tiền tệ. Hãy tạo sổ ghi chép với bạn bè trước, rồi quay lại để chia một khoản chi phí.",
+      "noFriendsDescription": "Chi phí chia sẻ sử dụng các sổ bạn bè một-một của bạn. Hãy tạo sổ bạn bè trước, rồi quay lại để thêm chi phí.",
       "createFriend": "Tạo sổ ghi chép với bạn bè",
       "loadError": "Không thể tải danh sách bạn bè.",
       "retry": "Thử lại",
-      "draftError": "Không thể bắt đầu chi phí chia sẻ."
+      "draftError": "Không thể bắt đầu chi phí chia sẻ.",
+      "addFriend": "Thêm bạn",
+      "searchPlaceholder": "Tìm bạn bè",
+      "searchLabel": "Tìm bạn bè",
+      "clearSearch": "Xóa tìm kiếm",
+      "noSearchResults": "Không có bạn bè nào khớp với \"{query}\".",
+      "showAllFriends": "Hiển thị tất cả bạn bè",
+      "invited": "Đã mời",
+      "recentTitle": "Kết hợp gần đây",
+      "expenseCurrencyLabel": "Loại tiền chi phí",
+      "directLedgerHint": "Chi phí này sẽ được ghi trực tiếp vào sổ bạn bè của bạn với {name}."
+    },
+    "sharedBadge": "Chia sẻ",
+    "pendingInvite": "Lời mời đang chờ",
+    "all": {
+      "title": "Chi phí chia sẻ",
+      "description": "Mọi chi phí bạn chia với bạn bè, tất cả ở một nơi.",
+      "searchPlaceholder": "Tìm chi phí chia sẻ…",
+      "searchLabel": "Tìm chi phí chia sẻ",
+      "clearSearch": "Xóa tìm kiếm",
+      "loadError": "Không thể tải chi phí chia sẻ.",
+      "retry": "Thử lại",
+      "emptyFiltered": "Không có chi phí chia sẻ nào khớp với tìm kiếm.",
+      "empty": "Chưa có chi phí chia sẻ nào.",
+      "emptyDescription": "Chia một chi phí với bạn bè và nó sẽ xuất hiện ở đây."
+    },
+    "fx": {
+      "title": "Nợ đã quy đổi",
+      "description": "Tỷ giá được cố định khi bạn lưu. Hãy xem lại từng loại tiền đích trước khi tiếp tục.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Ngày tỷ giá {date}",
+      "lookupDate": "Tra cứu {date}",
+      "convertedTo": "quy đổi thành {amount}",
+      "manualRequired": "Nhập tỷ giá thủ công cho {code} để tiếp tục.",
+      "manualUnavailable": "Chưa xác định được sổ đích. Hãy thử lại khi có thể kết nối với nhà cung cấp tỷ giá.",
+      "destination": {
+        "none": "Chưa có sổ bạn bè cho cặp này",
+        "noneDescription": "Khoản nợ này vẫn nằm trong sổ chia sẻ cho đến khi sổ bạn bè cho cặp này được tạo."
+      },
+      "manualRateLabel": "Tỷ giá thủ công cho {code}",
+      "manualRateHint": "Để trống để dùng tỷ giá hiện tại.",
+      "manualRateInvalid": "Nhập tỷ giá lớn hơn 0.",
+      "resetRate": "Đặt lại",
+      "resetRateAria": "Đặt lại tỷ giá {code}",
+      "loading": "Đang cập nhật chuyển đổi…",
+      "loadingInitial": "Đang tải các khoản nợ đã quy đổi…",
+      "previousPreview": "Bản xem trước trước đó",
+      "offline": "Kết nối lại để xem trước các khoản nợ đã quy đổi. Tỷ giá sẽ được kiểm tra trước khi bạn có thể lưu.",
+      "invalidObligations": "Hoàn tất cách chia hợp lệ để xem trước các khoản nợ đã quy đổi.",
+      "invalidInput": "Thêm ngày và loại tiền của chi phí để xem trước các khoản nợ đã quy đổi.",
+      "error": {
+        "title": "Không thể tải tỷ giá trực tuyến",
+        "provider": "Nhà cung cấp tỷ giá không khả dụng. Hãy thử lại hoặc nhập tỷ giá thủ công cho loại tiền đích.",
+        "generic": "Không thể xem trước các khoản nợ đã quy đổi.",
+        "retry": "Thử lại"
+      },
+      "impact": {
+        "title": "Thay đổi so với bản đã lưu",
+        "description": "So với chi phí đã lưu. Không có gì thay đổi cho đến khi bạn lưu.",
+        "noChanges": "Không có thay đổi về nợ hay tỷ giá.",
+        "loading": "Đang tải chuyển đổi đã lưu…",
+        "debtsTitle": "Thay đổi khoản nợ",
+        "ratesTitle": "Thay đổi tỷ giá",
+        "pair": "{from} → {to}",
+        "original": "Nguyên tệ",
+        "converted": "Đã quy đổi",
+        "before": "Đã lưu: {value}",
+        "after": "Mới: {value}",
+        "none": "Chưa đặt",
+        "unavailable": "Không thể tải chuyển đổi đã lưu để so sánh.",
+        "waiting": "Đang chờ chuyển đổi cập nhật để so sánh.",
+        "status": {
+          "changed": "Đã thay đổi",
+          "added": "Đã thêm",
+          "removed": "Đã xóa"
+        }
+      },
+      "pending": {
+        "badge": "Chờ chấp nhận",
+        "hint": "Chỉ được ghi nhận sau khi {name} chấp nhận."
+      },
+      "saved": {
+        "title": "Tỷ giá đã lưu",
+        "description": "Các tỷ giá này được lưu cùng chi phí. Không tra cứu tỷ giá trực tuyến."
+      },
+      "source": {
+        "market": "Tỷ giá thị trường",
+        "manual": "Tỷ giá thủ công",
+        "sameCurrency": "Cùng loại tiền",
+        "unavailable": "Không có tỷ giá"
+      },
+      "destinationPickerLabel": "Thêm loại tiền đích",
+      "destinationPickerPlaceholder": "Chọn một loại tiền",
+      "destinationPickerHint": "Chọn loại tiền của sổ để quy đổi sang. Các loại tiền của sổ bạn bè được gợi ý khi có sẵn."
+    },
+    "import": {
+      "success": "Đã nhập {imported} chi phí chia sẻ.",
+      "importError": "Không thể hoàn tất nhập dữ liệu.",
+      "title": "Nhập chi phí chia sẻ",
+      "description": "Đưa dữ liệu xuất từ Spliit, Splitwise, Cospend, Tricount hoặc Settle Up vào chi phí chia sẻ với bạn bè.",
+      "successTitle": "Nhập hoàn tất",
+      "offline": "Kết nối internet để nhập chi phí chia sẻ.",
+      "errorTitle": "Dữ liệu nhập cần xem lại",
+      "loadFriendsError": "Không thể tải các sổ bạn bè của bạn.",
+      "fileLabel": "Tệp xuất",
+      "parsing": "Đang đọc tệp xuất…",
+      "fileHint": "CSV hoặc JSON Spliit. Tệp được xử lý trên thiết bị này.",
+      "sourceLabel": "Nhóm cần nhập",
+      "mappingTitle": "Ai là ai",
+      "mappingDescription": "Ghép từng người trong tệp với bạn hoặc một sổ bạn bè. Lời mời đang chờ được hỗ trợ.",
+      "choosePerson": "Chọn người",
+      "you": "Bạn",
+      "invitedSuffix": "Đã mời",
+      "noSelection": "Chọn ít nhất một chi phí hợp lệ.",
+      "fixSelectedRows": "Sửa hoặc bỏ chọn các dòng có vấn đề để nhập.",
+      "done": "Hoàn tất",
+      "cancel": "Đóng",
+      "parseError": "Không thể đọc nội dung tệp.",
+      "duplicate": {
+        "error": "Không thể kiểm tra trùng lặp.",
+        "importAnyway": "Vẫn nhập",
+        "checking": "Đang kiểm tra trùng lặp…",
+        "retry": "Kiểm tra lại"
+      },
+      "importing": "Đang nhập…",
+      "importButton": "Nhập {selected} chi phí chia sẻ",
+      "missingMappings": "Gán mọi người được dùng trong các chi phí đã chọn.",
+      "rowsTitle": "Chi phí cần nhập",
+      "rowsDescription": "Chọn các chi phí để tạo thành chi phí chia sẻ.",
+      "selectedCount": "Đã chọn {selected}/{total}",
+      "noRows": "Không tìm thấy chi phí nào trong tệp này.",
+      "issues": {
+        "missingTitle": "Tiêu đề cần ít nhất hai ký tự.",
+        "invalidAmount": "Số tiền phải khác 0.",
+        "invalidDate": "Ngày không hợp lệ.",
+        "settlementCategory": "Không thể nhập các dòng tất toán.",
+        "missingCurrency": "Thiếu loại tiền.",
+        "unmappedParticipant": "Gán mọi người trên dòng này.",
+        "noFriend": "Gán ít nhất một người vào một sổ bạn bè.",
+        "currencyMismatch": "Không thể dùng loại tiền {currency} với loại tiền của sổ bạn bè ({friendCurrency}).",
+        "invalidShares": "Phần chia không hợp lệ."
+      },
+      "trigger": "Nhập chi phí chia sẻ"
+    },
+    "manageParticipants": {
+      "trigger": "Quản lý người tham gia",
+      "title": "Quản lý người tham gia",
+      "description": "Thêm hoặc xóa người trong chi phí chia sẻ này. Xem lại phần chia đã cập nhật trước khi lưu.",
+      "loading": "Đang tải người tham gia…",
+      "loadError": "Không thể tải người tham gia.",
+      "noAccess": "Bạn không thể quản lý người tham gia của chi phí chia sẻ này.",
+      "retry": "Thử lại",
+      "offline": "Kết nối lại để thực hiện thay đổi",
+      "currentTitle": "Trong chi phí này",
+      "currentDescription": "Bỏ chọn những người không còn thuộc chi phí chia sẻ này.",
+      "creatorBadge": "Người tạo",
+      "pendingBadge": "Lời mời đang chờ",
+      "removingBadge": "Đang xóa",
+      "addedBadge": "Đang thêm",
+      "restoredBadge": "Thêm lại",
+      "removeLabel": "Xóa {name}",
+      "removeShort": "Xóa",
+      "removeAddedLabel": "Xóa {name} khỏi danh sách thêm",
+      "noSearchResults": "Không có bạn bè nào khớp với tìm kiếm.",
+      "selectEveryone": "Chọn tất cả",
+      "balanceSummary": "Đã trả {paid} · Phần {share}",
+      "afterBalanceSummary": "Sau: Đã trả {paid} · Phần {share}",
+      "newParticipantHint": "Người tham gia mới",
+      "redirectNote": "Số tiền được chia đều cho những người bạn chọn.",
+      "addTitle": "Thêm người",
+      "addDescription": "Chọn những người bạn đã có sổ bạn bè chung, kể cả lời mời đang chờ.",
+      "searchPlaceholder": "Tìm bạn bè…",
+      "noFriendsTitle": "Không còn người nào để thêm",
+      "noFriendsDescription": "Tất cả những người bạn có thể chia sẻ đều đã có trong chi phí này.",
+      "addFriendLabel": "Thêm {name}",
+      "addPrefix": "Thêm ",
+      "friendPendingMeta": "Lời mời đang chờ · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Đưa người mới vào cách chia",
+      "includeAddedDescription": "Phần của họ được chia đều theo cách chia hiện tại; các tỷ lệ hiện có không đổi.",
+      "reallocateTitle": "Phân bổ lại số tiền của {name}",
+      "reallocatePaidByLabel": "Đã trả {amount}",
+      "reallocatePaidByHelp": "Chọn người tiếp nhận khoản đã trả này. Khoản tiền được chia đều cho những người bạn chọn.",
+      "reallocatePaidForLabel": "Phần {amount}",
+      "reallocatePaidForHelp": "Chọn người nhận phần chia này. Phần được chia đều cho những người bạn chọn.",
+      "reallocateTargetsLegend": "Chọn người nhận",
+      "preview": "Xem trước thay đổi",
+      "previewing": "Đang xem trước…",
+      "save": "Lưu thay đổi",
+      "saving": "Đang lưu…",
+      "cancel": "Hủy",
+      "previewReady": "Phần chia đã sẵn sàng để lưu.",
+      "previewBlocked": "Hoàn tất phân bổ lại trước khi lưu.",
+      "previewHint": "Xem trước thay đổi để thấy chính xác phần chia đã cập nhật trước khi lưu.",
+      "previewError": "Không thể xem trước những thay đổi này.",
+      "saveError": "Không thể lưu thay đổi người tham gia.",
+      "saved": "Đã cập nhật người tham gia.",
+      "conflict": "Chi phí chia sẻ này đã thay đổi trong lúc bạn chỉnh sửa. Hãy đóng và mở lại để tải bản mới nhất.",
+      "noChanges": "Chọn ít nhất một người để thêm hoặc xóa.",
+      "blockers": {
+        "cannotRemoveCreator": "Bạn không thể tự xóa mình khỏi chi phí chia sẻ.",
+        "cannotRemoveLastParticipant": "Chi phí chia sẻ cần ít nhất hai người tham gia.",
+        "paidByReallocationRequired": "Chọn người tiếp nhận số tiền đã trả của {name}.",
+        "paidForReallocationRequired": "Chọn người nhận phần được gán cho {name}.",
+        "duplicateReallocationInstruction": "Mỗi người tham gia chỉ có thể thiết lập một lần phân bổ lại.",
+        "duplicateReallocationTarget": "Một người nhận chỉ có thể xuất hiện một lần trong lần phân bổ lại.",
+        "emptyReallocationTargets": "Chọn ít nhất một người để nhận khoản tiền được phân bổ lại.",
+        "invalidReallocationTarget": "Chỉ chọn những người tham gia còn lại hoặc mới được thêm.",
+        "invalidShares": "Kết quả chia phần không hợp lệ.",
+        "unknownReallocationParticipant": "Phân bổ lại đang nhắc đến một người tham gia không bị xóa.",
+        "unknownRemovedParticipant": "Người tham gia đang bị xóa không còn hoạt động."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Nhập khoảng lặp lại từ 1 đến 99.",
+      "countInvalid": "Nhập ít nhất một lần.",
+      "endDateInvalid": "Chọn ngày kết thúc.",
+      "saveError": "Không thể lưu lịch lặp lại.",
+      "actionError": "Không thể cập nhật lịch lặp lại.",
+      "title": "Lặp lại chi phí này",
+      "description": "Biến chi phí chia sẻ này thành lịch lặp lại.",
+      "ruleSummary": "Mỗi {interval} {frequency}",
+      "occurrenceCount": "Đã tạo: {created}",
+      "nextOccurrence": "Lần tiếp theo: {date}",
+      "completedDescription": "Lịch lặp lại này đã kết thúc.",
+      "cancelledDescription": "Các lần sắp tới đã bị hủy.",
+      "creatorOnly": "Chỉ người tạo mới có thể quản lý lịch lặp lại.",
+      "intervalLabel": "Lặp lại mỗi",
+      "frequencyLabel": "Tần suất",
+      "endLabel": "Kết thúc",
+      "countLabel": "Số lần",
+      "endDateLabel": "Ngày kết thúc",
+      "saving": "Đang lưu…",
+      "saveSchedule": "Lưu lịch",
+      "startRepeating": "Bắt đầu lặp lại",
+      "cancelEdit": "Hủy",
+      "pausing": "Đang tạm dừng…",
+      "pause": "Tạm dừng",
+      "resuming": "Đang tiếp tục…",
+      "resume": "Tiếp tục",
+      "editSchedule": "Sửa lịch",
+      "cancelSchedule": "Hủy lịch",
+      "cancelConfirmTitle": "Hủy lịch lặp lại này?",
+      "cancelConfirmDescription": "Các lần đã tạo vẫn nằm trong lịch sử. Sẽ không có lần mới nào được tạo.",
+      "cancelling": "Đang hủy…",
+      "cancelConfirmAction": "Hủy các lần sắp tới",
+      "cancelConfirmKeep": "Giữ lịch",
+      "endOption": {
+        "INDEFINITE": "Không bao giờ",
+        "COUNT": "Sau một số lần",
+        "DATE": "Vào một ngày"
+      },
+      "frequencyOption": {
+        "DAILY": "Hàng ngày",
+        "WEEKLY": "Hàng tuần",
+        "MONTHLY": "Hàng tháng",
+        "YEARLY": "Hàng năm"
+      },
+      "frequencyUnit": {
+        "DAILY": "ngày",
+        "WEEKLY": "tuần",
+        "MONTHLY": "tháng",
+        "YEARLY": "năm"
+      },
+      "notScheduled": "Chưa lên lịch",
+      "loadError": "Không thể tải lịch lặp lại.",
+      "loading": "Đang tải lịch lặp lại…",
+      "manageDescription": "Thiết lập hoặc quản lý cách chi phí này lặp lại.",
+      "manageTitle": "Lịch lặp lại",
+      "status": {
+        "ACTIVE": "Đang hoạt động",
+        "PAUSED": "Đã tạm dừng",
+        "COMPLETED": "Đã hoàn tất",
+        "CANCELLED": "Đã hủy"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Trạng thái tất toán",
+      "scopeNote": "Trạng thái tất toán phản ánh toàn bộ từng sổ bạn bè, bao gồm các chi phí chia sẻ khác và các khoản tất toán. Nó không đánh dấu riêng chi phí này là đã trả hay đã tất toán.",
+      "thisExpenseOwesYou": "{name} nợ bạn {amount} trong chi phí này.",
+      "thisExpenseYouOwe": "Bạn nợ {name} {amount} trong chi phí này.",
+      "pendingBadge": "Lời mời đang chờ",
+      "ledgerSettled": "Đã tất toán với {name} trong sổ bạn bè của bạn.",
+      "ledgerYouOwe": "Trong toàn bộ sổ bạn bè của bạn, bạn nợ {name} {amount}.",
+      "ledgerOwesYou": "Trong toàn bộ sổ bạn bè của bạn, {name} nợ bạn {amount}.",
+      "ledgerUnknown": "Chưa thể xác nhận trạng thái tất toán với {name}.",
+      "unknownMissingFx": "Chi phí này không thể chuyển đổi sang loại tiền của sổ bạn bè, vì vậy có thể không được tính vào số dư đó.",
+      "unknownProjection": "Chi phí này chưa được phản ánh trong sổ bạn bè đó, vì vậy có thể không được tính vào số dư đó.",
+      "pendingNote": "Đây là sổ bạn bè đang chờ lời mời.",
+      "ledgerUnavailable": "Không có sổ bạn bè nào để kiểm tra tất toán với {name}.",
+      "openLedger": "Mở sổ bạn bè",
+      "openLedgerLabel": "Mở sổ bạn bè với {name}",
+      "openPendingLedger": "Mở sổ bạn bè đang chờ",
+      "openPendingLedgerLabel": "Mở sổ bạn bè đang chờ với {name}"
     }
   }
 }

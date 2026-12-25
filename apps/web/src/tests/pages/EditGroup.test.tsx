@@ -17,6 +17,19 @@ const mocks = vi.hoisted(() => ({
   mockUseCurrentAccount: vi.fn((): { data: { id: string } | null } => ({
     data: null,
   })),
+  mockGetDetailsUseQuery: vi.fn(() => ({
+    data: null as null | {
+      friendLedgerLifecycle?: {
+        hasSharedHistory: boolean
+        isSettled: boolean
+      } | null
+    },
+    isLoading: false,
+  })),
+  mockUseDeleteGroupMutation: vi.fn(() => ({
+    isPending: false,
+    mutate: vi.fn(),
+  })),
 }))
 
 vi.mock('@/app/groups/[groupId]/current-group-context', () => ({
@@ -48,7 +61,7 @@ vi.mock('@/trpc/client', () => ({
     },
     groups: {
       getDetails: {
-        useQuery: vi.fn(() => ({ data: null, isLoading: false })),
+        useQuery: mocks.mockGetDetailsUseQuery,
       },
       splitPresets: {
         list: {
@@ -109,7 +122,7 @@ vi.mock('@/trpc/client', () => ({
 vi.mock('@/app/groups/[groupId]/edit/edit-group-mutations', () => ({
   useUpdateGroupMutation: vi.fn(() => ({ mutateAsync: vi.fn() })),
   useArchiveGroupMutation: vi.fn(() => ({ isPending: false, mutate: vi.fn() })),
-  useDeleteGroupMutation: vi.fn(() => ({ isPending: false, mutate: vi.fn() })),
+  useDeleteGroupMutation: mocks.mockUseDeleteGroupMutation,
 }))
 
 vi.mock('@/components/group-form', () => ({
@@ -154,7 +167,12 @@ vi.mock('@/components/force-archive-dialog', () => ({
 }))
 
 vi.mock('@/app/groups/[groupId]/edit/delete-group-dialog', () => ({
-  DeleteGroupDialog: () => null,
+  DeleteGroupDialog: (props: { archiveOnDelete?: boolean }) => (
+    <div
+      data-testid="delete-group-dialog"
+      data-archive-on-delete={String(!!props.archiveOnDelete)}
+    />
+  ),
 }))
 
 vi.mock('@/app/groups/[groupId]/edit/group-view-link-card', () => ({
@@ -209,6 +227,10 @@ describe('EditGroup', () => {
     mocks.mockUseOnlineStatus.mockReturnValue(true)
     mocks.mockUseOfflineWithoutData.mockReturnValue(false)
     mocks.mockUseCurrentAccount.mockReturnValue({ data: null })
+    mocks.mockGetDetailsUseQuery.mockReturnValue({
+      data: null,
+      isLoading: false,
+    })
     setFriendGroup()
     mocks.mockSplitPresetsList.mockReturnValue({
       data: {
@@ -248,6 +270,97 @@ describe('EditGroup', () => {
     expect(
       screen.getByRole('button', { name: 'Delete friend ledger' }),
     ).toBeInTheDocument()
+    expect(mocks.mockUseDeleteGroupMutation).toHaveBeenCalledWith({
+      archiveOnDelete: false,
+    })
+  })
+
+  it('shows the friend ledger archive affordance and transparent archival confirmation when settled shared history exists', () => {
+    mocks.mockGetDetailsUseQuery.mockReturnValue({
+      data: {
+        friendLedgerLifecycle: {
+          hasSharedHistory: true,
+          isSettled: true,
+        },
+      },
+      isLoading: false,
+    })
+    render(<EditGroup />)
+
+    expect(
+      screen.getByRole('heading', { name: 'Archive friend ledger' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Archiving freezes this friend ledger without removing its shared-expense history or settlements. No new expenses can be added or modified, and you can unarchive it at any time.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Archive friend ledger' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'This friend ledger has settled shared-expense history. It becomes read-only for seven days and is then archived instead of permanently deleted, preserving its history and settlements. Either of you can cancel during that time.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/before permanent deletion/i),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('delete-group-dialog')).toHaveAttribute(
+      'data-archive-on-delete',
+      'true',
+    )
+    expect(mocks.mockUseDeleteGroupMutation).toHaveBeenCalledWith({
+      archiveOnDelete: true,
+    })
+  })
+
+  it('shows an unarchive affordance for an archived eligible friend ledger', () => {
+    const context = mocks.mockUseCurrentGroup()
+    mocks.mockUseCurrentGroup.mockReturnValue({
+      ...context,
+      group: { ...context.group, archived: true },
+    })
+    mocks.mockGetDetailsUseQuery.mockReturnValue({
+      data: {
+        friendLedgerLifecycle: {
+          hasSharedHistory: true,
+          isSettled: true,
+        },
+      },
+      isLoading: false,
+    })
+    render(<EditGroup />)
+
+    expect(
+      screen.getByRole('button', { name: 'Unarchive friend ledger' }),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps the friend archive affordance hidden while shared-history balances are unsettled', () => {
+    mocks.mockGetDetailsUseQuery.mockReturnValue({
+      data: {
+        friendLedgerLifecycle: {
+          hasSharedHistory: true,
+          isSettled: false,
+        },
+      },
+      isLoading: false,
+    })
+    render(<EditGroup />)
+
+    expect(
+      screen.queryByRole('heading', { name: 'Archive friend ledger' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'This friend ledger becomes read-only for seven days before permanent deletion. Either of you can cancel during that time.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByTestId('delete-group-dialog')).toHaveAttribute(
+      'data-archive-on-delete',
+      'false',
+    )
   })
 
   it('hides the group name field for FRIEND groups', () => {

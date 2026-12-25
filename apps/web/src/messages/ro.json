@@ -714,8 +714,15 @@
         "button": "Șterge registrul de prieten",
         "dialog": {
           "title": "Programezi ștergerea acestui registru de prieten?",
-          "description": "Registrul tău de prieten cu {name} va deveni doar în citire și va fi șters definitiv în șapte zile. Oricare dintre voi poate anula ștergerea înainte de atunci."
-        }
+          "description": "Registrul tău de prieten cu {name} va deveni doar în citire și va fi șters definitiv în șapte zile. Oricare dintre voi poate anula ștergerea înainte de atunci.",
+          "archiveTitle": "Programezi arhivarea acestui registru de prieten?",
+          "archiveDescription": "Registrul tău de prieten cu {name} are un istoric de cheltuieli partajate decontat. Devine doar citire timp de șapte zile, apoi este arhivat în loc să fie șters definitiv. Cheltuielile, decontările și istoricul partajat sunt păstrate. Oricare dintre voi poate anula înainte de atunci.",
+          "archiveKeptTitle": "Nimic nu va fi șters definitiv",
+          "archiveKeptDescription": "Dacă nu anulezi, registrul de prieten trece în Arhivate și păstrează:",
+          "archivePrompt": "Pentru a programa arhivarea registrului tău de prieten cu {name}, introdu numele exact așa cum este afișat mai jos.",
+          "archiveConfirm": "Programează arhivarea"
+        },
+        "sectionDescriptionArchived": "Acest registru de prieten are un istoric de cheltuieli partajate decontat. Devine doar citire timp de șapte zile și apoi este arhivat în loc să fie șters definitiv, păstrând istoricul și decontările. Oricare dintre voi poate anula în acest timp."
       }
     },
     "createGroupCard": {
@@ -794,7 +801,18 @@
       "deletionCancelled": "Ștergerea programată pentru registrul tău de prieten cu {name} a fost anulată.",
       "deletionCancelledUnnamed": "Ștergerea programată pentru registrul tău de prieten a fost anulată.",
       "deletionCompleted": "Registrul tău de prieten cu {name} a fost șters definitiv.",
-      "deletionCompletedUnnamed": "Registrul tău de prieten a fost șters definitiv."
+      "deletionCompletedUnnamed": "Registrul tău de prieten a fost șters definitiv.",
+      "archiveCompleted": "Registrul tău de prieten a fost arhivat. Cheltuielile și decontările sunt încă disponibile.",
+      "archiveCancelled": "Arhivarea a fost anulată. Registrul tău de prieten este din nou activ."
+    },
+    "allSharedExpenses": "Toate cheltuielile partajate",
+    "archiveSection": {
+      "friend": {
+        "title": "Arhivează registrul de prieten",
+        "description": "Arhivarea îngheață acest registru de prieten fără a elimina istoricul cheltuielilor partajate sau decontările. Nu pot fi adăugate sau modificate cheltuieli noi și îl poți dezarhiva oricând.",
+        "archive": "Arhivează registrul de prieten",
+        "unarchive": "Dezarhivează registrul de prieten"
+      }
     }
   },
   "GroupForm": {
@@ -1590,7 +1608,8 @@
     "invalidColor": "Introduceți o culoare hexazecimală validă, de exemplu #1A2B3C.",
     "itemQuantityMaxDecimals": "Cantitatea elementului acceptă maximum trei zecimale.",
     "itemQuantityPositive": "Cantitatea elementului trebuie să fie mai mare decât zero.",
-    "amountPositive": "Suma trebuie să fie mai mare decât zero."
+    "amountPositive": "Suma trebuie să fie mai mare decât zero.",
+    "sharedSettlementNotAllowed": "Plățile de decontare nu pot fi folosite în cheltuieli partajate."
   },
   "Categories": {
     "search": "Căutați categorie…",
@@ -3623,7 +3642,13 @@
       "uploadsWriteTitle": "Încarcă documente",
       "uploadsWriteDescription": "Atașează fotografii ale bonurilor și alte documente la cheltuielile grupurilor tale.",
       "aiScanTitle": "Scanează bonuri și note vocale",
-      "aiScanDescription": "Citește detaliile cheltuielilor din fotografii ale bonurilor și înregistrări vocale. Fiecare scanare se scade din limita de utilizare AI a contului tău, la fel ca atunci când scanezi direct în Spliit Cloud."
+      "aiScanDescription": "Citește detaliile cheltuielilor din fotografii ale bonurilor și înregistrări vocale. Fiecare scanare se scade din limita de utilizare AI a contului tău, la fel ca atunci când scanezi direct în Spliit Cloud.",
+      "sharedExpensesReadTitle": "Citește cheltuielile partajate",
+      "sharedExpensesReadDescription": "Cheltuieli partajate pe care le împarți direct cu prietenii, inclusiv sumele, datele, categoriile, participanții și modul în care este împărțită fiecare.",
+      "sharedExpensesManageTitle": "Creează și editează cheltuieli partajate",
+      "sharedExpensesManageDescription": "Începe cheltuieli partajate cu prietenii, modifică ciorne sau cheltuieli partajate publicate și actualizează cine este implicat.",
+      "sharedExpensesDeleteTitle": "Șterge cheltuielile partajate",
+      "sharedExpensesDeleteDescription": "Șterge definitiv cheltuielile partajate și abandonează ciornele. Această acțiune nu poate fi anulată."
     },
     "login": {
       "missingTitle": "Cerere de autorizare lipsă",
@@ -4147,7 +4172,10 @@
     "scopeInvitationsManage": "Invită persoane",
     "scopeInvitationsAccept": "Alătură-te grupurilor",
     "scopeUploadsWrite": "Încarcă documente",
-    "scopeAiScan": "Scanează bonuri"
+    "scopeAiScan": "Scanează bonuri",
+    "scopeSharedExpensesRead": "Citește cheltuielile partajate",
+    "scopeSharedExpensesManage": "Gestionează cheltuielile partajate",
+    "scopeSharedExpensesDelete": "Șterge cheltuielile partajate"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud nu a putut aplica actualizarea.",
@@ -4798,7 +4826,8 @@
         "title": "Cum obții exportul bancar",
         "trigger": "Cum ar trebui să arate CSV-ul meu bancar?"
       },
-      "otherAppImporterNote": "Imporți cheltuieli din Splitwise sau din altă aplicație? Folosește <importer>importatorul de grupuri</importer> și selectează un grup existent pentru a păstra împărțirea originală a fiecărei cheltuieli."
+      "otherAppImporterNote": "Imporți cheltuieli din Splitwise sau din altă aplicație? Folosește <importer>importatorul de grupuri</importer> și selectează un grup existent pentru a păstra împărțirea originală a fiecărei cheltuieli.",
+      "sharedExpenseImportHint": "Împarți un CSV cu prietenii? Importă rândurile ca cheltuieli partajate."
     }
   },
   "Sponsor": {
@@ -5315,7 +5344,10 @@
       "participants": "Participanți",
       "removed": "Eliminat",
       "backHome": "Înapoi la pagina principală",
-      "pageTitle": "Cheltuială partajată"
+      "pageTitle": "Cheltuială partajată",
+      "duplicate": "Duplică",
+      "duplicating": "Se duplică…",
+      "duplicateError": "Nu s-a putut duplica această cheltuială partajată."
     },
     "form": {
       "createTitle": "Cheltuială partajată nouă",
@@ -5334,7 +5366,7 @@
     },
     "new": {
       "title": "Împarte cheltuieli cu prietenii",
-      "description": "Alege prieteni cu care ai deja un registru de prieten în aceeași monedă.",
+      "description": "Alege un prieten pentru a adăuga o cheltuială direct în registrul său, sau selectează mai mulți pentru a împărți o cheltuială.",
       "currencyLabel": "Monedă",
       "friendsLabel": "Prieteni",
       "selectedCount": "Prieteni selectați: {count}",
@@ -5343,11 +5375,304 @@
       "creatingDraft": "Se creează ciorna…",
       "selectAtLeastOne": "Selectează cel puțin un prieten pentru a continua.",
       "noFriendsTitle": "Încă nu ai prieteni cu care să împarți",
-      "noFriendsDescription": "Cheltuielile partajate folosesc registrele tale individuale de prieten existente în aceeași monedă. Creează mai întâi un registru de prieten, apoi revino pentru a împărți o cheltuială.",
+      "noFriendsDescription": "Cheltuielile partajate folosesc registrele tale individuale de prieteni. Creează mai întâi un registru de prieten, apoi revino pentru a adăuga o cheltuială.",
       "createFriend": "Creează un registru de prieten",
       "loadError": "Nu s-au putut încărca prietenii tăi.",
       "retry": "Reîncearcă",
-      "draftError": "Nu s-a putut începe cheltuiala partajată."
+      "draftError": "Nu s-a putut începe cheltuiala partajată.",
+      "addFriend": "Adaugă prieten",
+      "searchPlaceholder": "Caută prieteni",
+      "searchLabel": "Caută prieteni",
+      "clearSearch": "Șterge căutarea",
+      "noSearchResults": "Niciun prieten nu corespunde cu \"{query}\".",
+      "showAllFriends": "Arată toți prietenii",
+      "invited": "Invitat",
+      "recentTitle": "Combinații recente",
+      "expenseCurrencyLabel": "Moneda cheltuielii",
+      "directLedgerHint": "Această cheltuială va fi înregistrată direct în registrul tău de prieten cu {name}."
+    },
+    "sharedBadge": "Partajată",
+    "pendingInvite": "Invitație în așteptare",
+    "all": {
+      "title": "Cheltuieli partajate",
+      "description": "Toate cheltuielile pe care le împarți cu prietenii, într-un singur loc.",
+      "searchPlaceholder": "Caută cheltuieli partajate…",
+      "searchLabel": "Caută cheltuieli partajate",
+      "clearSearch": "Șterge căutarea",
+      "loadError": "Nu s-au putut încărca cheltuielile partajate.",
+      "retry": "Reîncearcă",
+      "emptyFiltered": "Nicio cheltuială partajată nu corespunde căutării tale.",
+      "empty": "Încă nu există cheltuieli partajate.",
+      "emptyDescription": "Împarte o cheltuială cu prietenii și va apărea aici."
+    },
+    "fx": {
+      "title": "Datorii convertite",
+      "description": "Cursurile sunt blocate când salvezi. Verifică fiecare monedă de destinație înainte de a continua.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Data cursului {date}",
+      "lookupDate": "Căutare {date}",
+      "convertedTo": "convertit în {amount}",
+      "manualRequired": "Introdu un curs manual pentru {code} pentru a continua.",
+      "manualUnavailable": "Încă nu se cunoaște niciun registru de destinație. Reîncearcă atunci când furnizorul de cursuri este disponibil.",
+      "destination": {
+        "none": "Încă nu există un registru între cei doi",
+        "noneDescription": "Această datorie rămâne în registrul partajat până când există registrul între cei doi."
+      },
+      "manualRateLabel": "Curs manual pentru {code}",
+      "manualRateHint": "Lasă gol pentru a folosi cursul actual.",
+      "manualRateInvalid": "Introdu un curs mai mare decât zero.",
+      "resetRate": "Resetează",
+      "resetRateAria": "Resetează cursul pentru {code}",
+      "loading": "Se actualizează conversia…",
+      "loadingInitial": "Se încarcă datoriile convertite…",
+      "previousPreview": "Previzualizarea anterioară",
+      "offline": "Reconectează-te pentru a previzualiza datoriile convertite. Cursurile vor fi verificate înainte de a putea salva.",
+      "invalidObligations": "Finalizează o împărțire validă pentru a previzualiza datoriile convertite.",
+      "invalidInput": "Adaugă o dată și o monedă cheltuielii pentru a previzualiza datoriile convertite.",
+      "error": {
+        "title": "Nu s-au putut încărca cursurile în timp real",
+        "provider": "Furnizorul cursului de schimb nu este disponibil. Reîncearcă sau introdu un curs manual pentru moneda de destinație.",
+        "generic": "Nu s-au putut previzualiza datoriile convertite.",
+        "retry": "Reîncearcă"
+      },
+      "impact": {
+        "title": "Modificări față de versiunea salvată",
+        "description": "În comparație cu cheltuiala salvată. Nimic nu se schimbă până nu salvezi.",
+        "noChanges": "Fără modificări ale datoriilor sau cursurilor.",
+        "loading": "Se încarcă conversia salvată…",
+        "debtsTitle": "Modificări ale datoriilor",
+        "ratesTitle": "Modificări ale cursurilor",
+        "pair": "{from} → {to}",
+        "original": "Valoare originală",
+        "converted": "Convertit",
+        "before": "Salvat: {value}",
+        "after": "Nou: {value}",
+        "none": "Nesetat",
+        "unavailable": "Nu s-a putut încărca conversia salvată pentru comparație.",
+        "waiting": "Se așteaptă conversia actualizată pentru comparație.",
+        "status": {
+          "changed": "Modificat",
+          "added": "Adăugat",
+          "removed": "Eliminat"
+        }
+      },
+      "pending": {
+        "badge": "În așteptare pentru acceptare",
+        "hint": "Se materializează doar după ce {name} acceptă."
+      },
+      "saved": {
+        "title": "Cursuri de schimb salvate",
+        "description": "Aceste cursuri au fost salvate cu cheltuiala. Nu se face nicio căutare de cursuri în timp real."
+      },
+      "source": {
+        "market": "Curs de piață",
+        "manual": "Curs manual",
+        "sameCurrency": "Aceeași monedă",
+        "unavailable": "Curs indisponibil"
+      },
+      "destinationPickerLabel": "Adaugă o monedă de destinație",
+      "destinationPickerPlaceholder": "Selectează o monedă",
+      "destinationPickerHint": "Alege moneda registrului în care vrei să convertești. Monedele registrelor de prieteni sunt sugerate când sunt disponibile."
+    },
+    "import": {
+      "success": "{imported} cheltuieli partajate importate.",
+      "importError": "Importul nu a putut fi finalizat.",
+      "title": "Importă cheltuieli partajate",
+      "description": "Adu un export Spliit, Splitwise, Cospend, Tricount sau Settle Up în cheltuielile partajate cu prietenii.",
+      "successTitle": "Import finalizat",
+      "offline": "Conectează-te la internet pentru a importa cheltuieli partajate.",
+      "errorTitle": "Importul necesită atenție",
+      "loadFriendsError": "Nu s-au putut încărca registrele tale de prieteni.",
+      "fileLabel": "Fișier de export",
+      "parsing": "Se citește exportul…",
+      "fileHint": "CSV sau JSON Spliit. Fișierele sunt analizate pe acest dispozitiv.",
+      "sourceLabel": "Grup de importat",
+      "mappingTitle": "Cine este cine",
+      "mappingDescription": "Asociază fiecare persoană din fișier cu tine sau cu un registru de prieten. Sunt acceptate invitațiile în așteptare.",
+      "choosePerson": "Alege persoana",
+      "you": "Tu",
+      "invitedSuffix": "Invitat",
+      "noSelection": "Selectează cel puțin o cheltuială validă.",
+      "fixSelectedRows": "Corectează sau deselectează rândurile cu probleme pentru a importa.",
+      "done": "Gata",
+      "cancel": "Închide",
+      "parseError": "Fișierul nu a putut fi analizat.",
+      "duplicate": {
+        "error": "Nu s-au putut verifica duplicatele.",
+        "importAnyway": "Importă oricum",
+        "checking": "Se verifică duplicatele…",
+        "retry": "Reîncearcă verificarea"
+      },
+      "importing": "Se importă…",
+      "importButton": "Importă {selected} cheltuieli partajate",
+      "missingMappings": "Asociază fiecare persoană folosită de cheltuielile selectate.",
+      "rowsTitle": "Cheltuieli de importat",
+      "rowsDescription": "Selectează cheltuielile de creat ca cheltuieli partajate.",
+      "selectedCount": "{selected} din {total} selectate",
+      "noRows": "Nu au fost găsite cheltuieli în acest fișier.",
+      "issues": {
+        "missingTitle": "Titlul trebuie să aibă cel puțin două caractere.",
+        "invalidAmount": "Suma trebuie să fie o valoare diferită de zero.",
+        "invalidDate": "Data nu este validă.",
+        "settlementCategory": "Rândurile de decontare nu pot fi importate.",
+        "missingCurrency": "Lipsește moneda.",
+        "unmappedParticipant": "Asociază fiecare persoană din acest rând.",
+        "noFriend": "Asociază cel puțin o persoană unui registru de prieten.",
+        "currencyMismatch": "Moneda {currency} nu poate fi folosită cu moneda registrului de prieten ({friendCurrency}).",
+        "invalidShares": "Cotele de împărțire nu sunt valide."
+      },
+      "trigger": "Importă cheltuieli partajate"
+    },
+    "manageParticipants": {
+      "trigger": "Gestionează participanții",
+      "title": "Gestionează participanții",
+      "description": "Adaugă sau elimină persoane din această cheltuială partajată. Verifică cotele actualizate înainte de a salva.",
+      "loading": "Se încarcă participanții…",
+      "loadError": "Nu s-au putut încărca participanții.",
+      "noAccess": "Nu poți gestiona participanții la această cheltuială partajată.",
+      "retry": "Reîncearcă",
+      "offline": "Reconectează-te pentru a face modificări",
+      "currentTitle": "În această cheltuială",
+      "currentDescription": "Debifează orice persoană care nu mai trebuie să facă parte din această cheltuială partajată.",
+      "creatorBadge": "Autor",
+      "pendingBadge": "Invitație în așteptare",
+      "removingBadge": "Se elimină",
+      "addedBadge": "Se adaugă",
+      "restoredBadge": "Se adaugă înapoi",
+      "removeLabel": "Elimină {name}",
+      "removeShort": "Elimină",
+      "removeAddedLabel": "Elimină {name} din adăugări",
+      "noSearchResults": "Niciun prieten nu corespunde căutării tale.",
+      "selectEveryone": "Selectează pe toți",
+      "balanceSummary": "Plătit {paid} · Cotă {share}",
+      "afterBalanceSummary": "După: Plătit {paid} · Cotă {share}",
+      "newParticipantHint": "Participant nou",
+      "redirectNote": "Sumele sunt împărțite egal între persoanele pe care le selectezi.",
+      "addTitle": "Adaugă persoane",
+      "addDescription": "Alege prieteni care au deja un registru de prieten cu tine, inclusiv invitații în așteptare.",
+      "searchPlaceholder": "Caută prieteni…",
+      "noFriendsTitle": "Nimeni altcineva de adăugat",
+      "noFriendsDescription": "Toți cei cu care poți împărți sunt deja în această cheltuială.",
+      "addFriendLabel": "Adaugă {name}",
+      "addPrefix": "Adaugă ",
+      "friendPendingMeta": "Invitație în așteptare · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Include persoanele noi în împărțire",
+      "includeAddedDescription": "Cota lor este împărțită egal cu împărțirea actuală; proporțiile existente rămân aceleași.",
+      "reallocateTitle": "Redistribuie sumele lui {name}",
+      "reallocatePaidByLabel": "Plătit {amount}",
+      "reallocatePaidByHelp": "Alege cine preia această plată. Ea este împărțită egal între persoanele pe care le selectezi.",
+      "reallocatePaidForLabel": "Cotă {amount}",
+      "reallocatePaidForHelp": "Alege cine primește această cotă. Ea este împărțită egal între persoanele pe care le selectezi.",
+      "reallocateTargetsLegend": "Alege destinatarii",
+      "preview": "Previzualizează modificările",
+      "previewing": "Se previzualizează…",
+      "save": "Salvează modificările",
+      "saving": "Se salvează…",
+      "cancel": "Anulează",
+      "previewReady": "Cotele sunt gata de salvare.",
+      "previewBlocked": "Finalizează redistribuirile înainte de a salva.",
+      "previewHint": "Previzualizează modificările pentru a vedea cotele actualizate exacte înainte de a salva.",
+      "previewError": "Nu s-au putut previzualiza aceste modificări.",
+      "saveError": "Nu s-au putut salva modificările participanților.",
+      "saved": "Participanți actualizați.",
+      "conflict": "Această cheltuială partajată s-a schimbat în timp ce o editai. Închide-o și redeschide-o pentru a încărca ultima versiune.",
+      "noChanges": "Selectează cel puțin o persoană pentru a adăuga sau elimina.",
+      "blockers": {
+        "cannotRemoveCreator": "Nu te poți elimina din cheltuiala partajată.",
+        "cannotRemoveLastParticipant": "O cheltuială partajată are nevoie de cel puțin doi participanți.",
+        "paidByReallocationRequired": "Alege cine preia suma plătită de {name}.",
+        "paidForReallocationRequired": "Alege cine primește cota atribuită lui {name}.",
+        "duplicateReallocationInstruction": "Poate fi setată o singură redistribuire pentru fiecare participant.",
+        "duplicateReallocationTarget": "Un destinatar poate apărea o singură dată într-o redistribuire.",
+        "emptyReallocationTargets": "Alege cel puțin o persoană care să primească suma redistribuită.",
+        "invalidReallocationTarget": "Alege doar participanți rămași sau adăugați recent.",
+        "invalidShares": "Împărțirea rezultată a cotelor nu este validă.",
+        "unknownReallocationParticipant": "O redistribuire se referă la un participant care nu este în curs de eliminare.",
+        "unknownRemovedParticipant": "Un participant care este în curs de eliminare nu mai este activ."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Introdu un interval de repetare între 1 și 99.",
+      "countInvalid": "Introdu cel puțin o apariție.",
+      "endDateInvalid": "Alege o dată de încheiere.",
+      "saveError": "Nu s-a putut salva programarea recurentă.",
+      "actionError": "Nu s-a putut actualiza programarea recurentă.",
+      "title": "Repetă această cheltuială",
+      "description": "Transformă această cheltuială partajată într-o programare recurentă.",
+      "ruleSummary": "La fiecare {interval} {frequency}",
+      "occurrenceCount": "Create: {created}",
+      "nextOccurrence": "Următoarea apariție: {date}",
+      "completedDescription": "Această programare recurentă s-a încheiat.",
+      "cancelledDescription": "Aparițiile viitoare sunt anulate.",
+      "creatorOnly": "Doar creatorul poate gestiona programarea recurentă.",
+      "intervalLabel": "Repetă la fiecare",
+      "frequencyLabel": "Frecvența",
+      "endLabel": "Se termină",
+      "countLabel": "Numărul de apariții",
+      "endDateLabel": "Data de încheiere",
+      "saving": "Se salvează…",
+      "saveSchedule": "Salvează programarea",
+      "startRepeating": "Începe repetarea",
+      "cancelEdit": "Anulează",
+      "pausing": "Se pune pe pauză…",
+      "pause": "Pune pe pauză",
+      "resuming": "Se reia…",
+      "resume": "Reia",
+      "editSchedule": "Editează programarea",
+      "cancelSchedule": "Anulează programarea",
+      "cancelConfirmTitle": "Anulezi această programare recurentă?",
+      "cancelConfirmDescription": "Aparițiile existente rămân în istoricul tău. Nu vor fi create apariții noi.",
+      "cancelling": "Se anulează…",
+      "cancelConfirmAction": "Anulează aparițiile viitoare",
+      "cancelConfirmKeep": "Păstrează programarea",
+      "endOption": {
+        "INDEFINITE": "Niciodată",
+        "COUNT": "După un număr de ori",
+        "DATE": "La o dată"
+      },
+      "frequencyOption": {
+        "DAILY": "Zilnică",
+        "WEEKLY": "Săptămânală",
+        "MONTHLY": "Lunară",
+        "YEARLY": "Anuală"
+      },
+      "frequencyUnit": {
+        "DAILY": "zile",
+        "WEEKLY": "săptămâni",
+        "MONTHLY": "luni",
+        "YEARLY": "ani"
+      },
+      "notScheduled": "Neprogramată",
+      "loadError": "Nu s-a putut încărca programarea recurentă.",
+      "loading": "Se încarcă programarea recurentă…",
+      "manageDescription": "Configurează sau gestionează modul în care se repetă această cheltuială.",
+      "manageTitle": "Programare recurentă",
+      "status": {
+        "ACTIVE": "Activă",
+        "PAUSED": "În pauză",
+        "COMPLETED": "Finalizată",
+        "CANCELLED": "Anulată"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Starea decontării",
+      "scopeNote": "Starea decontării reflectă fiecare registru de prieten în întregime, inclusiv alte cheltuieli partajate și plăți de decontare. Nu marchează această cheltuială individuală ca fiind plătită sau decontată.",
+      "thisExpenseOwesYou": "{name} îți datorează {amount} pentru această cheltuială.",
+      "thisExpenseYouOwe": "Îi datorezi {amount} lui {name} pentru această cheltuială.",
+      "pendingBadge": "Invitație în așteptare",
+      "ledgerSettled": "Decontat cu {name} în registrul tău de prieten.",
+      "ledgerYouOwe": "În registrul tău de prieten, îi datorezi {amount} lui {name}.",
+      "ledgerOwesYou": "În registrul tău de prieten, {name} îți datorează {amount}.",
+      "ledgerUnknown": "Starea decontării cu {name} nu poate fi confirmată încă.",
+      "unknownMissingFx": "Această cheltuială nu a putut fi convertită în moneda registrului de prieten, așa că este posibil să nu fie inclusă în acel sold.",
+      "unknownProjection": "Această cheltuială nu este încă reflectată în acel registru de prieten, așa că este posibil să nu fie inclusă în acel sold.",
+      "pendingNote": "Acesta este un registru de prieten în așteptare pentru invitație.",
+      "ledgerUnavailable": "Nu există niciun registru de prieten disponibil pentru a verifica decontarea cu {name}.",
+      "openLedger": "Deschide registrul de prieten",
+      "openLedgerLabel": "Deschide registrul de prieten cu {name}",
+      "openPendingLedger": "Deschide registrul de prieten în așteptare",
+      "openPendingLedgerLabel": "Deschide registrul de prieten în așteptare cu {name}"
     }
   }
 }

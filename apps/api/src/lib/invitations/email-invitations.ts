@@ -20,6 +20,7 @@ import {
 } from '../api/balances'
 import { getApiBoss } from '../api/boss'
 import { randomId } from '../api/shared'
+import { releasePendingSharedParticipants } from '../api/shared-expenses/pending-release'
 import { adjustSplitPresetsForRemovedParticipant } from '../api/split-presets'
 import { removeParticipantFromSubgroup } from '../api/subgroups'
 import { isEmailDeliveryEnabled } from '../env'
@@ -323,13 +324,28 @@ export async function revokeInvitation(opts: {
 
   const boss = await getApiBoss()
   const result = await prisma.$transaction(async (tx) => {
-    const group = await tx.group.findUnique({
-      where: { id: opts.groupId },
-      select: { scheduledDeletionAt: true },
+    // Serialize revocation against acceptance and other revokes so shared
+    // pending participants cannot be relinked while we release them.
+    await tx.$queryRaw`SELECT "id" FROM "GroupInvitation" WHERE "id" = ${opts.invitationId} FOR UPDATE`
+    const current = await tx.groupInvitation.findUnique({
+      where: { id: opts.invitationId },
+      include: {
+        group: { select: { scheduledDeletionAt: true, groupType: true } },
+      },
     })
-    if (group?.scheduledDeletionAt) {
+    if (!current) return { updated: null, settlementActivities: undefined }
+    if (current.status !== GroupInvitationStatus.PENDING) {
+      throw new InvitationError('Invitation is no longer pending.')
+    }
+    if (current.group?.scheduledDeletionAt) {
       throw new InviteForbiddenError({
         message: GROUP_PENDING_DELETION_MESSAGE,
+      })
+    }
+    if (current.group?.groupType === GroupType.FRIEND) {
+      await releasePendingSharedParticipants({
+        tx,
+        pendingFriendGroupId: current.groupId,
       })
     }
     let settlementActivities = undefined as
@@ -337,14 +353,10 @@ export async function revokeInvitation(opts: {
           ReturnType<typeof createSettlementExpensesForLeave>
         >['activities']
       | undefined
-    if (
-      opts.settleBalances &&
-      invitation.ledgerParticipantId &&
-      invitation.status === GroupInvitationStatus.PENDING
-    ) {
+    if (opts.settleBalances && current.ledgerParticipantId) {
       const r = await createSettlementExpensesForLeave(
         opts.groupId,
-        invitation.ledgerParticipantId,
+        current.ledgerParticipantId,
         opts.actor,
         tx,
       )
@@ -369,28 +381,23 @@ export async function revokeInvitation(opts: {
           actor: { type: 'ACCOUNT', id: opts.actor.accountId },
           subject: { type: 'INVITATION', id: opts.invitationId },
           data: buildInvitationActivityData({
-            displayLabel: getInvitationDisplayName(invitation),
+            displayLabel: getInvitationDisplayName(current),
           }),
         },
         tx,
       ),
     ])
 
-    if (
-      invitation.ledgerParticipantId &&
-      invitation.status === GroupInvitationStatus.PENDING
-    ) {
+    if (current.ledgerParticipantId) {
       await tx.ledgerParticipant.update({
-        where: { id: invitation.ledgerParticipantId },
+        where: { id: current.ledgerParticipantId },
         data: { removedAt: new Date() },
       })
-    }
-    if (invitation.ledgerParticipantId) {
       await adjustSplitPresetsForRemovedParticipant(
-        invitation.ledgerParticipantId,
+        current.ledgerParticipantId,
         tx,
       )
-      await removeParticipantFromSubgroup(invitation.ledgerParticipantId, tx)
+      await removeParticipantFromSubgroup(current.ledgerParticipantId, tx)
     }
 
     await planNotificationForActivity(tx, activity, {}, { boss })

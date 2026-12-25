@@ -248,6 +248,7 @@ function snapshotPayload(
     activities: [],
     activityTotalCount: 0,
     activityHasMore: false,
+    sharedExpenses: [],
   } as unknown as OfflineSnapshotOutput
 }
 
@@ -394,6 +395,7 @@ async function seedInto(
         activities: payload.activities,
         activityTotalCount: payload.activityTotalCount,
         activityHasMore: payload.activityHasMore,
+        sharedExpenses: payload.sharedExpenses ?? [],
       },
     })
     await db.expenseList.bulkPut(

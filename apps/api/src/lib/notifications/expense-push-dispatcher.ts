@@ -26,6 +26,7 @@ import {
   sendPushNotification,
   type PushNotificationPayload,
 } from './push'
+import { activityExpenseLink } from './shared-expense'
 import type {
   ActivityNotificationDispatcher,
   ActivityNotificationEvent,
@@ -100,7 +101,12 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
           ? await resolveCreatedExpenseRecipientIds(event.subject.id)
           : []
         : (parsed.affectedParticipants ?? [])
-    if (participantIds.length === 0 && !event.includeActorAsRecipient) return
+    if (
+      participantIds.length === 0 &&
+      !event.includeActorAsRecipient &&
+      !event.sharedExpenseId
+    )
+      return
 
     const {
       participants: initialParticipants,
@@ -110,6 +116,7 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
       groupId: event.groupId,
       participantIds,
       actor: event.actor,
+      sharedExpenseId: event.sharedExpenseId,
     })
     if (!group) return
 
@@ -126,6 +133,7 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
           groupId: event.groupId,
           participants: initialParticipants,
           accountId: targetedAccountId,
+          sharedExpenseId: event.sharedExpenseId,
         })
       : initialParticipants
 
@@ -138,11 +146,10 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
             parsed.ledgerCurrencyCode,
           )
         : null
-    const groupUrl = `${getWebBaseUrl()}/groups/${event.groupId}`
-    const url =
-      event.type !== 'EXPENSE_DELETED' && event.subject?.id
-        ? `${groupUrl}/expenses/${event.subject.id}`
-        : groupUrl
+    const url = activityExpenseLink(
+      event,
+      event.type !== 'EXPENSE_DELETED' ? event.subject?.id : null,
+    )
 
     const action =
       event.type === 'RECURRING_EXPENSE_CREATED'
@@ -356,10 +363,12 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
         loadActivityGroupAndActor({
           groupId: event.groupId,
           actor: event.actor,
+          sharedExpenseId: event.sharedExpenseId,
         }),
         loadActivityRecipientMember({
           groupId: event.groupId,
           recipientAccountId,
+          sharedExpenseId: event.sharedExpenseId,
         }),
       ],
     )
@@ -379,7 +388,7 @@ export class ExpensePushActivityNotificationDispatcher implements ActivityNotifi
       activityId: event.activityId ?? '',
       title: 'New expense comment',
       body: `${actorName} commented on "${title}" in ${displayName}${excerpt ? `: "${excerpt}"` : '.'}`,
-      url: `${getWebBaseUrl()}/groups/${event.groupId}/expenses/${event.subject.id}`,
+      url: activityExpenseLink(event, event.subject.id),
       tag: `activity:${event.activityId ?? ''}`,
     })
   }

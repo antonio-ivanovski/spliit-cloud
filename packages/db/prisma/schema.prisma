@@ -72,6 +72,7 @@ model User {
   idempotencyRequests           IdempotencyRequest[]
   sharedExpensesCreated         SharedExpense[]                 @relation("SharedExpenseCreator")
   sharedExpenseParticipants     SharedExpenseParticipant[]
+  sharedExpenseRecurringSeriesCreated SharedExpenseRecurringSeries[] @relation("SharedExpenseRecurringSeriesCreator")
 
   @@map("Account")
 }
@@ -1565,10 +1566,21 @@ model SharedExpense {
   createdByAccountId String?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
+  // Optional per-pair FX conversion snapshot(s) for mixed-currency shared
+  // expenses. Null until FX snapshots are captured.
+  fxSnapshots        Json?
+  // Recurrence membership: each occurrence owns its own SharedExpense + Ledger.
+  // The first occurrence is sequence 1; worker materialization creates later
+  // occurrences with fresh ids, ledgers and participant rows.
+  recurringSeries    SharedExpenseRecurringSeries? @relation(fields: [recurringSeriesId], references: [id], onDelete: SetNull)
+  recurringSeriesId  String?
+  recurrenceSequence Int?
 
   participants SharedExpenseParticipant[]
 
+  @@unique([recurringSeriesId, recurrenceSequence])
   @@index([createdByAccountId])
+  @@index([recurringSeriesId, recurrenceSequence])
 }
 
 model SharedExpenseParticipant {
@@ -1581,10 +1593,52 @@ model SharedExpenseParticipant {
   // projection ignores obligations to/from removed participants.
   account             User?            @relation(fields: [accountId], references: [id], onDelete: SetNull)
   accountId           String?
+  // Set while this participant represents a friend invitation that has not
+  // been accepted yet (the participant's friend ledger group id). Pending is
+  // distinct from removed: `removedAt` stays null and acceptance links the
+  // participant account in place.
+  pendingFriendGroupId String?
   removedAt           DateTime?
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
 
   @@index([sharedExpenseId])
   @@index([accountId])
+  @@index([pendingFriendGroupId])
+}
+
+// Recurring shared expenses are intentionally a separate model from
+// RecurringExpenseSeries: group recurring series are tied to one group ledger
+// and group workers/archival treat them as group-owned. A shared-expense
+// series spans many occurrence-owned ledgers and is never touched by group
+// recurrence jobs, archive pausing, or reconciliation.
+model SharedExpenseRecurringSeries {
+  id                    String                        @id
+  creatorAccount        User?                         @relation("SharedExpenseRecurringSeriesCreator", fields: [creatorAccountId], references: [id], onDelete: SetNull)
+  creatorAccountId      String?
+  // Immutable scheduling timezone captured from the source occurrence.
+  timeZone              String
+  anchorTimeMinutes     Int
+  frequency             RecurrenceFrequency
+  interval              Int
+  anchorDate            DateTime                      @db.Date
+  anchorSequence        Int                           @default(1)
+  nextOccurrenceDate    DateTime                      @db.Date
+  nextOccurrenceOrdinal Int                           @default(2)
+  endType               RecurrenceEndType             @default(INDEFINITE)
+  occurrenceLimit       Int?
+  endDate               DateTime?                     @db.Date
+  occurrencesCreated    Int                           @default(1)
+  status                RecurringExpenseSeriesStatus @default(ACTIVE)
+  /// [SharedExpenseRecurrenceTemplate]
+  template              Json
+  templateVersion       Int                           @default(1)
+  version               Int                           @default(1)
+  createdAt             DateTime                      @default(now())
+  updatedAt             DateTime                      @updatedAt
+  sharedExpenses        SharedExpense[]
+
+  @@index([creatorAccountId])
+  @@index([status, nextOccurrenceDate])
+  @@index([anchorDate])
 }

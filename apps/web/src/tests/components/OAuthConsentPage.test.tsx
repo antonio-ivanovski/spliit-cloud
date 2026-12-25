@@ -109,6 +109,29 @@ describe('OAuthConsentPage', () => {
     expect(clientMock).toHaveBeenCalledWith('other-app')
   })
 
+  it('names shared-expense permissions distinctly and shows implied read access for delete', async () => {
+    searchState.oauth_query =
+      'client_id=chatgpt&scope=openid+spliit%3Ashared-expenses%3Adelete'
+
+    render(<OAuthConsentPage />)
+
+    expect(
+      await screen.findByText('Connect Spliit Cloud to ChatGPT?'),
+    ).toBeVisible()
+    expect(screen.getByText('Delete shared expenses')).toBeVisible()
+    expect(screen.getByText('Read shared expenses')).toBeVisible()
+    expect(
+      screen.getByText(
+        'Permanently delete shared expenses and abandon drafts. This cannot be undone.',
+      ),
+    ).toBeVisible()
+    expect(screen.queryByText('Delete expenses')).toBeNull()
+    expect(screen.queryByText('Read expenses')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Allow and connect' }),
+    ).toBeEnabled()
+  })
+
   it('refuses to approve a scope it cannot name', async () => {
     searchState.oauth_query = 'client_id=chatgpt&scope=openid+spliit%3Aevil'
 

@@ -260,6 +260,7 @@ function makeSnapshot(
     activities: [],
     activityTotalCount: 0,
     activityHasMore: false,
+    sharedExpenses: [],
   }
 }
 

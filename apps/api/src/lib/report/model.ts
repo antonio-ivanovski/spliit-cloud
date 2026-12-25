@@ -44,6 +44,16 @@ export type ReportExpenseRow = {
     allocationMode?: 'CUSTOM' | 'PROPORTIONAL'
     paidFor: Array<{ ledgerParticipantId: string; shares: number }>
   } | null
+  /** Original shared expense id when this row comes from SharedExpense. */
+  sharedExpenseId?: string
+  /**
+   * Display-only conversion metadata for a shared expense mapped into the group
+   * ledger currency. Calculation fields above stay in ledger currency.
+   */
+  displayOriginalAmount?: number | null
+  displayOriginalCurrency?: string | null
+  displayConversionRate?: number | string | null
+  displayConversionSource?: ConversionSource | null
 }
 
 export type ReportParticipant = {
@@ -167,6 +177,12 @@ export function buildExpenseReport(input: {
   to: Date
   /** All ledger entries dated on or before end of `to`, date-ordered. */
   rows: ReportExpenseRow[]
+  /**
+   * Canonical shared expenses mapped into the group ledger currency and ledger
+   * participant ids. They contribute to period spending/detail analytics but
+   * never to as-of balances (synthetic balance adjustments own those).
+   */
+  sharedExpenses?: ReportExpenseRow[]
   participants: ReportParticipant[]
   /**
    * Derived balance-only entries (e.g. friend-ledger shared projections) that
@@ -180,12 +196,31 @@ export function buildExpenseReport(input: {
   const inPeriod = (date: Date) =>
     date.getTime() >= from.getTime() && date.getTime() <= toEnd.getTime()
 
-  const periodExpenses = input.rows
+  const nativePeriodExpenses = input.rows
     .filter(
       (row) =>
         !isSettlementCategory(row.categoryId) && inPeriod(row.expenseDate),
     )
     .sort(compareByDateCreated)
+  const nativeIds = new Set(input.rows.map((row) => row.id))
+  const seenSharedIds = new Set<string>()
+  const sharedPeriodExpenses = (input.sharedExpenses ?? []).filter((row) => {
+    if (
+      isSettlementCategory(row.categoryId) ||
+      !inPeriod(row.expenseDate) ||
+      nativeIds.has(row.id) ||
+      (row.sharedExpenseId != null && nativeIds.has(row.sharedExpenseId)) ||
+      seenSharedIds.has(row.id)
+    ) {
+      return false
+    }
+    seenSharedIds.add(row.id)
+    return true
+  })
+  const periodExpenses = [
+    ...nativePeriodExpenses,
+    ...sharedPeriodExpenses,
+  ].sort(compareByDateCreated)
   const asOfExpenses = input.rows.filter(
     (row) => row.expenseDate.getTime() <= toEnd.getTime(),
   )
@@ -243,16 +278,32 @@ export function buildExpenseReport(input: {
     const balanceLike = toBalanceLike(row)
     const payerShares = calculatePaidByShares(balanceLike)
     const shareTotals = calculateShares(balanceLike)
+    const originalAmount =
+      row.displayOriginalAmount !== undefined
+        ? row.displayOriginalAmount
+        : row.originalAmount
+    const originalCurrency =
+      row.displayOriginalCurrency !== undefined
+        ? row.displayOriginalCurrency
+        : row.originalCurrency
+    const conversionRate =
+      row.displayConversionRate !== undefined
+        ? row.displayConversionRate
+        : row.conversionRate
+    const conversionSource =
+      row.displayConversionSource !== undefined
+        ? row.displayConversionSource
+        : row.conversionSource
     return {
       id: row.id,
       date: formatIsoDate(row.expenseDate),
       title: row.title,
       categoryId: row.categoryId,
       amount: row.amount,
-      originalAmount: row.originalAmount,
-      originalCurrency: row.originalCurrency,
-      conversionRate: row.conversionRate,
-      conversionSource: row.conversionSource,
+      originalAmount,
+      originalCurrency,
+      conversionRate,
+      conversionSource,
       payers: row.paidByList
         .map((payer) => ({
           participantId: payer.ledgerParticipantId,

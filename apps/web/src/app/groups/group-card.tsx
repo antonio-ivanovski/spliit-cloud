@@ -101,6 +101,10 @@ export function GroupCard({
   const isFriend = group.groupType === 'FRIEND'
   const isPending = isFriend && group.memberCount === 1
   const scheduledDeletionAt = getGroupScheduledDeletionAt(group)
+  // Archived groups with a pending deadline are in the archival lifecycle,
+  // not awaiting permanent deletion. Keep the card badge neutral and avoid
+  // promising deletion.
+  const isPendingArchival = Boolean(scheduledDeletionAt && group.archived)
   // Only home-listed groups carry an access grant; account-groups items never
   // do, so the `in` narrow keeps this false for them without a cast.
   const isViewOnly = 'access' in group && isViewOnlyGroup(group)
@@ -237,16 +241,26 @@ export function GroupCard({
             {scheduledDeletionAt && (
               <span
                 data-testid={`group-card-deletion-${group.id}`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+                className={
+                  isPendingArchival
+                    ? 'inline-flex shrink-0 items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'
+                    : 'inline-flex shrink-0 items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive'
+                }
               >
-                <Clock className="size-3" aria-hidden="true" />
+                {isPendingArchival ? (
+                  <Archive className="size-3" aria-hidden="true" />
+                ) : (
+                  <Clock className="size-3" aria-hidden="true" />
+                )}
                 <span>
-                  {t('deletion.scheduledBadge', {
-                    date: formatGroupDeletionDate(
-                      scheduledDeletionAt,
-                      i18n.language,
-                    ),
-                  })}
+                  {isPendingArchival
+                    ? t('archivedBadge')
+                    : t('deletion.scheduledBadge', {
+                        date: formatGroupDeletionDate(
+                          scheduledDeletionAt,
+                          i18n.language,
+                        ),
+                      })}
                 </span>
               </span>
             )}

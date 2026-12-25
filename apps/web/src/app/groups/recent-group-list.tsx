@@ -424,6 +424,17 @@ export function RecentGroupList() {
             <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" />
           </Link>
         )}
+        <Link
+          to="/shared-expenses"
+          data-testid="all-shared-expenses-link"
+          className="flex items-center justify-between rounded-lg border bg-card px-4 py-3 text-sm transition-colors hover:bg-accent"
+        >
+          <span className="flex items-center gap-2 font-medium">
+            <HandCoins className="h-4 w-4 text-muted-foreground" />
+            {t('allSharedExpenses')}
+          </span>
+          <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" />
+        </Link>
       </div>
     )
   } else if (showServerEmpty) {
@@ -465,19 +476,28 @@ export function RecentGroupList() {
     <>
       <WelcomeBar name={account?.name} />
       {data?.deletionNotices?.map(
-        ({ groupId, groupName, event, groupType, friendName }) => {
+        ({ groupId, groupName, event, groupType, friendName, archive }) => {
+          const isArchiveOutcome = archive === true || event === 'archived'
           const description =
             groupType === 'FRIEND'
-              ? event === 'cancelled'
-                ? friendName
-                  ? t('friend.deletionCancelled', { name: friendName })
-                  : t('friend.deletionCancelledUnnamed')
-                : friendName
-                  ? t('friend.deletionCompleted', { name: friendName })
-                  : t('friend.deletionCompletedUnnamed')
-              : event === 'cancelled'
-                ? t('deletionCancelled', { name: groupName })
-                : t('deletionCompleted', { name: groupName })
+              ? isArchiveOutcome
+                ? event === 'cancelled'
+                  ? t('friend.archiveCancelled')
+                  : t('friend.archiveCompleted')
+                : event === 'cancelled'
+                  ? friendName
+                    ? t('friend.deletionCancelled', { name: friendName })
+                    : t('friend.deletionCancelledUnnamed')
+                  : friendName
+                    ? t('friend.deletionCompleted', { name: friendName })
+                    : t('friend.deletionCompletedUnnamed')
+              : isArchiveOutcome
+                ? event === 'cancelled'
+                  ? t('unarchiveSuccess')
+                  : t('archiveSuccess')
+                : event === 'cancelled'
+                  ? t('deletionCancelled', { name: groupName })
+                  : t('deletionCompleted', { name: groupName })
           return (
             <PageInset key={groupId}>
               <Alert>

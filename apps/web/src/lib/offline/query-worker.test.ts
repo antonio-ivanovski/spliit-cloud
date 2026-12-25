@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import 'fake-indexeddb/auto'
 
-import type { OfflineSnapshotOutput } from '@spliit/api/offline-contract'
+import type {
+  OfflineSharedExpense,
+  OfflineSnapshotOutput,
+} from '@spliit/api/offline-contract'
 
 import {
   OFFLINE_CONTRACT_VERSION,
@@ -181,7 +184,47 @@ function snapshot(groupId: string, ids: string[]): OfflineSnapshotOutput {
     activities: [],
     activityTotalCount: 0,
     activityHasMore: false,
+    sharedExpenses: [],
   } as unknown as OfflineSnapshotOutput
+}
+
+function sharedExpenseRecord(
+  id: string,
+  overrides: Partial<OfflineSharedExpense> = {},
+): OfflineSharedExpense {
+  return {
+    id,
+    ledgerId: `ledger-${id}`,
+    expenseId: `expense-${id}`,
+    currency: 'USD',
+    currencyCode: 'USD',
+    createdByAccountId: 'account-a',
+    isDraft: false,
+    canEdit: true,
+    canDelete: true,
+    participants: [
+      {
+        id: `lp-${id}-a`,
+        accountId: 'account-a',
+        name: 'Alice',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+      {
+        id: `lp-${id}-b`,
+        accountId: 'account-b',
+        name: 'Bob',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+    ],
+    expense: null,
+    comments: [],
+    activities: [],
+    ...overrides,
+  }
 }
 
 function groupRecord(
@@ -244,6 +287,7 @@ async function seedSnapshots(snaps: OfflineSnapshotOutput[]): Promise<void> {
           activities: snap.activities,
           activityTotalCount: snap.activityTotalCount,
           activityHasMore: snap.activityHasMore,
+          sharedExpenses: snap.sharedExpenses ?? [],
         },
       })
       await db.expenseList.bulkPut(
@@ -641,6 +685,185 @@ describe('offline query worker', () => {
     ).rejects.toMatchObject({ name: 'OfflineWorkerUnavailableError' })
     expect(creations).toBe(4)
     failing.dispose()
+  })
+
+  it('serves shared-expense detail/list from downloaded snapshots with dedupe and namespace isolation', async () => {
+    const first = snapshot('g1', [])
+    first.sharedExpenses = [
+      sharedExpenseRecord('shared-1', {
+        createdByAccountId: 'stale-group',
+      }),
+    ]
+    const second = snapshot('g2', [])
+    second.capturedAt = new Date('2026-03-08T13:00:00.000Z')
+    second.sharedExpenses = [
+      sharedExpenseRecord('shared-1', {
+        createdByAccountId: 'account-a',
+      }),
+      sharedExpenseRecord('shared-2'),
+    ]
+    await seedSnapshots([first, second])
+
+    const detail = (await runOfflineWorkerQuery({
+      requestId: 'shared-detail',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expense-detail',
+      sharedExpenseId: 'shared-1',
+    })) as {
+      status: 'found'
+      sharedExpense: OfflineSharedExpense
+      capturedAt: Date | null
+    }
+    expect(detail.status).toBe('found')
+    expect(detail.sharedExpense.createdByAccountId).toBe('account-a')
+    expect(detail.capturedAt?.toISOString()).toBe('2026-03-08T13:00:00.000Z')
+
+    const list = (await runOfflineWorkerQuery({
+      requestId: 'shared-list',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+    })) as { sharedExpenses: OfflineSharedExpense[] }
+    expect(list.sharedExpenses.map((entry) => entry.id)).toEqual([
+      'shared-2',
+      'shared-1',
+    ])
+
+    const filtered = (await runOfflineWorkerQuery({
+      requestId: 'shared-list-filtered',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+      friendAccountId: 'account-b',
+    })) as { sharedExpenses: OfflineSharedExpense[] }
+    expect(filtered.sharedExpenses).toHaveLength(2)
+
+    const otherNamespace = (await runOfflineWorkerQuery({
+      requestId: 'shared-detail-other',
+      generation: 2,
+      namespace: 'other-ns',
+      kind: 'shared-expense-detail',
+      sharedExpenseId: 'shared-1',
+    })) as { status: string }
+    expect(otherNamespace).toEqual({ status: 'missing' })
+  })
+
+  it('scopes shared expenses to the exact downloaded group before dedupe, even for same-named pending invitees', async () => {
+    const pendingParticipant = (id: string) => ({
+      id,
+      accountId: null,
+      name: 'Same Pending Name',
+      image: null,
+      removed: false,
+      pending: true,
+    })
+    const alice = sharedExpenseRecord('seed').participants[0]!
+    const first = snapshot('g1', [])
+    first.sharedExpenses = [
+      sharedExpenseRecord('shared-both', {
+        createdByAccountId: 'from-g1',
+      }),
+      sharedExpenseRecord('shared-g1', {
+        participants: [alice, pendingParticipant('lp-pending-g1')],
+      }),
+    ]
+    const second = snapshot('g2', [])
+    second.capturedAt = new Date('2026-03-08T13:00:00.000Z')
+    second.sharedExpenses = [
+      sharedExpenseRecord('shared-both', {
+        createdByAccountId: 'from-g2',
+      }),
+      sharedExpenseRecord('shared-g2', {
+        participants: [alice, pendingParticipant('lp-pending-g2')],
+      }),
+    ]
+    await seedSnapshots([first, second])
+
+    const g1 = (await runOfflineWorkerQuery({
+      requestId: 'shared-group-g1',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+      friendGroupId: 'g1',
+    })) as { sharedExpenses: OfflineSharedExpense[] }
+    expect(g1.sharedExpenses.map((entry) => entry.id).sort()).toEqual([
+      'shared-both',
+      'shared-g1',
+    ])
+    expect(
+      g1.sharedExpenses.find((entry) => entry.id === 'shared-both')
+        ?.createdByAccountId,
+    ).toBe('from-g1')
+
+    const g2 = (await runOfflineWorkerQuery({
+      requestId: 'shared-group-g2',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+      friendGroupId: 'g2',
+    })) as { sharedExpenses: OfflineSharedExpense[] }
+    expect(g2.sharedExpenses.map((entry) => entry.id).sort()).toEqual([
+      'shared-both',
+      'shared-g2',
+    ])
+    expect(
+      g2.sharedExpenses.find((entry) => entry.id === 'shared-both')
+        ?.createdByAccountId,
+    ).toBe('from-g2')
+
+    const all = (await runOfflineWorkerQuery({
+      requestId: 'shared-group-all',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+    })) as { sharedExpenses: OfflineSharedExpense[] }
+    expect(all.sharedExpenses.map((entry) => entry.id).sort()).toEqual([
+      'shared-both',
+      'shared-g1',
+      'shared-g2',
+    ])
+    expect(
+      all.sharedExpenses.find((entry) => entry.id === 'shared-both')
+        ?.createdByAccountId,
+    ).toBe('from-g2')
+  })
+
+  it('never serves shared-expense snapshots from a revoked namespace', async () => {
+    const snap = snapshot('g1', [])
+    snap.sharedExpenses = [sharedExpenseRecord('shared-1')]
+    await seedSnapshots([snap])
+    const db = new OfflineDexieDatabase()
+    await db.open()
+    try {
+      await db.controls.put({
+        namespace: 'ns',
+        generation: 1,
+        dataRevision: 0,
+        revoked: true,
+        leaseOwner: null,
+        leaseUntil: null,
+      })
+    } finally {
+      db.close()
+    }
+
+    const detail = await runOfflineWorkerQuery({
+      requestId: 'shared-detail-revoked',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expense-detail',
+      sharedExpenseId: 'shared-1',
+    })
+    expect(detail).toEqual({ status: 'missing' })
+
+    const list = await runOfflineWorkerQuery({
+      requestId: 'shared-list-revoked',
+      generation: 1,
+      namespace: 'ns',
+      kind: 'shared-expenses',
+    })
+    expect(list).toEqual({ sharedExpenses: [] })
   })
 
   it('keeps chunked pure helpers yielding every 500 rows (test-only entry)', async () => {

@@ -1,9 +1,10 @@
 import { TRPCError } from '@trpc/server'
 import { z } from 'zod'
 
-import { prisma } from '@spliit/db'
+import { GroupType, prisma } from '@spliit/db'
 
 import { getGroup, getGroupExpensesParticipants } from '../../../lib/api'
+import { loadFriendLedgerLifecycleState } from '../../../lib/api/friend-ledger-lifecycle'
 import { redactGroupForViewer } from '../../../lib/group-view-redaction'
 import {
   groupAccessFields,
@@ -42,9 +43,24 @@ export const getGroupDetailsProcedure = scopedGroupReadProcedure(
       ? (await prisma.expense.count({ where: { ledgerId: group.ledgerId } })) >
         0
       : false
+    const lifecycle =
+      viewer.kind === 'ACTIVE' && group.groupType === GroupType.FRIEND
+        ? await loadFriendLedgerLifecycleState(prisma, {
+            id: group.id,
+            groupType: group.groupType,
+            ledgerId: group.ledgerId,
+            friendPairKey: group.friendPairKey,
+          })
+        : null
     return {
       group: viewer.kind === 'ACTIVE' ? group : redactGroupForViewer(group),
       participantsWithExpenses,
       hasExpenses,
+      friendLedgerLifecycle: lifecycle
+        ? {
+            hasSharedHistory: lifecycle.hasSharedHistory,
+            isSettled: lifecycle.isSettled,
+          }
+        : null,
     }
   })

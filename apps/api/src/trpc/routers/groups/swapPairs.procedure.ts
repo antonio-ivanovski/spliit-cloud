@@ -1,8 +1,12 @@
 import { z } from 'zod'
 
-import { prisma } from '@spliit/db'
-import { computeSwapPairs } from '@spliit/domain'
+import { GroupType, prisma } from '@spliit/db'
+import { computeSwapPairs, getCurrency } from '@spliit/domain'
 
+import {
+  loadFriendLedgerSharedSwapState,
+  planFriendSharedSwapRedenomination,
+} from '../../../lib/api/shared-expenses/swap'
 import { authorizeSwapAccess } from '../../../lib/currency-swap/access'
 import { toSwapExpenseInput } from '../../../lib/currency-swap/pipeline'
 import { apiProcedure } from '../../init'
@@ -21,7 +25,7 @@ export const swapPairsProcedure = apiProcedure('spliit:groups:read')
   )
   .output(swapPairsOutputSchema)
   .query(async ({ input, ctx }) => {
-    const { ledger, oldCode, newCode } = await authorizeSwapAccess({
+    const { group, ledger, oldCode, newCode } = await authorizeSwapAccess({
       groupId: input.groupId,
       accountId: ctx.auth.user.id,
       targetCurrencyCode: input.targetCurrencyCode,
@@ -41,7 +45,23 @@ export const swapPairsProcedure = apiProcedure('spliit:groups:read')
       orderBy: [{ expenseDate: 'asc' }, { id: 'asc' }],
       take: 5001,
     })
-    const inputs = rows.map(toSwapExpenseInput)
+    const sharedState =
+      group.groupType === GroupType.FRIEND
+        ? await loadFriendLedgerSharedSwapState({
+            client: prisma,
+            groupId: group.id,
+          })
+        : null
+    const sharedRateInputs = sharedState
+      ? planFriendSharedSwapRedenomination({
+          projections: sharedState.projections,
+          targetLedger: {
+            currency: getCurrency(newCode)?.symbol ?? newCode,
+            currencyCode: newCode,
+          },
+        }).rateInputs
+      : []
+    const inputs = [...rows.map(toSwapExpenseInput), ...sharedRateInputs]
     return {
       oldCode,
       newCode,

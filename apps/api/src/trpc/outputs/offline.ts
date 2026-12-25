@@ -64,9 +64,11 @@ import { listSubgroupsOutputSchema } from './subgroups'
  */
 
 /**
- * Offline wire/projection version (v5: group payload carries the persisted
- * `defaultSettlementView` setting. v4: pending group deletion — projections
- * carry `scheduledDeletionAt`/`deletionRequestedById` and read-only flags while
+ * Offline wire/projection version (v6: group payloads carry authorized shared
+ * expense details with their comments for offline read-only detail views. v5:
+ * group payload carries the persisted `defaultSettlementView` setting. v4:
+ * pending group deletion — projections carry
+ * `scheduledDeletionAt`/`deletionRequestedById` and read-only flags while
  * deletion is scheduled; v3 readers would drop those fields and persist
  * pending-deletion groups as writable. v3: milli-unit item quantities — v2
  * payloads carry whole-unit quantities that v3 readers would show 1000× too
@@ -80,7 +82,7 @@ import { listSubgroupsOutputSchema } from './subgroups'
  * persisted payloads across a contract bump — treat them as
  * replacement-required.
  */
-export const OFFLINE_CONTRACT_VERSION = 5 as const
+export const OFFLINE_CONTRACT_VERSION = 6 as const
 /**
  * Backwards-compatible alias. New code should use OFFLINE_CONTRACT_VERSION for
  * wire payloads and the web OFFLINE_DB_VERSION for storage structure.
@@ -177,6 +179,55 @@ export const offlineExpenseDetailSchema = expenseGetResponseSchema
 
 export type OfflineExpenseDetail = z.infer<typeof offlineExpenseDetailSchema>
 
+/**
+ * Shared-expense projections for offline read-only detail views.
+ *
+ * Shared expenses are account-authorized (active participant) rather than
+ * group-wide; snapshots only carry the ones relevant to the group's friend
+ * pair/pending invite that the active viewer may access. The nested expense
+ * uses the same URL-free document metadata as group snapshot details, and
+ * comments follow the live shared-expense comment shape (`canDelete` is a
+ * captured fact, never an offline write grant).
+ */
+export const offlineSharedExpenseParticipantSchema = z.object({
+  id: z.string(),
+  accountId: z.string().nullable(),
+  name: z.string(),
+  image: z.string().nullable(),
+  removed: z.boolean(),
+  /** True while the participant represents a pending friend invite. */
+  pending: z.boolean(),
+})
+
+export const offlineSharedExpenseExpenseSchema = offlineExpenseDetailSchema
+  .omit({ comments: true })
+  .extend({
+    createdByAccountId: z.string().nullable(),
+  })
+
+export type OfflineSharedExpenseExpense = z.infer<
+  typeof offlineSharedExpenseExpenseSchema
+>
+
+export const offlineSharedExpenseSchema = z.object({
+  id: z.string(),
+  ledgerId: z.string(),
+  expenseId: z.string().nullable(),
+  currency: z.string(),
+  currencyCode: z.string().nullable(),
+  createdByAccountId: z.string().nullable(),
+  isDraft: z.boolean(),
+  canEdit: z.boolean(),
+  canDelete: z.boolean(),
+  participants: z.array(offlineSharedExpenseParticipantSchema),
+  expense: offlineSharedExpenseExpenseSchema.nullable(),
+  comments: z.array(offlineExpenseCommentSchema),
+  /** Activity timeline stays online-only for now; empty offline. */
+  activities: z.array(activityListItemSchema).default([]),
+})
+
+export type OfflineSharedExpense = z.infer<typeof offlineSharedExpenseSchema>
+
 export const offlineExpenseListItemSchema = expenseListItemResponseSchema
 
 export type OfflineExpenseListItem = z.infer<
@@ -225,6 +276,8 @@ export const offlineSnapshotOutputSchema = z.object({
   balances: listBalancesOutputSchema,
   revision: offlineRevisionSchema,
   expenses: z.array(offlineExpenseRecordSchema),
+  /** Authorized shared-expense details and comments for offline viewing. */
+  sharedExpenses: z.array(offlineSharedExpenseSchema).default([]),
   totalCount: z.number().int().nonnegative(),
   downloadedCount: z.number().int().nonnegative(),
   hasMore: z.boolean(),
@@ -258,6 +311,7 @@ export const offlineGroupDataSchema = z.object({
   overview: overviewGroupSchema,
   global: globalExpenseGroupSchema,
   balances: listBalancesOutputSchema,
+  sharedExpenses: z.array(offlineSharedExpenseSchema).default([]),
   subgroups: listSubgroupsOutputSchema,
   splitPresets: splitPresetListOutputSchema,
   budgets: z.array(budgetSchema),

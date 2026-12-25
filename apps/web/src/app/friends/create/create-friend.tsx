@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -77,6 +77,8 @@ function FriendOptionContent({
   )
 }
 
+const createFriendRoute = getRouteApi('/friends/create')
+
 // react-doctor-disable-next-line react-doctor/no-giant-component -- cohesive form with tab-based peer selection, shared form state
 export function CreateFriend() {
   const { t } = useTranslation(undefined, { keyPrefix: 'Friends' })
@@ -85,6 +87,8 @@ export function CreateFriend() {
   })
   const { t: tCommon } = useTranslation(undefined, { keyPrefix: 'Header' })
   const navigate = useNavigate()
+  const { returnTo } = createFriendRoute.useSearch()
+  const returnToPicker = returnTo === '/shared-expenses/new'
   const utils = trpc.useUtils()
   const { toast } = useToast()
   const mascot = useMascotController()
@@ -112,6 +116,7 @@ export function CreateFriend() {
       mascot.react('success')
       void invalidateAccountGroupLists(utils)
       void utils.account.friends.invalidate()
+      void utils.sharedExpenses.friends.invalidate()
     },
     onError: () => {
       mascot.react('failure')
@@ -196,6 +201,16 @@ export function CreateFriend() {
 
     if (!result) return
 
+    // Pending link invites still land on the ledger so the user can copy the
+    // invite URL; other successful additions return to the shared picker.
+    if (returnToPicker && !result.inviteUrl) {
+      if (result.invitationId) {
+        toast({ description: t('inviteSent'), variant: 'success' })
+      }
+      await navigate({ to: '/shared-expenses/new' })
+      return
+    }
+
     if (result.existed) {
       await navigate({
         to: '/groups/$groupId',
@@ -232,7 +247,10 @@ export function CreateFriend() {
     if (typeof window !== 'undefined' && window.history.length > 1) {
       window.history.back()
     } else {
-      void navigate({ to: '/', replace: true })
+      void navigate({
+        to: returnToPicker ? '/shared-expenses/new' : '/',
+        replace: true,
+      })
     }
   }
 

@@ -29,7 +29,10 @@ export const overviewGroupSchema = accountGroupSchema.extend({
 export const deletionNoticeSchema = z.object({
   groupId: z.string(),
   groupName: z.string(),
-  event: z.enum(['cancelled', 'deleted']),
+  event: z.enum(['cancelled', 'deleted', 'archived']),
+  // True when this lifecycle milestone preserved the ledger via archival
+  // instead of permanently deleting it. Older notices omit this field.
+  archive: z.boolean().optional(),
   // Friend-ledger notices need the group type and a localizable peer name so
   // the homepage does not splice an English "your friend ledger with …" label
   // into translated copy. Older notices omit both fields.

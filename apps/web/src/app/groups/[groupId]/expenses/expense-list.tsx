@@ -21,7 +21,16 @@ import {
   useExpenseFilters,
 } from '@/app/groups/[groupId]/expenses/use-expense-filters'
 import { useRenderedViewMode } from '@/app/groups/[groupId]/expenses/use-rendered-view-mode'
-import { FriendLedgerSharedExpenses } from '@/app/shared-expenses/friend-ledger-shared-expenses'
+import {
+  filterSharedExpenses,
+  mergeFriendTimeline,
+  useFriendLedgerSharedExpenses,
+  type FriendLedgerSharedExpensesSource,
+  type FriendTimelineRow,
+  type GroupTimelineExpense,
+  type SharedExpenseFilters,
+} from '@/app/shared-expenses/friend-ledger-shared-expenses'
+import { SharedExpenseListCard } from '@/app/shared-expenses/shared-expense-list-card'
 import { useSyncedAccountPreferences } from '@/components/account-preferences-sync'
 import { ApiErrorEmptyState } from '@/components/api-error-empty-state'
 import { OfflineEmptyState } from '@/components/offline-empty-state'
@@ -67,7 +76,6 @@ export function ExpenseList() {
 
   return (
     <ExpenseFiltersProvider value={filtersApi}>
-      <FriendLedgerSharedExpenses />
       <div className="mx-4 flex flex-col gap-2 py-2 sm:mx-6 sm:flex-row sm:items-center">
         <SearchBar
           containerClassName="flex-1"
@@ -85,12 +93,75 @@ export function ExpenseList() {
   )
 }
 
+/**
+ * Friend ledgers merge their shared expenses into the same timeline as the
+ * ledger's own expenses. Keep the shared query in a child component so
+ * non-friend ledgers (and offline/public views) never subscribe to it.
+ */
 const ExpenseListForSearch = ({
   groupId,
   searchText,
 }: {
   groupId: string
   searchText: string
+}) => {
+  const { group } = useCurrentGroup()
+  const { data: account } = useCurrentAccount()
+  const isActiveFriendMember =
+    group?.groupType === 'FRIEND' &&
+    account?.id != null &&
+    Array.isArray(group.members) &&
+    group.members.some(
+      (member) => member.status === 'ACTIVE' && member.accountId === account.id,
+    )
+  if (!group || !isActiveFriendMember || account?.id == null) {
+    return <ExpenseListTimeline groupId={groupId} searchText={searchText} />
+  }
+
+  return (
+    <ActiveFriendExpenseListForSearch
+      groupId={groupId}
+      searchText={searchText}
+      viewerAccountId={account.id}
+    />
+  )
+}
+
+const ActiveFriendExpenseListForSearch = ({
+  groupId,
+  searchText,
+  viewerAccountId,
+}: {
+  groupId: string
+  searchText: string
+  viewerAccountId: string
+}) => {
+  const { sort } = useExpenseFiltersContext()
+  const sharedSource = useFriendLedgerSharedExpenses({
+    groupId,
+    viewerAccountId,
+    enabled: true,
+    searchText,
+    sortBy: sort.sortBy,
+    sortDir: sort.sortDir,
+  })
+  return (
+    <ExpenseListTimeline
+      groupId={groupId}
+      searchText={searchText}
+      sharedSource={sharedSource}
+    />
+  )
+}
+
+const ExpenseListTimeline = ({
+  groupId,
+  searchText,
+  sharedSource,
+}: {
+  groupId: string
+  searchText: string
+  sharedSource?: FriendLedgerSharedExpensesSource
 }) => {
   const { group } = useCurrentGroup()
   const { linkInviteToken, viewKey } = useGroupAccessSearch()
@@ -185,7 +256,64 @@ const ExpenseListForSearch = ({
     mergedMeta.refreshing && !!expenses && expenses.length > 0
   const renderedShowAll = useRenderedViewMode(showAll, isPlaceholderData)
 
-  const isLoading = merged.isLoading || !expenses || !group
+  const sharedEnabled = sharedSource?.enabled === true
+  const sharedHasMore = sharedEnabled && sharedSource?.hasMore === true
+  const sharedFetching = sharedEnabled && sharedSource?.isFetching === true
+  const sharedLoading = sharedEnabled && sharedSource?.isLoading === true
+  const sharedExpenses = sharedSource?.expenses
+  const sharedLastLoadedRow = sharedEnabled
+    ? (sharedSource?.lastLoadedRow ?? null)
+    : null
+  const isLoading = merged.isLoading || !expenses || !group || sharedLoading
+
+  const sharedFilters = useMemo<SharedExpenseFilters>(
+    () => ({
+      hideSettlements: queryInput.hideSettlements,
+      query: searchText.trim() || undefined,
+      categories: queryInput.categories ?? [],
+      paidBy: queryInput.paidBy ?? [],
+      paidByMatch: queryInput.paidByMatch ?? 'any',
+      paidFor: queryInput.paidFor ?? [],
+      paidForMatch: queryInput.paidForMatch ?? 'any',
+      dateFrom: queryInput.dateFrom,
+      dateTo: queryInput.dateTo,
+      minAmount: queryInput.minAmount,
+      maxAmount: queryInput.maxAmount,
+      currencies: queryInput.currencies ?? [],
+    }),
+    [queryInput, searchText],
+  )
+  const filteredSharedExpenses = useMemo(() => {
+    if (!sharedEnabled || !sharedExpenses) return []
+    return filterSharedExpenses({
+      expenses: sharedExpenses,
+      filters: sharedFilters,
+      group,
+    })
+  }, [sharedEnabled, sharedExpenses, sharedFilters, group])
+
+  const timeline = useMemo(
+    () =>
+      mergeFriendTimeline({
+        groupExpenses: (expenses ?? []) as unknown as GroupTimelineExpense[],
+        sharedExpenses: filteredSharedExpenses,
+        sharedLastLoadedRow,
+        groupHasMore: hasMore,
+        sharedHasMore,
+        sortBy: sort.sortBy,
+        sortDir: sort.sortDir,
+      }),
+    [
+      expenses,
+      filteredSharedExpenses,
+      sharedLastLoadedRow,
+      hasMore,
+      sharedHasMore,
+      sort.sortBy,
+      sort.sortDir,
+    ],
+  )
+  const sharedFetchNextPage = sharedSource?.fetchNextPage
 
   const currency = useMemo(
     () =>
@@ -196,17 +324,29 @@ const ExpenseListForSearch = ({
     [group?.currency, group?.currencyCode],
   )
   const participantCount = group?.participants.length ?? 0
-  const renderExpense = useCallback(
-    (expense: ListExpense) => (
-      <ExpenseCard
-        key={expense.id}
-        expense={expense as never}
-        currency={currency}
-        groupId={groupId}
-        participantCount={participantCount}
-      />
-    ),
-    [currency, groupId, participantCount],
+  const renderTimelineRow = useCallback(
+    (row: FriendTimelineRow) => {
+      if (row.kind === 'shared' && row.sharedExpense) {
+        return (
+          <SharedExpenseListCard
+            key={row.key}
+            expense={row.sharedExpense}
+            accountTimeZone={accountTimeZone}
+            testIdPrefix="friend-shared-expense"
+          />
+        )
+      }
+      return (
+        <ExpenseCard
+          key={row.key}
+          expense={row.groupExpense as never}
+          currency={currency}
+          groupId={groupId}
+          participantCount={participantCount}
+        />
+      )
+    },
+    [accountTimeZone, currency, groupId, participantCount],
   )
 
   useRestoreExpenseEditScroll(
@@ -214,14 +354,37 @@ const ExpenseListForSearch = ({
     groupId,
   )
 
+  const fetchNextTimelinePage = useCallback(async () => {
+    const requests: Array<Promise<void>> = []
+    if (hasMore) requests.push(fetchNextPageUnified())
+    if (sharedHasMore && sharedFetchNextPage) {
+      requests.push(sharedFetchNextPage())
+    }
+    if (requests.length > 0) await Promise.all(requests)
+  }, [fetchNextPageUnified, hasMore, sharedFetchNextPage, sharedHasMore])
+
   useEffect(() => {
     // Serialize infinite-scroll prefetches: without the `refreshing` gate a
     // short list keeps the sentinel in view and fires concurrent
     // `fetchNextPage` calls on every render, merging pages in quick
     // succession (visible re-refresh). One page at a time settles instead.
-    if (inView && hasMore && !isLoading && !mergedMeta.refreshing)
-      void fetchNextPageUnified()
-  }, [fetchNextPageUnified, hasMore, inView, isLoading, mergedMeta.refreshing])
+    if (
+      inView &&
+      timeline.hasMore &&
+      !isLoading &&
+      !mergedMeta.refreshing &&
+      !sharedFetching
+    ) {
+      void fetchNextTimelinePage()
+    }
+  }, [
+    fetchNextTimelinePage,
+    inView,
+    isLoading,
+    mergedMeta.refreshing,
+    sharedFetching,
+    timeline.hasMore,
+  ])
 
   if (showServerEmpty) {
     return (
@@ -244,7 +407,7 @@ const ExpenseListForSearch = ({
 
   if (isLoading || !expenses || !group) return <ExpensesLoading />
 
-  if (expenses.length === 0)
+  if (timeline.rows.length === 0)
     return (
       <div className="px-4 py-6 text-sm sm:px-6">
         {hasActiveFiltersOrSort ? (
@@ -290,21 +453,24 @@ const ExpenseListForSearch = ({
     // Stable list viewport: a minimum height keeps the page footer and the
     // infinite-scroll sentinel from jumping while pages merge in, and
     // `aria-busy` marks background refetches so they never read as a reload.
-    <div className="min-h-[30vh]" aria-busy={mergedMeta.refreshing}>
+    <div
+      className="min-h-[30vh]"
+      aria-busy={mergedMeta.refreshing || sharedFetching}
+    >
       {mergedMeta.source === 'download' && mergedMeta.hasMore && (
         <output className="mx-4 mb-2 block text-xs text-muted-foreground sm:mx-6">
           {tOffline('OfflineReadOnly.dataUnavailable')}
         </output>
       )}
-      <ExpenseTimeline<ListExpense>
-        expenses={expenses}
+      <ExpenseTimeline<FriendTimelineRow>
+        expenses={timeline.rows}
         sortBy={sort.sortBy}
         timeZone={accountTimeZone}
-        hasMore={hasMore}
+        hasMore={timeline.hasMore}
         loadingRef={loadingRef}
         isInvolving={isInvolving}
         showAll={renderedShowAll}
-        renderExpense={renderExpense}
+        renderExpense={renderTimelineRow}
       />
     </div>
   )

@@ -709,8 +709,15 @@
         "button": "Arkadaş defterini sil",
         "dialog": {
           "title": "Bu arkadaş defteri silinmek üzere planlansın mı?",
-          "description": "{name} ile olan arkadaş defteriniz salt okunur olacak ve yedi gün içinde kalıcı olarak silinecek. İkinizden biri o zamana kadar silmeyi iptal edebilir."
-        }
+          "description": "{name} ile olan arkadaş defteriniz salt okunur olacak ve yedi gün içinde kalıcı olarak silinecek. İkinizden biri o zamana kadar silmeyi iptal edebilir.",
+          "archiveTitle": "Bu arkadaş defteri arşivlenmek üzere planlansın mı?",
+          "archiveDescription": "{name} ile olan arkadaş defterinizin paylaşılan masraf geçmişi kapatılmış durumda. Yedi gün boyunca salt okunur olur, ardından kalıcı olarak silinmek yerine arşivlenir. Masrafları, borç kapatmaları ve paylaşılan geçmişi korunur. İkinizden biri o zamana kadar iptal edebilir.",
+          "archiveKeptTitle": "Hiçbir şey kalıcı olarak silinmeyecek",
+          "archiveKeptDescription": "İptal etmezseniz arkadaş defteri Arşivlenmiş gruplar bölümüne taşınır ve şunları korur:",
+          "archivePrompt": "{name} ile olan arkadaş defterinizin arşivlenmesini planlamak için aşağıda gösterilen adı birebir yazın.",
+          "archiveConfirm": "Arşivlemeyi planla"
+        },
+        "sectionDescriptionArchived": "Bu arkadaş defterinin paylaşılan masraf geçmişi kapatılmış durumda. Yedi gün boyunca salt okunur olur, ardından kalıcı olarak silinmek yerine arşivlenir; geçmişi ve borç kapatmaları korunur. İkinizden biri bu süre içinde iptal edebilir."
       }
     },
     "createGroupCard": {
@@ -788,7 +795,18 @@
       "deletionCancelled": "{name} ile olan arkadaş defterinizin planlanan silme işlemi iptal edildi.",
       "deletionCancelledUnnamed": "Arkadaş defterinizin planlanan silme işlemi iptal edildi.",
       "deletionCompleted": "{name} ile olan arkadaş defteriniz kalıcı olarak silindi.",
-      "deletionCompletedUnnamed": "Arkadaş defteriniz kalıcı olarak silindi."
+      "deletionCompletedUnnamed": "Arkadaş defteriniz kalıcı olarak silindi.",
+      "archiveCompleted": "Arkadaş defteriniz arşivlendi. Masrafları ve borç kapatmaları hâlâ kullanılabilir.",
+      "archiveCancelled": "Arşivleme iptal edildi. Arkadaş defteriniz yeniden etkin."
+    },
+    "allSharedExpenses": "Tüm paylaşılan masraflar",
+    "archiveSection": {
+      "friend": {
+        "title": "Arkadaş defterini arşivle",
+        "description": "Arşivleme, bu arkadaş defterini dondurur ancak paylaşılan masraf geçmişini veya borç kapatmaları kaldırmaz. Yeni masraf eklenemez veya değiştirilemez; istediğiniz zaman arşivden çıkarabilirsiniz.",
+        "archive": "Arkadaş defterini arşivle",
+        "unarchive": "Arkadaş defterini arşivden çıkar"
+      }
     }
   },
   "GroupForm": {
@@ -1582,7 +1600,8 @@
     "invalidColor": "Geçerli bir hex renk girin, örneğin #1A2B3C.",
     "itemQuantityMaxDecimals": "Kalem adedi en fazla üç ondalık basamak içerebilir.",
     "itemQuantityPositive": "Kalem adedi 0'dan büyük olmalıdır.",
-    "amountPositive": "Tutar sıfırdan büyük olmalıdır."
+    "amountPositive": "Tutar sıfırdan büyük olmalıdır.",
+    "sharedSettlementNotAllowed": "Paylaşılan masraflarda borç kapatma ödemeleri kullanılamaz."
   },
   "Categories": {
     "search": "Kategori ara...",
@@ -3606,7 +3625,13 @@
       "uploadsWriteTitle": "Belge yükleme",
       "uploadsWriteDescription": "Gruplarınızdaki harcamalara makbuz fotoğrafları ve diğer belgeleri eklemek.",
       "aiScanTitle": "Makbuz ve sesli not tarama",
-      "aiScanDescription": "Makbuz fotoğraflarından ve ses kayıtlarından harcama ayrıntılarını okumak. Her tarama, Spliit Cloud'da kendiniz taradığınızda olduğu gibi hesabınızın yapay zeka kullanım sınırına sayılır."
+      "aiScanDescription": "Makbuz fotoğraflarından ve ses kayıtlarından harcama ayrıntılarını okumak. Her tarama, Spliit Cloud'da kendiniz taradığınızda olduğu gibi hesabınızın yapay zeka kullanım sınırına sayılır.",
+      "sharedExpensesReadTitle": "Paylaşılan masrafları okuma",
+      "sharedExpensesReadDescription": "Doğrudan arkadaşlarla bölüştüğünüz paylaşılan masraflar; tutarlar, tarihler, kategoriler, katılımcılar ve her birinin nasıl bölüşüldüğü dahil.",
+      "sharedExpensesManageTitle": "Paylaşılan masraf oluşturma ve düzenleme",
+      "sharedExpensesManageDescription": "Arkadaşlarla paylaşılan masraf başlatmak, taslakları veya yayımlanmış paylaşılan masrafları değiştirmek ve kimlerin dahil olduğunu güncellemek.",
+      "sharedExpensesDeleteTitle": "Paylaşılan masrafları silme",
+      "sharedExpensesDeleteDescription": "Paylaşılan masrafları kalıcı olarak silmek ve taslakları bırakmak. Geri alınamaz."
     },
     "login": {
       "missingTitle": "Yetkilendirme isteği eksik",
@@ -4130,7 +4155,10 @@
     "scopeInvitationsManage": "Kişi davet etme",
     "scopeInvitationsAccept": "Gruplara katılma",
     "scopeUploadsWrite": "Belge yükleme",
-    "scopeAiScan": "Makbuz tarama"
+    "scopeAiScan": "Makbuz tarama",
+    "scopeSharedExpensesRead": "Paylaşılan masrafları okuma",
+    "scopeSharedExpensesManage": "Paylaşılan masrafları yönetme",
+    "scopeSharedExpensesDelete": "Paylaşılan masrafları silme"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud güncellemeyi uygulayamadı.",
@@ -4771,7 +4799,8 @@
         "title": "Banka dışa aktarımını alma",
         "trigger": "Banka CSV dosyası nasıl olmalı?"
       },
-      "otherAppImporterNote": "Splitwise’tan veya başka bir uygulamadan gider mi aktarıyorsunuz? Her giderin orijinal bölüşümünü korumak için <importer>grup içe aktarıcısını</importer> kullanın ve mevcut bir grup seçin."
+      "otherAppImporterNote": "Splitwise’tan veya başka bir uygulamadan gider mi aktarıyorsunuz? Her giderin orijinal bölüşümünü korumak için <importer>grup içe aktarıcısını</importer> kullanın ve mevcut bir grup seçin.",
+      "sharedExpenseImportHint": "Arkadaşlarınızla bir CSV mi bölüşüyorsunuz? Satırları bunun yerine paylaşılan masraf olarak içe aktarın."
     }
   },
   "Sponsor": {
@@ -5288,7 +5317,10 @@
       "participants": "Katılımcılar",
       "removed": "Kaldırıldı",
       "backHome": "Ana sayfaya dön",
-      "pageTitle": "Paylaşılan masraf"
+      "pageTitle": "Paylaşılan masraf",
+      "duplicate": "Çoğalt",
+      "duplicating": "Çoğaltılıyor…",
+      "duplicateError": "Bu paylaşılan masraf çoğaltılamadı."
     },
     "form": {
       "createTitle": "Yeni paylaşılan masraf",
@@ -5307,7 +5339,7 @@
     },
     "new": {
       "title": "Arkadaşlarla bölüş",
-      "description": "Sizinle aynı para biriminde zaten bir arkadaş defteri bulunan arkadaşları seçin.",
+      "description": "Bir arkadaş seçerek masrafı doğrudan onun defterine ekleyin veya tek bir masrafı bölüşmek için birkaçını seçin.",
       "currencyLabel": "Para birimi",
       "friendsLabel": "Arkadaşlar",
       "selectedCount": "{count} arkadaş seçili",
@@ -5316,11 +5348,304 @@
       "creatingDraft": "Taslak oluşturuluyor…",
       "selectAtLeastOne": "Devam etmek için en az bir arkadaş seçin.",
       "noFriendsTitle": "Henüz bölüşülecek arkadaş yok",
-      "noFriendsDescription": "Paylaşılan masraflar, aynı para birimindeki mevcut bire bir arkadaş defterlerinizi kullanır. Önce bir arkadaş defteri oluşturun, ardından tek bir masrafı bölüşmek için geri dönün.",
+      "noFriendsDescription": "Paylaşılan masraflar bire bir arkadaş defterlerinizi kullanır. Önce bir arkadaş defteri oluşturun, ardından masraf eklemek için geri dönün.",
       "createFriend": "Arkadaş defteri oluştur",
       "loadError": "Arkadaşlar yüklenemedi.",
       "retry": "Tekrar dene",
-      "draftError": "Paylaşılan masraf başlatılamadı."
+      "draftError": "Paylaşılan masraf başlatılamadı.",
+      "addFriend": "Arkadaş ekle",
+      "searchPlaceholder": "Arkadaş ara",
+      "searchLabel": "Arkadaş ara",
+      "clearSearch": "Aramayı temizle",
+      "noSearchResults": "“{query}” ile eşleşen arkadaş yok.",
+      "showAllFriends": "Tüm arkadaşları göster",
+      "invited": "Davet edildi",
+      "recentTitle": "Son kombinasyonlar",
+      "expenseCurrencyLabel": "Masraf para birimi",
+      "directLedgerHint": "Bu masraf doğrudan {name} ile olan arkadaş defterinize kaydedilecek."
+    },
+    "sharedBadge": "Paylaşılan",
+    "pendingInvite": "Bekleyen davet",
+    "all": {
+      "title": "Paylaşılan masraflar",
+      "description": "Arkadaşlarınızla bölüştüğünüz her masraf tek bir yerde.",
+      "searchPlaceholder": "Paylaşılan masraflarda ara…",
+      "searchLabel": "Paylaşılan masraflarda ara",
+      "clearSearch": "Aramayı temizle",
+      "loadError": "Paylaşılan masraflar yüklenemedi.",
+      "retry": "Tekrar dene",
+      "emptyFiltered": "Aramanızla eşleşen paylaşılan masraf yok.",
+      "empty": "Henüz paylaşılan masraf yok.",
+      "emptyDescription": "Arkadaşlarınızla bir masraf bölüştüğünüzde burada görünür."
+    },
+    "fx": {
+      "title": "Dönüştürülen borçlar",
+      "description": "Kurlar kaydettiğinizde sabitlenir. Devam etmeden önce her hedef para birimini gözden geçirin.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Kur tarihi {date}",
+      "lookupDate": "Sorgu tarihi {date}",
+      "convertedTo": "{amount} tutarına dönüştürüldü",
+      "manualRequired": "Devam etmek için {code} manuel kurunu girin.",
+      "manualUnavailable": "Henüz bilinen bir hedef defter yok. Kur sağlayıcısı erişilebilir olduğunda yeniden deneyin.",
+      "destination": {
+        "none": "Henüz arkadaş defteri yok",
+        "noneDescription": "Bu borç, arkadaş defteri oluşana kadar paylaşılan defterde kalır."
+      },
+      "manualRateLabel": "{code} için manuel kur",
+      "manualRateHint": "Geçerli kuru kullanmak için boş bırakın.",
+      "manualRateInvalid": "Sıfırdan büyük bir kur girin.",
+      "resetRate": "Sıfırla",
+      "resetRateAria": "{code} kurunu sıfırla",
+      "loading": "Dönüşüm güncelleniyor…",
+      "loadingInitial": "Dönüştürülen borçlar yükleniyor…",
+      "previousPreview": "Önceki önizleme",
+      "offline": "Dönüştürülen borçları önizlemek için yeniden bağlanın. Kaydetmeden önce kurlar denetlenecek.",
+      "invalidObligations": "Dönüştürülen borçları önizlemek için geçerli bir bölüşüm tamamlayın.",
+      "invalidInput": "Dönüştürülen borçları önizlemek için bir masraf tarihi ve para birimi ekleyin.",
+      "error": {
+        "title": "Canlı kurlar yüklenemedi",
+        "provider": "Kur sağlayıcısı kullanılamıyor. Tekrar deneyin veya hedef para birimi için manuel bir kur girin.",
+        "generic": "Dönüştürülen borçlar önizlenemedi.",
+        "retry": "Tekrar dene"
+      },
+      "impact": {
+        "title": "Kayıtlı sürüme göre değişiklikler",
+        "description": "Kayıtlı masrafla karşılaştırılır. Siz kaydedene kadar hiçbir şey değişmez.",
+        "noChanges": "Borç veya kur değişikliği yok.",
+        "loading": "Kayıtlı dönüşüm yükleniyor…",
+        "debtsTitle": "Borç değişiklikleri",
+        "ratesTitle": "Kur değişiklikleri",
+        "pair": "{from} → {to}",
+        "original": "Orijinal",
+        "converted": "Dönüştürülen",
+        "before": "Kayıtlı: {value}",
+        "after": "Yeni: {value}",
+        "none": "Ayarlanmadı",
+        "unavailable": "Karşılaştırma için kayıtlı dönüşüm yüklenemedi.",
+        "waiting": "Karşılaştırmak için güncellenmiş dönüşüm bekleniyor.",
+        "status": {
+          "changed": "Değiştirildi",
+          "added": "Eklendi",
+          "removed": "Kaldırıldı"
+        }
+      },
+      "pending": {
+        "badge": "Kabul bekliyor",
+        "hint": "Yalnızca {name} kabul ettikten sonra oluşturulur."
+      },
+      "saved": {
+        "title": "Kayıtlı döviz kurları",
+        "description": "Bu kurlar masrafla birlikte kaydedildi. Canlı kur sorgusu yapılmaz."
+      },
+      "source": {
+        "market": "Piyasa kuru",
+        "manual": "Manuel kur",
+        "sameCurrency": "Aynı para birimi",
+        "unavailable": "Kur kullanılamıyor"
+      },
+      "destinationPickerLabel": "Hedef para birimi ekle",
+      "destinationPickerPlaceholder": "Bir para birimi seçin",
+      "destinationPickerHint": "Dönüştürmek istediğiniz hedef defter para birimini seçin. Arkadaş defterlerinin para birimleri mevcut olduğunda önerilir."
+    },
+    "import": {
+      "success": "{imported} paylaşılan masraf içe aktarıldı.",
+      "importError": "İçe aktarma tamamlanamadı.",
+      "title": "Paylaşılan masrafları içe aktar",
+      "description": "Spliit, Splitwise, Cospend, Tricount veya Settle Up dışa aktarımını arkadaşlarınızla paylaşılan masraflar olarak içe aktarın.",
+      "successTitle": "İçe aktarma tamamlandı",
+      "offline": "Paylaşılan masrafları içe aktarmak için internete bağlanın.",
+      "errorTitle": "İçe aktarma dikkat istiyor",
+      "loadFriendsError": "Arkadaş defterleriniz yüklenemedi.",
+      "fileLabel": "Dışa aktarım dosyası",
+      "parsing": "Dışa aktarım okunuyor…",
+      "fileHint": "CSV veya Spliit JSON. Dosyalar bu cihazda ayrıştırılır.",
+      "sourceLabel": "İçe aktarılacak grup",
+      "mappingTitle": "Kim kimdir",
+      "mappingDescription": "Dosyadaki her kişiyi kendinizle veya bir arkadaş defteriyle eşleştirin. Bekleyen davetler desteklenir.",
+      "choosePerson": "Kişi seç",
+      "you": "Siz",
+      "invitedSuffix": "Davet edildi",
+      "noSelection": "En az bir geçerli masraf seçin.",
+      "fixSelectedRows": "İçe aktarmak için sorunlu satırları düzeltin ya da seçimden çıkarın.",
+      "done": "Tamam",
+      "cancel": "Kapat",
+      "parseError": "Dosya ayrıştırılamadı.",
+      "duplicate": {
+        "error": "Yinelenenler denetlenemedi.",
+        "importAnyway": "Yine de içe aktar",
+        "checking": "Yinelenenler denetleniyor…",
+        "retry": "Denetimi yeniden dene"
+      },
+      "importing": "İçe aktarılıyor…",
+      "importButton": "{selected} paylaşılan masrafı içe aktar",
+      "missingMappings": "Seçili masraflarda geçen her kişiyi eşleştirin.",
+      "rowsTitle": "İçe aktarılacak masraflar",
+      "rowsDescription": "Paylaşılan masraf olarak oluşturulacak masrafları seçin.",
+      "selectedCount": "{total} içinden {selected} seçili",
+      "noRows": "Bu dosyada masraf bulunamadı.",
+      "issues": {
+        "missingTitle": "Başlık en az iki karakter olmalıdır.",
+        "invalidAmount": "Tutar sıfır olmamalıdır.",
+        "invalidDate": "Tarih geçersiz.",
+        "settlementCategory": "Borç kapatma satırları içe aktarılamaz.",
+        "missingCurrency": "Para birimi eksik.",
+        "unmappedParticipant": "Bu satırdaki her kişiyi eşleştirin.",
+        "noFriend": "En az bir kişiyi bir arkadaş defteriyle eşleştirin.",
+        "currencyMismatch": "{currency} para birimi, arkadaş defteri para birimiyle ({friendCurrency}) kullanılamaz.",
+        "invalidShares": "Bölüşüm payları geçersiz."
+      },
+      "trigger": "Paylaşılan masrafları içe aktar"
+    },
+    "manageParticipants": {
+      "trigger": "Katılımcıları yönet",
+      "title": "Katılımcıları yönet",
+      "description": "Bu paylaşılan masrafta kişi ekleyin veya kaldırın. Kaydetmeden önce güncellenen payları gözden geçirin.",
+      "loading": "Katılımcılar yükleniyor…",
+      "loadError": "Katılımcılar yüklenemedi.",
+      "noAccess": "Bu paylaşılan masrafta katılımcıları yönetemezsiniz.",
+      "retry": "Tekrar dene",
+      "offline": "Değişiklik yapmak için yeniden bağlanın",
+      "currentTitle": "Bu masrafta",
+      "currentDescription": "Bu paylaşılan masrafta artık yer almaması gereken kişilerin işaretini kaldırın.",
+      "creatorBadge": "Oluşturan",
+      "pendingBadge": "Bekleyen davet",
+      "removingBadge": "Kaldırılıyor",
+      "addedBadge": "Ekleniyor",
+      "restoredBadge": "Geri ekleniyor",
+      "removeLabel": "{name} kişisini kaldır",
+      "removeShort": "Kaldır",
+      "removeAddedLabel": "{name} kişisini eklenenlerden kaldır",
+      "noSearchResults": "Aramanızla eşleşen arkadaş yok.",
+      "selectEveryone": "Herkesi seç",
+      "balanceSummary": "Ödenen {paid} · Pay {share}",
+      "afterBalanceSummary": "Sonra: Ödenen {paid} · Pay {share}",
+      "newParticipantHint": "Yeni katılımcı",
+      "redirectNote": "Tutarlar seçtiğiniz kişiler arasında eşit olarak bölünür.",
+      "addTitle": "Kişi ekle",
+      "addDescription": "Sizinle zaten bir arkadaş defteri olan arkadaşları seçin; bekleyen davetler dahil.",
+      "searchPlaceholder": "Arkadaş ara…",
+      "noFriendsTitle": "Eklenecek başka kimse yok",
+      "noFriendsDescription": "Bölüşebileceğiniz herkes zaten bu masrafta.",
+      "addFriendLabel": "{name} kişisini ekle",
+      "addPrefix": "Ekle ",
+      "friendPendingMeta": "Bekleyen davet · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Yeni kişileri bölüşüme dahil et",
+      "includeAddedDescription": "Yeni kişilere mevcut bölüşümle eşit pay verilir; mevcut oranlar aynı kalır.",
+      "reallocateTitle": "{name} kişisinin tutarlarını yeniden dağıt",
+      "reallocatePaidByLabel": "Ödenen {amount}",
+      "reallocatePaidByHelp": "Bu ödemeyi kimin devralacağını seçin. Seçtiğiniz kişiler arasında eşit olarak bölünür.",
+      "reallocatePaidForLabel": "Pay {amount}",
+      "reallocatePaidForHelp": "Bu payı kimin alacağını seçin. Seçtiğiniz kişiler arasında eşit olarak bölünür.",
+      "reallocateTargetsLegend": "Alıcıları seç",
+      "preview": "Değişiklikleri önizle",
+      "previewing": "Önizleniyor…",
+      "save": "Değişiklikleri kaydet",
+      "saving": "Kaydediliyor…",
+      "cancel": "İptal",
+      "previewReady": "Paylar kaydetmeye hazır.",
+      "previewBlocked": "Kaydetmeden önce yeniden dağıtımları tamamlayın.",
+      "previewHint": "Kaydetmeden önce güncel payları tam olarak görmek için değişiklikleri önizleyin.",
+      "previewError": "Bu değişiklikler önizlenemedi.",
+      "saveError": "Katılımcı değişiklikleri kaydedilemedi.",
+      "saved": "Katılımcılar güncellendi.",
+      "conflict": "Bu paylaşılan masraf siz düzenlerken değişti. En son sürümü yüklemek için kapatıp yeniden açın.",
+      "noChanges": "Eklemek veya kaldırmak için en az bir kişi seçin.",
+      "blockers": {
+        "cannotRemoveCreator": "Kendinizi paylaşılan masraftan kaldıramazsınız.",
+        "cannotRemoveLastParticipant": "Paylaşılan masrafın en az iki katılımcısı olmalıdır.",
+        "paidByReallocationRequired": "{name} kişisinin ödediği tutarı kimin devralacağını seçin.",
+        "paidForReallocationRequired": "{name} kişisinin payını kimin alacağını seçin.",
+        "duplicateReallocationInstruction": "Katılımcı başına yalnızca bir yeniden dağıtım ayarlanabilir.",
+        "duplicateReallocationTarget": "Bir alıcı, bir yeniden dağıtımda yalnızca bir kez yer alabilir.",
+        "emptyReallocationTargets": "Yeniden dağıtılan tutarı alacak en az bir kişi seçin.",
+        "invalidReallocationTarget": "Yalnızca kalan veya yeni eklenen katılımcıları seçin.",
+        "invalidShares": "Ortaya çıkan pay bölüşümü geçerli değil.",
+        "unknownReallocationParticipant": "Bir yeniden dağıtım, kaldırılmayan bir katılımcıya işaret ediyor.",
+        "unknownRemovedParticipant": "Kaldırılan bir katılımcı artık etkin değil."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "1 ile 99 arasında bir yineleme aralığı girin.",
+      "countInvalid": "En az bir yineleme girin.",
+      "endDateInvalid": "Bir bitiş tarihi seçin.",
+      "saveError": "Yinelenen plan kaydedilemedi.",
+      "actionError": "Yinelenen plan güncellenemedi.",
+      "title": "Bu masrafı yinele",
+      "description": "Bu paylaşılan masrafı yinelenen bir plana dönüştürün.",
+      "ruleSummary": "Her {interval} {frequency}",
+      "occurrenceCount": "Oluşturulan: {created}",
+      "nextOccurrence": "Sonraki yineleme: {date}",
+      "completedDescription": "Bu yinelenen plan tamamlandı.",
+      "cancelledDescription": "Gelecekteki yinelemeler iptal edildi.",
+      "creatorOnly": "Yinelenen planı yalnızca oluşturan kişi yönetebilir.",
+      "intervalLabel": "Tekrarlama aralığı",
+      "frequencyLabel": "Sıklık",
+      "endLabel": "Biter",
+      "countLabel": "Yineleme sayısı",
+      "endDateLabel": "Bitiş tarihi",
+      "saving": "Kaydediliyor…",
+      "saveSchedule": "Planı kaydet",
+      "startRepeating": "Yinelemeyi başlat",
+      "cancelEdit": "İptal",
+      "pausing": "Duraklatılıyor…",
+      "pause": "Duraklat",
+      "resuming": "Devam ettiriliyor…",
+      "resume": "Devam ettir",
+      "editSchedule": "Planı düzenle",
+      "cancelSchedule": "Planı iptal et",
+      "cancelConfirmTitle": "Bu yinelenen plan iptal edilsin mi?",
+      "cancelConfirmDescription": "Mevcut yinelemeler geçmişinizde kalır. Yeni yineleme oluşturulmaz.",
+      "cancelling": "İptal ediliyor…",
+      "cancelConfirmAction": "Gelecekteki yinelemeleri iptal et",
+      "cancelConfirmKeep": "Planı koru",
+      "endOption": {
+        "INDEFINITE": "Hiçbir zaman",
+        "COUNT": "Belirli sayıda yinelemeden sonra",
+        "DATE": "Belirli bir tarihte"
+      },
+      "frequencyOption": {
+        "DAILY": "Günlük",
+        "WEEKLY": "Haftalık",
+        "MONTHLY": "Aylık",
+        "YEARLY": "Yıllık"
+      },
+      "frequencyUnit": {
+        "DAILY": "gün",
+        "WEEKLY": "hafta",
+        "MONTHLY": "ay",
+        "YEARLY": "yıl"
+      },
+      "notScheduled": "Planlanmadı",
+      "loadError": "Yinelenen plan yüklenemedi.",
+      "loading": "Yinelenen plan yükleniyor…",
+      "manageDescription": "Bu masrafın nasıl yineleneceğini ayarlayın veya yönetin.",
+      "manageTitle": "Yinelenen plan",
+      "status": {
+        "ACTIVE": "Etkin",
+        "PAUSED": "Duraklatıldı",
+        "COMPLETED": "Tamamlandı",
+        "CANCELLED": "İptal edildi"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Borç kapatma durumu",
+      "scopeNote": "Borç kapatma durumu, diğer paylaşılan masraflar ve borç kapatma ödemeleri dahil her bir arkadaş defterinin tamamını yansıtır. Bu tek masrafı ödendi veya kapatıldı olarak işaretlemez.",
+      "thisExpenseOwesYou": "Bu masrafta {name} size {amount} borçlu.",
+      "thisExpenseYouOwe": "Bu masrafta {name} kişisine {amount} borçlusunuz.",
+      "pendingBadge": "Bekleyen davet",
+      "ledgerSettled": "{name} ile arkadaş defterinizde borç yok.",
+      "ledgerYouOwe": "Arkadaş defterinizin tamamında {name} kişisine {amount} borçlusunuz.",
+      "ledgerOwesYou": "Arkadaş defterinizin tamamında {name} size {amount} borçlu.",
+      "ledgerUnknown": "{name} ile borç kapatma durumu henüz doğrulanamıyor.",
+      "unknownMissingFx": "Bu masraf arkadaş defterinin para birimine dönüştürülemedi, bu yüzden o bakiyeye dahil edilmemiş olabilir.",
+      "unknownProjection": "Bu masraf henüz o arkadaş defterine yansıtılmadı, bu yüzden o bakiyeye dahil edilmemiş olabilir.",
+      "pendingNote": "Bu, davete ait bekleyen bir arkadaş defteridir.",
+      "ledgerUnavailable": "{name} ile borç kapatmayı denetlemek için kullanılabilir bir arkadaş defteri yok.",
+      "openLedger": "Arkadaş defterini aç",
+      "openLedgerLabel": "{name} ile olan arkadaş defterini aç",
+      "openPendingLedger": "Bekleyen arkadaş defterini aç",
+      "openPendingLedgerLabel": "{name} ile olan bekleyen arkadaş defterini aç"
     }
   }
 }

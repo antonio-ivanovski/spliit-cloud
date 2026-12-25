@@ -2,9 +2,12 @@ import { TRPCError } from '@trpc/server'
 
 import { prisma, type Prisma } from '@spliit/db'
 
+import { buildExpenseCommentActivityData } from '../activities'
+import { getApiBoss } from '../boss'
 import { CREATE_OPERATIONS, runIdempotentCreate } from '../idempotency'
 import { randomId } from '../shared'
 import { requireActiveSharedExpenseAccess } from './access'
+import { recordSharedExpenseActivity } from './activity'
 
 async function requireActiveCanonicalSharedExpense(args: {
   sharedExpenseId: string
@@ -93,12 +96,20 @@ export async function createSharedExpenseComment(args: {
       sharedExpenseId: args.sharedExpenseId,
       body: args.body,
     },
-    execute: async (tx) => {
+    prepare: getApiBoss,
+    execute: async (tx, notificationBoss) => {
       const { expenseId } = await requireActiveCanonicalSharedExpense({
         sharedExpenseId: args.sharedExpenseId,
         accountId: args.accountId,
         client: tx,
       })
+      const expense = await tx.expense.findUnique({
+        where: { id: expenseId },
+        select: { title: true },
+      })
+      if (!expense) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Expense not found' })
+      }
       const comment = await tx.expenseComment.create({
         data: {
           id: randomId(),
@@ -115,6 +126,24 @@ export async function createSharedExpenseComment(args: {
           createdAt: true,
           authorAccount: { select: { image: true } },
         },
+      })
+      // Shared comments live in the participant-scoped activity feed and
+      // notify only active participants (never previous commenters or other
+      // ledger participants who are not part of this shared expense).
+      await recordSharedExpenseActivity({
+        tx,
+        sharedExpenseId: args.sharedExpenseId,
+        type: 'EXPENSE_COMMENTED',
+        actorAccountId: args.accountId,
+        expenseId,
+        expenseCommentId: comment.id,
+        data: buildExpenseCommentActivityData({
+          commentId: comment.id,
+          expenseTitle: expense.title,
+          authorName: args.accountName,
+          excerpt: args.body,
+        }),
+        boss: notificationBoss,
       })
       return {
         comment: toCommentOutput({

@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   useForm,
   useFormState,
@@ -11,7 +11,18 @@ import {
 } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import {
+  type SharedExpenseFxCurrency,
+  type SharedExpenseFxManualRate,
+  type SharedExpenseFxPreviewState,
+} from '@/app/shared-expenses/fx'
 import { SharedExpenseDebtSummary } from '@/app/shared-expenses/shared-expense-debts'
+import {
+  readSharedSplitPresets,
+  resolveSharedSplitPresets,
+  type SavedSharedSplitPreset,
+  type SharedPresetPersistence,
+} from '@/app/shared-expenses/shared-split-presets'
 import { useSyncedAccountPreferences } from '@/components/account-preferences-sync'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
@@ -169,7 +180,10 @@ export function ExpenseForm(props: {
    * was saved, the mutation hooks already surface it through their error toast,
    * and a manual retry is safe — the form stays enabled.
    */
-  onSubmit: (value: Expense) => Promise<ExpenseSubmitOutcome>
+  onSubmit: (
+    value: Expense,
+    options?: { manualRates?: SharedExpenseFxManualRate[] },
+  ) => Promise<ExpenseSubmitOutcome>
   /**
    * Optional post-save work (typically navigation), awaited only after a
    * `'saved'` outcome. A rejection here is NOT a persistence failure — the
@@ -195,6 +209,10 @@ export function ExpenseForm(props: {
    * integer-cent remainder distribution matches what the server persists.
    */
   sharedExpenseExpenseId?: string
+  /** Signed-in account id used to isolate personal shared split presets. */
+  sharedExpenseAccountId?: string | null
+  /** Known shared-expense destination currencies for FX fallback. */
+  sharedExpenseFxFallbackDestinations?: readonly SharedExpenseFxCurrency[]
   /** Disable cancel/back affordances while a draft discard is in flight. */
   cancelDisabled?: boolean
 }) {
@@ -214,6 +232,8 @@ export function ExpenseForm(props: {
   // invokes `onSaved` without re-persisting.
   const [persisted, setPersisted] = useState(false)
   const [retryingNav, setRetryingNav] = useState(false)
+  const [sharedExpenseFxState, setSharedExpenseFxState] =
+    useState<SharedExpenseFxPreviewState | null>(null)
   // Copy and fresh-create both surface as a Create flow even though
   // props.expense is set in copy mode (for field prefill).
   const isCreate =
@@ -232,9 +252,51 @@ export function ExpenseForm(props: {
     { groupId: props.group.id },
     { enabled: !props.readOnly && !sharedExpenseMode },
   )
+  const sharedPresetAccountId = sharedExpenseMode
+    ? (props.sharedExpenseAccountId ?? null)
+    : null
+  const [sharedPresetState, setSharedPresetState] = useState<{
+    accountId: string | null
+    records: SavedSharedSplitPreset[]
+  }>(() => ({
+    accountId: sharedPresetAccountId,
+    records: readSharedSplitPresets(sharedPresetAccountId),
+  }))
+  const sharedPresetRecords =
+    sharedPresetState.accountId === sharedPresetAccountId
+      ? sharedPresetState.records
+      : readSharedSplitPresets(sharedPresetAccountId)
+  const handleSharedPresetRecordsChanged = useCallback(
+    (records: SavedSharedSplitPreset[]) => {
+      if (!sharedPresetAccountId) return
+      setSharedPresetState({ accountId: sharedPresetAccountId, records })
+    },
+    [sharedPresetAccountId],
+  )
+  const sharedPresetPersistence = useMemo<SharedPresetPersistence | null>(
+    () =>
+      sharedExpenseMode && sharedPresetAccountId
+        ? {
+            accountId: sharedPresetAccountId,
+            onRecordsChanged: handleSharedPresetRecordsChanged,
+          }
+        : null,
+    [
+      handleSharedPresetRecordsChanged,
+      sharedExpenseMode,
+      sharedPresetAccountId,
+    ],
+  )
+  const sharedSplitPresets = useMemo(
+    () => resolveSharedSplitPresets(sharedPresetRecords, props.group),
+    [props.group, sharedPresetRecords],
+  )
   const splitPresets: SplitPreset[] = useMemo(
-    () => (sharedExpenseMode ? [] : (splitPresetsQuery.data?.presets ?? [])),
-    [sharedExpenseMode, splitPresetsQuery.data?.presets],
+    () =>
+      sharedExpenseMode
+        ? sharedSplitPresets
+        : (splitPresetsQuery.data?.presets ?? []),
+    [sharedExpenseMode, sharedSplitPresets, splitPresetsQuery.data?.presets],
   )
   const canManageSharedSplitPresets = sharedExpenseMode
     ? false
@@ -243,7 +305,7 @@ export function ExpenseForm(props: {
         ?.canManage ??
       false)
   const canManagePersonalSplitPresets = sharedExpenseMode
-    ? false
+    ? sharedPresetPersistence !== null
     : (splitPresetsQuery.data?.canManagePersonal ?? false)
   const suggestCategoryMutation =
     trpc.groups.expenses.suggestCategory.useMutation()
@@ -467,9 +529,8 @@ export function ExpenseForm(props: {
     enabled: !sharedExpenseMode,
   })
 
-  // Shared expense mode rejects negative amounts server-side, so keep the form
-  // in Expense copy while validation blocks the save.
-  const isIncome = !sharedExpenseMode && conversion.isIncome
+  // Negative totals are income/refunds in both group and shared expenses.
+  const isIncome = conversion.isIncome
 
   // Income expenses cannot stay on Settlement; move off it automatically
   // so saving an income expense doesn't accidentally settle a balance.
@@ -596,6 +657,7 @@ export function ExpenseForm(props: {
 
   const submit = async (values: ExpenseFormInputValues) => {
     if (props.readOnly || persisted) return
+    if (sharedExpenseMode && sharedExpenseFxState?.valid !== true) return
     setPostSaveFailure(false)
     const rate = Number(values.conversionRate)
     if (
@@ -626,12 +688,15 @@ export function ExpenseForm(props: {
     }
     let outcome: ExpenseSubmitOutcome | null = null
     try {
-      outcome = await props.onSubmit(
-        buildSubmitValues(values, {
-          groupCurrency,
-          conversionRequired: conversion.conversionRequired,
-        }),
-      )
+      const submittedExpense = buildSubmitValues(values, {
+        groupCurrency,
+        conversionRequired: conversion.conversionRequired,
+      })
+      outcome = sharedExpenseMode
+        ? await props.onSubmit(submittedExpense, {
+            manualRates: sharedExpenseFxState?.manualRates ?? [],
+          })
+        : await props.onSubmit(submittedExpense)
     } catch {
       // Persistence failure: nothing was saved, the mutation hooks already
       // surfaced it through their error toast, and a manual retry is safe —
@@ -805,12 +870,15 @@ export function ExpenseForm(props: {
             groupCurrency={payerCurrency}
             readOnly={!!props.readOnly}
             presets={splitPresets}
-            presetsLoading={splitPresetsQuery.isLoading}
+            presetsLoading={
+              sharedExpenseMode ? false : splitPresetsQuery.isLoading
+            }
             canManage={
               canManageSharedSplitPresets || canManagePersonalSplitPresets
             }
             canManageShared={canManageSharedSplitPresets}
             canManagePersonal={canManagePersonalSplitPresets}
+            sharedPresets={sharedPresetPersistence}
             renderItemParticipantsModal={({
               itemIndex,
               item,
@@ -827,6 +895,7 @@ export function ExpenseForm(props: {
               presetsLoading,
               canManageShared,
               canManagePersonal,
+              sharedPresets,
             }) => (
               <ItemParticipantsModal
                 open={open}
@@ -854,7 +923,7 @@ export function ExpenseForm(props: {
                 canManagePersonal={
                   canManagePersonal ?? canManagePersonalSplitPresets
                 }
-                hidePresets={sharedExpenseMode}
+                sharedPresets={sharedPresets ?? sharedPresetPersistence}
               />
             )}
           />
@@ -867,14 +936,16 @@ export function ExpenseForm(props: {
             sExpense={sExpense}
             setManuallyEditedParticipants={setManuallyEditedParticipants}
             presets={splitPresets}
-            presetsLoading={splitPresetsQuery.isLoading}
+            presetsLoading={
+              sharedExpenseMode ? false : splitPresetsQuery.isLoading
+            }
             canManageShared={canManageSharedSplitPresets}
             canManagePersonal={canManagePersonalSplitPresets}
+            sharedPresets={sharedPresetPersistence}
             initialLoadedPreset={automaticDefaultPaidForPreset}
             initialLoadedSource={automaticDefaultPaidForSource}
             isCreate={isCreate}
             inputRefs={shareInputRefs}
-            hidePresets={sharedExpenseMode}
           />
           <PaidByCard
             form={form}
@@ -885,13 +956,15 @@ export function ExpenseForm(props: {
             sExpense={sExpense}
             setManuallyEditedPayers={setManuallyEditedPayers}
             presets={splitPresets}
-            presetsLoading={splitPresetsQuery.isLoading}
+            presetsLoading={
+              sharedExpenseMode ? false : splitPresetsQuery.isLoading
+            }
             canManageShared={canManageSharedSplitPresets}
             canManagePersonal={canManagePersonalSplitPresets}
+            sharedPresets={sharedPresetPersistence}
             initialLoadedPreset={automaticDefaultPaidByPreset}
             initialLoadedSource={automaticDefaultPaidBySource}
             inputRefs={shareInputRefs}
-            hidePresets={sharedExpenseMode}
           />
           {props.runtimeFeatureFlags.enableExpenseDocuments && (
             <DocumentsCard
@@ -916,6 +989,10 @@ export function ExpenseForm(props: {
               )}
               expenseId={props.sharedExpenseExpenseId ?? props.group.id}
               currentParticipantId={props.currentLedgerParticipantId}
+              sharedExpenseId={props.group.id}
+              baselineExpense={isCreate ? null : (initialExpense ?? null)}
+              fallbackDestinations={props.sharedExpenseFxFallbackDestinations}
+              onFxStateChange={setSharedExpenseFxState}
             />
           )}
           <ValidationSummary form={form} />
@@ -945,7 +1022,11 @@ export function ExpenseForm(props: {
               props.cancelLink ?? expenseFormCancelLink(props.group.id)
             }
             cancelDisabled={props.cancelDisabled}
-            submitDisabled={persisted || props.cancelDisabled}
+            submitDisabled={
+              persisted ||
+              props.cancelDisabled ||
+              (sharedExpenseMode && sharedExpenseFxState?.valid !== true)
+            }
           />
         </form>
       </Form>

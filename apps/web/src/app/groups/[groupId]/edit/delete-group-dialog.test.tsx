@@ -109,6 +109,54 @@ describe('DeleteGroupDialog', () => {
     expect(onConfirm).toHaveBeenCalledTimes(1)
   })
 
+  it('explains archival instead of permanent deletion for settled shared-history friend ledgers', async () => {
+    mockDesktopMediaQuery()
+    const onConfirm = vi.fn()
+    const { user } = render(
+      <DeleteGroupDialog
+        open
+        groupName="Alice & Bob"
+        isFriendLedger
+        archiveOnDelete
+        scheduling={false}
+        showDebtWarning={false}
+        onOpenChange={vi.fn()}
+        onConfirm={onConfirm}
+      />,
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: /schedule this friend ledger for archival/i,
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/archived instead of permanently deleted/i),
+    ).toBeVisible()
+    expect(
+      screen.getByText('Nothing will be permanently deleted'),
+    ).toBeVisible()
+    expect(screen.getByText(/moves to Archived and keeps/i)).toBeVisible()
+    expect(
+      screen.queryByText(/permanently delete your friend ledger/i),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'To schedule archival of your friend ledger with Alice & Bob, type the name exactly as shown below.',
+      ),
+    ).toBeVisible()
+
+    const confirmButton = screen.getByRole('button', {
+      name: /schedule archival/i,
+    })
+    expect(confirmButton).toBeDisabled()
+    const input = screen.getByRole('textbox', { name: /enter the name/i })
+    await user.type(input, 'Alice & Bob')
+    expect(confirmButton).toBeEnabled()
+    await user.click(confirmButton)
+    expect(onConfirm).toHaveBeenCalledTimes(1)
+  })
+
   it('hides the outstanding-debt warning when group balances are settled', () => {
     mockDesktopMediaQuery()
     render(

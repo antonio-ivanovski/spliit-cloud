@@ -33,6 +33,12 @@ import {
   RECURRING_MATERIALIZATION_QUEUE,
   RECURRING_RECONCILIATION_DLQ,
   RECURRING_RECONCILIATION_QUEUE,
+  SHARED_EXPENSE_DRAFT_CLEANUP_DLQ,
+  SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE,
+  SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_DLQ,
+  SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE,
+  SHARED_EXPENSE_RECURRENCE_RECONCILIATION_DLQ,
+  SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE,
   WEBHOOK_CLEANUP_DLQ,
   WEBHOOK_CLEANUP_QUEUE,
   WEBHOOK_DELIVER_DLQ,
@@ -155,6 +161,26 @@ export const JOB_SEND_OPTIONS = {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
     deadLetter: GROUP_DOCUMENT_DELETE_DLQ,
   },
+  [SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE]: {
+    retryLimit: 0,
+    expireInSeconds: NOTIFICATION_MAINTENANCE_EXPIRE_SECONDS,
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+    deadLetter: SHARED_EXPENSE_DRAFT_CLEANUP_DLQ,
+  },
+  [SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE]: {
+    retryLimit: env.JOBS_RETRY_LIMIT,
+    retryDelay: env.JOBS_RETRY_BACKOFF_SECONDS,
+    retryBackoff: true,
+    expireInSeconds: MATERIALIZATION_EXPIRE_SECONDS,
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+    deadLetter: SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_DLQ,
+  },
+  [SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE]: {
+    retryLimit: 0,
+    expireInSeconds: NOTIFICATION_MAINTENANCE_EXPIRE_SECONDS,
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+    deadLetter: SHARED_EXPENSE_RECURRENCE_RECONCILIATION_DLQ,
+  },
 } as const satisfies Record<JobName, SendOptions>
 
 export const JOB_QUEUE_OPTIONS = {
@@ -223,6 +249,20 @@ export const JOB_QUEUE_OPTIONS = {
   },
   [GROUP_DOCUMENT_DELETE_QUEUE]: {
     ...JOB_SEND_OPTIONS[GROUP_DOCUMENT_DELETE_QUEUE],
+    notify: true,
+  },
+  [SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE]: {
+    ...JOB_SEND_OPTIONS[SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE],
+    notify: true,
+  },
+  [SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE]: {
+    ...JOB_SEND_OPTIONS[SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE],
+    policy: 'exclusive',
+    notify: true,
+  },
+  [SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE]: {
+    ...JOB_SEND_OPTIONS[SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE],
+    policy: 'exclusive',
     notify: true,
   },
 } as const satisfies Record<JobName, Omit<Queue, 'name'>>
@@ -296,6 +336,18 @@ export const JOB_WORK_OPTIONS = {
   },
   [GROUP_DOCUMENT_DELETE_QUEUE]: {
     localConcurrency: env.JOBS_MAX_CONCURRENCY,
+    pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
+  },
+  [SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE]: {
+    localConcurrency: 1,
+    pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
+  },
+  [SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE]: {
+    localConcurrency: env.JOBS_MAX_CONCURRENCY,
+    pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
+  },
+  [SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE]: {
+    localConcurrency: 1,
     pollingIntervalSeconds: env.JOBS_MAINTENANCE_POLLING_INTERVAL_SECONDS,
   },
 } as const satisfies Record<JobName, JobWorkOptions>
@@ -433,6 +485,19 @@ export async function ensureQueues(boss: SpliitBoss): Promise<void> {
   await createOrConvergeQueue(boss, GROUP_DOCUMENT_DELETE_DLQ, {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
   })
+  await createOrConvergeQueue(boss, SHARED_EXPENSE_DRAFT_CLEANUP_DLQ, {
+    retentionSeconds: env.JOBS_RETENTION_SECONDS,
+  })
+  await createOrConvergeQueue(
+    boss,
+    SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_DLQ,
+    { retentionSeconds: env.JOBS_RETENTION_SECONDS },
+  )
+  await createOrConvergeQueue(
+    boss,
+    SHARED_EXPENSE_RECURRENCE_RECONCILIATION_DLQ,
+    { retentionSeconds: env.JOBS_RETENTION_SECONDS },
+  )
   await createOrConvergeQueue(boss, WEBHOOK_DELIVER_DLQ, {
     retentionSeconds: env.JOBS_RETENTION_SECONDS,
   })
@@ -516,6 +581,21 @@ export async function ensureQueues(boss: SpliitBoss): Promise<void> {
     boss,
     GROUP_DOCUMENT_DELETE_QUEUE,
     JOB_QUEUE_OPTIONS[GROUP_DOCUMENT_DELETE_QUEUE],
+  )
+  await createOrConvergeQueue(
+    boss,
+    SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE,
+    JOB_QUEUE_OPTIONS[SHARED_EXPENSE_DRAFT_CLEANUP_QUEUE],
+  )
+  await createOrConvergeQueue(
+    boss,
+    SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE,
+    JOB_QUEUE_OPTIONS[SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE],
+  )
+  await createOrConvergeQueue(
+    boss,
+    SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE,
+    JOB_QUEUE_OPTIONS[SHARED_EXPENSE_RECURRENCE_RECONCILIATION_QUEUE],
   )
 }
 
@@ -610,6 +690,18 @@ export function materializationSingletonKey(payload: {
   return `${payload.seriesId}:${payload.sequence}:${occurrenceDate}`
 }
 
+export function sharedExpenseRecurrenceMaterializationSingletonKey(payload: {
+  seriesId: string
+  sequence: number
+  occurrenceDate: string | Date
+}): string {
+  const occurrenceDate =
+    payload.occurrenceDate instanceof Date
+      ? payload.occurrenceDate.toISOString().slice(0, 10)
+      : payload.occurrenceDate
+  return `shared-expense-recurrence:${payload.seriesId}:${payload.sequence}:${occurrenceDate}`
+}
+
 export function notificationDeliverSingletonKey(payload: {
   deliveryId: string
 }): string {
@@ -665,19 +757,25 @@ export async function sendJob<Name extends JobName>(
             parsed as JobPayload<'recurring-expense.materialize'>,
           ),
         }
-      : name === NOTIFICATION_DELIVER_QUEUE
+      : name === SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE
         ? {
-            singletonKey: notificationDeliverSingletonKey(
-              parsed as JobPayload<'notification.deliver'>,
+            singletonKey: sharedExpenseRecurrenceMaterializationSingletonKey(
+              parsed as JobPayload<'shared-expense-recurrence.materialize'>,
             ),
           }
-        : name === WEBHOOK_DELIVER_QUEUE
+        : name === NOTIFICATION_DELIVER_QUEUE
           ? {
-              singletonKey: webhookDeliverSingletonKey(
-                parsed as JobPayload<'webhook.deliver'>,
+              singletonKey: notificationDeliverSingletonKey(
+                parsed as JobPayload<'notification.deliver'>,
               ),
             }
-          : {}
+          : name === WEBHOOK_DELIVER_QUEUE
+            ? {
+                singletonKey: webhookDeliverSingletonKey(
+                  parsed as JobPayload<'webhook.deliver'>,
+                ),
+              }
+            : {}
   return boss.send(name, parsed, {
     ...JOB_SEND_OPTIONS[name],
     ...options,
@@ -706,15 +804,19 @@ export async function insertJobs<Name extends JobName>(
         ? materializationSingletonKey(
             parsed as JobPayload<'recurring-expense.materialize'>,
           )
-        : name === NOTIFICATION_DELIVER_QUEUE
-          ? notificationDeliverSingletonKey(
-              parsed as JobPayload<'notification.deliver'>,
+        : name === SHARED_EXPENSE_RECURRENCE_MATERIALIZATION_QUEUE
+          ? sharedExpenseRecurrenceMaterializationSingletonKey(
+              parsed as JobPayload<'shared-expense-recurrence.materialize'>,
             )
-          : name === WEBHOOK_DELIVER_QUEUE
-            ? webhookDeliverSingletonKey(
-                parsed as JobPayload<'webhook.deliver'>,
+          : name === NOTIFICATION_DELIVER_QUEUE
+            ? notificationDeliverSingletonKey(
+                parsed as JobPayload<'notification.deliver'>,
               )
-            : undefined
+            : name === WEBHOOK_DELIVER_QUEUE
+              ? webhookDeliverSingletonKey(
+                  parsed as JobPayload<'webhook.deliver'>,
+                )
+              : undefined
     return {
       data: parsed,
       ...sendOptions,

@@ -1,15 +1,23 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
-import { GroupMemberStatus, prisma } from '@spliit/db'
+import { GroupInvitationStatus, GroupMemberStatus, prisma } from '@spliit/db'
 import { computePaidForFromItems, getExpenseObligations } from '@spliit/domain'
 
 import { getGroupBalances } from '../lib/api/balances'
-import { createFriendLedger } from '../lib/api/friends'
+import {
+  autoAcceptPendingFriendInvitationsForAccount,
+  createFriendLedger,
+} from '../lib/api/friends'
+import {
+  deleteSharedExpense,
+  SharedExpenseVersionConflictError,
+} from '../lib/api/shared-expenses'
 import { executeAccountDeletion } from '../lib/auth/account-deletion'
 import { loadExpenseReportData } from '../lib/report/loader'
 import { buildExpenseReport } from '../lib/report/model'
 import { createUploadPresignForAccount, deleteS3Object } from '../routes/upload'
 import { groupsRouter } from '../trpc/routers/groups'
+import { invitationsRouter } from '../trpc/routers/invitations'
 import { overviewRouter } from '../trpc/routers/overview'
 import { sharedExpensesRouter } from '../trpc/routers/sharedExpenses'
 import { objectExists, probeMaxIO } from './maxio-client'
@@ -93,7 +101,12 @@ describe('Shared expenses — real DB', () => {
 
   async function startDraftTracked(
     accountId: string,
-    input: { requestId: string; friendAccountIds: string[] },
+    input: {
+      requestId: string
+      friendAccountIds?: string[]
+      friendGroupIds?: string[]
+      currencyCode?: string
+    },
   ) {
     const draft = await sharedCaller(accountId).startDraft(input)
     trackedLedgerIds.add(draft.ledgerId)
@@ -177,6 +190,16 @@ describe('Shared expenses — real DB', () => {
     })
     trackedLedgerIds.add(group.ledgerId)
     return result.groupId
+  }
+
+  async function trackFriendGroup(groupId: string) {
+    trackedGroupIds.add(groupId)
+    const group = await prisma.group.findUniqueOrThrow({
+      where: { id: groupId },
+      select: { ledgerId: true },
+    })
+    trackedLedgerIds.add(group.ledgerId)
+    return group.ledgerId
   }
 
   function canonicalExpenseInput(args: {
@@ -273,38 +296,68 @@ describe('Shared expenses — real DB', () => {
     const acGroupId = await makeFriendLedger(a, c)
     const aeGroupId = await makeFriendLedger(a, e, 'EUR')
 
-    // friends query lists existing same-currency friend ledgers by currency.
+    // friends query lists active friend ledgers with their currency.
     const friendChoices = await sharedCaller(a).friends()
-    const usdGroup = friendChoices.groups.find(
-      (group) => group.currencyCode === 'USD',
+    expect(friendChoices.friends).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          friendGroupId: abGroupId,
+          accountId: b,
+          name: names[b],
+          image: null,
+          currency: '$',
+          currencyCode: 'USD',
+          pending: false,
+        }),
+        expect.objectContaining({
+          friendGroupId: acGroupId,
+          accountId: c,
+          name: names[c],
+          image: null,
+          currency: '$',
+          currencyCode: 'USD',
+          pending: false,
+        }),
+        expect.objectContaining({
+          friendGroupId: aeGroupId,
+          accountId: e,
+          name: names[e],
+          image: null,
+          currency: '€',
+          currencyCode: 'EUR',
+          pending: false,
+        }),
+      ]),
     )
-    expect(usdGroup?.currency).toBe('$')
-    expect(usdGroup?.friends.map((friend) => friend.accountId).sort()).toEqual(
-      [b, c].sort(),
-    )
-    expect(
-      friendChoices.groups.find((group) => group.currencyCode === 'EUR')
-        ?.friends,
-    ).toEqual([
-      expect.objectContaining({
-        accountId: e,
-        friendGroupId: aeGroupId,
-      }),
-    ])
 
-    // startDraft rejects missing friend ledgers and mixed currencies.
+    // startDraft rejects missing active friend ledgers for legacy account ids,
+    // while mixed currencies are supported with first-ledger fallback or an
+    // explicit currencyCode match.
     await expect(
       sharedCaller(a).startDraft({
         requestId: crypto.randomUUID(),
         friendAccountIds: [d],
       }),
     ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    const mixedDraft = await startDraftTracked(a, {
+      requestId: crypto.randomUUID(),
+      friendAccountIds: [b, e],
+    })
+    expect(mixedDraft.currency).toBe('$')
+    expect(mixedDraft.currencyCode).toBe('USD')
     await expect(
-      sharedCaller(a).startDraft({
-        requestId: crypto.randomUUID(),
-        friendAccountIds: [b, e],
-      }),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
+      sharedCaller(a).deleteDraft({ sharedExpenseId: mixedDraft.id }),
+    ).resolves.toEqual({})
+    const mixedEurDraft = await startDraftTracked(a, {
+      requestId: crypto.randomUUID(),
+      friendAccountIds: [b, e],
+      currencyCode: 'EUR',
+    })
+    expect(mixedEurDraft.currency).toBe('€')
+    expect(mixedEurDraft.currencyCode).toBe('EUR')
+    await expect(
+      sharedCaller(a).deleteDraft({ sharedExpenseId: mixedEurDraft.id }),
+    ).resolves.toEqual({})
 
     const draftRequestId = crypto.randomUUID()
     const draft = await startDraftTracked(a, {
@@ -383,21 +436,6 @@ describe('Shared expenses — real DB', () => {
           paidFor: [lpB, lpC],
           category: 'settlement',
         }) as never,
-      }),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
-    await expect(
-      sharedCaller(a).create({
-        sharedExpenseId: draft.id,
-        requestId: crypto.randomUUID(),
-        expense: {
-          ...canonicalExpenseInput({
-            title: 'Foreign currency',
-            amount: 3000,
-            payer: lpB,
-            paidFor: [lpB, lpC],
-          }),
-          conversion: { type: 'custom', currency: 'EUR', rate: 1 },
-        } as never,
       }),
     ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
     await expect(
@@ -758,6 +796,410 @@ describe('Shared expenses — real DB', () => {
     expect(itemizedCreate.version).toBe(1)
   })
 
+  it('supports mixed-currency create/edit/delete across USD and EUR ledgers with frozen manual rates', async () => {
+    const m1 = `acct-shared-mx1-${runId}`
+    const m2 = `acct-shared-mx2-${runId}`
+    const m3 = `acct-shared-mx3-${runId}`
+    await createTestAccounts([
+      { id: m1, name: 'Mila Mixed' },
+      { id: m2, name: 'Nico Mixed' },
+      { id: m3, name: 'Orla Mixed' },
+    ])
+    const m12GroupId = await makeFriendLedger(m1, m2, 'USD')
+    const m13GroupId = await makeFriendLedger(m1, m3, 'EUR')
+    const draft = await startDraftTracked(m1, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [m12GroupId, m13GroupId],
+      currencyCode: 'USD',
+    })
+    expect(draft.currencyCode).toBe('USD')
+    const lpM1 = draft.participants.find((p) => p.accountId === m1)!.id
+    const lpM2 = draft.participants.find((p) => p.accountId === m2)!.id
+    const lpM3 = draft.participants.find((p) => p.accountId === m3)!.id
+    const mixedExpense = (title: string, amount: number) => ({
+      ...canonicalExpenseInput({
+        title,
+        amount,
+        payer: lpM1,
+        paidFor: [lpM2, lpM3],
+      }),
+      expenseDate: new Date('2026-01-15T10:00:00.000Z').toISOString(),
+    })
+    const eurRate = {
+      destination: { currency: '€', currencyCode: 'EUR' },
+      rate: 0.9,
+    }
+
+    const created = await sharedCaller(m1).create({
+      sharedExpenseId: draft.id,
+      requestId: crypto.randomUUID(),
+      expense: mixedExpense('Mixed trip', 9000) as never,
+      manualRates: [eurRate],
+    })
+    expect(created).toEqual({ expenseId: draft.id, version: 1 })
+
+    const storedSnapshots = await prisma.sharedExpense.findUniqueOrThrow({
+      where: { id: draft.id },
+      select: { fxSnapshots: true },
+    })
+    expect(storedSnapshots.fxSnapshots).toEqual({
+      version: 1,
+      snapshots: [
+        {
+          from: { currency: '$', currencyCode: 'USD' },
+          to: { currency: '€', currencyCode: 'EUR' },
+          rate: 0.9,
+          source: 'CUSTOM',
+          lookupDate: '2026-01-15',
+          asOfDate: '2026-01-15',
+          expenseDate: '2026-01-15',
+        },
+      ],
+    })
+
+    const m12Group = await friendGroupBetween(m1, m2)
+    const m13Group = await friendGroupBetween(m1, m3)
+    const m12 = participantMap(m12Group!)
+    const m13 = participantMap(m13Group!)
+    expect(await getGroupBalances(m12GroupId)).toMatchObject({
+      [m12.get(m1)!]: { total: 4500 },
+      [m12.get(m2)!]: { total: -4500 },
+    })
+    expect(await getGroupBalances(m13GroupId)).toMatchObject({
+      [m13.get(m1)!]: { total: 4050 },
+      [m13.get(m3)!]: { total: -4050 },
+    })
+
+    const initialDetail = await sharedCaller(m3).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(initialDetail.sharedExpense.fxSnapshots).toEqual([
+      expect.objectContaining({
+        from: { currency: '$', currencyCode: 'USD' },
+        to: { currency: '€', currencyCode: 'EUR' },
+        rate: 0.9,
+        source: 'CUSTOM',
+      }),
+    ])
+    expect(
+      initialDetail.sharedExpense.activities.map((activity) => activity.type),
+    ).toContain('EXPENSE_CREATED')
+
+    // Unrelated edit without manualRates preserves the frozen snapshot and
+    // re-projects the new amount through it without a live FX lookup.
+    const updated = await sharedCaller(m2).update({
+      sharedExpenseId: draft.id,
+      expenseId: created.expenseId,
+      expectedVersion: 1,
+      expense: mixedExpense('Mixed trip edited', 10000) as never,
+    })
+    expect(updated).toEqual({ expenseId: draft.id, version: 2 })
+    expect(await getGroupBalances(m12GroupId)).toMatchObject({
+      [m12.get(m1)!]: { total: 5000 },
+      [m12.get(m2)!]: { total: -5000 },
+    })
+    expect(await getGroupBalances(m13GroupId)).toMatchObject({
+      [m13.get(m1)!]: { total: 4500 },
+      [m13.get(m3)!]: { total: -4500 },
+    })
+    const afterPreservedEdit = await sharedCaller(m1).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(afterPreservedEdit.sharedExpense.fxSnapshots).toEqual([
+      expect.objectContaining({ rate: 0.9, source: 'CUSTOM' }),
+    ])
+    expect(
+      afterPreservedEdit.sharedExpense.activities.map(
+        (activity) => activity.type,
+      ),
+    ).toContain('EXPENSE_UPDATED')
+    const updatedActivity = await prisma.activity.findFirstOrThrow({
+      where: { ledgerId: draft.ledgerId, type: 'EXPENSE_UPDATED' },
+      orderBy: { time: 'desc' },
+    })
+    const updatedActivityData = updatedActivity.data as {
+      changedFields?: string[]
+      changes?: Array<{
+        field: string
+        before?: string | null
+        after?: string | null
+      }>
+    }
+    expect(updatedActivityData.changedFields).toEqual(
+      expect.arrayContaining(['title', 'amount']),
+    )
+    expect(updatedActivityData.changes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          field: 'title',
+          before: 'Mixed trip',
+          after: 'Mixed trip edited',
+        }),
+        expect.objectContaining({
+          field: 'amount',
+          before: 'USD 90.00',
+          after: 'USD 100.00',
+        }),
+      ]),
+    )
+
+    // An explicit manual rate overrides the frozen snapshot on update.
+    const updatedAgain = await sharedCaller(m1).update({
+      sharedExpenseId: draft.id,
+      expenseId: created.expenseId,
+      expectedVersion: 2,
+      expense: mixedExpense('Mixed trip manual', 10000) as never,
+      manualRates: [
+        { destination: { currency: '€', currencyCode: 'EUR' }, rate: 0.8 },
+      ],
+    })
+    expect(updatedAgain).toEqual({ expenseId: draft.id, version: 3 })
+    expect(await getGroupBalances(m13GroupId)).toMatchObject({
+      [m13.get(m1)!]: { total: 4000 },
+      [m13.get(m3)!]: { total: -4000 },
+    })
+    const finalSnapshots = await prisma.sharedExpense.findUniqueOrThrow({
+      where: { id: draft.id },
+      select: { fxSnapshots: true },
+    })
+    expect(finalSnapshots.fxSnapshots).toMatchObject({
+      version: 1,
+      snapshots: [{ rate: 0.8, source: 'CUSTOM' }],
+    })
+
+    // The locked delete re-checks both sealed identity fields atomically.
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draft.id,
+        accountId: m1,
+        expectedExpenseId: draft.id,
+        expectedVersion: 2,
+      }),
+    ).rejects.toBeInstanceOf(SharedExpenseVersionConflictError)
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draft.id,
+        accountId: m1,
+        expectedExpenseId: 'other-expense',
+        expectedVersion: 3,
+      }),
+    ).rejects.toBeInstanceOf(SharedExpenseVersionConflictError)
+    expect(
+      await prisma.sharedExpense.findUnique({ where: { id: draft.id } }),
+    ).not.toBeNull()
+
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draft.id,
+        accountId: m1,
+        expectedExpenseId: draft.id,
+        expectedVersion: 3,
+      }),
+    ).resolves.toEqual({})
+    expect(
+      await prisma.sharedExpense.findUnique({ where: { id: draft.id } }),
+    ).toBeNull()
+    expect(
+      await prisma.ledger.findUnique({ where: { id: draft.ledgerId } }),
+    ).toBeNull()
+    expect(await getGroupBalances(m12GroupId)).toEqual({})
+    expect(await getGroupBalances(m13GroupId)).toEqual({})
+    expect(
+      await prisma.group.findUnique({ where: { id: m12GroupId } }),
+    ).not.toBeNull()
+    expect(
+      await prisma.group.findUnique({ where: { id: m13GroupId } }),
+    ).not.toBeNull()
+    // A foreign-currency expense (EUR entered into the USD shared ledger) is
+    // accepted with a custom conversion and freezes its EUR->USD FX snapshot
+    // for the USD pair ledger while the EUR pair ledger stays identity.
+    const foreignDraft = await startDraftTracked(m1, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [m12GroupId, m13GroupId],
+      currencyCode: 'USD',
+    })
+    const fLpM1 = foreignDraft.participants.find((p) => p.accountId === m1)!.id
+    const fLpM2 = foreignDraft.participants.find((p) => p.accountId === m2)!.id
+    const fLpM3 = foreignDraft.participants.find((p) => p.accountId === m3)!.id
+    const foreignCreated = await sharedCaller(m1).create({
+      sharedExpenseId: foreignDraft.id,
+      requestId: crypto.randomUUID(),
+      expense: {
+        ...canonicalExpenseInput({
+          title: 'Euro receipt',
+          amount: 1000,
+          payer: fLpM1,
+          paidFor: [fLpM2, fLpM3],
+        }),
+        conversion: { type: 'custom', currency: 'EUR', rate: 1.1 },
+        expenseDate: new Date('2026-01-17T10:00:00.000Z').toISOString(),
+      } as never,
+      manualRates: [
+        { destination: { currency: '$', currencyCode: 'USD' }, rate: 1.1 },
+      ],
+    })
+    expect(foreignCreated).toEqual({
+      expenseId: foreignDraft.id,
+      version: 1,
+    })
+    expect(await getGroupBalances(m12GroupId)).toMatchObject({
+      [m12.get(m1)!]: { total: 550 },
+      [m12.get(m2)!]: { total: -550 },
+    })
+    expect(await getGroupBalances(m13GroupId)).toMatchObject({
+      [m13.get(m1)!]: { total: 500 },
+      [m13.get(m3)!]: { total: -500 },
+    })
+    const foreignDetail = await sharedCaller(m2).get({
+      sharedExpenseId: foreignDraft.id,
+    })
+    expect(foreignDetail.sharedExpense.expense).toMatchObject({
+      amount: 1100,
+      originalAmount: 1000,
+      originalCurrency: 'EUR',
+      conversionSource: 'CUSTOM',
+    })
+    expect(foreignDetail.sharedExpense.fxSnapshots).toEqual([
+      expect.objectContaining({
+        from: { currency: '€', currencyCode: 'EUR' },
+        to: { currency: '$', currencyCode: 'USD' },
+        rate: 1.1,
+        source: 'CUSTOM',
+        lookupDate: '2026-01-17',
+      }),
+    ])
+    await expect(
+      sharedCaller(m1).delete({ sharedExpenseId: foreignDraft.id }),
+    ).resolves.toEqual({})
+  })
+
+  it('allows signed refunds and income while rejecting settlement shared expenses', async () => {
+    const r1 = `acct-shared-rf1-${runId}`
+    const r2 = `acct-shared-rf2-${runId}`
+    await createTestAccounts([
+      { id: r1, name: 'Remy Refund' },
+      { id: r2, name: 'Sasha Refund' },
+    ])
+    const groupId = await makeFriendLedger(r1, r2, 'USD')
+    const draft = await startDraftTracked(r1, {
+      requestId: crypto.randomUUID(),
+      friendAccountIds: [r2],
+    })
+    const lpR1 = draft.participants.find((p) => p.accountId === r1)!.id
+    const lpR2 = draft.participants.find((p) => p.accountId === r2)!.id
+    const signedExpense = (
+      title: string,
+      amount: number,
+      category: 'general' | 'income' | 'settlement' = 'income',
+    ) => ({
+      ...canonicalExpenseInput({
+        title,
+        amount,
+        payer: lpR1,
+        paidFor: [lpR1, lpR2],
+        category,
+      }),
+      expenseDate: new Date('2026-01-16T10:00:00.000Z').toISOString(),
+    })
+
+    await expect(
+      sharedCaller(r1).create({
+        sharedExpenseId: draft.id,
+        requestId: crypto.randomUUID(),
+        expense: signedExpense('Settle refund', -6000, 'settlement') as never,
+      }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
+
+    const created = await sharedCaller(r1).create({
+      sharedExpenseId: draft.id,
+      requestId: crypto.randomUUID(),
+      expense: signedExpense('Refund', -6000) as never,
+    })
+    expect(created).toEqual({ expenseId: draft.id, version: 1 })
+
+    const group = await friendGroupBetween(r1, r2)
+    const participants = participantMap(group!)
+    expect(await getGroupBalances(groupId)).toMatchObject({
+      [participants.get(r1)!]: { total: -3000 },
+      [participants.get(r2)!]: { total: 3000 },
+    })
+    const detail = await sharedCaller(r2).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(detail.sharedExpense.expense).toMatchObject({
+      amount: -6000,
+      categoryId: 'income',
+    })
+
+    const updated = await sharedCaller(r1).update({
+      sharedExpenseId: draft.id,
+      expenseId: created.expenseId,
+      expectedVersion: 1,
+      expense: signedExpense('Refund adjusted', -8000) as never,
+    })
+    expect(updated).toEqual({ expenseId: draft.id, version: 2 })
+    expect(await getGroupBalances(groupId)).toMatchObject({
+      [participants.get(r1)!]: { total: -4000 },
+      [participants.get(r2)!]: { total: 4000 },
+    })
+    const updatedActivityCount = await prisma.activity.count({
+      where: { ledgerId: draft.ledgerId, type: 'EXPENSE_UPDATED' },
+    })
+    expect(updatedActivityCount).toBe(1)
+    const noOpUpdate = await sharedCaller(r1).update({
+      sharedExpenseId: draft.id,
+      expenseId: created.expenseId,
+      expectedVersion: 2,
+      expense: signedExpense('Refund adjusted', -8000) as never,
+    })
+    expect(noOpUpdate).toEqual({ expenseId: draft.id, version: 3 })
+    expect(
+      await prisma.activity.count({
+        where: { ledgerId: draft.ledgerId, type: 'EXPENSE_UPDATED' },
+      }),
+    ).toBe(updatedActivityCount)
+    await expect(
+      sharedCaller(r1).delete({ sharedExpenseId: draft.id }),
+    ).resolves.toEqual({})
+
+    // A sealed draft delete seals both null identity fields and rejects any
+    // non-null expectation without deleting the draft.
+    const draftOnly = await startDraftTracked(r1, {
+      requestId: crypto.randomUUID(),
+      friendAccountIds: [r2],
+    })
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draftOnly.id,
+        accountId: r1,
+        expectedExpenseId: 'not-a-draft',
+        expectedVersion: null,
+      }),
+    ).rejects.toBeInstanceOf(SharedExpenseVersionConflictError)
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draftOnly.id,
+        accountId: r1,
+        expectedExpenseId: null,
+        expectedVersion: 1,
+      }),
+    ).rejects.toBeInstanceOf(SharedExpenseVersionConflictError)
+    expect(
+      await prisma.sharedExpense.findUnique({ where: { id: draftOnly.id } }),
+    ).not.toBeNull()
+    await expect(
+      deleteSharedExpense({
+        sharedExpenseId: draftOnly.id,
+        accountId: r1,
+        expectedExpenseId: null,
+        expectedVersion: null,
+      }),
+    ).resolves.toEqual({})
+    expect(
+      await prisma.sharedExpense.findUnique({ where: { id: draftOnly.id } }),
+    ).toBeNull()
+  })
+
   it('migrates shared participants on account deletion and revokes access', async () => {
     const f = `acct-shared-f-${runId}`
     const g = `acct-shared-g-${runId}`
@@ -997,7 +1439,7 @@ describe('Shared expenses — real DB', () => {
     ).resolves.toEqual({ cancelled: true })
   })
 
-  it('rejects reconciling archived, pending-deletion, and wrong-currency pair ledgers', async () => {
+  it('rejects archived and pending-deletion pair ledgers while projecting mixed-currency obligations', async () => {
     const k = `acct-shared-vk-${runId}`
     const l = `acct-shared-vl-${runId}`
     const m = `acct-shared-vm-${runId}`
@@ -1075,19 +1517,36 @@ describe('Shared expenses — real DB', () => {
         sharedExpenseId: draft.id,
         requestId: crypto.randomUUID(),
         expense: expense(),
+        manualRates: [
+          {
+            destination: { currency: '€', currencyCode: 'EUR' },
+            rate: 0.9,
+          },
+        ],
       }),
-    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
-    await prisma.ledger.update({
-      where: { id: lmLedgerId },
-      data: { currency: '$', currencyCode: 'USD' },
+    ).resolves.toEqual({ expenseId: draft.id, version: 1 })
+    const lmParticipants = participantMap(lmGroup!)
+    expect(await getGroupBalances(lmGroupId)).toMatchObject({
+      [lmParticipants.get(l)!]: { total: 450 },
+      [lmParticipants.get(m)!]: { total: -450 },
     })
-
+    const mixedDetail = await sharedCaller(k).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(mixedDetail.sharedExpense.fxSnapshots).toEqual([
+      expect.objectContaining({
+        from: { currency: '$', currencyCode: 'USD' },
+        to: { currency: '€', currencyCode: 'EUR' },
+        rate: 0.9,
+        source: 'CUSTOM',
+      }),
+    ])
     await expect(
-      sharedCaller(k).deleteDraft({ sharedExpenseId: draft.id }),
+      sharedCaller(k).delete({ sharedExpenseId: draft.id }),
     ).resolves.toEqual({})
   })
 
-  it('blocks currency changes on friend ledgers with active shared obligations', async () => {
+  it('blocks unguarded currency updates, allows explicit friend swaps and safe zero-obligation retags', async () => {
     const n = `acct-shared-cn-${runId}`
     const o = `acct-shared-co-${runId}`
     const p = `acct-shared-cp-${runId}`
@@ -1117,6 +1576,7 @@ describe('Shared expenses — real DB', () => {
       }) as never,
     })
 
+    // Active shared obligations still reject an unguarded settings retag.
     await expect(
       groupsCaller(n).update({
         groupId: noGroupId,
@@ -1128,16 +1588,29 @@ describe('Shared expenses — real DB', () => {
         },
       }),
     ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+
+    // Swap is the explicit redenomination path: the shared projection moves
+    // from 500 USD to 400 EUR at the chosen rate.
     await expect(
       groupsCaller(n).swapExecute({
         groupId: noGroupId,
         targetCurrencyCode: 'EUR',
-        modes: {},
+        modes: {
+          'USD|EUR': { mode: 'fixed', date: '2026-12-20', override: 0.8 },
+        },
       }),
-    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    ).resolves.toEqual({
+      updated: 0,
+      newCode: 'EUR',
+      seriesTemplatesConverted: 0,
+    })
+    const noParticipants = participantMap(noGroup!)
+    const noBalances = await getGroupBalances(noGroupId)
+    expect(noBalances[noParticipants.get(n)!]?.total).toBe(400)
+    expect(noBalances[noParticipants.get(o)!]?.total).toBe(-400)
 
-    // N-P carries zero obligation (P only participates), yet currency changes
-    // must still reject because the canonical shared expense involves the pair.
+    // N-P carries zero obligation (P only participates): no projection exists
+    // to convert, so update and swap can retag safely.
     await expect(
       groupsCaller(n).update({
         groupId: npGroupId,
@@ -1148,16 +1621,20 @@ describe('Shared expenses — real DB', () => {
           participants: [{ name: 'Nina Currency' }],
         },
       }),
-    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    ).resolves.toBeUndefined()
     await expect(
       groupsCaller(n).swapExecute({
         groupId: npGroupId,
-        targetCurrencyCode: 'EUR',
+        targetCurrencyCode: 'GBP',
         modes: {},
       }),
-    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    ).resolves.toEqual({
+      updated: 0,
+      newCode: 'GBP',
+      seriesTemplatesConverted: 0,
+    })
 
-    // A draft shared expense alone also freezes currency changes for its pair.
+    // A draft shared expense alone has no obligations to redenominate.
     const d1 = `acct-shared-cd1-${runId}`
     const d2 = `acct-shared-cd2-${runId}`
     await createTestAccounts([
@@ -1181,23 +1658,20 @@ describe('Shared expenses — real DB', () => {
           participants: [{ name: 'Dana Draft' }],
         },
       }),
-    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
-    await expect(
-      groupsCaller(d1).swapExecute({
-        groupId: draftGroupId,
-        targetCurrencyCode: 'EUR',
-        modes: {},
-      }),
-    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    ).resolves.toBeUndefined()
 
     const ledger = await prisma.ledger.findUniqueOrThrow({
       where: { id: noGroup!.ledgerId },
     })
-    expect(ledger).toMatchObject({ currency: '$', currencyCode: 'USD' })
+    expect(ledger).toMatchObject({ currency: '€', currencyCode: 'EUR' })
+    const npLedger = await prisma.ledger.findUniqueOrThrow({
+      where: { id: npGroup!.ledgerId },
+    })
+    expect(npLedger).toMatchObject({ currency: '£', currencyCode: 'GBP' })
     const draftLedger = await prisma.ledger.findUniqueOrThrow({
       where: { id: draftGroup!.ledgerId },
     })
-    expect(draftLedger).toMatchObject({ currency: '$', currencyCode: 'USD' })
+    expect(draftLedger).toMatchObject({ currency: '€', currencyCode: 'EUR' })
   })
 
   it('rejects attaching an existing document from another ledger on shared update', async () => {
@@ -1773,4 +2247,806 @@ describe('Shared expenses — real DB', () => {
       await sharedCaller(u1).delete({ sharedExpenseId: draft.id })
     },
   )
+
+  it('lists pending email/link friends and starts mixed-currency pending drafts', async () => {
+    const caller = `acct-shared-pf-${runId}`
+    const activeFriend = `acct-shared-pfa-${runId}`
+    await createTestAccounts([
+      { id: caller, name: 'Pending Caller' },
+      { id: activeFriend, name: 'Active Friend' },
+    ])
+    const activeGroupId = await makeFriendLedger(caller, activeFriend, 'USD')
+
+    const emailResult = await createFriendLedger({
+      callerAccountId: caller,
+      peer: {
+        email: `pending-email-${runId}@test.example`,
+        temporaryName: 'Pending Vera',
+      },
+      currency: '£',
+      currencyCode: 'GBP',
+    })
+    expect(emailResult.existed).toBe(false)
+    await trackFriendGroup(emailResult.groupId)
+
+    const linkResult = await createFriendLedger({
+      callerAccountId: caller,
+      peer: { link: true },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    expect(linkResult.existed).toBe(false)
+    await trackFriendGroup(linkResult.groupId)
+    const linkToken = 'token' in linkResult ? linkResult.token : undefined
+    expect(linkToken).toBeTruthy()
+
+    const expiredResult = await createFriendLedger({
+      callerAccountId: caller,
+      peer: { link: true, temporaryName: 'Expired Friend' },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    await trackFriendGroup(expiredResult.groupId)
+    await prisma.groupInvitation.updateMany({
+      where: {
+        groupId: expiredResult.groupId,
+        status: GroupInvitationStatus.PENDING,
+      },
+      data: { expiresAt: new Date(Date.now() - 60_000) },
+    })
+
+    const revokedResult = await createFriendLedger({
+      callerAccountId: caller,
+      peer: {
+        email: `revoked-email-${runId}@test.example`,
+        temporaryName: 'Revoked Friend',
+      },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    await trackFriendGroup(revokedResult.groupId)
+    await prisma.groupInvitation.updateMany({
+      where: {
+        groupId: revokedResult.groupId,
+        status: GroupInvitationStatus.PENDING,
+      },
+      data: { status: GroupInvitationStatus.REVOKED, revokedAt: new Date() },
+    })
+
+    const choices = await sharedCaller(caller).friends()
+    const byGroup = new Map(
+      choices.friends.map((friend) => [friend.friendGroupId, friend]),
+    )
+    expect(byGroup.get(activeGroupId)).toMatchObject({
+      accountId: activeFriend,
+      name: names[activeFriend],
+      image: null,
+      currency: '$',
+      currencyCode: 'USD',
+      pending: false,
+    })
+    expect(byGroup.get(emailResult.groupId)).toMatchObject({
+      accountId: null,
+      name: 'Pending Vera',
+      image: null,
+      currency: '£',
+      currencyCode: 'GBP',
+      pending: true,
+    })
+    const linkChoice = byGroup.get(linkResult.groupId)
+    expect(linkChoice).toMatchObject({
+      accountId: null,
+      name: 'Pending invite',
+      image: null,
+      currency: '$',
+      currencyCode: 'USD',
+      pending: true,
+    })
+    expect(JSON.stringify(linkChoice)).not.toContain(linkToken!.slice(0, 8))
+    expect(byGroup.has(expiredResult.groupId)).toBe(false)
+    expect(byGroup.has(revokedResult.groupId)).toBe(false)
+
+    await expect(
+      sharedCaller(caller).startDraft({
+        requestId: crypto.randomUUID(),
+        friendGroupIds: [expiredResult.groupId],
+      }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    await expect(
+      sharedCaller(caller).startDraft({
+        requestId: crypto.randomUUID(),
+        friendGroupIds: [revokedResult.groupId],
+      }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    await expect(
+      sharedCaller(caller).startDraft({
+        requestId: crypto.randomUUID(),
+        friendGroupIds: [`missing-group-${runId}`],
+      }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
+    await expect(
+      sharedCaller(caller).startDraft({
+        requestId: crypto.randomUUID(),
+        friendGroupIds: [activeGroupId, activeGroupId],
+      }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' })
+
+    // Mixed currencies use the first selected ledger when no currency is given.
+    const fallbackDraft = await startDraftTracked(caller, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [emailResult.groupId, activeGroupId],
+    })
+    expect(fallbackDraft.currency).toBe('£')
+    expect(fallbackDraft.currencyCode).toBe('GBP')
+    expect(
+      fallbackDraft.participants.find(
+        (participant) => participant.accountId === caller,
+      ),
+    ).toMatchObject({ pending: false })
+    const pendingParticipant = fallbackDraft.participants.find(
+      (participant) => participant.pending,
+    )!
+    expect(pendingParticipant).toMatchObject({
+      accountId: null,
+      name: 'Pending Vera',
+      image: null,
+      pending: true,
+    })
+    expect(
+      fallbackDraft.participants.find(
+        (participant) => participant.accountId === activeFriend,
+      ),
+    ).toMatchObject({ name: 'Active Friend', pending: false })
+
+    const storedPending =
+      await prisma.sharedExpenseParticipant.findFirstOrThrow({
+        where: {
+          sharedExpenseId: fallbackDraft.id,
+          ledgerParticipantId: pendingParticipant.id,
+        },
+        include: { ledgerParticipant: true },
+      })
+    expect(storedPending.accountId).toBeNull()
+    expect(storedPending.pendingFriendGroupId).toBe(emailResult.groupId)
+    expect(storedPending.removedAt).toBeNull()
+    expect(storedPending.ledgerParticipant.displayName).toBe('Pending Vera')
+    const draftDetails = await sharedCaller(caller).get({
+      sharedExpenseId: fallbackDraft.id,
+    })
+    expect(draftDetails.sharedExpense.participants).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: pendingParticipant.id,
+          accountId: null,
+          name: 'Pending Vera',
+          pending: true,
+          removed: false,
+        }),
+      ]),
+    )
+
+    // An explicit currencyCode selects the matching selected friend ledger.
+    const codeDraft = await startDraftTracked(caller, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [emailResult.groupId, linkResult.groupId],
+      currencyCode: 'USD',
+    })
+    expect(codeDraft.currency).toBe('$')
+    expect(codeDraft.currencyCode).toBe('USD')
+    const storedLinkPending =
+      await prisma.sharedExpenseParticipant.findFirstOrThrow({
+        where: {
+          sharedExpenseId: codeDraft.id,
+          pendingFriendGroupId: linkResult.groupId,
+        },
+      })
+    const pendingLinkParticipant = codeDraft.participants.find(
+      (participant) => participant.id === storedLinkPending.ledgerParticipantId,
+    )!
+    expect(pendingLinkParticipant).toMatchObject({
+      accountId: null,
+      name: 'Pending invite',
+      pending: true,
+    })
+
+    await sharedCaller(caller).deleteDraft({
+      sharedExpenseId: fallbackDraft.id,
+    })
+    await sharedCaller(caller).deleteDraft({ sharedExpenseId: codeDraft.id })
+  })
+
+  it('keeps unlabeled pending email addresses private outside the inviter picker', async () => {
+    const inviter = `acct-shared-ul-i-${runId}`
+    const active = `acct-shared-ul-a-${runId}`
+    await createTestAccounts([
+      { id: inviter, name: 'Unlabeled Inviter' },
+      { id: active, name: 'Unlabeled Active' },
+    ])
+    const activeGroupId = await makeFriendLedger(inviter, active, 'USD')
+    const pendingEmail = `unlabeled-pending-${runId}@test.example`
+    const pendingResult = await createFriendLedger({
+      callerAccountId: inviter,
+      peer: { email: pendingEmail, temporaryName: null },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    expect(pendingResult.existed).toBe(false)
+    await trackFriendGroup(pendingResult.groupId)
+
+    // The authorized inviter picker can still distinguish the unlabeled email.
+    const picker = await sharedCaller(inviter).friends()
+    expect(
+      picker.friends.find(
+        (friend) => friend.friendGroupId === pendingResult.groupId,
+      ),
+    ).toMatchObject({
+      accountId: null,
+      name: pendingEmail,
+      pending: true,
+    })
+
+    const draft = await startDraftTracked(inviter, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [activeGroupId, pendingResult.groupId],
+    })
+    const lpInviter = draft.participants.find(
+      (participant) => participant.accountId === inviter,
+    )!.id
+    const lpActive = draft.participants.find(
+      (participant) => participant.accountId === active,
+    )!.id
+    const lpPending = draft.participants.find(
+      (participant) => participant.pending,
+    )!
+    expect(lpPending).toMatchObject({
+      accountId: null,
+      name: 'Pending invite',
+      pending: true,
+    })
+    expect(JSON.stringify(draft)).not.toContain(pendingEmail)
+    const storedPending = await prisma.ledgerParticipant.findUniqueOrThrow({
+      where: { id: lpPending.id },
+      select: { displayName: true },
+    })
+    expect(storedPending.displayName).toBe('Pending invite')
+
+    await expect(
+      sharedCaller(inviter).create({
+        sharedExpenseId: draft.id,
+        requestId: crypto.randomUUID(),
+        expense: canonicalExpenseInput({
+          title: 'Unlabeled pending dinner',
+          amount: 3000,
+          payer: lpInviter,
+          paidFor: [lpInviter, lpActive, lpPending.id],
+        }) as never,
+      }),
+    ).resolves.toEqual({ expenseId: draft.id, version: 1 })
+
+    const inviterDetail = await sharedCaller(inviter).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(
+      inviterDetail.sharedExpense.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({
+      name: 'Pending invite',
+      pending: true,
+      pendingFriendGroupId: pendingResult.groupId,
+    })
+    expect(JSON.stringify(inviterDetail)).not.toContain(pendingEmail)
+
+    const activeDetail = await sharedCaller(active).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(
+      activeDetail.sharedExpense.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({
+      name: 'Pending invite',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(JSON.stringify(activeDetail)).not.toContain(pendingEmail)
+
+    const activeList = await sharedCaller(active).list({
+      query: 'Unlabeled pending dinner',
+    })
+    expect(activeList.sharedExpenses).toHaveLength(1)
+    expect(
+      activeList.sharedExpenses[0]!.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({
+      name: 'Pending invite',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(JSON.stringify(activeList)).not.toContain(pendingEmail)
+
+    const activeFriendList = await sharedCaller(active).listForFriend({
+      friendAccountId: inviter,
+    })
+    const activeFriendRow = activeFriendList.sharedExpenses.find(
+      (row) => row.id === draft.id,
+    )!
+    expect(
+      activeFriendRow.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({
+      name: 'Pending invite',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(JSON.stringify(activeFriendList)).not.toContain(pendingEmail)
+
+    // Legacy rows that persisted the real email fallback are neutralized by
+    // queries and list projections too.
+    await prisma.ledgerParticipant.update({
+      where: { id: lpPending.id },
+      data: { displayName: pendingEmail },
+    })
+    const legacyActiveDetail = await sharedCaller(active).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(
+      legacyActiveDetail.sharedExpense.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite' })
+    expect(JSON.stringify(legacyActiveDetail)).not.toContain(pendingEmail)
+    const legacyInviterDetail = await sharedCaller(inviter).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(
+      legacyInviterDetail.sharedExpense.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite' })
+    expect(JSON.stringify(legacyInviterDetail)).not.toContain(pendingEmail)
+    const legacyActiveList = await sharedCaller(active).list({
+      query: 'Unlabeled pending dinner',
+    })
+    expect(
+      legacyActiveList.sharedExpenses[0]!.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite' })
+    expect(JSON.stringify(legacyActiveList)).not.toContain(pendingEmail)
+    const legacyInviterList = await sharedCaller(inviter).list({
+      query: 'Unlabeled pending dinner',
+    })
+    expect(
+      legacyInviterList.sharedExpenses[0]!.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite' })
+    expect(JSON.stringify(legacyInviterList)).not.toContain(pendingEmail)
+
+    const legacyOffline = await groupsCaller(inviter).offlineSnapshot({
+      groupId: pendingResult.groupId,
+    })
+    const legacyOfflineShared = legacyOffline.sharedExpenses.find(
+      (row) => row.id === draft.id,
+    )!
+    expect(
+      legacyOfflineShared.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite', pending: true, accountId: null })
+    expect(JSON.stringify(legacyOffline.sharedExpenses)).not.toContain(
+      pendingEmail,
+    )
+
+    const legacyAwareness = await sharedCaller(inviter).settlementAwareness({
+      sharedExpenseId: draft.id,
+    })
+    expect(
+      legacyAwareness.pairs.find((pair) => pair.participantId === lpPending.id),
+    ).toMatchObject({ name: 'Pending invite', pending: true, accountId: null })
+    expect(JSON.stringify(legacyAwareness)).not.toContain(pendingEmail)
+
+    const legacyReport = await loadExpenseReportData({
+      groupId: pendingResult.groupId,
+      from: new Date('2026-12-01T00:00:00.000Z'),
+      to: new Date('2026-12-31T00:00:00.000Z'),
+      viewerAccountId: inviter,
+    })
+    expect(
+      legacyReport!.participants.find(
+        (participant) => participant.id === lpPending.id,
+      ),
+    ).toMatchObject({ name: 'Pending invite' })
+    expect(JSON.stringify(legacyReport!.participants)).not.toContain(
+      pendingEmail,
+    )
+
+    await expect(
+      sharedCaller(inviter).delete({ sharedExpenseId: draft.id }),
+    ).resolves.toEqual({})
+  })
+
+  it('reconciles pending shared draft participants on email auto-accept and link acceptance', async () => {
+    const emailCaller = `acct-shared-pe-c-${runId}`
+    const emailRecipient = `acct-shared-pe-r-${runId}`
+    const emailActive = `acct-shared-pe-a-${runId}`
+    const linkCaller = `acct-shared-pl-c-${runId}`
+    const linkRecipient = `acct-shared-pl-r-${runId}`
+    const linkActive = `acct-shared-pl-a-${runId}`
+    await createTestAccounts([
+      { id: emailCaller, name: 'Email Caller' },
+      { id: emailRecipient, name: 'Email Recipient' },
+      { id: emailActive, name: 'Email Active' },
+      { id: linkCaller, name: 'Link Caller' },
+      { id: linkRecipient, name: 'Link Recipient' },
+      { id: linkActive, name: 'Link Active' },
+    ])
+
+    const emailActiveGroupId = await makeFriendLedger(
+      emailCaller,
+      emailActive,
+      'USD',
+    )
+    const emailPending = await createFriendLedger({
+      callerAccountId: emailCaller,
+      peer: { email: emails[emailRecipient]!, temporaryName: 'Email Pending' },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    await trackFriendGroup(emailPending.groupId)
+    const emailDraft = await startDraftTracked(emailCaller, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [emailActiveGroupId, emailPending.groupId],
+    })
+    const emailPendingParticipant = emailDraft.participants.find(
+      (participant) => participant.pending,
+    )!
+    expect(emailPendingParticipant.accountId).toBeNull()
+    const emailCallerParticipant = emailDraft.participants.find(
+      (participant) => participant.accountId === emailCaller,
+    )!
+    // A draft can be published while the friend invitation is still pending.
+    await expect(
+      sharedCaller(emailCaller).create({
+        sharedExpenseId: emailDraft.id,
+        requestId: crypto.randomUUID(),
+        expense: canonicalExpenseInput({
+          title: 'Pending shared bill',
+          amount: 1000,
+          payer: emailCallerParticipant.id,
+          paidFor: [emailCallerParticipant.id, emailPendingParticipant.id],
+        }) as never,
+      }),
+    ).resolves.toEqual({ expenseId: emailDraft.id, version: 1 })
+
+    // Only the inviter (an active member of the pending ledger) receives the
+    // pending friend group ID; other active participants still see the pending
+    // flag and display name, but the ledger ID is masked.
+    const inviterDetail = await sharedCaller(emailCaller).get({
+      sharedExpenseId: emailDraft.id,
+    })
+    expect(
+      inviterDetail.sharedExpense.participants.find(
+        (participant) => participant.id === emailPendingParticipant.id,
+      ),
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: emailPending.groupId,
+    })
+    const participantDetail = await sharedCaller(emailActive).get({
+      sharedExpenseId: emailDraft.id,
+    })
+    expect(
+      participantDetail.sharedExpense.participants.find(
+        (participant) => participant.id === emailPendingParticipant.id,
+      ),
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(JSON.stringify(participantDetail)).not.toContain(
+      emailPending.groupId,
+    )
+
+    const inviterList = await sharedCaller(emailCaller).listForFriend({
+      friendAccountId: emailActive,
+    })
+    const inviterListRow = inviterList.sharedExpenses.find(
+      (row) => row.id === emailDraft.id,
+    )!
+    expect(
+      inviterListRow.participants.find(
+        (participant) => participant.id === emailPendingParticipant.id,
+      ),
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: emailPending.groupId,
+    })
+    expect(
+      inviterListRow.paidFor.find(
+        (share) => share.ledgerParticipant.id === emailPendingParticipant.id,
+      )?.ledgerParticipant,
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: emailPending.groupId,
+    })
+    const participantList = await sharedCaller(emailActive).listForFriend({
+      friendAccountId: emailCaller,
+    })
+    const participantListRow = participantList.sharedExpenses.find(
+      (row) => row.id === emailDraft.id,
+    )!
+    expect(
+      participantListRow.participants.find(
+        (participant) => participant.id === emailPendingParticipant.id,
+      ),
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(
+      participantListRow.paidFor.find(
+        (share) => share.ledgerParticipant.id === emailPendingParticipant.id,
+      )?.ledgerParticipant,
+    ).toMatchObject({
+      name: 'Email Pending',
+      pending: true,
+      pendingFriendGroupId: null,
+    })
+    expect(JSON.stringify(participantList)).not.toContain(emailPending.groupId)
+
+    await autoAcceptPendingFriendInvitationsForAccount({
+      accountId: emailRecipient,
+      accountEmail: emails[emailRecipient]!,
+    })
+    const emailRow = await prisma.sharedExpenseParticipant.findFirstOrThrow({
+      where: {
+        sharedExpenseId: emailDraft.id,
+        ledgerParticipantId: emailPendingParticipant.id,
+      },
+    })
+    expect(emailRow).toMatchObject({
+      accountId: emailRecipient,
+      pendingFriendGroupId: null,
+      removedAt: null,
+    })
+    const emailGet = await sharedCaller(emailRecipient).get({
+      sharedExpenseId: emailDraft.id,
+    })
+    expect(emailGet.sharedExpense).toMatchObject({
+      id: emailDraft.id,
+      expenseId: emailDraft.id,
+      isDraft: false,
+    })
+    expect(emailGet.sharedExpense.participants).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: emailPendingParticipant.id,
+          accountId: emailRecipient,
+          name: names[emailRecipient],
+          pending: false,
+          removed: false,
+        }),
+      ]),
+    )
+
+    const linkActiveGroupId = await makeFriendLedger(
+      linkCaller,
+      linkActive,
+      'USD',
+    )
+    const linkPending = await createFriendLedger({
+      callerAccountId: linkCaller,
+      peer: { link: true, temporaryName: 'Link Pending' },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    await trackFriendGroup(linkPending.groupId)
+    const linkDraft = await startDraftTracked(linkCaller, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [linkActiveGroupId, linkPending.groupId],
+    })
+    const linkPendingParticipant = linkDraft.participants.find(
+      (participant) => participant.pending,
+    )!
+    const token = 'token' in linkPending ? linkPending.token : undefined
+    expect(token).toBeTruthy()
+    await invitationsRouter.createCaller(makeAuth(linkRecipient)).acceptLink({
+      token: token!,
+      expectedGroupId: linkPending.groupId,
+    })
+    const linkRow = await prisma.sharedExpenseParticipant.findFirstOrThrow({
+      where: {
+        sharedExpenseId: linkDraft.id,
+        ledgerParticipantId: linkPendingParticipant.id,
+      },
+    })
+    expect(linkRow).toMatchObject({
+      accountId: linkRecipient,
+      pendingFriendGroupId: null,
+      removedAt: null,
+    })
+    const linkGet = await sharedCaller(linkRecipient).get({
+      sharedExpenseId: linkDraft.id,
+    })
+    expect(linkGet.sharedExpense.participants).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: linkPendingParticipant.id,
+          accountId: linkRecipient,
+          name: names[linkRecipient],
+          pending: false,
+          removed: false,
+        }),
+      ]),
+    )
+
+    await sharedCaller(emailCaller).delete({
+      sharedExpenseId: emailDraft.id,
+    })
+    await sharedCaller(linkCaller).deleteDraft({
+      sharedExpenseId: linkDraft.id,
+    })
+  })
+
+  it('reconciles pending draft participants and preserves ledger history during duplicate friend cleanup', async () => {
+    const inviter = `acct-shared-dup-i-${runId}`
+    const peer = `acct-shared-dup-p-${runId}`
+    await createTestAccounts([
+      { id: inviter, name: 'Dup Inviter' },
+      { id: peer, name: 'Dup Peer' },
+    ])
+    const activeGroupId = await makeFriendLedger(inviter, peer, 'USD')
+    const staleResult = await createFriendLedger({
+      callerAccountId: inviter,
+      peer: { email: emails[peer]!, temporaryName: 'Stale Dup Peer' },
+      currency: '$',
+      currencyCode: 'USD',
+    })
+    expect(staleResult.existed).toBe(false)
+    const staleLedgerId = await trackFriendGroup(staleResult.groupId)
+    const staleInvitation = await prisma.groupInvitation.findFirstOrThrow({
+      where: {
+        groupId: staleResult.groupId,
+        status: GroupInvitationStatus.PENDING,
+      },
+    })
+    const staleMember = await prisma.groupMember.findFirstOrThrow({
+      where: { groupId: staleResult.groupId, status: GroupMemberStatus.ACTIVE },
+      include: { ledgerParticipant: true },
+    })
+    const inviterLp = staleMember.ledgerParticipant!.id
+    const pendingLp = staleInvitation.ledgerParticipantId!
+    await groupsCaller(inviter).expenses.create({
+      requestId: crypto.randomUUID(),
+      groupId: staleResult.groupId,
+      expense: canonicalExpenseInput({
+        title: 'Pre-accept history',
+        amount: 1000,
+        payer: inviterLp,
+        paidFor: [inviterLp, pendingLp],
+      }) as never,
+    })
+    const staleExpense = await prisma.expense.findFirstOrThrow({
+      where: { ledgerId: staleLedgerId },
+    })
+
+    const draft = await startDraftTracked(inviter, {
+      requestId: crypto.randomUUID(),
+      friendGroupIds: [staleResult.groupId],
+    })
+    const pendingParticipant = draft.participants.find(
+      (participant) => participant.pending,
+    )!
+
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      await autoAcceptPendingFriendInvitationsForAccount({
+        accountId: peer,
+        accountEmail: emails[peer]!,
+      })
+    } finally {
+      warnSpy.mockRestore()
+    }
+
+    const staleGroup = await prisma.group.findUnique({
+      where: { id: staleResult.groupId },
+      include: { ledger: true },
+    })
+    expect(staleGroup).not.toBeNull()
+    expect(staleGroup!.friendPairKey).toBeNull()
+    const staleInvitationRow = await prisma.groupInvitation.findUnique({
+      where: { id: staleInvitation.id },
+    })
+    expect(staleInvitationRow).not.toBeNull()
+    expect(staleInvitationRow!.status).toBe(GroupInvitationStatus.REVOKED)
+    expect(staleInvitationRow!.revokedAt).not.toBeNull()
+    expect(staleInvitationRow!.ledgerParticipantId).toBe(
+      staleInvitation.ledgerParticipantId,
+    )
+    expect(
+      await prisma.ledger.findUnique({ where: { id: staleLedgerId } }),
+    ).not.toBeNull()
+    expect(
+      await prisma.expense.findUnique({ where: { id: staleExpense.id } }),
+    ).not.toBeNull()
+    // The retained nonempty ledger stays reachable to its owner.
+    const staleGroupView = await groupsCaller(inviter).get({
+      groupId: staleResult.groupId,
+    })
+    expect(staleGroupView.group.id).toBe(staleResult.groupId)
+    // The retained group is history only: it is not selectable as a pending
+    // friend, cannot be started as a new draft, and exposes no pending
+    // friend shared-expense rows.
+    const inviterFriends = await sharedCaller(inviter).friends()
+    expect(
+      inviterFriends.friends.some(
+        (friend) => friend.friendGroupId === staleResult.groupId,
+      ),
+    ).toBe(false)
+    await expect(
+      sharedCaller(inviter).startDraft({
+        requestId: crypto.randomUUID(),
+        friendGroupIds: [staleResult.groupId],
+      }),
+    ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' })
+    expect(
+      await sharedCaller(inviter).listForFriend({ friendAccountId: peer }),
+    ).toEqual({ sharedExpenses: [] })
+    expect(
+      await prisma.sharedExpenseParticipant.count({
+        where: { pendingFriendGroupId: staleResult.groupId },
+      }),
+    ).toBe(0)
+    const staleLabels = await prisma.ledgerParticipant.findMany({
+      where: { id: { in: [inviterLp, pendingLp] } },
+      select: { id: true, displayName: true },
+    })
+    expect(
+      staleLabels.find((participant) => participant.id === inviterLp)
+        ?.displayName,
+    ).toBe(names[inviter])
+    expect(
+      staleLabels.find((participant) => participant.id === pendingLp)
+        ?.displayName,
+    ).toBe('Stale Dup Peer')
+
+    const row = await prisma.sharedExpenseParticipant.findFirstOrThrow({
+      where: {
+        sharedExpenseId: draft.id,
+        ledgerParticipantId: pendingParticipant.id,
+      },
+    })
+    expect(row).toMatchObject({
+      accountId: peer,
+      pendingFriendGroupId: null,
+      removedAt: null,
+    })
+    const draftGet = await sharedCaller(peer).get({
+      sharedExpenseId: draft.id,
+    })
+    expect(draftGet.sharedExpense.isDraft).toBe(true)
+    expect(draftGet.sharedExpense.participants).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: pendingParticipant.id,
+          accountId: peer,
+          pending: false,
+          removed: false,
+        }),
+      ]),
+    )
+    expect(
+      await prisma.group.findUnique({ where: { id: activeGroupId } }),
+    ).not.toBeNull()
+    await sharedCaller(inviter).deleteDraft({ sharedExpenseId: draft.id })
+  })
 })

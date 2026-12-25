@@ -113,6 +113,49 @@ describe('ExpenseActivityHandler recurring recipients', () => {
     ])
     expect(intents[0]?.category).toBe(NotificationCategory.EXPENSE_COMMENT)
   })
+
+  it('scopes shared-expense comments to active participants only', async () => {
+    // Rows are intentionally noisy (removed, pending/no-account, duplicate,
+    // and the actor) so the test proves the shared participant scope filters
+    // them instead of trusting the store alone. Non-participant commenters and
+    // expense rows must never widen the recipient scope either.
+    prismaMock.sharedExpenseParticipant.findMany.mockResolvedValue([
+      { accountId: 'account-alice', removedAt: null },
+      { accountId: 'account-bob', removedAt: null },
+      { accountId: 'account-bob', removedAt: null },
+      { accountId: 'account-removed', removedAt: new Date() },
+      { accountId: null, removedAt: null },
+      { accountId: 'account-carol', removedAt: null },
+    ] as never)
+    prismaMock.expenseComment.findMany.mockResolvedValue([
+      { authorAccountId: 'account-outsider' },
+    ] as never)
+    prismaMock.ledgerParticipant.findMany.mockResolvedValue([
+      { groupMember: { accountId: 'account-outsider', status: 'ACTIVE' } },
+    ] as never)
+
+    const intents = await new ExpenseActivityHandler().buildIntents(
+      event({
+        groupId: '',
+        sharedExpenseId: 'shared-1',
+        type: 'EXPENSE_COMMENTED',
+        actor: { type: 'ACCOUNT', id: 'account-alice' },
+        data: {
+          kind: 'expense_comment',
+          commentId: 'comment-1',
+          expenseTitle: 'Dinner',
+          authorName: 'Alice',
+          excerpt: 'Looks good',
+        },
+      }),
+    )
+
+    expect(intents.map((intent) => intent.recipientAccountId)).toEqual([
+      'account-bob',
+      'account-carol',
+    ])
+    expect(intents[0]?.category).toBe(NotificationCategory.EXPENSE_COMMENT)
+  })
 })
 
 describe('buildExpenseCommentActivityData snapshot', () => {

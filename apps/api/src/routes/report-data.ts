@@ -77,6 +77,7 @@ export async function reportGroupData(request: Request, groupId: string) {
     groupId,
     from: fromDate,
     to: toDate,
+    viewerAccountId: auth.user.id,
   })
   if (!data) {
     return Response.json({ error: 'Invalid group ID' }, { status: 404 })
@@ -90,6 +91,7 @@ export async function reportGroupData(request: Request, groupId: string) {
     from: fromDate,
     to: toDate,
     rows: data.rows,
+    sharedExpenses: data.sharedExpenses,
     participants: data.participants,
     balanceAdjustments: data.balanceAdjustments,
   })

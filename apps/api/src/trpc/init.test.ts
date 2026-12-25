@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import '../test/mocks'
 import { clearAccountCache } from '../lib/auth/account-cache'
+import { SPLIIT_SCOPES } from '../lib/auth/scopes'
 import { getApiBaseUrl } from '../lib/auth/urls'
 import { generateGroupViewKey } from '../lib/group-view'
 import { authState, prismaMock } from '../test/state'
@@ -15,6 +16,7 @@ import {
   loadGroupViewer,
   protectedProcedure,
   scopedGroupReadProcedure,
+  scopedSessionOrMcpProcedure,
   uploadPresignApiProcedure,
 } from './init'
 
@@ -958,6 +960,110 @@ describe('loadGroupViewer', () => {
       loadGroupViewer({ groupId, accountId, accountEmail }),
     ).rejects.toMatchObject({
       code: 'FORBIDDEN',
+    })
+  })
+})
+
+describe('scopedSessionOrMcpProcedure', () => {
+  const probe = scopedSessionOrMcpProcedure(
+    SPLIIT_SCOPES.sharedExpensesRead,
+  ).query(({ ctx }) => ({ accountId: ctx.auth.user.id }))
+
+  function callProbe(auth: Record<string, unknown> | null) {
+    return probe({
+      ctx: { auth },
+      type: 'query',
+      path: 'sharedExpenseProbe',
+      getRawInput: async () => undefined,
+      meta: undefined,
+      signal: undefined,
+    } as never)
+  }
+
+  function oauthAuth(
+    scopes: string[],
+    audiences: string[] = ['http://localhost:3002/mcp'],
+  ) {
+    return {
+      credentialKind: 'oauth',
+      accessToken: 'redacted',
+      scopes,
+      audiences,
+      user: { id: 'acct-oauth' },
+      session: { id: 'oauth-session' },
+    }
+  }
+
+  it('keeps signed-in sessions working without any scope', async () => {
+    await expect(
+      callProbe({
+        user: { id: 'acct-session' },
+        session: { id: 'sess-1' },
+      }),
+    ).resolves.toEqual({ accountId: 'acct-session' })
+  })
+
+  it('accepts an MCP-audience token carrying the explicit shared-expense scope', async () => {
+    await expect(
+      callProbe(oauthAuth([SPLIIT_SCOPES.sharedExpensesRead])),
+    ).resolves.toEqual({ accountId: 'acct-oauth' })
+  })
+
+  it('accepts manage or delete, which imply read on the same resource', async () => {
+    for (const scope of [
+      SPLIIT_SCOPES.sharedExpensesManage,
+      SPLIIT_SCOPES.sharedExpensesDelete,
+    ]) {
+      await expect(callProbe(oauthAuth([scope]))).resolves.toEqual({
+        accountId: 'acct-oauth',
+      })
+    }
+  })
+
+  it('refuses existing assistant and group/expense grants', async () => {
+    for (const scopes of [
+      ['spliit:groups:read', 'spliit:expenses:write'],
+      [SPLIIT_SCOPES.groupsRead, SPLIIT_SCOPES.expensesManage],
+    ]) {
+      await expect(callProbe(oauthAuth(scopes))).rejects.toMatchObject({
+        code: 'FORBIDDEN',
+      })
+    }
+  })
+
+  it('rejects a token minted for the direct API only', async () => {
+    await expect(
+      callProbe(
+        oauthAuth([SPLIIT_SCOPES.sharedExpensesRead], [getApiBaseUrl()]),
+      ),
+    ).rejects.toMatchObject({
+      code: 'UNAUTHORIZED',
+      message: 'Access token was not issued for the assistant resource',
+    })
+  })
+
+  it('rejects an OAuth token without an audience list', async () => {
+    const { audiences: _dropped, ...withoutAudiences } = oauthAuth([
+      SPLIIT_SCOPES.sharedExpensesRead,
+    ])
+    await expect(callProbe(withoutAudiences)).rejects.toMatchObject({
+      code: 'UNAUTHORIZED',
+    })
+  })
+
+  it('gates an anonymous account whose setup is incomplete', async () => {
+    await expect(
+      callProbe({
+        ...oauthAuth([SPLIIT_SCOPES.sharedExpensesRead]),
+        user: {
+          id: 'anonymous-shared',
+          isAnonymous: true,
+          anonymousOnboardingCompleted: false,
+        },
+      }),
+    ).rejects.toMatchObject({
+      code: 'PRECONDITION_FAILED',
+      message: 'ANONYMOUS_SETUP_REQUIRED',
     })
   })
 })

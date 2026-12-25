@@ -50,6 +50,16 @@ export const SPLIIT_SCOPES = {
    * shortening a recurring series with `THIS_AND_FUTURE`.
    */
   expensesDelete: 'spliit:expenses:delete',
+  /**
+   * Read shared expenses, their drafts, and shareable friends. Kept apart from
+   * `groups:*` and `expenses:*` so live tokens granted before shared expenses
+   * existed never widen to this separate participant-scoped data.
+   */
+  sharedExpensesRead: 'spliit:shared-expenses:read',
+  /** Create and edit shared expenses (including MCP preview confirmations). */
+  sharedExpensesManage: 'spliit:shared-expenses:manage',
+  /** Delete a shared expense or abandon a shared expense draft. */
+  sharedExpensesDelete: 'spliit:shared-expenses:delete',
   /** Read a group's budgets and their progress. */
   budgetsRead: 'spliit:budgets:read',
   /** Create, edit and archive budgets. */
@@ -85,6 +95,7 @@ export type SpliitScope = (typeof SPLIIT_SCOPES)[keyof typeof SPLIIT_SCOPES]
 export const DESTRUCTIVE_SCOPES: readonly SpliitScope[] = [
   SPLIIT_SCOPES.groupsDelete,
   SPLIIT_SCOPES.expensesDelete,
+  SPLIIT_SCOPES.sharedExpensesDelete,
   SPLIIT_SCOPES.budgetsDelete,
 ]
 
@@ -136,6 +147,8 @@ export const DEFAULT_CLIENT_SCOPES: readonly string[] = [
 const IMPLIED_SCOPES: Readonly<Record<string, readonly SpliitScope[]>> = {
   [SPLIIT_SCOPES.expensesManage]: [SPLIIT_SCOPES.expensesRead],
   [SPLIIT_SCOPES.expensesDelete]: [SPLIIT_SCOPES.expensesRead],
+  [SPLIIT_SCOPES.sharedExpensesManage]: [SPLIIT_SCOPES.sharedExpensesRead],
+  [SPLIIT_SCOPES.sharedExpensesDelete]: [SPLIIT_SCOPES.sharedExpensesRead],
   [SPLIIT_SCOPES.groupsManage]: [SPLIIT_SCOPES.groupsRead],
   [SPLIIT_SCOPES.groupsDelete]: [SPLIIT_SCOPES.groupsRead],
   [SPLIIT_SCOPES.budgetsManage]: [SPLIIT_SCOPES.budgetsRead],

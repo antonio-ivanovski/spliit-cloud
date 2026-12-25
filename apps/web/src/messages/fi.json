@@ -709,8 +709,15 @@
         "button": "Poista ystävälasku",
         "dialog": {
           "title": "Ajastetaanko tämä ystävälasku poistettavaksi?",
-          "description": "Ystävälaskusi {name}n kanssa muuttuu vain luku -tilaan ja poistetaan pysyvästi seitsemän päivän kuluttua. Kumpi tahansa teistä voi peruuttaa poistamisen sitä ennen."
-        }
+          "description": "Ystävälaskusi {name}n kanssa muuttuu vain luku -tilaan ja poistetaan pysyvästi seitsemän päivän kuluttua. Kumpi tahansa teistä voi peruuttaa poistamisen sitä ennen.",
+          "archiveTitle": "Ajastetaanko tämä ystävälasku arkistoitavaksi?",
+          "archiveDescription": "Ystävälaskusi {name}n kanssa sisältää tasatun jaettujen kulujen historian. Se muuttuu vain luku -tilaan seitsemäksi päiväksi ja arkistoidaan sitten pysyvän poistamisen sijaan. Sen kulut, tasaukset ja jaettu historia säilyvät. Kumpi tahansa teistä voi peruuttaa ennen sitä.",
+          "archiveKeptTitle": "Mitään ei poisteta pysyvästi",
+          "archiveKeptDescription": "Jos et peruuta, ystävälasku siirtyy Arkistoidut-osioon ja säilyttää:",
+          "archivePrompt": "Voit ajastaa ystävälaskusi {name}n kanssa arkistoitavaksi kirjoittamalla nimen täsmälleen alla näytetyssä muodossa.",
+          "archiveConfirm": "Ajasta arkistointi"
+        },
+        "sectionDescriptionArchived": "Tällä ystävälaskulla on tasattu jaettujen kulujen historia. Se muuttuu vain luku -tilaan seitsemäksi päiväksi ja arkistoidaan sitten pysyvän poistamisen sijaan, säilyttäen historiansa ja tasauksensa. Kumpi tahansa teistä voi peruuttaa sinä aikana."
       }
     },
     "createGroupCard": {
@@ -788,7 +795,18 @@
       "deletionCancelled": "Ystävälaskusi {name}n kanssa ajastettu poisto peruttiin.",
       "deletionCancelledUnnamed": "Ystävälaskusi ajastettu poisto peruttiin.",
       "deletionCompleted": "Ystävälaskusi {name}n kanssa poistettiin pysyvästi.",
-      "deletionCompletedUnnamed": "Ystävälaskusi poistettiin pysyvästi."
+      "deletionCompletedUnnamed": "Ystävälaskusi poistettiin pysyvästi.",
+      "archiveCompleted": "Ystävälaskusi arkistoitiin. Sen kulut ja tasaukset ovat yhä saatavilla.",
+      "archiveCancelled": "Arkistointi peruutettiin. Ystävälaskusi on taas aktiivinen."
+    },
+    "allSharedExpenses": "Kaikki jaetut kulut",
+    "archiveSection": {
+      "friend": {
+        "title": "Arkistoi ystävälasku",
+        "description": "Arkistointi jäädyttää tämän ystävälaskun poistamatta jaettujen kulujen historiaa tai tasauksia. Uusia kuluja ei voi lisätä tai muokata, ja voit palauttaa sen arkistosta milloin tahansa.",
+        "archive": "Arkistoi ystävälasku",
+        "unarchive": "Palauta ystävälasku arkistosta"
+      }
     }
   },
   "GroupForm": {
@@ -1582,7 +1600,8 @@
     "invalidColor": "Syötä kelvollinen heksaväri, esimerkiksi #1A2B3C.",
     "itemQuantityMaxDecimals": "Kohteen määrässä saa olla enintään 3 desimaalia.",
     "itemQuantityPositive": "Kohteen määrän on oltava suurempi kuin 0.",
-    "amountPositive": "Summan on oltava suurempi kuin nolla."
+    "amountPositive": "Summan on oltava suurempi kuin nolla.",
+    "sharedSettlementNotAllowed": "Tasausmaksuja ei voi käyttää jaetuissa kuluissa."
   },
   "Categories": {
     "search": "Etsi kategoriaa...",
@@ -3590,7 +3609,13 @@
       "uploadsWriteTitle": "Ladata asiakirjoja",
       "uploadsWriteDescription": "Liittää kuittikuvia ja muita asiakirjoja ryhmiesi kuluihin.",
       "aiScanTitle": "Skannata kuitteja ja ääniviestejä",
-      "aiScanDescription": "Lukea kulujen tiedot kuittikuvista ja äänitallenteista. Jokainen skannaus lasketaan tilisi tekoälyn käyttörajaan, aivan kuten kun skannaat itse Spliit Cloudissa."
+      "aiScanDescription": "Lukea kulujen tiedot kuittikuvista ja äänitallenteista. Jokainen skannaus lasketaan tilisi tekoälyn käyttörajaan, aivan kuten kun skannaat itse Spliit Cloudissa.",
+      "sharedExpensesReadTitle": "Lukea jaettuja kuluja",
+      "sharedExpensesReadDescription": "Jaetut kulut, jotka jaat suoraan ystävien kanssa, mukaan lukien summat, päivämäärät, kategoriat, osallistujat ja kunkin jakotapa.",
+      "sharedExpensesManageTitle": "Luoda ja muokata jaettuja kuluja",
+      "sharedExpensesManageDescription": "Aloittaa jaettuja kuluja ystävien kanssa, muuttaa luonnoksia tai julkaistuja jaettuja kuluja ja päivittää, ketkä ovat mukana.",
+      "sharedExpensesDeleteTitle": "Poistaa jaettuja kuluja",
+      "sharedExpensesDeleteDescription": "Poistaa jaetut kulut pysyvästi ja hylätä luonnokset. Tätä ei voi perua."
     },
     "login": {
       "missingTitle": "Valtuutuspyyntö puuttuu",
@@ -4122,7 +4147,10 @@
     "scopeInvitationsManage": "Kutsua ihmisiä",
     "scopeInvitationsAccept": "Liittyä ryhmiin",
     "scopeUploadsWrite": "Ladata asiakirjoja",
-    "scopeAiScan": "Skannata kuitteja"
+    "scopeAiScan": "Skannata kuitteja",
+    "scopeSharedExpensesRead": "Lukea jaettuja kuluja",
+    "scopeSharedExpensesManage": "Hallita jaettuja kuluja",
+    "scopeSharedExpensesDelete": "Poistaa jaettuja kuluja"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud ei voinut ottaa päivitystä käyttöön.",
@@ -4763,7 +4791,8 @@
         "title": "Näin saat pankkivientisi",
         "trigger": "Miltä pankki-CSV:ni tulisi näyttää?"
       },
-      "otherAppImporterNote": "Tuotatko kuluja Splitwisesta tai muusta sovelluksesta? Käytä <importer>ryhmien tuontia</importer> ja valitse olemassa oleva ryhmä, jotta kunkin kulun alkuperäinen jako säilyy."
+      "otherAppImporterNote": "Tuotatko kuluja Splitwisesta tai muusta sovelluksesta? Käytä <importer>ryhmien tuontia</importer> ja valitse olemassa oleva ryhmä, jotta kunkin kulun alkuperäinen jako säilyy.",
+      "sharedExpenseImportHint": "Jaetko CSV:n ystävien kanssa? Tuo rivit sen sijaan jaettuina kuluina."
     }
   },
   "Sponsor": {
@@ -5280,7 +5309,10 @@
       "participants": "Osallistujat",
       "removed": "Poistettu",
       "backHome": "Takaisin etusivulle",
-      "pageTitle": "Jaettu kulu"
+      "pageTitle": "Jaettu kulu",
+      "duplicate": "Monista",
+      "duplicating": "Monistetaan…",
+      "duplicateError": "Tätä jaettua kulua ei voitu monistaa."
     },
     "form": {
       "createTitle": "Uusi jaettu kulu",
@@ -5299,7 +5331,7 @@
     },
     "new": {
       "title": "Jaa ystävien kanssa",
-      "description": "Valitse ystävät, joiden kanssa sinulla on jo kaverisaldo samassa valuutassa.",
+      "description": "Valitse yksi ystävä lisätäksesi kulun suoraan hänen ystävälaskuunsa tai valitse useita jakaaksesi yhden kulun.",
       "currencyLabel": "Valuutta",
       "friendsLabel": "Ystävät",
       "selectedCount": "Valitut ystävät: {count}",
@@ -5308,11 +5340,304 @@
       "creatingDraft": "Luodaan luonnosta…",
       "selectAtLeastOne": "Valitse vähintään yksi ystävä jatkaaksesi.",
       "noFriendsTitle": "Ei vielä ystäviä, joiden kanssa jakaa",
-      "noFriendsDescription": "Jaetut kulut käyttävät olemassa olevia kahdenkeskisiä kaverisaldojasi samassa valuutassa. Luo ensin kaverisaldo ja tule sitten takaisin jakamaan yksi kulu.",
+      "noFriendsDescription": "Jaetut kulut käyttävät kahdenkeskisiä ystävälaskujasi. Luo ensin ystävälasku ja tule sitten takaisin lisäämään kulu.",
       "createFriend": "Luo kaverisaldo",
       "loadError": "Ystäviäsi ei voitu ladata.",
       "retry": "Yritä uudelleen",
-      "draftError": "Jaettua kulua ei voitu aloittaa."
+      "draftError": "Jaettua kulua ei voitu aloittaa.",
+      "addFriend": "Lisää ystävä",
+      "searchPlaceholder": "Hae ystäviä",
+      "searchLabel": "Hae ystäviä",
+      "clearSearch": "Tyhjennä haku",
+      "noSearchResults": "Yksikään ystävä ei vastaa hakua \"{query}\".",
+      "showAllFriends": "Näytä kaikki ystävät",
+      "invited": "Kutsuttu",
+      "recentTitle": "Viimeisimmät yhdistelmät",
+      "expenseCurrencyLabel": "Kulun valuutta",
+      "directLedgerHint": "Tämä kulu kirjataan suoraan ystävälaskuusi henkilön {name} kanssa."
+    },
+    "sharedBadge": "Jaettu",
+    "pendingInvite": "Odottava kutsu",
+    "all": {
+      "title": "Jaetut kulut",
+      "description": "Jokainen ystävien kanssa jakamasi kulu yhdessä paikassa.",
+      "searchPlaceholder": "Hae jaetuista kuluista…",
+      "searchLabel": "Hae jaetuista kuluista",
+      "clearSearch": "Tyhjennä haku",
+      "loadError": "Jaettuja kuluja ei voitu ladata.",
+      "retry": "Yritä uudelleen",
+      "emptyFiltered": "Hakua vastaavia jaettuja kuluja ei löytynyt.",
+      "empty": "Ei vielä jaettuja kuluja.",
+      "emptyDescription": "Jaa yksi kulu ystävien kanssa, niin se näkyy täällä."
+    },
+    "fx": {
+      "title": "Muunnetut velat",
+      "description": "Kurssit lukitaan tallennettaessa. Tarkista jokainen kohdevaluutta ennen jatkamista.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Kurssipäivä {date}",
+      "lookupDate": "Hakupäivä {date}",
+      "convertedTo": "muunnettuna {amount}",
+      "manualRequired": "Syötä manuaalinen kurssi valuutalle {code} jatkaaksesi.",
+      "manualUnavailable": "Kohdesaldoa ei vielä tunneta. Yritä uudelleen, kun kurssipalvelu on tavoitettavissa.",
+      "destination": {
+        "none": "Ei vielä ystävälaskua tälle parille",
+        "noneDescription": "Tämä velka pysyy jaetussa saldossa, kunnes parin ystävälasku on olemassa."
+      },
+      "manualRateLabel": "Manuaalinen kurssi valuutalle {code}",
+      "manualRateHint": "Jätä tyhjäksi käyttääksesi nykyistä kurssia.",
+      "manualRateInvalid": "Syötä kurssi, joka on suurempi kuin nolla.",
+      "resetRate": "Nollaa",
+      "resetRateAria": "Nollaa valuutan {code} kurssi",
+      "loading": "Päivitetään muunnosta…",
+      "loadingInitial": "Ladataan muunnettuja velkoja…",
+      "previousPreview": "Edellinen esikatselu",
+      "offline": "Yhdistä uudelleen esikatsellaksesi muunnettuja velkoja. Kurssit tarkistetaan ennen kuin voit tallentaa.",
+      "invalidObligations": "Viimeistele kelvollinen jako, niin voit esikatsella muunnettuja velkoja.",
+      "invalidInput": "Lisää kulun päivämäärä ja valuutta, niin voit esikatsella muunnettuja velkoja.",
+      "error": {
+        "title": "Livekursseja ei voitu ladata",
+        "provider": "Vaihtokurssipalvelu ei ole käytettävissä. Yritä uudelleen tai syötä manuaalinen kurssi kohdevaluutalle.",
+        "generic": "Muunnettuja velkoja ei voitu esikatsella.",
+        "retry": "Yritä uudelleen"
+      },
+      "impact": {
+        "title": "Muutokset tallennettuun versioon",
+        "description": "Verrattuna tallennettuun kuluun. Mikään ei muutu ennen tallentamista.",
+        "noChanges": "Ei velka- tai kurssimuutoksia.",
+        "loading": "Ladataan tallennettua muunnosta…",
+        "debtsTitle": "Velkamuutokset",
+        "ratesTitle": "Kurssimuutokset",
+        "pair": "{from} → {to}",
+        "original": "Alkuperäinen",
+        "converted": "Muunnettu",
+        "before": "Tallennettu: {value}",
+        "after": "Uusi: {value}",
+        "none": "Ei asetettu",
+        "unavailable": "Tallennettua muunnosta ei voitu ladata vertailua varten.",
+        "waiting": "Odotetaan päivitettyä muunnosta vertailtavaksi.",
+        "status": {
+          "changed": "Muutettu",
+          "added": "Lisätty",
+          "removed": "Poistettu"
+        }
+      },
+      "pending": {
+        "badge": "Odottaa hyväksyntää",
+        "hint": "Toteutuu vasta, kun {name} hyväksyy."
+      },
+      "saved": {
+        "title": "Tallennetut vaihtokurssit",
+        "description": "Nämä kurssit tallennettiin kulun mukana. Livekurssihakua ei suoriteta."
+      },
+      "source": {
+        "market": "Markkinakurssi",
+        "manual": "Manuaalinen kurssi",
+        "sameCurrency": "Sama valuutta",
+        "unavailable": "Kurssi ei saatavilla"
+      },
+      "destinationPickerLabel": "Lisää kohdevaluutta",
+      "destinationPickerPlaceholder": "Valitse valuutta",
+      "destinationPickerHint": "Valitse laskun valuutta, johon haluat muuntaa. Ystävälaskujen valuuttoja ehdotetaan, kun niitä on saatavilla."
+    },
+    "import": {
+      "success": "{imported} jaettua kulua tuotu.",
+      "importError": "Tuontia ei voitu suorittaa loppuun.",
+      "title": "Tuo jaettuja kuluja",
+      "description": "Tuo Spliit-, Splitwise-, Cospend-, Tricount- tai Settle Up -vienti ystävien kanssa jaettuihin kuluihin.",
+      "successTitle": "Tuonti valmis",
+      "offline": "Yhdistä internetiin tuodaksesi jaettuja kuluja.",
+      "errorTitle": "Tuonti tarvitsee huomiota",
+      "loadFriendsError": "Ystävälaskujasi ei voitu ladata.",
+      "fileLabel": "Vientitiedosto",
+      "parsing": "Luetaan vientiä…",
+      "fileHint": "CSV tai Spliit JSON. Tiedostot jäsennetään tällä laitteella.",
+      "sourceLabel": "Tuotava ryhmä",
+      "mappingTitle": "Kuka on kuka",
+      "mappingDescription": "Yhdistä jokainen tiedoston henkilö itseesi tai ystävälaskuun. Odottavat kutsut ovat tuettuja.",
+      "choosePerson": "Valitse henkilö",
+      "you": "Sinä",
+      "invitedSuffix": "Kutsuttu",
+      "noSelection": "Valitse vähintään yksi kelvollinen kulu.",
+      "fixSelectedRows": "Korjaa tai poista valinta ongelmallisista riveistä tuodaksesi.",
+      "done": "Valmis",
+      "cancel": "Sulje",
+      "parseError": "Tiedostoa ei voitu jäsentää.",
+      "duplicate": {
+        "error": "Kaksoiskappaleita ei voitu tarkistaa.",
+        "importAnyway": "Tuo silti",
+        "checking": "Tarkistetaan kaksoiskappaleita…",
+        "retry": "Yritä tarkistus uudelleen"
+      },
+      "importing": "Tuodaan…",
+      "importButton": "Tuo {selected} jaettua kulua",
+      "missingMappings": "Yhdistä jokainen valituissa kuluissa käytetty henkilö.",
+      "rowsTitle": "Tuotavat kulut",
+      "rowsDescription": "Valitse kulut, jotka luodaan jaettuina kuluina.",
+      "selectedCount": "{selected}/{total} valittu",
+      "noRows": "Tästä tiedostosta ei löytynyt kuluja.",
+      "issues": {
+        "missingTitle": "Otsikossa on oltava vähintään kaksi merkkiä.",
+        "invalidAmount": "Summa ei saa olla nolla.",
+        "invalidDate": "Päivämäärä ei ole kelvollinen.",
+        "settlementCategory": "Tasausrivejä ei voi tuoda.",
+        "missingCurrency": "Valuutta puuttuu.",
+        "unmappedParticipant": "Yhdistä jokainen tämän rivin henkilö.",
+        "noFriend": "Yhdistä vähintään yksi henkilö ystävälaskuun.",
+        "currencyMismatch": "Valuuttaa {currency} ei voi käyttää ystävälaskun valuutan ({friendCurrency}) kanssa.",
+        "invalidShares": "Jaon osuudet eivät ole kelvollisia."
+      },
+      "trigger": "Tuo jaettuja kuluja"
+    },
+    "manageParticipants": {
+      "trigger": "Hallinnoi osallistujia",
+      "title": "Hallinnoi osallistujia",
+      "description": "Lisää tai poista henkilöitä tässä jaetussa kulussa. Tarkista päivitetyt osuudet ennen tallentamista.",
+      "loading": "Ladataan osallistujia…",
+      "loadError": "Osallistujia ei voitu ladata.",
+      "noAccess": "Et voi hallita tämän jaetun kulun osallistujia.",
+      "retry": "Yritä uudelleen",
+      "offline": "Yhdistä uudelleen tehdäksesi muutoksia",
+      "currentTitle": "Tässä kulussa",
+      "currentDescription": "Poista valinta kaikilta, joiden ei pitäisi enää kuulua tähän jaettuun kuluun.",
+      "creatorBadge": "Luoja",
+      "pendingBadge": "Odottava kutsu",
+      "removingBadge": "Poistetaan",
+      "addedBadge": "Lisätään",
+      "restoredBadge": "Lisätään takaisin",
+      "removeLabel": "Poista {name}",
+      "removeShort": "Poista",
+      "removeAddedLabel": "Poista {name} lisätyistä",
+      "noSearchResults": "Hakua vastaavia ystäviä ei löytynyt.",
+      "selectEveryone": "Valitse kaikki",
+      "balanceSummary": "Maksettu {paid} · Osuus {share}",
+      "afterBalanceSummary": "Jälkeen: Maksettu {paid} · Osuus {share}",
+      "newParticipantHint": "Uusi osallistuja",
+      "redirectNote": "Summat jaetaan tasaisesti valitsemiesi henkilöiden kesken.",
+      "addTitle": "Lisää henkilöitä",
+      "addDescription": "Valitse ystävät, joilla on jo ystävälasku kanssasi, mukaan lukien odottavat kutsut.",
+      "searchPlaceholder": "Hae ystäviä…",
+      "noFriendsTitle": "Ei muita lisättäviä",
+      "noFriendsDescription": "Kaikki, joiden kanssa voit jakaa, ovat jo tässä kulussa.",
+      "addFriendLabel": "Lisää {name}",
+      "addPrefix": "Lisää ",
+      "friendPendingMeta": "Odottava kutsu · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Sisällytä uudet henkilöt jakoon",
+      "includeAddedDescription": "Heidän osuutensa jaetaan tasaisesti nykyisen jaon kanssa; olemassa olevat suhteet pysyvät samoina.",
+      "reallocateTitle": "Jaa {name}n summat uudelleen",
+      "reallocatePaidByLabel": "Maksettu {amount}",
+      "reallocatePaidByHelp": "Valitse, kuka ottaa tämän maksun. Se jaetaan tasaisesti valitsemiesi henkilöiden kesken.",
+      "reallocatePaidForLabel": "Osuus {amount}",
+      "reallocatePaidForHelp": "Valitse, kuka saa tämän osuuden. Se jaetaan tasaisesti valitsemiesi henkilöiden kesken.",
+      "reallocateTargetsLegend": "Valitse vastaanottajat",
+      "preview": "Esikatsele muutokset",
+      "previewing": "Esikatsellaan…",
+      "save": "Tallenna muutokset",
+      "saving": "Tallennetaan…",
+      "cancel": "Peruuta",
+      "previewReady": "Osuudet ovat valmiit tallennettaviksi.",
+      "previewBlocked": "Viimeistele uudelleenjaot ennen tallentamista.",
+      "previewHint": "Esikatsele muutokset, niin näet tarkat päivitetyt osuudet ennen tallentamista.",
+      "previewError": "Näitä muutoksia ei voitu esikatsella.",
+      "saveError": "Osallistujien muutoksia ei voitu tallentaa.",
+      "saved": "Osallistujat päivitetty.",
+      "conflict": "Tämä jaettu kulu muuttui, kun muokkasit sitä. Sulje ja avaa uudelleen ladataksesi uusimman.",
+      "noChanges": "Valitse vähintään yksi lisättävä tai poistettava henkilö.",
+      "blockers": {
+        "cannotRemoveCreator": "Et voi poistaa itseäsi jaetusta kulusta.",
+        "cannotRemoveLastParticipant": "Jaetussa kulussa on oltava vähintään kaksi osallistujaa.",
+        "paidByReallocationRequired": "Valitse, kuka ottaa {name}n maksaman summan.",
+        "paidForReallocationRequired": "Valitse, kuka saa {name}n määritetyn osuuden.",
+        "duplicateReallocationInstruction": "Osallistujalle voi asettaa vain yhden uudelleenjaon.",
+        "duplicateReallocationTarget": "Vastaanottaja voi olla uudelleenjaossa vain kerran.",
+        "emptyReallocationTargets": "Valitse vähintään yksi henkilö, joka saa uudelleenjaetun summan.",
+        "invalidReallocationTarget": "Valitse vain jäljelle jääviä tai uusia osallistujia.",
+        "invalidShares": "Tuloksena oleva osuusjako ei ole kelvollinen.",
+        "unknownReallocationParticipant": "Uudelleenjako viittaa osallistujaan, jota ei poisteta.",
+        "unknownRemovedParticipant": "Poistettava osallistuja ei ole enää aktiivinen."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Syötä toistoväli väliltä 1–99.",
+      "countInvalid": "Syötä vähintään yksi toisto.",
+      "endDateInvalid": "Valitse päättymispäivä.",
+      "saveError": "Toistuvaa aikataulua ei voitu tallentaa.",
+      "actionError": "Toistuvaa aikataulua ei voitu päivittää.",
+      "title": "Toista tämä kulu",
+      "description": "Muuta tämä jaettu kulu toistuvaksi aikatauluksi.",
+      "ruleSummary": "Joka {interval} {frequency}",
+      "occurrenceCount": "Luotu: {created}",
+      "nextOccurrence": "Seuraava toisto: {date}",
+      "completedDescription": "Tämä toistuva aikataulu on päättynyt.",
+      "cancelledDescription": "Tulevat toistot peruutettiin.",
+      "creatorOnly": "Vain luoja voi hallita toistuvaa aikataulua.",
+      "intervalLabel": "Toista joka",
+      "frequencyLabel": "Toistumistiheys",
+      "endLabel": "Päättyy",
+      "countLabel": "Toistojen määrä",
+      "endDateLabel": "Päättymispäivä",
+      "saving": "Tallennetaan…",
+      "saveSchedule": "Tallenna aikataulu",
+      "startRepeating": "Aloita toistaminen",
+      "cancelEdit": "Peruuta",
+      "pausing": "Keskeytetään…",
+      "pause": "Keskeytä",
+      "resuming": "Jatketaan…",
+      "resume": "Jatka",
+      "editSchedule": "Muokkaa aikataulua",
+      "cancelSchedule": "Peru aikataulu",
+      "cancelConfirmTitle": "Perutaanko tämä toistuva aikataulu?",
+      "cancelConfirmDescription": "Olemassa olevat toistot säilyvät historiassasi. Uusia toistoja ei luoda.",
+      "cancelling": "Perutaan…",
+      "cancelConfirmAction": "Peru tulevat toistot",
+      "cancelConfirmKeep": "Säilytä aikataulu",
+      "endOption": {
+        "INDEFINITE": "Ei koskaan",
+        "COUNT": "Tietyn toistomäärän jälkeen",
+        "DATE": "Tiettynä päivänä"
+      },
+      "frequencyOption": {
+        "DAILY": "Päivittäin",
+        "WEEKLY": "Viikoittain",
+        "MONTHLY": "Kuukausittain",
+        "YEARLY": "Vuosittain"
+      },
+      "frequencyUnit": {
+        "DAILY": "päivää",
+        "WEEKLY": "viikkoa",
+        "MONTHLY": "kuukautta",
+        "YEARLY": "vuotta"
+      },
+      "notScheduled": "Ei ajoitettu",
+      "loadError": "Toistuvaa aikataulua ei voitu ladata.",
+      "loading": "Ladataan toistuvaa aikataulua…",
+      "manageDescription": "Määritä tai hallinnoi, miten tämä kulu toistuu.",
+      "manageTitle": "Toistuva aikataulu",
+      "status": {
+        "ACTIVE": "Aktiivinen",
+        "PAUSED": "Keskeytetty",
+        "COMPLETED": "Valmis",
+        "CANCELLED": "Peruutettu"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Tasaustilanne",
+      "scopeNote": "Tasaustilanne kuvaa koko ystävälaskua, mukaan lukien muut jaetut kulut ja tasausmaksut. Se ei merkitse tätä yksittäistä kulua maksetuksi tai tasatuksi.",
+      "thisExpenseOwesYou": "{name} on velkaa sinulle {amount} tästä kulusta.",
+      "thisExpenseYouOwe": "Olet velkaa {amount} henkilölle {name} tästä kulusta.",
+      "pendingBadge": "Odottava kutsu",
+      "ledgerSettled": "Ystävälaskusi {name}n kanssa on tasattu.",
+      "ledgerYouOwe": "Koko ystävälaskussa olet velkaa {amount} henkilölle {name}.",
+      "ledgerOwesYou": "Koko ystävälaskussa {name} on velkaa sinulle {amount}.",
+      "ledgerUnknown": "Tasaustilannetta {name}n kanssa ei voida vielä vahvistaa.",
+      "unknownMissingFx": "Tätä kulua ei voitu muuntaa ystävälaskun valuutaksi, joten se ei välttämättä sisälly tähän saldoon.",
+      "unknownProjection": "Tämä kulu ei vielä näy kyseisessä ystävälaskussa, joten se ei välttämättä sisälly tähän saldoon.",
+      "pendingNote": "Tämä on kutsun odottava ystävälasku.",
+      "ledgerUnavailable": "Ystävälaskua ei ole käytettävissä tasauksen tarkistamiseen {name}n kanssa.",
+      "openLedger": "Avaa ystävälasku",
+      "openLedgerLabel": "Avaa ystävälasku {name}n kanssa",
+      "openPendingLedger": "Avaa odottava ystävälasku",
+      "openPendingLedgerLabel": "Avaa odottava ystävälasku {name}n kanssa"
     }
   }
 }

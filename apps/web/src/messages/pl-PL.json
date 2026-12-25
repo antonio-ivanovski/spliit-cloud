@@ -719,8 +719,15 @@
         "button": "Usuń rejestr ze znajomym",
         "dialog": {
           "title": "Zaplanować usunięcie tego rejestru ze znajomym?",
-          "description": "Twój rejestr ze znajomym {name} stanie się tylko do odczytu i zostanie trwale usunięty za siedem dni. Każde z was może do tego czasu anulować usunięcie."
-        }
+          "description": "Twój rejestr ze znajomym {name} stanie się tylko do odczytu i zostanie trwale usunięty za siedem dni. Każde z was może do tego czasu anulować usunięcie.",
+          "archiveTitle": "Zaplanować archiwizację tego rejestru ze znajomym?",
+          "archiveDescription": "Twój rejestr ze znajomym {name} ma rozliczoną historię wspólnych wydatków. Stanie się tylko do odczytu na siedem dni, a następnie zostanie zarchiwizowany zamiast trwale usunięty. Jego wydatki, rozliczenia i wspólna historia pozostaną zachowane. Każde z was może to anulować przed upływem tego czasu.",
+          "archiveKeptTitle": "Nic nie zostanie trwale usunięte",
+          "archiveKeptDescription": "Jeśli nie anulujesz, rejestr ze znajomym przeniesie się do sekcji Zarchiwizowane i zachowa:",
+          "archivePrompt": "Aby zaplanować archiwizację Twojego rejestru ze znajomym {name}, wpisz nazwę dokładnie tak, jak pokazano poniżej.",
+          "archiveConfirm": "Zaplanuj archiwizację"
+        },
+        "sectionDescriptionArchived": "Ten rejestr ze znajomym ma rozliczoną historię wspólnych wydatków. Staje się tylko do odczytu na siedem dni, a następnie zostaje zarchiwizowany zamiast trwale usunięty, zachowując swoją historię i rozliczenia. Każde z was może anulować w tym czasie."
       }
     },
     "createGroupCard": {
@@ -800,7 +807,18 @@
       "deletionCancelled": "Zaplanowane usunięcie Twojego rejestru ze znajomym {name} zostało anulowane.",
       "deletionCancelledUnnamed": "Zaplanowane usunięcie Twojego rejestru ze znajomym zostało anulowane.",
       "deletionCompleted": "Twój rejestr ze znajomym {name} został trwale usunięty.",
-      "deletionCompletedUnnamed": "Twój rejestr ze znajomym został trwale usunięty."
+      "deletionCompletedUnnamed": "Twój rejestr ze znajomym został trwale usunięty.",
+      "archiveCompleted": "Twój rejestr ze znajomym został zarchiwizowany. Jego wydatki i rozliczenia są nadal dostępne.",
+      "archiveCancelled": "Archiwizacja została anulowana. Twój rejestr ze znajomym jest ponownie aktywny."
+    },
+    "allSharedExpenses": "Wszystkie wspólne wydatki",
+    "archiveSection": {
+      "friend": {
+        "title": "Archiwizuj rejestr ze znajomym",
+        "description": "Archiwizacja zamraża ten rejestr ze znajomym bez usuwania historii wspólnych wydatków ani rozliczeń. Nie można dodawać ani modyfikować nowych wydatków, a możesz przywrócić go w dowolnym momencie.",
+        "archive": "Archiwizuj rejestr ze znajomym",
+        "unarchive": "Przywróć rejestr ze znajomym"
+      }
     }
   },
   "GroupForm": {
@@ -1598,7 +1616,8 @@
     "invalidColor": "Wprowadź prawidłowy kolor hex, np. #1A2B3C.",
     "itemQuantityMaxDecimals": "Ilość pozycji obsługuje maksymalnie 3 miejsca po przecinku.",
     "itemQuantityPositive": "Ilość pozycji musi być większa od zera.",
-    "amountPositive": "Kwota musi być większa od zera."
+    "amountPositive": "Kwota musi być większa od zera.",
+    "sharedSettlementNotAllowed": "Płatności rozliczeniowe nie mogą być używane we wspólnych wydatkach."
   },
   "Categories": {
     "search": "Szukaj kategorii…",
@@ -3636,7 +3655,13 @@
       "uploadsWriteTitle": "Przesyłanie dokumentów",
       "uploadsWriteDescription": "Dołączanie zdjęć paragonów i innych dokumentów do wydatków w Twoich grupach.",
       "aiScanTitle": "Skanowanie paragonów i notatek głosowych",
-      "aiScanDescription": "Odczytywanie szczegółów wydatków ze zdjęć paragonów i nagrań głosowych. Każde skanowanie wlicza się do limitu użycia AI Twojego konta, tak samo jak skanowanie bezpośrednio w Spliit Cloud."
+      "aiScanDescription": "Odczytywanie szczegółów wydatków ze zdjęć paragonów i nagrań głosowych. Każde skanowanie wlicza się do limitu użycia AI Twojego konta, tak samo jak skanowanie bezpośrednio w Spliit Cloud.",
+      "sharedExpensesReadTitle": "Odczyt wspólnych wydatków",
+      "sharedExpensesReadDescription": "Wspólne wydatki, które dzielisz bezpośrednio ze znajomymi, w tym kwoty, daty, kategorie, uczestnicy i sposób podziału każdego z nich.",
+      "sharedExpensesManageTitle": "Tworzenie i edycja wspólnych wydatków",
+      "sharedExpensesManageDescription": "Rozpoczynanie wspólnych wydatków ze znajomymi, zmienianie szkiców lub opublikowanych wspólnych wydatków i aktualizowanie listy osób.",
+      "sharedExpensesDeleteTitle": "Usuwanie wspólnych wydatków",
+      "sharedExpensesDeleteDescription": "Trwałe usuwanie wspólnych wydatków i porzucanie szkiców. Nie można tego cofnąć."
     },
     "login": {
       "missingTitle": "Brak żądania autoryzacji",
@@ -4166,7 +4191,10 @@
     "scopeInvitationsManage": "Zapraszanie osób",
     "scopeInvitationsAccept": "Dołączanie do grup",
     "scopeUploadsWrite": "Przesyłanie dokumentów",
-    "scopeAiScan": "Skanowanie paragonów"
+    "scopeAiScan": "Skanowanie paragonów",
+    "scopeSharedExpensesRead": "Odczyt wspólnych wydatków",
+    "scopeSharedExpensesManage": "Zarządzanie wspólnymi wydatkami",
+    "scopeSharedExpensesDelete": "Usuwanie wspólnych wydatków"
   },
   "PwaUpdate": {
     "waitingFailed": "Nie udało się zastosować aktualizacji Spliit Cloud.",
@@ -4817,7 +4845,8 @@
         "title": "Jak pobrać eksport bankowy",
         "trigger": "Jak powinien wyglądać mój bankowy plik CSV?"
       },
-      "otherAppImporterNote": "Importujesz wydatki z Splitwise lub innej aplikacji? Użyj <importer>importera grup</importer> i wybierz istniejącą grupę, aby zachować pierwotny podział każdego wydatku."
+      "otherAppImporterNote": "Importujesz wydatki z Splitwise lub innej aplikacji? Użyj <importer>importera grup</importer> i wybierz istniejącą grupę, aby zachować pierwotny podział każdego wydatku.",
+      "sharedExpenseImportHint": "Dzielisz CSV ze znajomymi? Zamiast tego zaimportuj wiersze jako wspólne wydatki."
     }
   },
   "Sponsor": {
@@ -5334,7 +5363,10 @@
       "participants": "Uczestnicy",
       "removed": "Usunięty",
       "backHome": "Wróć do strony głównej",
-      "pageTitle": "Wspólny wydatek"
+      "pageTitle": "Wspólny wydatek",
+      "duplicate": "Duplikuj",
+      "duplicating": "Duplikowanie…",
+      "duplicateError": "Nie udało się zduplikować tego wspólnego wydatku."
     },
     "form": {
       "createTitle": "Nowy wspólny wydatek",
@@ -5353,7 +5385,7 @@
     },
     "new": {
       "title": "Podziel ze znajomymi",
-      "description": "Wybierz znajomych, z którymi masz już rejestr ze znajomym w tej samej walucie.",
+      "description": "Wybierz jednego znajomego, aby dodać wydatek bezpośrednio do Twojego rejestru ze znajomym, albo wybierz kilku, aby podzielić jeden wydatek.",
       "currencyLabel": "Waluta",
       "friendsLabel": "Znajomi",
       "selectedCount": "Wybrani znajomi: {count}",
@@ -5362,11 +5394,304 @@
       "creatingDraft": "Tworzenie szkicu…",
       "selectAtLeastOne": "Wybierz co najmniej jednego znajomego, aby kontynuować.",
       "noFriendsTitle": "Nie masz jeszcze znajomych, z którymi możesz dzielić wydatki",
-      "noFriendsDescription": "Wspólne wydatki korzystają z istniejących rejestrów ze znajomymi jeden na jeden w tej samej walucie. Najpierw utwórz rejestr ze znajomym, a potem wróć, aby podzielić jeden wydatek.",
+      "noFriendsDescription": "Wspólne wydatki korzystają z Twoich rejestrów jeden na jeden ze znajomymi. Najpierw utwórz rejestr ze znajomym, a potem wróć, aby dodać wydatek.",
       "createFriend": "Utwórz rejestr ze znajomym",
       "loadError": "Nie udało się wczytać listy znajomych.",
       "retry": "Spróbuj ponownie",
-      "draftError": "Nie udało się rozpocząć wspólnego wydatku."
+      "draftError": "Nie udało się rozpocząć wspólnego wydatku.",
+      "addFriend": "Dodaj znajomego",
+      "searchPlaceholder": "Wyszukaj znajomych",
+      "searchLabel": "Wyszukaj znajomych",
+      "clearSearch": "Wyczyść wyszukiwanie",
+      "noSearchResults": "Żaden znajomy nie pasuje do „{query}”.",
+      "showAllFriends": "Pokaż wszystkich znajomych",
+      "invited": "Zaproszony",
+      "recentTitle": "Ostatnie kombinacje",
+      "expenseCurrencyLabel": "Waluta wydatku",
+      "directLedgerHint": "Ten wydatek zostanie zapisany bezpośrednio w Twoim rejestrze ze znajomym {name}."
+    },
+    "sharedBadge": "Wspólny",
+    "pendingInvite": "Oczekujące zaproszenie",
+    "all": {
+      "title": "Wspólne wydatki",
+      "description": "Wszystkie wydatki dzielone ze znajomymi w jednym miejscu.",
+      "searchPlaceholder": "Wyszukaj wspólne wydatki…",
+      "searchLabel": "Wyszukaj wspólne wydatki",
+      "clearSearch": "Wyczyść wyszukiwanie",
+      "loadError": "Nie udało się wczytać wspólnych wydatków.",
+      "retry": "Spróbuj ponownie",
+      "emptyFiltered": "Żadne wspólne wydatki nie pasują do wyszukiwania.",
+      "empty": "Nie masz jeszcze wspólnych wydatków.",
+      "emptyDescription": "Podziel jeden wydatek ze znajomymi, a pojawi się tutaj."
+    },
+    "fx": {
+      "title": "Przeliczone długi",
+      "description": "Kursy zostaną zablokowane przy zapisie. Przed kontynuowaniem sprawdź każdą walutę docelową.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Data kursu {date}",
+      "lookupDate": "Pobrano {date}",
+      "convertedTo": "przeliczono na {amount}",
+      "manualRequired": "Wpisz ręczny kurs dla {code}, aby kontynuować.",
+      "manualUnavailable": "Docelowy rejestr nie jest jeszcze znany. Spróbuj ponownie, gdy dostawca kursów będzie dostępny.",
+      "destination": {
+        "none": "Brak rejestru dla pary",
+        "noneDescription": "Ten dług pozostaje we wspólnym rejestrze, dopóki nie powstanie rejestr dla pary."
+      },
+      "manualRateLabel": "Ręczny kurs dla {code}",
+      "manualRateHint": "Pozostaw puste, aby użyć aktualnego kursu.",
+      "manualRateInvalid": "Wpisz kurs większy od zera.",
+      "resetRate": "Resetuj",
+      "resetRateAria": "Resetuj kurs {code}",
+      "loading": "Aktualizowanie przeliczenia…",
+      "loadingInitial": "Wczytywanie przeliczonych długów…",
+      "previousPreview": "Poprzedni podgląd",
+      "offline": "Połącz się ponownie, aby wyświetlić podgląd przeliczonych długów. Kursy zostaną sprawdzone przed zapisem.",
+      "invalidObligations": "Uzupełnij prawidłowy podział, aby wyświetlić podgląd przeliczonych długów.",
+      "invalidInput": "Dodaj datę wydatku i walutę, aby wyświetlić podgląd przeliczonych długów.",
+      "error": {
+        "title": "Nie udało się wczytać aktualnych kursów.",
+        "provider": "Dostawca kursów walut jest niedostępny. Spróbuj ponownie lub wpisz ręczny kurs waluty docelowej.",
+        "generic": "Nie udało się wyświetlić podglądu przeliczonych długów.",
+        "retry": "Spróbuj ponownie"
+      },
+      "impact": {
+        "title": "Zmiany względem zapisanej wersji",
+        "description": "W porównaniu z zapisanym wydatkiem. Nic nie zmieni się do zapisu.",
+        "noChanges": "Brak zmian długów i kursów.",
+        "loading": "Wczytywanie zapisanego przeliczenia…",
+        "debtsTitle": "Zmiany długów",
+        "ratesTitle": "Zmiany kursów",
+        "pair": "{from} → {to}",
+        "original": "Oryginalne",
+        "converted": "Przeliczone",
+        "before": "Zapisano: {value}",
+        "after": "Nowe: {value}",
+        "none": "Nie ustawiono",
+        "unavailable": "Nie udało się wczytać zapisanego przeliczenia do porównania.",
+        "waiting": "Oczekiwanie na zaktualizowane przeliczenie do porównania.",
+        "status": {
+          "changed": "Zmieniono",
+          "added": "Dodano",
+          "removed": "Usunięto"
+        }
+      },
+      "pending": {
+        "badge": "Oczekuje na akceptację",
+        "hint": "Zostanie uwzględnione dopiero po zaakceptowaniu przez {name}."
+      },
+      "saved": {
+        "title": "Zapisane kursy wymiany",
+        "description": "Te kursy zostały zapisane wraz z wydatkiem. Nie jest wykonywane żadne sprawdzanie aktualnych kursów."
+      },
+      "source": {
+        "market": "Kurs rynkowy",
+        "manual": "Ręczny kurs",
+        "sameCurrency": "Ta sama waluta",
+        "unavailable": "Kurs niedostępny"
+      },
+      "destinationPickerLabel": "Dodaj walutę docelową",
+      "destinationPickerPlaceholder": "Wybierz walutę",
+      "destinationPickerHint": "Wybierz walutę rejestru, na którą chcesz przeliczyć. Waluty rejestrów ze znajomymi są sugerowane, gdy są dostępne."
+    },
+    "import": {
+      "success": "Zaimportowano wspólne wydatki: {imported}.",
+      "importError": "Nie udało się zakończyć importu.",
+      "title": "Importuj wspólne wydatki",
+      "description": "Przenieś eksport z Spliit, Splitwise, Cospend, Tricount lub Settle Up do wspólnych wydatków ze znajomymi.",
+      "successTitle": "Import zakończony",
+      "offline": "Połącz się z internetem, aby zaimportować wspólne wydatki.",
+      "errorTitle": "Import wymaga uwagi",
+      "loadFriendsError": "Nie udało się wczytać Twoich rejestrów ze znajomymi.",
+      "fileLabel": "Plik eksportu",
+      "parsing": "Wczytywanie eksportu…",
+      "fileHint": "CSV lub Spliit JSON. Pliki są analizowane na tym urządzeniu.",
+      "sourceLabel": "Grupa do importu",
+      "mappingTitle": "Kto jest kim",
+      "mappingDescription": "Przypisz każdą osobę z pliku do siebie lub rejestru ze znajomym. Obsługiwane są oczekujące zaproszenia.",
+      "choosePerson": "Wybierz osobę",
+      "you": "Ty",
+      "invitedSuffix": "Zaproszony",
+      "noSelection": "Wybierz co najmniej jeden prawidłowy wydatek.",
+      "fixSelectedRows": "Popraw lub odznacz wiersze z problemami, aby zaimportować.",
+      "done": "Gotowe",
+      "cancel": "Zamknij",
+      "parseError": "Nie udało się przetworzyć pliku.",
+      "duplicate": {
+        "error": "Nie udało się sprawdzić duplikatów.",
+        "importAnyway": "Zaimportuj mimo to",
+        "checking": "Sprawdzanie duplikatów…",
+        "retry": "Sprawdź ponownie"
+      },
+      "importing": "Importowanie…",
+      "importButton": "Zaimportuj wspólne wydatki ({selected})",
+      "missingMappings": "Przypisz każdą osobę występującą w wybranych wydatkach.",
+      "rowsTitle": "Wydatki do importu",
+      "rowsDescription": "Wybierz wydatki, które chcesz utworzyć jako wspólne wydatki.",
+      "selectedCount": "Wybrano {selected} z {total}",
+      "noRows": "W tym pliku nie znaleziono żadnych wydatków.",
+      "issues": {
+        "missingTitle": "Tytuł musi mieć co najmniej dwa znaki.",
+        "invalidAmount": "Kwota nie może być zerem.",
+        "invalidDate": "Data jest nieprawidłowa.",
+        "settlementCategory": "Wierszy rozliczeń nie można zaimportować.",
+        "missingCurrency": "Brakuje waluty.",
+        "unmappedParticipant": "Przypisz każdą osobę z tego wiersza.",
+        "noFriend": "Przypisz co najmniej jedną osobę do rejestru ze znajomym.",
+        "currencyMismatch": "Waluty {currency} nie można użyć z walutą rejestru ze znajomym ({friendCurrency}).",
+        "invalidShares": "Udziały podziału są nieprawidłowe."
+      },
+      "trigger": "Importuj wspólne wydatki"
+    },
+    "manageParticipants": {
+      "trigger": "Zarządzaj uczestnikami",
+      "title": "Zarządzaj uczestnikami",
+      "description": "Dodawaj lub usuwaj osoby w tym wspólnym wydatku. Przed zapisaniem sprawdź zaktualizowane udziały.",
+      "loading": "Wczytywanie uczestników…",
+      "loadError": "Nie udało się wczytać uczestników.",
+      "noAccess": "Nie możesz zarządzać uczestnikami tego wspólnego wydatku.",
+      "retry": "Spróbuj ponownie",
+      "offline": "Połącz się ponownie, aby wprowadzić zmiany",
+      "currentTitle": "W tym wydatku",
+      "currentDescription": "Odznacz każdego, kto nie powinien już być częścią tego wspólnego wydatku.",
+      "creatorBadge": "Twórca",
+      "pendingBadge": "Oczekujące zaproszenie",
+      "removingBadge": "Usuwanie",
+      "addedBadge": "Dodawanie",
+      "restoredBadge": "Przywracanie",
+      "removeLabel": "Usuń {name}",
+      "removeShort": "Usuń",
+      "removeAddedLabel": "Usuń {name} z dodanych",
+      "noSearchResults": "Żaden znajomy nie pasuje do wyszukiwania.",
+      "selectEveryone": "Zaznacz wszystkich",
+      "balanceSummary": "Zapłacono {paid} · Udział {share}",
+      "afterBalanceSummary": "Po zmianie: Zapłacono {paid} · Udział {share}",
+      "newParticipantHint": "Nowy uczestnik",
+      "redirectNote": "Kwoty są dzielone równo między wybrane osoby.",
+      "addTitle": "Dodaj osoby",
+      "addDescription": "Wybierz znajomych, z którymi masz już rejestr ze znajomym, w tym oczekujące zaproszenia.",
+      "searchPlaceholder": "Wyszukaj znajomych…",
+      "noFriendsTitle": "Nie ma nikogo więcej do dodania",
+      "noFriendsDescription": "Wszyscy, z którymi możesz dzielić, są już w tym wydatku.",
+      "addFriendLabel": "Dodaj {name}",
+      "addPrefix": "Dodaj ",
+      "friendPendingMeta": "Oczekujące zaproszenie · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Uwzględnij nowe osoby w podziale",
+      "includeAddedDescription": "Ich udział jest dzielony równo z bieżącym podziałem; dotychczasowe proporcje pozostają bez zmian.",
+      "reallocateTitle": "Ponownie podziel kwoty użytkownika {name}",
+      "reallocatePaidByLabel": "Zapłacono {amount}",
+      "reallocatePaidByHelp": "Wybierz, kto przejmie tę płatność. Zostanie podzielona równo między wybrane osoby.",
+      "reallocatePaidForLabel": "Udział {amount}",
+      "reallocatePaidForHelp": "Wybierz, kto otrzyma ten udział. Zostanie podzielony równo między wybrane osoby.",
+      "reallocateTargetsLegend": "Wybierz odbiorców",
+      "preview": "Podgląd zmian",
+      "previewing": "Przygotowywanie podglądu…",
+      "save": "Zapisz zmiany",
+      "saving": "Zapisywanie…",
+      "cancel": "Anuluj",
+      "previewReady": "Udziały są gotowe do zapisania.",
+      "previewBlocked": "Zakończ ponowne podziały przed zapisaniem.",
+      "previewHint": "Wyświetl podgląd zmian, aby przed zapisaniem zobaczyć dokładne zaktualizowane udziały.",
+      "previewError": "Nie udało się wyświetlić podglądu tych zmian.",
+      "saveError": "Nie udało się zapisać zmian uczestników.",
+      "saved": "Zaktualizowano uczestników.",
+      "conflict": "Ten wspólny wydatek zmienił się podczas edycji. Zamknij i otwórz go ponownie, aby wczytać najnowszą wersję.",
+      "noChanges": "Wybierz co najmniej jedną osobę do dodania lub usunięcia.",
+      "blockers": {
+        "cannotRemoveCreator": "Nie możesz usunąć siebie ze wspólnego wydatku.",
+        "cannotRemoveLastParticipant": "Wspólny wydatek wymaga co najmniej dwóch uczestników.",
+        "paidByReallocationRequired": "Wybierz, kto przejmie zapłaconą kwotę użytkownika {name}.",
+        "paidForReallocationRequired": "Wybierz, kto otrzyma udział przypisany użytkownikowi {name}.",
+        "duplicateReallocationInstruction": "Dla jednego uczestnika można ustawić tylko jeden ponowny podział.",
+        "duplicateReallocationTarget": "Odbiorca może wystąpić tylko raz w ponownym podziale.",
+        "emptyReallocationTargets": "Wybierz co najmniej jedną osobę, która otrzyma ponownie przydzieloną kwotę.",
+        "invalidReallocationTarget": "Wybierz tylko pozostałych lub nowo dodanych uczestników.",
+        "invalidShares": "Wynikowy podział udziałów jest nieprawidłowy.",
+        "unknownReallocationParticipant": "Ponowny podział dotyczy uczestnika, który nie jest usuwany.",
+        "unknownRemovedParticipant": "Usuwany uczestnik nie jest już aktywny."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Wpisz interwał powtarzania od 1 do 99.",
+      "countInvalid": "Wpisz co najmniej jedno wystąpienie.",
+      "endDateInvalid": "Wybierz datę zakończenia.",
+      "saveError": "Nie udało się zapisać harmonogramu cykliczności.",
+      "actionError": "Nie udało się zaktualizować harmonogramu cykliczności.",
+      "title": "Powtarzaj ten wydatek",
+      "description": "Zamień ten wspólny wydatek w harmonogram cykliczności.",
+      "ruleSummary": "Co {interval} {frequency}",
+      "occurrenceCount": "Utworzono: {created}",
+      "nextOccurrence": "Następne wystąpienie: {date}",
+      "completedDescription": "Ten harmonogram cykliczności został zakończony.",
+      "cancelledDescription": "Przyszłe wystąpienia zostały anulowane.",
+      "creatorOnly": "Tylko twórca może zarządzać harmonogramem cykliczności.",
+      "intervalLabel": "Powtarzaj co",
+      "frequencyLabel": "Częstotliwość",
+      "endLabel": "Kończy się",
+      "countLabel": "Liczba wystąpień",
+      "endDateLabel": "Data zakończenia",
+      "saving": "Zapisywanie…",
+      "saveSchedule": "Zapisz harmonogram",
+      "startRepeating": "Rozpocznij powtarzanie",
+      "cancelEdit": "Anuluj",
+      "pausing": "Wstrzymywanie…",
+      "pause": "Wstrzymaj",
+      "resuming": "Wznawianie…",
+      "resume": "Wznów",
+      "editSchedule": "Edytuj harmonogram",
+      "cancelSchedule": "Anuluj harmonogram",
+      "cancelConfirmTitle": "Anulować ten harmonogram cykliczności?",
+      "cancelConfirmDescription": "Istniejące wystąpienia pozostaną w historii. Nie zostaną utworzone żadne nowe wystąpienia.",
+      "cancelling": "Anulowanie…",
+      "cancelConfirmAction": "Anuluj przyszłe wystąpienia",
+      "cancelConfirmKeep": "Zachowaj harmonogram",
+      "endOption": {
+        "INDEFINITE": "Nigdy",
+        "COUNT": "Po określonej liczbie razy",
+        "DATE": "W określonym dniu"
+      },
+      "frequencyOption": {
+        "DAILY": "Codziennie",
+        "WEEKLY": "Co tydzień",
+        "MONTHLY": "Co miesiąc",
+        "YEARLY": "Co rok"
+      },
+      "frequencyUnit": {
+        "DAILY": "dzień/dni",
+        "WEEKLY": "tydzień/tygodnie",
+        "MONTHLY": "miesiąc/miesiące",
+        "YEARLY": "rok/lata"
+      },
+      "notScheduled": "Nie zaplanowano",
+      "loadError": "Nie udało się wczytać harmonogramu cykliczności.",
+      "loading": "Wczytywanie harmonogramu cykliczności…",
+      "manageDescription": "Skonfiguruj lub zarządzaj powtarzaniem tego wydatku.",
+      "manageTitle": "Harmonogram cykliczności",
+      "status": {
+        "ACTIVE": "Aktywny",
+        "PAUSED": "Wstrzymany",
+        "COMPLETED": "Zakończony",
+        "CANCELLED": "Anulowany"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Status rozliczenia",
+      "scopeNote": "Status rozliczenia dotyczy całego rejestru ze znajomym, w tym innych wspólnych wydatków i płatności rozliczeniowych. Nie oznacza tego pojedynczego wydatku jako zapłaconego ani rozliczonego.",
+      "thisExpenseOwesYou": "Za ten wydatek należy ci się od {name} {amount}.",
+      "thisExpenseYouOwe": "Za ten wydatek masz do zapłaty {name} {amount}.",
+      "pendingBadge": "Oczekujące zaproszenie",
+      "ledgerSettled": "Rozliczono się z {name} w Twoim rejestrze ze znajomym.",
+      "ledgerYouOwe": "W całym Twoim rejestrze ze znajomym masz do zapłaty {name} {amount}.",
+      "ledgerOwesYou": "W całym Twoim rejestrze ze znajomym należy ci się od {name} {amount}.",
+      "ledgerUnknown": "Nie można jeszcze potwierdzić statusu rozliczenia z {name}.",
+      "unknownMissingFx": "Tego wydatku nie udało się przeliczyć na walutę rejestru ze znajomym, więc może nie być uwzględniony w tym saldzie.",
+      "unknownProjection": "Ten wydatek nie jest jeszcze odzwierciedlony w tym rejestrze ze znajomym, więc może nie być uwzględniony w tym saldzie.",
+      "pendingNote": "To jest oczekujący rejestr ze znajomym dla zaproszenia.",
+      "ledgerUnavailable": "Brak dostępnego rejestru ze znajomym, aby sprawdzić rozliczenie z {name}.",
+      "openLedger": "Otwórz rejestr ze znajomym",
+      "openLedgerLabel": "Otwórz rejestr ze znajomym {name}",
+      "openPendingLedger": "Otwórz oczekujący rejestr ze znajomym",
+      "openPendingLedgerLabel": "Otwórz oczekujący rejestr ze znajomym {name}"
     }
   }
 }

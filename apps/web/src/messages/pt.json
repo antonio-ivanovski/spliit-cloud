@@ -714,8 +714,15 @@
         "button": "Eliminar registo com um amigo",
         "dialog": {
           "title": "Programar a eliminação deste registo com um amigo?",
-          "description": "O teu registo com {name} ficará apenas de leitura e será eliminado permanentemente dentro de sete dias. Qualquer um de vocês pode cancelar a eliminação antes disso."
-        }
+          "description": "O teu registo com {name} ficará apenas de leitura e será eliminado permanentemente dentro de sete dias. Qualquer um de vocês pode cancelar a eliminação antes disso.",
+          "archiveTitle": "Programar o arquivamento deste registo com um amigo?",
+          "archiveDescription": "O teu registo com {name} tem histórico de despesas partilhadas liquidado. Fica apenas de leitura durante sete dias e depois é arquivado em vez de ser eliminado permanentemente. As despesas, liquidações e histórico partilhado são preservados. Qualquer um de vocês pode cancelar antes disso.",
+          "archiveKeptTitle": "Nada será eliminado permanentemente",
+          "archiveKeptDescription": "Se não cancelares, o registo com um amigo passa para Arquivados e mantém:",
+          "archivePrompt": "Para programar o arquivamento do teu registo com {name}, escreve o nome exatamente como mostrado abaixo.",
+          "archiveConfirm": "Programar arquivamento"
+        },
+        "sectionDescriptionArchived": "Este registo com um amigo tem histórico de despesas partilhadas liquidado. Fica apenas de leitura durante sete dias e depois é arquivado em vez de ser eliminado permanentemente, preservando o histórico e as liquidações. Qualquer um de vocês pode cancelar durante esse período."
       }
     },
     "createGroupCard": {
@@ -794,7 +801,18 @@
       "deletionCancelled": "Eliminação programada cancelada para o teu registo com {name}.",
       "deletionCancelledUnnamed": "Eliminação programada cancelada para o teu registo.",
       "deletionCompleted": "O teu registo com {name} foi eliminado permanentemente.",
-      "deletionCompletedUnnamed": "O teu registo foi eliminado permanentemente."
+      "deletionCompletedUnnamed": "O teu registo foi eliminado permanentemente.",
+      "archiveCompleted": "O teu registo com um amigo foi arquivado. As suas despesas e liquidações continuam disponíveis.",
+      "archiveCancelled": "O arquivamento foi cancelado. O teu registo com um amigo está novamente ativo."
+    },
+    "allSharedExpenses": "Todas as despesas partilhadas",
+    "archiveSection": {
+      "friend": {
+        "title": "Arquivar registo com um amigo",
+        "description": "O arquivamento congela este registo com um amigo sem remover o histórico de despesas partilhadas nem as liquidações. Não é possível adicionar ou modificar novas despesas e podes desarquivá-lo a qualquer momento.",
+        "archive": "Arquivar registo com um amigo",
+        "unarchive": "Desarquivar registo com um amigo"
+      }
     }
   },
   "GroupForm": {
@@ -1707,7 +1725,8 @@
     "invalidColor": "Introduz uma cor hexadecimal válida, como #1A2B3C.",
     "itemQuantityMaxDecimals": "A quantidade do item suporta no máximo três casas decimais.",
     "itemQuantityPositive": "A quantidade do item deve ser superior a zero.",
-    "amountPositive": "O montante tem de ser superior a zero."
+    "amountPositive": "O montante tem de ser superior a zero.",
+    "sharedSettlementNotAllowed": "Os pagamentos de liquidação não podem ser usados em despesas partilhadas."
   },
   "Categories": {
     "search": "Pesquisar categoria...",
@@ -3623,7 +3642,13 @@
       "uploadsWriteTitle": "Carregar documentos",
       "uploadsWriteDescription": "Anexar fotografias de recibos e outros documentos às despesas dos grupos.",
       "aiScanTitle": "Digitalizar recibos e notas de voz",
-      "aiScanDescription": "Ler os dados das despesas a partir de fotografias de recibos e gravações de voz. Cada digitalização conta para o limite de utilização de IA da conta, tal como ao digitalizar diretamente no Spliit Cloud."
+      "aiScanDescription": "Ler os dados das despesas a partir de fotografias de recibos e gravações de voz. Cada digitalização conta para o limite de utilização de IA da conta, tal como ao digitalizar diretamente no Spliit Cloud.",
+      "sharedExpensesReadTitle": "Ler despesas partilhadas",
+      "sharedExpensesReadDescription": "Despesas partilhadas que divides diretamente com amigos, incluindo valores, datas, categorias, participantes e como cada uma é dividida.",
+      "sharedExpensesManageTitle": "Criar e editar despesas partilhadas",
+      "sharedExpensesManageDescription": "Inicia despesas partilhadas com amigos, altera rascunhos ou despesas partilhadas publicadas e atualiza quem está envolvido.",
+      "sharedExpensesDeleteTitle": "Eliminar despesas partilhadas",
+      "sharedExpensesDeleteDescription": "Elimina permanentemente as despesas partilhadas e abandona os rascunhos. Esta ação não pode ser desfeita."
     },
     "login": {
       "missingTitle": "Pedido de autorização em falta",
@@ -4147,7 +4172,10 @@
     "scopeInvitationsManage": "Convidar pessoas",
     "scopeInvitationsAccept": "Juntar-se a grupos",
     "scopeUploadsWrite": "Carregar documentos",
-    "scopeAiScan": "Digitalizar recibos"
+    "scopeAiScan": "Digitalizar recibos",
+    "scopeSharedExpensesRead": "Ler despesas partilhadas",
+    "scopeSharedExpensesManage": "Gerir despesas partilhadas",
+    "scopeSharedExpensesDelete": "Eliminar despesas partilhadas"
   },
   "PwaUpdate": {
     "waitingFailed": "Não foi possível aplicar a atualização no Spliit Cloud.",
@@ -4793,7 +4821,8 @@
         "title": "Como obter a tua exportação bancária",
         "trigger": "Como deve ser o meu CSV bancário?"
       },
-      "otherAppImporterNote": "Vais importar despesas do Splitwise ou de outra aplicação? Usa o <importer>importador de grupos</importer> e seleciona um grupo existente para manter a divisão original de cada despesa."
+      "otherAppImporterNote": "Vais importar despesas do Splitwise ou de outra aplicação? Usa o <importer>importador de grupos</importer> e seleciona um grupo existente para manter a divisão original de cada despesa.",
+      "sharedExpenseImportHint": "A dividir um CSV com amigos? Importa as linhas como despesas partilhadas."
     }
   },
   "Sponsor": {
@@ -5310,7 +5339,10 @@
       "participants": "Participantes",
       "removed": "Removido",
       "backHome": "Voltar ao início",
-      "pageTitle": "Despesa partilhada"
+      "pageTitle": "Despesa partilhada",
+      "duplicate": "Duplicar",
+      "duplicating": "A duplicar…",
+      "duplicateError": "Não foi possível duplicar esta despesa partilhada."
     },
     "form": {
       "createTitle": "Nova despesa partilhada",
@@ -5329,7 +5361,7 @@
     },
     "new": {
       "title": "Divide despesas com amigos",
-      "description": "Escolhe amigos com quem já tenhas um registo na mesma moeda.",
+      "description": "Escolhe um amigo para adicionar uma despesa diretamente ao registo dele, ou seleciona vários para dividir uma despesa.",
       "currencyLabel": "Moeda",
       "friendsLabel": "Amigos",
       "selectedCount": "Amigos selecionados: {count}",
@@ -5338,11 +5370,304 @@
       "creatingDraft": "A criar o rascunho…",
       "selectAtLeastOne": "Seleciona pelo menos um amigo para continuar.",
       "noFriendsTitle": "Ainda não tens amigos com quem dividir",
-      "noFriendsDescription": "As despesas partilhadas usam os registos individuais com um amigo que já tens na mesma moeda. Cria primeiro um registo com um amigo e volta depois para dividir uma despesa.",
+      "noFriendsDescription": "As despesas partilhadas usam os teus registos individuais com amigos. Cria primeiro um registo com um amigo e volta depois para adicionar uma despesa.",
       "createFriend": "Criar um registo com um amigo",
       "loadError": "Não foi possível carregar os teus amigos.",
       "retry": "Tentar novamente",
-      "draftError": "Não foi possível iniciar a despesa partilhada."
+      "draftError": "Não foi possível iniciar a despesa partilhada.",
+      "addFriend": "Adicionar amigo",
+      "searchPlaceholder": "Pesquisar amigos",
+      "searchLabel": "Pesquisar amigos",
+      "clearSearch": "Limpar pesquisa",
+      "noSearchResults": "Nenhum amigo corresponde a \"{query}\".",
+      "showAllFriends": "Mostrar todos os amigos",
+      "invited": "Convidado",
+      "recentTitle": "Combinações recentes",
+      "expenseCurrencyLabel": "Moeda da despesa",
+      "directLedgerHint": "Esta despesa será registada diretamente no teu registo com {name}."
+    },
+    "sharedBadge": "Partilhada",
+    "pendingInvite": "Convite pendente",
+    "all": {
+      "title": "Despesas partilhadas",
+      "description": "Todas as despesas que divides com amigos, num só lugar.",
+      "searchPlaceholder": "Pesquisar despesas partilhadas…",
+      "searchLabel": "Pesquisar despesas partilhadas",
+      "clearSearch": "Limpar pesquisa",
+      "loadError": "Não foi possível carregar as despesas partilhadas.",
+      "retry": "Tentar novamente",
+      "emptyFiltered": "Nenhuma despesa partilhada corresponde à tua pesquisa.",
+      "empty": "Ainda não há despesas partilhadas.",
+      "emptyDescription": "Divide uma despesa com amigos e ela aparecerá aqui."
+    },
+    "fx": {
+      "title": "Dívidas convertidas",
+      "description": "As taxas ficam fixas ao guardar. Revê cada moeda de destino antes de continuar.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Data da taxa {date}",
+      "lookupDate": "Consulta {date}",
+      "convertedTo": "convertido para {amount}",
+      "manualRequired": "Introduz uma taxa manual para {code} para continuar.",
+      "manualUnavailable": "Ainda não se conhece nenhum livro de destino. Tenta novamente quando o fornecedor de taxas estiver disponível.",
+      "destination": {
+        "none": "Ainda não existe registo entre os dois",
+        "noneDescription": "Esta dívida permanece no livro partilhado até existir o registo entre os dois."
+      },
+      "manualRateLabel": "Taxa manual para {code}",
+      "manualRateHint": "Deixa em branco para usar a taxa atual.",
+      "manualRateInvalid": "Introduz uma taxa superior a zero.",
+      "resetRate": "Repor",
+      "resetRateAria": "Repor a taxa de {code}",
+      "loading": "A atualizar a conversão…",
+      "loadingInitial": "A carregar as dívidas convertidas…",
+      "previousPreview": "Pré-visualização anterior",
+      "offline": "Volta a ligar-te para pré-visualizar as dívidas convertidas. As taxas serão verificadas antes de poderes guardar.",
+      "invalidObligations": "Completa uma divisão válida para pré-visualizar as dívidas convertidas.",
+      "invalidInput": "Adiciona uma data e uma moeda à despesa para pré-visualizar as dívidas convertidas.",
+      "error": {
+        "title": "Não foi possível carregar as taxas em direto",
+        "provider": "O fornecedor de taxas de câmbio não está disponível. Tenta novamente ou introduz uma taxa manual para a moeda de destino.",
+        "generic": "Não foi possível pré-visualizar as dívidas convertidas.",
+        "retry": "Tentar novamente"
+      },
+      "impact": {
+        "title": "Alterações em relação à versão guardada",
+        "description": "Em comparação com a despesa guardada. Nada muda até guardares.",
+        "noChanges": "Sem alterações nas dívidas ou nas taxas.",
+        "loading": "A carregar a conversão guardada…",
+        "debtsTitle": "Alterações às dívidas",
+        "ratesTitle": "Alterações às taxas",
+        "pair": "{from} → {to}",
+        "original": "Valor original",
+        "converted": "Convertido",
+        "before": "Guardado: {value}",
+        "after": "Novo: {value}",
+        "none": "Não definido",
+        "unavailable": "Não foi possível carregar a conversão guardada para comparação.",
+        "waiting": "A aguardar a conversão atualizada para comparação.",
+        "status": {
+          "changed": "Alterado",
+          "added": "Adicionado",
+          "removed": "Removido"
+        }
+      },
+      "pending": {
+        "badge": "Pendente de aceitação",
+        "hint": "Só é materializado depois de {name} aceitar."
+      },
+      "saved": {
+        "title": "Taxas de câmbio guardadas",
+        "description": "Estas taxas foram guardadas com a despesa. Não é feita nenhuma consulta de taxas em direto."
+      },
+      "source": {
+        "market": "Taxa de mercado",
+        "manual": "Taxa manual",
+        "sameCurrency": "Mesma moeda",
+        "unavailable": "Taxa indisponível"
+      },
+      "destinationPickerLabel": "Adicionar moeda de destino",
+      "destinationPickerPlaceholder": "Selecionar uma moeda",
+      "destinationPickerHint": "Escolhe a moeda do registo para a qual converter. As moedas dos registos com amigos são sugeridas quando disponíveis."
+    },
+    "import": {
+      "success": "{imported} despesas partilhadas importadas.",
+      "importError": "Não foi possível concluir a importação.",
+      "title": "Importar despesas partilhadas",
+      "description": "Traz uma exportação do Spliit, Splitwise, Cospend, Tricount ou Settle Up para as despesas partilhadas com amigos.",
+      "successTitle": "Importação concluída",
+      "offline": "Liga-te à Internet para importar despesas partilhadas.",
+      "errorTitle": "A importação precisa de atenção",
+      "loadFriendsError": "Não foi possível carregar os teus registos com amigos.",
+      "fileLabel": "Ficheiro de exportação",
+      "parsing": "A ler a exportação…",
+      "fileHint": "CSV ou JSON do Spliit. Os ficheiros são analisados neste dispositivo.",
+      "sourceLabel": "Grupo a importar",
+      "mappingTitle": "Quem é quem",
+      "mappingDescription": "Associa cada pessoa do ficheiro a ti ou a um registo com um amigo. Os convites pendentes são suportados.",
+      "choosePerson": "Escolher pessoa",
+      "you": "Tu",
+      "invitedSuffix": "Convidado",
+      "noSelection": "Seleciona pelo menos uma despesa válida.",
+      "fixSelectedRows": "Corrige ou desmarca as linhas com problemas para importar.",
+      "done": "Concluído",
+      "cancel": "Fechar",
+      "parseError": "Não foi possível analisar o ficheiro.",
+      "duplicate": {
+        "error": "Não foi possível verificar os duplicados.",
+        "importAnyway": "Importar mesmo assim",
+        "checking": "A verificar duplicados…",
+        "retry": "Repetir verificação"
+      },
+      "importing": "A importar…",
+      "importButton": "Importar {selected} despesas partilhadas",
+      "missingMappings": "Associa cada pessoa usada pelas despesas selecionadas.",
+      "rowsTitle": "Despesas a importar",
+      "rowsDescription": "Seleciona as despesas a criar como despesas partilhadas.",
+      "selectedCount": "{selected} de {total} selecionadas",
+      "noRows": "Não foram encontradas despesas neste ficheiro.",
+      "issues": {
+        "missingTitle": "O título precisa de pelo menos dois caracteres.",
+        "invalidAmount": "O valor deve ser diferente de zero.",
+        "invalidDate": "A data não é válida.",
+        "settlementCategory": "As linhas de liquidação não podem ser importadas.",
+        "missingCurrency": "Falta a moeda.",
+        "unmappedParticipant": "Associa cada pessoa nesta linha.",
+        "noFriend": "Associa pelo menos uma pessoa a um registo com um amigo.",
+        "currencyMismatch": "A moeda {currency} não pode ser usada com a moeda do registo com um amigo ({friendCurrency}).",
+        "invalidShares": "As partes da divisão não são válidas."
+      },
+      "trigger": "Importar despesas partilhadas"
+    },
+    "manageParticipants": {
+      "trigger": "Gerir participantes",
+      "title": "Gerir participantes",
+      "description": "Adiciona ou remove pessoas nesta despesa partilhada. Revê as partes atualizadas antes de guardar.",
+      "loading": "A carregar os participantes…",
+      "loadError": "Não foi possível carregar os participantes.",
+      "noAccess": "Não podes gerir os participantes desta despesa partilhada.",
+      "retry": "Tentar novamente",
+      "offline": "Volta a ligar-te para fazer alterações",
+      "currentTitle": "Nesta despesa",
+      "currentDescription": "Desmarca qualquer pessoa que já não deva fazer parte desta despesa partilhada.",
+      "creatorBadge": "Criador",
+      "pendingBadge": "Convite pendente",
+      "removingBadge": "A remover",
+      "addedBadge": "A adicionar",
+      "restoredBadge": "A adicionar novamente",
+      "removeLabel": "Remover {name}",
+      "removeShort": "Remover",
+      "removeAddedLabel": "Remover {name} das adições",
+      "noSearchResults": "Nenhum amigo corresponde à tua pesquisa.",
+      "selectEveryone": "Selecionar todos",
+      "balanceSummary": "Pago {paid} · Parte {share}",
+      "afterBalanceSummary": "Depois: Pago {paid} · Parte {share}",
+      "newParticipantHint": "Novo participante",
+      "redirectNote": "Os valores são divididos igualmente entre as pessoas que selecionares.",
+      "addTitle": "Adicionar pessoas",
+      "addDescription": "Escolhe amigos com quem já tenhas um registo com um amigo, incluindo convites pendentes.",
+      "searchPlaceholder": "Pesquisar amigos…",
+      "noFriendsTitle": "Não há mais ninguém para adicionar",
+      "noFriendsDescription": "Todas as pessoas com quem podes dividir já estão nesta despesa.",
+      "addFriendLabel": "Adicionar {name}",
+      "addPrefix": "Adicionar ",
+      "friendPendingMeta": "Convite pendente · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Incluir as novas pessoas na divisão",
+      "includeAddedDescription": "A parte delas é dividida igualmente com a divisão atual; as proporções existentes mantêm-se.",
+      "reallocateTitle": "Redistribuir os valores de {name}",
+      "reallocatePaidByLabel": "Pago {amount}",
+      "reallocatePaidByHelp": "Escolhe quem assume este pagamento. É dividido igualmente entre as pessoas que selecionares.",
+      "reallocatePaidForLabel": "Parte {amount}",
+      "reallocatePaidForHelp": "Escolhe quem recebe esta parte. É dividida igualmente entre as pessoas que selecionares.",
+      "reallocateTargetsLegend": "Escolher destinatários",
+      "preview": "Pré-visualizar alterações",
+      "previewing": "A pré-visualizar…",
+      "save": "Guardar alterações",
+      "saving": "A guardar…",
+      "cancel": "Cancelar",
+      "previewReady": "As partes estão prontas para guardar.",
+      "previewBlocked": "Conclui as redistribuições antes de guardar.",
+      "previewHint": "Pré-visualiza as alterações para veres as partes atualizadas exatas antes de guardar.",
+      "previewError": "Não foi possível pré-visualizar estas alterações.",
+      "saveError": "Não foi possível guardar as alterações dos participantes.",
+      "saved": "Participantes atualizados.",
+      "conflict": "Esta despesa partilhada foi alterada enquanto a estavas a editar. Fecha-a e reabre-a para carregar a versão mais recente.",
+      "noChanges": "Seleciona pelo menos uma pessoa para adicionar ou remover.",
+      "blockers": {
+        "cannotRemoveCreator": "Não te podes remover da despesa partilhada.",
+        "cannotRemoveLastParticipant": "Uma despesa partilhada precisa de pelo menos dois participantes.",
+        "paidByReallocationRequired": "Escolhe quem assume o valor pago por {name}.",
+        "paidForReallocationRequired": "Escolhe quem recebe a parte atribuída a {name}.",
+        "duplicateReallocationInstruction": "Só pode ser definida uma redistribuição por participante.",
+        "duplicateReallocationTarget": "Um destinatário só pode aparecer uma vez numa redistribuição.",
+        "emptyReallocationTargets": "Escolhe pelo menos uma pessoa para receber o valor redistribuído.",
+        "invalidReallocationTarget": "Escolhe apenas participantes restantes ou adicionados recentemente.",
+        "invalidShares": "A divisão de partes resultante não é válida.",
+        "unknownReallocationParticipant": "Uma redistribuição refere-se a um participante que não está a ser removido.",
+        "unknownRemovedParticipant": "Um participante que está a ser removido já não está ativo."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Introduz um intervalo de repetição de 1 a 99.",
+      "countInvalid": "Introduz pelo menos uma ocorrência.",
+      "endDateInvalid": "Escolhe uma data de fim.",
+      "saveError": "Não foi possível guardar a programação repetida.",
+      "actionError": "Não foi possível atualizar a programação repetida.",
+      "title": "Repetir esta despesa",
+      "description": "Transforma esta despesa partilhada numa programação repetida.",
+      "ruleSummary": "A cada {interval} {frequency}",
+      "occurrenceCount": "Criadas: {created}",
+      "nextOccurrence": "Próxima ocorrência: {date}",
+      "completedDescription": "Esta programação repetida terminou.",
+      "cancelledDescription": "As ocorrências futuras foram canceladas.",
+      "creatorOnly": "Só o criador pode gerir a programação repetida.",
+      "intervalLabel": "Repetir a cada",
+      "frequencyLabel": "Frequência",
+      "endLabel": "Termina",
+      "countLabel": "Número de ocorrências",
+      "endDateLabel": "Data de fim",
+      "saving": "A guardar…",
+      "saveSchedule": "Guardar programação",
+      "startRepeating": "Começar a repetir",
+      "cancelEdit": "Cancelar",
+      "pausing": "A pausar…",
+      "pause": "Pausar",
+      "resuming": "A retomar…",
+      "resume": "Retomar",
+      "editSchedule": "Editar programação",
+      "cancelSchedule": "Cancelar programação",
+      "cancelConfirmTitle": "Cancelar esta programação repetida?",
+      "cancelConfirmDescription": "As ocorrências existentes ficam no teu histórico. Não serão criadas novas ocorrências.",
+      "cancelling": "A cancelar…",
+      "cancelConfirmAction": "Cancelar ocorrências futuras",
+      "cancelConfirmKeep": "Manter programação",
+      "endOption": {
+        "INDEFINITE": "Nunca",
+        "COUNT": "Após um número de vezes",
+        "DATE": "Numa data"
+      },
+      "frequencyOption": {
+        "DAILY": "Diária",
+        "WEEKLY": "Semanal",
+        "MONTHLY": "Mensal",
+        "YEARLY": "Anual"
+      },
+      "frequencyUnit": {
+        "DAILY": "dias",
+        "WEEKLY": "semanas",
+        "MONTHLY": "meses",
+        "YEARLY": "anos"
+      },
+      "notScheduled": "Sem programação",
+      "loadError": "Não foi possível carregar a programação repetida.",
+      "loading": "A carregar a programação repetida…",
+      "manageDescription": "Configura ou gere a forma como esta despesa se repete.",
+      "manageTitle": "Programação repetida",
+      "status": {
+        "ACTIVE": "Ativa",
+        "PAUSED": "Em pausa",
+        "COMPLETED": "Concluída",
+        "CANCELLED": "Cancelada"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Estado da liquidação",
+      "scopeNote": "O estado da liquidação reflete cada registo com um amigo na totalidade, incluindo outras despesas partilhadas e pagamentos de liquidação. Não marca esta despesa individual como paga ou liquidada.",
+      "thisExpenseOwesYou": "{name} deve-te {amount} nesta despesa.",
+      "thisExpenseYouOwe": "Deves {amount} a {name} nesta despesa.",
+      "pendingBadge": "Convite pendente",
+      "ledgerSettled": "Liquidado com {name} no teu registo com um amigo.",
+      "ledgerYouOwe": "No teu registo com um amigo, deves {amount} a {name}.",
+      "ledgerOwesYou": "No teu registo com um amigo, {name} deve-te {amount}.",
+      "ledgerUnknown": "Ainda não é possível confirmar o estado da liquidação com {name}.",
+      "unknownMissingFx": "Não foi possível converter esta despesa para a moeda do registo com um amigo, por isso pode não estar incluída nesse saldo.",
+      "unknownProjection": "Esta despesa ainda não está refletida nesse registo com um amigo, por isso pode não estar incluída nesse saldo.",
+      "pendingNote": "Este é um registo com um amigo pendente para o convite.",
+      "ledgerUnavailable": "Não há nenhum registo com um amigo disponível para verificar a liquidação com {name}.",
+      "openLedger": "Abrir registo com um amigo",
+      "openLedgerLabel": "Abrir registo com {name}",
+      "openPendingLedger": "Abrir registo com um amigo pendente",
+      "openPendingLedgerLabel": "Abrir registo pendente com {name}"
     }
   }
 }

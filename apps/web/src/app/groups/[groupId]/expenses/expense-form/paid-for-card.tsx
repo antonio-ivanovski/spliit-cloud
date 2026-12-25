@@ -4,6 +4,8 @@ import type { UseFormReturn } from 'react-hook-form'
 import { useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { SharedSavePresetButton } from '@/app/shared-expenses/shared-save-preset-button'
+import type { SharedPresetPersistence } from '@/app/shared-expenses/shared-split-presets'
 import { ParticipantRowAmountPreview } from '@/components/participant-row-amount-preview'
 import {
   Card,
@@ -231,6 +233,8 @@ export function PaidForCard(props: {
   canManage?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Local personal preset persistence for shared-expense mode. */
+  sharedPresets?: SharedPresetPersistence | null
   /** Shared expenses have no group split presets. */
   hidePresets?: boolean
   initialLoadedPreset?: SplitPreset | null
@@ -252,6 +256,7 @@ export function PaidForCard(props: {
     canManage,
     canManageShared,
     canManagePersonal,
+    sharedPresets,
     hidePresets,
     initialLoadedPreset,
     initialLoadedSource,
@@ -792,7 +797,31 @@ export function PaidForCard(props: {
                 />
                 {canCreatePreset &&
                   splitMode !== 'BY_AMOUNT' &&
-                  splitMode !== 'ITEMIZED' && (
+                  splitMode !== 'ITEMIZED' &&
+                  (sharedPresets ? (
+                    <SharedSavePresetButton
+                      group={group}
+                      groupCurrency={groupCurrency}
+                      target="PAID_FOR"
+                      splitMode={splitMode}
+                      paidFor={paidFor}
+                      modified={modified}
+                      existingPreset={loadedPreset}
+                      persistence={sharedPresets}
+                      onSaved={() => {
+                        setLoadedPreset(null)
+                        setLoadedSource(null)
+                      }}
+                      onSaveChangesReady={(save) => {
+                        saveChangesRef.current = save
+                      }}
+                      onSaveAsReady={(saveAs) => {
+                        saveAsRef.current = saveAs
+                      }}
+                      onUpdated={(preset) => setLoadedPreset(preset)}
+                      hideTrigger
+                    />
+                  ) : (
                     <SavePresetButton
                       group={group}
                       groupCurrency={groupCurrency}
@@ -817,7 +846,7 @@ export function PaidForCard(props: {
                       canManageShared={canManageShared}
                       canManagePersonal={canManagePersonal}
                     />
-                  )}
+                  ))}
               </>
             )}
           </div>

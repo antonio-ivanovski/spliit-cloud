@@ -714,8 +714,15 @@
         "button": "Supprimer le compte entre amis",
         "dialog": {
           "title": "Programmer la suppression de ce compte entre amis ?",
-          "description": "Votre compte entre amis avec {name} passera en lecture seule et sera définitivement supprimé dans sept jours. Vous ou votre ami pouvez annuler la suppression avant cette échéance."
-        }
+          "description": "Votre compte entre amis avec {name} passera en lecture seule et sera définitivement supprimé dans sept jours. Vous ou votre ami pouvez annuler la suppression avant cette échéance.",
+          "archiveTitle": "Programmer l’archivage de ce compte entre amis ?",
+          "archiveDescription": "Votre compte entre amis avec {name} a un historique de dépenses partagées réglé. Il passe en lecture seule pendant sept jours, puis il est archivé au lieu d’être supprimé définitivement. Ses dépenses, règlements et historique partagé sont conservés. Vous ou votre ami pouvez annuler avant cette échéance.",
+          "archiveKeptTitle": "Rien ne sera supprimé définitivement",
+          "archiveKeptDescription": "Si vous n’annulez pas, le compte entre amis passe dans Archivés et conserve :",
+          "archivePrompt": "Pour programmer l’archivage de votre compte entre amis avec {name}, saisissez le nom exactement tel qu’affiché ci-dessous.",
+          "archiveConfirm": "Programmer l’archivage"
+        },
+        "sectionDescriptionArchived": "Ce compte entre amis a un historique de dépenses partagées réglé. Il passe en lecture seule pendant sept jours, puis il est archivé au lieu d’être supprimé définitivement, en conservant son historique et ses règlements. Vous ou votre ami pouvez annuler pendant cette période."
       }
     },
     "createGroupCard": {
@@ -794,7 +801,18 @@
       "deletionCancelled": "La suppression programmée de votre compte entre amis avec {name} a été annulée.",
       "deletionCancelledUnnamed": "La suppression programmée de votre compte entre amis a été annulée.",
       "deletionCompleted": "Votre compte entre amis avec {name} a été définitivement supprimé.",
-      "deletionCompletedUnnamed": "Votre compte entre amis a été définitivement supprimé."
+      "deletionCompletedUnnamed": "Votre compte entre amis a été définitivement supprimé.",
+      "archiveCompleted": "Votre compte entre amis a été archivé. Ses dépenses et règlements sont toujours disponibles.",
+      "archiveCancelled": "L’archivage a été annulé. Votre compte entre amis est de nouveau actif."
+    },
+    "allSharedExpenses": "Toutes les dépenses partagées",
+    "archiveSection": {
+      "friend": {
+        "title": "Archiver le compte entre amis",
+        "description": "L’archivage fige ce compte entre amis sans supprimer son historique de dépenses partagées ni ses règlements. Aucune nouvelle dépense ne peut être ajoutée ou modifiée, et vous pouvez le désarchiver à tout moment.",
+        "archive": "Archiver le compte entre amis",
+        "unarchive": "Désarchiver le compte entre amis"
+      }
     }
   },
   "GroupForm": {
@@ -1590,7 +1608,8 @@
     "invalidColor": "Entrez une couleur hexadécimale valide, par exemple #1A2B3C.",
     "itemQuantityMaxDecimals": "La quantité de l'élément accepte trois décimales au maximum.",
     "itemQuantityPositive": "La quantité de l'élément doit être supérieure à zéro.",
-    "amountPositive": "Le montant doit être supérieur à zéro."
+    "amountPositive": "Le montant doit être supérieur à zéro.",
+    "sharedSettlementNotAllowed": "Les paiements de règlement ne peuvent pas être utilisés dans les dépenses partagées."
   },
   "Categories": {
     "search": "Rechercher une catégorie…",
@@ -3615,7 +3634,13 @@
       "uploadsWriteTitle": "Envoyer des documents",
       "uploadsWriteDescription": "Joindre des photos de reçus et d'autres documents aux dépenses de vos groupes.",
       "aiScanTitle": "Scanner des reçus et des notes vocales",
-      "aiScanDescription": "Lire les détails des dépenses à partir de photos de reçus et d'enregistrements vocaux. Chaque scan est décompté de la limite d'utilisation de l'IA de votre compte, comme lorsque vous scannez vous-même dans Spliit Cloud."
+      "aiScanDescription": "Lire les détails des dépenses à partir de photos de reçus et d'enregistrements vocaux. Chaque scan est décompté de la limite d'utilisation de l'IA de votre compte, comme lorsque vous scannez vous-même dans Spliit Cloud.",
+      "sharedExpensesReadTitle": "Lire les dépenses partagées",
+      "sharedExpensesReadDescription": "Dépenses partagées que vous partagez directement avec des amis, y compris les montants, dates, catégories, participants et la répartition de chacune.",
+      "sharedExpensesManageTitle": "Créer et modifier des dépenses partagées",
+      "sharedExpensesManageDescription": "Créez des dépenses partagées avec des amis, modifiez des brouillons ou des dépenses partagées publiées et mettez à jour les personnes concernées.",
+      "sharedExpensesDeleteTitle": "Supprimer les dépenses partagées",
+      "sharedExpensesDeleteDescription": "Supprimez définitivement les dépenses partagées et abandonnez les brouillons. Cette action est irréversible."
     },
     "login": {
       "missingTitle": "Demande d’autorisation manquante",
@@ -4147,7 +4172,10 @@
     "scopeInvitationsManage": "Inviter des personnes",
     "scopeInvitationsAccept": "Rejoindre des groupes",
     "scopeUploadsWrite": "Envoyer des documents",
-    "scopeAiScan": "Scanner des reçus"
+    "scopeAiScan": "Scanner des reçus",
+    "scopeSharedExpensesRead": "Lire les dépenses partagées",
+    "scopeSharedExpensesManage": "Gérer les dépenses partagées",
+    "scopeSharedExpensesDelete": "Supprimer les dépenses partagées"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud n’a pas pu appliquer la mise à jour.",
@@ -4793,7 +4821,8 @@
         "title": "Comment obtenir votre export bancaire",
         "trigger": "À quoi doit ressembler mon CSV bancaire ?"
       },
-      "otherAppImporterNote": "Vous importez des dépenses depuis Splitwise ou une autre application ? Utilisez l’<importer>importateur de groupes</importer> et sélectionnez un groupe existant pour conserver la répartition d’origine de chaque dépense."
+      "otherAppImporterNote": "Vous importez des dépenses depuis Splitwise ou une autre application ? Utilisez l’<importer>importateur de groupes</importer> et sélectionnez un groupe existant pour conserver la répartition d’origine de chaque dépense.",
+      "sharedExpenseImportHint": "Vous partagez un CSV avec des amis ? Importez les lignes comme dépenses partagées."
     }
   },
   "Sponsor": {
@@ -5310,7 +5339,10 @@
       "participants": "Les participants",
       "removed": "Supprimé",
       "backHome": "Retour à l'accueil",
-      "pageTitle": "Dépense partagée"
+      "pageTitle": "Dépense partagée",
+      "duplicate": "Dupliquer",
+      "duplicating": "Duplication…",
+      "duplicateError": "Impossible de dupliquer cette dépense partagée."
     },
     "form": {
       "createTitle": "Nouvelle dépense partagée",
@@ -5329,7 +5361,7 @@
     },
     "new": {
       "title": "Partager avec des amis",
-      "description": "Choisissez des amis avec qui vous avez déjà un compte entre amis dans la même devise.",
+      "description": "Choisissez un ami pour ajouter une dépense directement à son compte, ou sélectionnez-en plusieurs pour partager une dépense.",
       "currencyLabel": "Devise",
       "friendsLabel": "Amis",
       "selectedCount": "Amis sélectionnés : {count}",
@@ -5338,11 +5370,304 @@
       "creatingDraft": "Création du brouillon…",
       "selectAtLeastOne": "Sélectionnez au moins un ami pour continuer.",
       "noFriendsTitle": "Aucun ami avec qui partager pour le moment",
-      "noFriendsDescription": "Les dépenses partagées utilisent vos comptes entre amis individuels dans la même devise. Créez d’abord un compte entre amis, puis revenez partager une dépense.",
+      "noFriendsDescription": "Les dépenses partagées utilisent vos comptes entre amis individuels. Créez d’abord un compte entre amis, puis revenez ajouter une dépense.",
       "createFriend": "Créer un compte entre amis",
       "loadError": "Impossible de charger vos amis.",
       "retry": "Réessayer",
-      "draftError": "Impossible de démarrer la dépense partagée."
+      "draftError": "Impossible de démarrer la dépense partagée.",
+      "addFriend": "Ajouter un ami",
+      "searchPlaceholder": "Rechercher des amis",
+      "searchLabel": "Rechercher des amis",
+      "clearSearch": "Effacer la recherche",
+      "noSearchResults": "Aucun ami ne correspond à « {query} ».",
+      "showAllFriends": "Afficher tous les amis",
+      "invited": "Invité",
+      "recentTitle": "Combinaisons récentes",
+      "expenseCurrencyLabel": "Devise de la dépense",
+      "directLedgerHint": "Cette dépense sera enregistrée directement dans votre compte entre amis avec {name}."
+    },
+    "sharedBadge": "Partagée",
+    "pendingInvite": "Invitation en attente",
+    "all": {
+      "title": "Dépenses partagées",
+      "description": "Toutes les dépenses que vous partagez avec des amis, au même endroit.",
+      "searchPlaceholder": "Rechercher les dépenses partagées…",
+      "searchLabel": "Rechercher les dépenses partagées",
+      "clearSearch": "Effacer la recherche",
+      "loadError": "Impossible de charger les dépenses partagées.",
+      "retry": "Réessayer",
+      "emptyFiltered": "Aucune dépense partagée ne correspond à votre recherche.",
+      "empty": "Aucune dépense partagée pour l’instant.",
+      "emptyDescription": "Partagez une dépense avec des amis et elle apparaîtra ici."
+    },
+    "fx": {
+      "title": "Dettes converties",
+      "description": "Les taux sont figés lors de l’enregistrement. Vérifiez chaque devise de destination avant de continuer.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Date du taux {date}",
+      "lookupDate": "Consultation {date}",
+      "convertedTo": "converti en {amount}",
+      "manualRequired": "Saisissez un taux manuel pour {code} pour continuer.",
+      "manualUnavailable": "Aucun compte de destination n’est encore connu. Réessayez lorsque le fournisseur de taux est joignable.",
+      "destination": {
+        "none": "Pas encore de compte entre les deux",
+        "noneDescription": "Cette dette reste dans le compte partagé tant que le compte entre les deux n’existe pas."
+      },
+      "manualRateLabel": "Taux manuel pour {code}",
+      "manualRateHint": "Laissez vide pour utiliser le taux actuel.",
+      "manualRateInvalid": "Saisissez un taux supérieur à zéro.",
+      "resetRate": "Réinitialiser",
+      "resetRateAria": "Réinitialiser le taux de {code}",
+      "loading": "Mise à jour de la conversion…",
+      "loadingInitial": "Chargement des dettes converties…",
+      "previousPreview": "Aperçu précédent",
+      "offline": "Reconnectez-vous pour prévisualiser les dettes converties. Les taux seront vérifiés avant que vous puissiez enregistrer.",
+      "invalidObligations": "Terminez une répartition valide pour prévisualiser les dettes converties.",
+      "invalidInput": "Ajoutez une date et une devise à la dépense pour prévisualiser les dettes converties.",
+      "error": {
+        "title": "Impossible de charger les taux en direct",
+        "provider": "Le fournisseur de taux de change est indisponible. Réessayez ou saisissez un taux manuel pour la devise de destination.",
+        "generic": "Impossible de prévisualiser les dettes converties.",
+        "retry": "Réessayer"
+      },
+      "impact": {
+        "title": "Modifications par rapport à la version enregistrée",
+        "description": "Par rapport à la dépense enregistrée. Rien ne change tant que vous n’enregistrez pas.",
+        "noChanges": "Aucune modification de dette ni de taux.",
+        "loading": "Chargement de la conversion enregistrée…",
+        "debtsTitle": "Modifications des dettes",
+        "ratesTitle": "Modifications des taux",
+        "pair": "{from} → {to}",
+        "original": "Valeur d’origine",
+        "converted": "Converti",
+        "before": "Enregistré : {value}",
+        "after": "Nouveau : {value}",
+        "none": "Non défini",
+        "unavailable": "Impossible de charger la conversion enregistrée pour comparaison.",
+        "waiting": "En attente de la conversion mise à jour pour comparer.",
+        "status": {
+          "changed": "Modifié",
+          "added": "Ajouté",
+          "removed": "Supprimé"
+        }
+      },
+      "pending": {
+        "badge": "En attente d’acceptation",
+        "hint": "Se matérialise uniquement après que {name} a accepté."
+      },
+      "saved": {
+        "title": "Taux de change enregistrés",
+        "description": "Ces taux ont été enregistrés avec la dépense. Aucune recherche de taux en direct n’est effectuée."
+      },
+      "source": {
+        "market": "Taux du marché",
+        "manual": "Taux manuel",
+        "sameCurrency": "Même devise",
+        "unavailable": "Taux indisponible"
+      },
+      "destinationPickerLabel": "Ajouter une devise de destination",
+      "destinationPickerPlaceholder": "Sélectionnez une devise",
+      "destinationPickerHint": "Choisissez la devise du compte vers laquelle convertir. Les devises des comptes entre amis sont suggérées lorsqu’elles sont disponibles."
+    },
+    "import": {
+      "success": "{imported} dépenses partagées importées.",
+      "importError": "L’importation n’a pas pu être terminée.",
+      "title": "Importer des dépenses partagées",
+      "description": "Importez une exportation Spliit, Splitwise, Cospend, Tricount ou Settle Up dans les dépenses partagées avec des amis.",
+      "successTitle": "Importation terminée",
+      "offline": "Connectez-vous à Internet pour importer des dépenses partagées.",
+      "errorTitle": "L’importation nécessite votre attention",
+      "loadFriendsError": "Impossible de charger vos comptes entre amis.",
+      "fileLabel": "Fichier d’exportation",
+      "parsing": "Lecture de l’exportation…",
+      "fileHint": "CSV ou JSON Spliit. Les fichiers sont analysés sur cet appareil.",
+      "sourceLabel": "Groupe à importer",
+      "mappingTitle": "Qui est qui",
+      "mappingDescription": "Associez chaque personne du fichier à vous-même ou à un compte entre amis. Les invitations en attente sont prises en charge.",
+      "choosePerson": "Choisir une personne",
+      "you": "Vous",
+      "invitedSuffix": "Invité",
+      "noSelection": "Sélectionnez au moins une dépense valide.",
+      "fixSelectedRows": "Corrigez ou désélectionnez les lignes problématiques pour importer.",
+      "done": "Terminé",
+      "cancel": "Fermer",
+      "parseError": "Le fichier n’a pas pu être analysé.",
+      "duplicate": {
+        "error": "Impossible de vérifier les doublons.",
+        "importAnyway": "Importer quand même",
+        "checking": "Recherche de doublons…",
+        "retry": "Relancer la vérification"
+      },
+      "importing": "Importation…",
+      "importButton": "Importer {selected} dépenses partagées",
+      "missingMappings": "Associez chaque personne utilisée par les dépenses sélectionnées.",
+      "rowsTitle": "Dépenses à importer",
+      "rowsDescription": "Sélectionnez les dépenses à créer comme dépenses partagées.",
+      "selectedCount": "{selected} sur {total} sélectionnées",
+      "noRows": "Aucune dépense trouvée dans ce fichier.",
+      "issues": {
+        "missingTitle": "Le titre doit contenir au moins deux caractères.",
+        "invalidAmount": "Le montant doit être une valeur non nulle.",
+        "invalidDate": "La date n’est pas valide.",
+        "settlementCategory": "Les lignes de règlement ne peuvent pas être importées.",
+        "missingCurrency": "La devise est manquante.",
+        "unmappedParticipant": "Associez chaque personne de cette ligne.",
+        "noFriend": "Associez au moins une personne à un compte entre amis.",
+        "currencyMismatch": "La devise {currency} ne peut pas être utilisée avec la devise du compte entre amis ({friendCurrency}).",
+        "invalidShares": "Les parts de la répartition ne sont pas valides."
+      },
+      "trigger": "Importer des dépenses partagées"
+    },
+    "manageParticipants": {
+      "trigger": "Gérer les participants",
+      "title": "Gérer les participants",
+      "description": "Ajoutez ou retirez des personnes sur cette dépense partagée. Vérifiez les parts mises à jour avant d’enregistrer.",
+      "loading": "Chargement des participants…",
+      "loadError": "Impossible de charger les participants.",
+      "noAccess": "Vous ne pouvez pas gérer les participants de cette dépense partagée.",
+      "retry": "Réessayer",
+      "offline": "Reconnectez-vous pour faire des modifications",
+      "currentTitle": "Sur cette dépense",
+      "currentDescription": "Décochez toute personne qui ne doit plus faire partie de cette dépense partagée.",
+      "creatorBadge": "Créateur",
+      "pendingBadge": "Invitation en attente",
+      "removingBadge": "Retrait",
+      "addedBadge": "Ajout",
+      "restoredBadge": "Réajout",
+      "removeLabel": "Retirer {name}",
+      "removeShort": "Retirer",
+      "removeAddedLabel": "Retirer {name} des ajouts",
+      "noSearchResults": "Aucun ami ne correspond à votre recherche.",
+      "selectEveryone": "Tout sélectionner",
+      "balanceSummary": "Payé {paid} · Part {share}",
+      "afterBalanceSummary": "Après : Payé {paid} · Part {share}",
+      "newParticipantHint": "Nouveau participant",
+      "redirectNote": "Les montants sont répartis équitablement entre les personnes que vous sélectionnez.",
+      "addTitle": "Ajouter des personnes",
+      "addDescription": "Choisissez des amis avec qui vous avez déjà un compte entre amis, y compris les invitations en attente.",
+      "searchPlaceholder": "Rechercher des amis…",
+      "noFriendsTitle": "Personne d’autre à ajouter",
+      "noFriendsDescription": "Toutes les personnes avec qui vous pouvez partager sont déjà sur cette dépense.",
+      "addFriendLabel": "Ajouter {name}",
+      "addPrefix": "Ajouter ",
+      "friendPendingMeta": "Invitation en attente · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Inclure les nouvelles personnes dans la répartition",
+      "includeAddedDescription": "Leur part est répartie équitablement avec la répartition actuelle ; les proportions existantes restent identiques.",
+      "reallocateTitle": "Redistribuer les montants de {name}",
+      "reallocatePaidByLabel": "Payé {amount}",
+      "reallocatePaidByHelp": "Choisissez qui prend en charge ce paiement. Il est réparti équitablement entre les personnes que vous sélectionnez.",
+      "reallocatePaidForLabel": "Part {amount}",
+      "reallocatePaidForHelp": "Choisissez qui reçoit cette part. Elle est répartie équitablement entre les personnes que vous sélectionnez.",
+      "reallocateTargetsLegend": "Choisir les bénéficiaires",
+      "preview": "Aperçu des modifications",
+      "previewing": "Aperçu…",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler",
+      "previewReady": "Les parts sont prêtes à être enregistrées.",
+      "previewBlocked": "Terminez les redistributions avant d’enregistrer.",
+      "previewHint": "Prévisualisez les modifications pour voir les parts mises à jour exactes avant d’enregistrer.",
+      "previewError": "Impossible de prévisualiser ces modifications.",
+      "saveError": "Impossible d’enregistrer les modifications des participants.",
+      "saved": "Participants mis à jour.",
+      "conflict": "Cette dépense partagée a changé pendant que vous la modifiiez. Fermez-la et rouvrez-la pour charger la dernière version.",
+      "noChanges": "Sélectionnez au moins une personne à ajouter ou à retirer.",
+      "blockers": {
+        "cannotRemoveCreator": "Vous ne pouvez pas vous retirer de la dépense partagée.",
+        "cannotRemoveLastParticipant": "Une dépense partagée nécessite au moins deux participants.",
+        "paidByReallocationRequired": "Choisissez qui prend en charge le montant payé par {name}.",
+        "paidForReallocationRequired": "Choisissez qui reçoit la part attribuée à {name}.",
+        "duplicateReallocationInstruction": "Une seule redistribution peut être définie par participant.",
+        "duplicateReallocationTarget": "Un bénéficiaire ne peut apparaître qu’une fois dans une redistribution.",
+        "emptyReallocationTargets": "Choisissez au moins une personne pour recevoir le montant redistribué.",
+        "invalidReallocationTarget": "Choisissez uniquement des participants restants ou nouvellement ajoutés.",
+        "invalidShares": "La répartition des parts résultante n’est pas valide.",
+        "unknownReallocationParticipant": "Une redistribution fait référence à un participant qui n’est pas en cours de suppression.",
+        "unknownRemovedParticipant": "Un participant en cours de suppression n’est plus actif."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Saisissez un intervalle de répétition de 1 à 99.",
+      "countInvalid": "Saisissez au moins une occurrence.",
+      "endDateInvalid": "Choisissez une date de fin.",
+      "saveError": "Impossible d’enregistrer la programmation répétée.",
+      "actionError": "Impossible de mettre à jour la programmation répétée.",
+      "title": "Répéter cette dépense",
+      "description": "Transformez cette dépense partagée en programmation répétée.",
+      "ruleSummary": "Tous les {interval} {frequency}",
+      "occurrenceCount": "Créées : {created}",
+      "nextOccurrence": "Prochaine occurrence : {date}",
+      "completedDescription": "Cette programmation répétée est terminée.",
+      "cancelledDescription": "Les occurrences futures sont annulées.",
+      "creatorOnly": "Seul le créateur peut gérer la programmation répétée.",
+      "intervalLabel": "Répéter tous les",
+      "frequencyLabel": "Fréquence",
+      "endLabel": "Se termine",
+      "countLabel": "Nombre d’occurrences",
+      "endDateLabel": "Date de fin",
+      "saving": "Enregistrement…",
+      "saveSchedule": "Enregistrer la programmation",
+      "startRepeating": "Commencer la répétition",
+      "cancelEdit": "Annuler",
+      "pausing": "Mise en pause…",
+      "pause": "Mettre en pause",
+      "resuming": "Reprise…",
+      "resume": "Reprendre",
+      "editSchedule": "Modifier la programmation",
+      "cancelSchedule": "Annuler la programmation",
+      "cancelConfirmTitle": "Annuler cette programmation répétée ?",
+      "cancelConfirmDescription": "Les occurrences existantes restent dans votre historique. Aucune nouvelle occurrence ne sera créée.",
+      "cancelling": "Annulation…",
+      "cancelConfirmAction": "Annuler les occurrences futures",
+      "cancelConfirmKeep": "Conserver la programmation",
+      "endOption": {
+        "INDEFINITE": "Jamais",
+        "COUNT": "Après un certain nombre de fois",
+        "DATE": "À une date"
+      },
+      "frequencyOption": {
+        "DAILY": "Quotidienne",
+        "WEEKLY": "Hebdomadaire",
+        "MONTHLY": "Mensuelle",
+        "YEARLY": "Annuelle"
+      },
+      "frequencyUnit": {
+        "DAILY": "jours",
+        "WEEKLY": "semaines",
+        "MONTHLY": "mois",
+        "YEARLY": "années"
+      },
+      "notScheduled": "Non programmée",
+      "loadError": "Impossible de charger la programmation répétée.",
+      "loading": "Chargement de la programmation répétée…",
+      "manageDescription": "Configurez ou gérez la répétition de cette dépense.",
+      "manageTitle": "Programmation répétée",
+      "status": {
+        "ACTIVE": "En cours",
+        "PAUSED": "En pause",
+        "COMPLETED": "Terminée",
+        "CANCELLED": "Annulée"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Statut du règlement",
+      "scopeNote": "Le statut du règlement reflète l’ensemble de chaque compte entre amis, y compris les autres dépenses partagées et les paiements de règlement. Il ne marque pas cette dépense individuelle comme payée ou réglée.",
+      "thisExpenseOwesYou": "{name} vous doit {amount} pour cette dépense.",
+      "thisExpenseYouOwe": "Vous devez {amount} à {name} pour cette dépense.",
+      "pendingBadge": "Invitation en attente",
+      "ledgerSettled": "Compte soldé avec {name} dans votre compte entre amis.",
+      "ledgerYouOwe": "Dans votre compte entre amis, vous devez {amount} à {name}.",
+      "ledgerOwesYou": "Dans votre compte entre amis, {name} vous doit {amount}.",
+      "ledgerUnknown": "Le statut du règlement avec {name} ne peut pas encore être confirmé.",
+      "unknownMissingFx": "Cette dépense n’a pas pu être convertie dans la devise du compte entre amis ; elle ne fait donc peut-être pas partie de ce solde.",
+      "unknownProjection": "Cette dépense n’est pas encore reflétée dans ce compte entre amis ; elle ne fait donc peut-être pas partie de ce solde.",
+      "pendingNote": "Ce compte entre amis est en attente pour l’invitation.",
+      "ledgerUnavailable": "Aucun compte entre amis n’est disponible pour vérifier le règlement avec {name}.",
+      "openLedger": "Ouvrir le compte entre amis",
+      "openLedgerLabel": "Ouvrir le compte entre amis avec {name}",
+      "openPendingLedger": "Ouvrir le compte entre amis en attente",
+      "openPendingLedgerLabel": "Ouvrir le compte entre amis en attente avec {name}"
     }
   }
 }

@@ -1,13 +1,21 @@
-import type { trpc } from '@/trpc/client'
+import type { QueryClient } from '@tanstack/react-query'
+import { getQueryKey } from '@trpc/react-query'
 
-type SharedExpenseUtils = ReturnType<typeof trpc.useUtils>
+import { trpc } from '@/trpc/client'
 
 /** Drop the cached detail entry so Back/Forward cannot show deleted data. */
 export function clearCachedSharedExpense(
-  utils: SharedExpenseUtils,
+  queryClient: QueryClient,
   sharedExpenseId: string,
 ) {
-  utils.sharedExpenses.get.setData({ sharedExpenseId }, () => undefined)
+  queryClient.removeQueries({
+    queryKey: getQueryKey(
+      trpc.sharedExpenses.get,
+      { sharedExpenseId },
+      'query',
+    ),
+    exact: true,
+  })
 }
 
 /** True when a tRPC error reports the shared expense no longer exists. */

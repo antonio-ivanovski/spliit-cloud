@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import type { OfflineSnapshotOutput } from '@spliit/api/offline-contract'
+import type {
+  OfflineSharedExpense,
+  OfflineSnapshotOutput,
+} from '@spliit/api/offline-contract'
 
 import {
   OFFLINE_CONTRACT_VERSION,
@@ -16,6 +19,7 @@ import {
   applyGroupFilters,
   buildOfflineFilterOptions,
   buildOfflineOverview,
+  collectOfflineSharedExpenses,
   getOfflineBalances,
   getOfflineExpense,
   offlineQueryKey,
@@ -26,6 +30,7 @@ import {
   snapshotVersion,
   sortGlobalRecords,
   sortGroupRecords,
+  sortOfflineSharedExpensesForFriend,
   summarizeOfflinePeopleBalances,
 } from './read-model'
 
@@ -228,12 +233,52 @@ function snapshot(
       },
     },
     expenses,
+    sharedExpenses: [],
     totalCount: expenses.length,
     downloadedCount: expenses.length,
     hasMore: false,
     truncatedAt: null,
     ...overrides,
   } as unknown as OfflineSnapshotOutput
+}
+
+function sharedExpense(
+  id: string,
+  overrides: Partial<OfflineSharedExpense> = {},
+): OfflineSharedExpense {
+  return {
+    id,
+    ledgerId: `ledger-${id}`,
+    expenseId: `expense-${id}`,
+    currency: 'USD',
+    currencyCode: 'USD',
+    createdByAccountId: 'account-alice',
+    isDraft: false,
+    canEdit: true,
+    canDelete: true,
+    participants: [
+      {
+        id: `lp-${id}-alice`,
+        accountId: 'account-alice',
+        name: 'Alice',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+      {
+        id: `lp-${id}-bob`,
+        accountId: 'account-bob',
+        name: 'Bob',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+    ],
+    expense: null,
+    comments: [],
+    activities: [],
+    ...overrides,
+  }
 }
 
 function groupRecord(
@@ -1224,5 +1269,142 @@ describe('global union and filter options', () => {
     )
     expect(clean.truncatedGroupCount).toBe(0)
     expect(clean.truncatedTotalCount).toBeNull()
+  })
+
+  it('dedupes shared expenses across group snapshots preferring the newest capture', () => {
+    const older = sharedExpense('shared-older', {
+      comments: [
+        {
+          id: 'old-comment',
+          body: 'stale',
+          createdAt: BASE_TIME,
+          author: { accountId: null, name: 'Old', image: null },
+          canDelete: false,
+        },
+      ],
+    })
+    const newer = sharedExpense('shared-older', {
+      comments: [
+        {
+          id: 'new-comment',
+          body: 'fresh',
+          createdAt: BASE_TIME,
+          author: { accountId: null, name: 'New', image: null },
+          canDelete: false,
+        },
+      ],
+    })
+    const onlyInSecond = sharedExpense('shared-second')
+    const result = collectOfflineSharedExpenses([
+      {
+        groupId: 'g1',
+        capturedAt: new Date('2026-03-08T10:00:00Z'),
+        sharedExpenses: [older, older],
+      },
+      {
+        groupId: 'g2',
+        capturedAt: new Date('2026-03-08T12:00:00Z'),
+        sharedExpenses: [newer, onlyInSecond],
+      },
+    ])
+    expect(result.map((entry) => entry.id)).toEqual([
+      'shared-older',
+      'shared-second',
+    ])
+    expect(result[0]?.comments[0]?.body).toBe('fresh')
+    // Deterministic tie-break (lower group id wins) when captures match.
+    const tied = collectOfflineSharedExpenses([
+      {
+        groupId: 'g2',
+        capturedAt: BASE_TIME,
+        sharedExpenses: [sharedExpense('shared-tie', { currency: 'B' })],
+      },
+      {
+        groupId: 'g1',
+        capturedAt: BASE_TIME,
+        sharedExpenses: [sharedExpense('shared-tie', { currency: 'A' })],
+      },
+    ])
+    expect(tied[0]?.currency).toBe('A')
+  })
+
+  it('filters and orders shared expenses for a friend list', () => {
+    const withFriend = (id: string, expenseDate: string, createdAt: string) =>
+      sharedExpense(id, {
+        expense: {
+          id: `expense-${id}`,
+          title: id,
+          amount: 100,
+          expenseDate: new Date(expenseDate),
+          expenseTimeZone: 'UTC',
+          categoryId: 'general',
+          category: {
+            id: 'general',
+            grouping: 'Uncategorized',
+            name: 'General',
+          },
+          splitMode: 'EVENLY',
+          paidBySplitMode: 'EVENLY',
+          originalAmount: null,
+          originalCurrency: null,
+          conversionRate: null,
+          conversionSource: null,
+          originType: null,
+          recurrenceSequence: null,
+          permissions: {
+            canEdit: true,
+            canDelete: true,
+            canManageRecurrence: false,
+          },
+          version: 1,
+          createdAt: new Date(createdAt),
+          notes: null,
+          documents: [],
+          paidByList: [],
+          paidFor: [],
+          items: [],
+          itemizedRemainder: null,
+          recurringSeriesId: null,
+          recurringSeries: null,
+          recurrence: null,
+          previousExpenseId: null,
+          nextExpenseId: null,
+          createdByAccountId: 'account-alice',
+        },
+      })
+    const unrelated = sharedExpense('shared-unrelated', {
+      participants: [
+        {
+          id: 'lp-unrelated-alice',
+          accountId: 'account-alice',
+          name: 'Alice',
+          image: null,
+          removed: false,
+          pending: false,
+        },
+        {
+          id: 'lp-unrelated-carol',
+          accountId: 'account-carol',
+          name: 'Carol',
+          image: null,
+          removed: false,
+          pending: false,
+        },
+      ],
+    })
+    const sorted = sortOfflineSharedExpensesForFriend(
+      [
+        withFriend('shared-a', '2026-03-01T00:00:00Z', '2026-03-03T00:00:00Z'),
+        withFriend('shared-b', '2026-03-02T00:00:00Z', '2026-03-02T00:00:00Z'),
+        withFriend('shared-c', '2026-03-01T00:00:00Z', '2026-03-03T00:00:00Z'),
+        unrelated,
+      ],
+      'account-bob',
+    )
+    expect(sorted.map((entry) => entry.id)).toEqual([
+      'shared-b',
+      'shared-c',
+      'shared-a',
+    ])
   })
 })

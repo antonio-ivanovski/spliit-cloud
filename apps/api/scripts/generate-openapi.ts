@@ -111,6 +111,12 @@ const SCOPE_DESCRIPTIONS: Record<string, string> = {
     'Read, create and edit expenses directly, and stop a recurrence.',
   [SPLIIT_SCOPES.expensesDelete]:
     'Read and delete expenses, and make edits that drop data such as shortening a recurring series. Never granted by default.',
+  [SPLIIT_SCOPES.sharedExpensesRead]:
+    'Read shared expenses, their drafts, and shareable friends, including pending invitations.',
+  [SPLIIT_SCOPES.sharedExpensesManage]:
+    'Read, create and edit shared expenses with friends, including confirming previewed changes.',
+  [SPLIIT_SCOPES.sharedExpensesDelete]:
+    'Read and delete shared expenses or abandon drafts. Never granted by default.',
   [SPLIIT_SCOPES.budgetsRead]: "Read a group's budgets and their progress.",
   [SPLIIT_SCOPES.budgetsManage]: 'Read, create, edit and archive budgets.',
   [SPLIIT_SCOPES.budgetsDelete]:

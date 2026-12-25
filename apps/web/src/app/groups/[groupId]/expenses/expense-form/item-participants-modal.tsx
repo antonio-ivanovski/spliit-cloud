@@ -4,6 +4,8 @@ import type { UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { match } from 'ts-pattern'
 
+import { SharedSavePresetButton } from '@/app/shared-expenses/shared-save-preset-button'
+import type { SharedPresetPersistence } from '@/app/shared-expenses/shared-split-presets'
 import { ParticipantRowAmountPreview } from '@/components/participant-row-amount-preview'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -87,6 +89,8 @@ export function ItemParticipantsModal(props: {
   canManage?: boolean
   canManageShared?: boolean
   canManagePersonal?: boolean
+  /** Local personal preset persistence for shared-expense mode. */
+  sharedPresets?: SharedPresetPersistence | null
   /** Shared expenses have no group split presets. */
   hidePresets?: boolean
   /** @deprecated legacy prop accepted for old callers; presets replace it. */
@@ -125,6 +129,7 @@ export function ItemParticipantsModal(props: {
     canManage = false,
     canManageShared,
     canManagePersonal,
+    sharedPresets,
     hidePresets,
     remainderAllocationMode,
     onSaveRemainder,
@@ -648,29 +653,51 @@ export function ItemParticipantsModal(props: {
                       onSaveChanges={() => saveChangesRef.current()}
                       onSelect={handleApplyPreset}
                     />
-                    {canCreatePreset && draft.splitMode !== 'BY_AMOUNT' && (
-                      <SavePresetButton
-                        group={group}
-                        groupCurrency={groupCurrency}
-                        target="PAID_FOR"
-                        splitMode={draft.splitMode}
-                        paidFor={draft.paidFor}
-                        existingPreset={loadedPreset}
-                        modified={modified}
-                        onSaved={() => setLoadedPreset(null)}
-                        onSaveChangesReady={(save) => {
-                          saveChangesRef.current = save
-                        }}
-                        onSaveAsReady={(saveAs) => {
-                          saveAsRef.current = saveAs
-                        }}
-                        onUpdated={(preset) => setLoadedPreset(preset)}
-                        hideTrigger
-                        canManage={canManage}
-                        canManageShared={canManageShared}
-                        canManagePersonal={canManagePersonal}
-                      />
-                    )}
+                    {canCreatePreset &&
+                      draft.splitMode !== 'BY_AMOUNT' &&
+                      (sharedPresets ? (
+                        <SharedSavePresetButton
+                          group={group}
+                          groupCurrency={groupCurrency}
+                          target="PAID_FOR"
+                          splitMode={draft.splitMode}
+                          paidFor={draft.paidFor}
+                          existingPreset={loadedPreset}
+                          modified={modified}
+                          persistence={sharedPresets}
+                          onSaved={() => setLoadedPreset(null)}
+                          onSaveChangesReady={(save) => {
+                            saveChangesRef.current = save
+                          }}
+                          onSaveAsReady={(saveAs) => {
+                            saveAsRef.current = saveAs
+                          }}
+                          onUpdated={(preset) => setLoadedPreset(preset)}
+                          hideTrigger
+                        />
+                      ) : (
+                        <SavePresetButton
+                          group={group}
+                          groupCurrency={groupCurrency}
+                          target="PAID_FOR"
+                          splitMode={draft.splitMode}
+                          paidFor={draft.paidFor}
+                          existingPreset={loadedPreset}
+                          modified={modified}
+                          onSaved={() => setLoadedPreset(null)}
+                          onSaveChangesReady={(save) => {
+                            saveChangesRef.current = save
+                          }}
+                          onSaveAsReady={(saveAs) => {
+                            saveAsRef.current = saveAs
+                          }}
+                          onUpdated={(preset) => setLoadedPreset(preset)}
+                          hideTrigger
+                          canManage={canManage}
+                          canManageShared={canManageShared}
+                          canManagePersonal={canManagePersonal}
+                        />
+                      ))}
                   </div>
                 )}
                 <div className="mb-4">

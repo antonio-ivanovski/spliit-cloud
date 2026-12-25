@@ -22,7 +22,7 @@ export async function exportGroupBundle(request: Request, groupId: string) {
   }
 
   const group = await prisma.$transaction(
-    (transaction) => loadGroupExportSource(groupId, transaction),
+    (transaction) => loadGroupExportSource(groupId, transaction, auth.user.id),
     { isolationLevel: 'RepeatableRead' },
   )
   if (!group || !group.ledger) {

@@ -191,13 +191,46 @@ function bulkRow(
   }
 }
 
+type SharedExpenseSnapshotFixture = {
+  id: string
+  ledgerId?: string
+  expenseId: string | null
+  createdByAccountId?: string | null
+  currency?: string
+  currencyCode?: string | null
+  participants: Array<{
+    ledgerParticipantId: string
+    accountId: string | null
+    name?: string
+    image?: string | null
+    removedAt?: Date | null
+    pendingFriendGroupId?: string | null
+  }>
+  expense?: ReturnType<typeof bulkRow> | null
+}
+
 function setupSnapshotMocks(args: {
   groupId?: string
   ledgerId?: string
   accountId?: string
   role?: 'ADMIN' | 'MEMBER'
+  groupType?: 'GROUP' | 'FRIEND'
+  pendingInvite?: boolean
+  pendingInviteEmail?: string
+  pendingInviteTemporaryName?: string | null
+  pendingInviteLabel?: string | null
   archived?: boolean
   subgroupsEnabled?: boolean
+  sharedExpenses?: SharedExpenseSnapshotFixture[]
+  sharedComments?: Array<{
+    id: string
+    expenseId: string
+    authorAccountId: string | null
+    authorName: string
+    authorImage?: string | null
+    text: string
+    createdAt?: Date
+  }>
   bulkRows?: ReturnType<typeof bulkRow>[]
   totalCount?: number
   seriesRowsById?: Map<
@@ -280,12 +313,85 @@ function setupSnapshotMocks(args: {
     status: 'ACTIVE',
     ledgerParticipant: { id: 'lp-self' },
   }
+  const groupType = args.groupType ?? 'GROUP'
+  const pendingInvite = args.pendingInvite ?? false
+  const pendingInvitation = pendingInvite
+    ? {
+        id: 'gm-inv-pending',
+        createdAt: new Date('2026-01-01T00:00:00Z'),
+        updatedAt: new Date('2026-01-01T00:00:00Z'),
+        groupId,
+        type: 'EMAIL' as const,
+        email: args.pendingInviteEmail ?? 'pending@example.com',
+        temporaryName:
+          args.pendingInviteTemporaryName === undefined
+            ? 'Pending Sam'
+            : args.pendingInviteTemporaryName,
+        label: args.pendingInviteLabel ?? null,
+        role: 'MEMBER' as const,
+        status: 'PENDING' as const,
+        acceptedAt: null,
+        revokedAt: null,
+        expiresAt: null,
+        ledgerParticipantId: 'lp-pending',
+      }
+    : null
+  const memberRow = {
+    id: 'gm-self',
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+    updatedAt: new Date('2026-01-01T00:00:00Z'),
+    groupId,
+    accountId,
+    role: args.role ?? 'MEMBER',
+    status: 'ACTIVE',
+    joinedAt: new Date('2026-01-01T00:00:00Z'),
+    leftAt: null,
+    account: { id: accountId, name: 'Alice', image: null },
+    ledgerParticipant: {
+      id: 'lp-self',
+      ledgerId,
+      groupMemberId: 'gm-self',
+      kind: 'ACCOUNT_MEMBER',
+      displayName: null,
+      removedAt: null,
+    },
+  }
+  const otherMemberRow = {
+    id: 'gm-other',
+    createdAt: new Date('2026-01-01T00:00:00Z'),
+    updatedAt: new Date('2026-01-01T00:00:00Z'),
+    groupId,
+    accountId: 'acct-other',
+    role: 'MEMBER',
+    status: 'ACTIVE',
+    joinedAt: new Date('2026-01-01T00:00:00Z'),
+    leftAt: null,
+    account: { id: 'acct-other', name: 'Bob', image: null },
+    ledgerParticipant: {
+      id: 'lp-other',
+      ledgerId,
+      groupMemberId: 'gm-other',
+      kind: 'ACCOUNT_MEMBER',
+      displayName: null,
+      removedAt: null,
+    },
+  }
   const groupRow = {
     id: groupId,
     ledgerId,
+    groupType,
     archived: args.archived ?? false,
     subgroupsEnabled: args.subgroupsEnabled ?? false,
+    friendPairKey:
+      groupType === 'FRIEND' && !pendingInvite ? `acct-self:acct-other` : null,
     ledger: { id: ledgerId, currency: '$', currencyCode: 'USD' },
+    members: pendingInvite
+      ? [{ accountId, ledgerParticipant: { id: 'lp-self' } }]
+      : [
+          { accountId, ledgerParticipant: { id: 'lp-self' } },
+          { accountId: 'acct-other', ledgerParticipant: { id: 'lp-other' } },
+        ],
+    invitations: pendingInvitation ? [pendingInvitation] : [],
   }
   const fullGroup = {
     id: groupId,
@@ -293,59 +399,19 @@ function setupSnapshotMocks(args: {
     information: null,
     archived: args.archived ?? false,
     createdAt: new Date('2026-01-01T00:00:00Z'),
-    groupType: 'GROUP',
+    groupType,
     defaultSettlementView: 'DIRECT',
     ledgerId,
-    friendPairKey: null,
+    friendPairKey:
+      groupType === 'FRIEND' && !pendingInvite ? `acct-self:acct-other` : null,
     ledger: {
       id: ledgerId,
       currency: '$',
       currencyCode: 'USD',
       createdAt: new Date('2026-01-01T00:00:00Z'),
     },
-    members: [
-      {
-        id: 'gm-self',
-        createdAt: new Date('2026-01-01T00:00:00Z'),
-        updatedAt: new Date('2026-01-01T00:00:00Z'),
-        groupId,
-        accountId,
-        role: args.role ?? 'MEMBER',
-        status: 'ACTIVE',
-        joinedAt: new Date('2026-01-01T00:00:00Z'),
-        leftAt: null,
-        account: { id: accountId, name: 'Alice', image: null },
-        ledgerParticipant: {
-          id: 'lp-self',
-          ledgerId,
-          groupMemberId: 'gm-self',
-          kind: 'ACCOUNT_MEMBER',
-          displayName: null,
-          removedAt: null,
-        },
-      },
-      {
-        id: 'gm-other',
-        createdAt: new Date('2026-01-01T00:00:00Z'),
-        updatedAt: new Date('2026-01-01T00:00:00Z'),
-        groupId,
-        accountId: 'acct-other',
-        role: 'MEMBER',
-        status: 'ACTIVE',
-        joinedAt: new Date('2026-01-01T00:00:00Z'),
-        leftAt: null,
-        account: { id: 'acct-other', name: 'Bob', image: null },
-        ledgerParticipant: {
-          id: 'lp-other',
-          ledgerId,
-          groupMemberId: 'gm-other',
-          kind: 'ACCOUNT_MEMBER',
-          displayName: null,
-          removedAt: null,
-        },
-      },
-    ],
-    invitations: [],
+    members: pendingInvite ? [memberRow] : [memberRow, otherMemberRow],
+    invitations: pendingInvitation ? [pendingInvitation] : [],
   }
 
   prismaMock.groupMember.findUnique.mockResolvedValue(member as never)
@@ -356,7 +422,16 @@ function setupSnapshotMocks(args: {
     if (q.include?.members) return fullGroup as never
     return groupRow as never
   })
-  prismaMock.groupInvitation.findMany.mockResolvedValue([] as never)
+  prismaMock.groupInvitation.findMany.mockResolvedValue(
+    (pendingInvitation
+      ? [
+          {
+            ...pendingInvitation,
+            ledgerParticipant: { id: 'lp-pending', displayName: null },
+          },
+        ]
+      : []) as never,
+  )
   prismaMock.ledgerParticipant.findMany.mockImplementation(
     async (query: unknown) => {
       const q = query as {
@@ -376,7 +451,7 @@ function setupSnapshotMocks(args: {
     },
   )
   prismaMock.accountGroupPreference.findMany.mockResolvedValue([] as never)
-  prismaMock.groupMember.findMany.mockResolvedValue([
+  const membershipRows = [
     {
       groupId,
       role: args.role ?? 'MEMBER',
@@ -387,7 +462,7 @@ function setupSnapshotMocks(args: {
         information: null,
         archived: args.archived ?? false,
         createdAt: new Date('2026-01-01T00:00:00Z'),
-        groupType: 'GROUP',
+        groupType,
         friendPairKey: null,
         offlineContentRevision: 7n,
         ledger: {
@@ -403,25 +478,113 @@ function setupSnapshotMocks(args: {
         ],
       },
     },
-  ] as never)
+  ]
+  prismaMock.groupMember.findMany.mockResolvedValue(membershipRows as never)
+  prismaMock.group.findMany.mockImplementation(async (query: unknown) => {
+    const q = query as { select?: Record<string, unknown> }
+    if (q.select && 'invitations' in q.select) {
+      return (
+        pendingInvitation
+          ? [
+              {
+                id: groupId,
+                invitations: [
+                  {
+                    type: pendingInvitation.type,
+                    email: pendingInvitation.email,
+                    temporaryName: pendingInvitation.temporaryName,
+                    label: pendingInvitation.label,
+                  },
+                ],
+              },
+            ]
+          : []
+      ) as never
+    }
+    return membershipRows as never
+  })
 
   prismaMock.expense.count.mockResolvedValue(totalCount as never)
   // New snapshot sections default to empty; individual tests override via
   // the fixture params above.
-  prismaMock.expenseComment.findMany.mockResolvedValue(
-    (args.comments ?? []).map((comment) => ({
-      id: comment.id,
-      expenseId: comment.expenseId,
-      authorAccountId: comment.authorAccountId,
-      authorName: comment.authorName,
-      authorAccount:
-        comment.authorImage !== undefined
-          ? { image: comment.authorImage }
-          : null,
-      text: comment.text,
-      createdAt: comment.createdAt ?? new Date('2026-06-02T00:00:00Z'),
-    })) as never,
+  const toCommentRow = (comment: {
+    id: string
+    expenseId: string
+    authorAccountId: string | null
+    authorName: string
+    authorImage?: string | null
+    text: string
+    createdAt?: Date
+  }) => ({
+    id: comment.id,
+    expenseId: comment.expenseId,
+    authorAccountId: comment.authorAccountId,
+    authorName: comment.authorName,
+    authorAccount:
+      comment.authorImage !== undefined ? { image: comment.authorImage } : null,
+    text: comment.text,
+    createdAt: comment.createdAt ?? new Date('2026-06-02T00:00:00Z'),
+  })
+  prismaMock.expenseComment.findMany.mockImplementation(
+    async (query: unknown) => {
+      const q = query as {
+        where?: { expenseId?: { in?: string[] } }
+      }
+      if (q.where?.expenseId?.in) {
+        const ids = new Set(q.where.expenseId.in)
+        return (args.sharedComments ?? [])
+          .filter((comment) => ids.has(comment.expenseId))
+          .map(toCommentRow) as never
+      }
+      return (args.comments ?? []).map(toCommentRow) as never
+    },
   )
+  prismaMock.sharedExpense.findMany.mockImplementation(
+    async (query: unknown) => {
+      const q = query as { select?: Record<string, unknown> }
+      // Balance projection query includes fxSnapshots; detail query does not.
+      if (q.select && 'fxSnapshots' in q.select) return [] as never
+      return (args.sharedExpenses ?? []).map((row) => {
+        const ledgerIdValue = row.ledgerId ?? `${groupId}-shared-ledger`
+        return {
+          id: row.id,
+          ledgerId: ledgerIdValue,
+          expenseId: row.expenseId,
+          createdByAccountId: row.createdByAccountId ?? accountId,
+          ledger: {
+            currency: row.currency ?? '$',
+            currencyCode: row.currencyCode ?? 'USD',
+          },
+          participants: row.participants.map((participant) => ({
+            id: `${row.id}-${participant.ledgerParticipantId}`,
+            ledgerParticipantId: participant.ledgerParticipantId,
+            accountId: participant.accountId,
+            pendingFriendGroupId: participant.pendingFriendGroupId ?? null,
+            removedAt: participant.removedAt ?? null,
+            account: participant.accountId
+              ? {
+                  id: participant.accountId,
+                  name: participant.name ?? participant.accountId,
+                  image: participant.image ?? null,
+                }
+              : null,
+            ledgerParticipant: {
+              id: participant.ledgerParticipantId,
+              displayName: participant.name ?? null,
+            },
+          })),
+          expense:
+            row.expense ??
+            (row.expenseId === null
+              ? null
+              : bulkRow(ledgerIdValue, 'lp-shared-1', ['lp-shared-1'], {
+                  id: row.expenseId,
+                })),
+        }
+      }) as never
+    },
+  )
+
   prismaMock.groupBudget.findMany.mockResolvedValue(
     (args.budgets ?? []).map((budget) => ({
       id: budget.id,
@@ -1281,5 +1444,369 @@ describe('groups.offlineSnapshot content', () => {
     expect(result.budgets).toEqual([])
     expect(result.splitPresets.presets).toEqual([])
     expect(result.subgroups).toEqual({ enabled: false, subgroups: [] })
+  })
+
+  it('snapshots authorized shared-expense details and comments for friend ledgers', async () => {
+    const sharedExpense = {
+      id: 'shared-1',
+      expenseId: 'shared-exp-1',
+      createdByAccountId: 'acct-self',
+      participants: [
+        { ledgerParticipantId: 'lp-shared-self', accountId: 'acct-self' },
+        {
+          ledgerParticipantId: 'lp-shared-peer',
+          accountId: 'acct-other',
+          name: 'Bob',
+        },
+      ],
+      expense: bulkRow(
+        'shared-ledger-1',
+        'lp-shared-self',
+        ['lp-shared-self', 'lp-shared-other'],
+        {
+          id: 'shared-exp-1',
+          title: 'Shared dinner',
+          amount: 2400,
+          documents: [
+            {
+              id: 'doc-shared',
+              fileName: 'receipt.jpg',
+              contentType: 'image/jpeg',
+              width: 800,
+              height: 600,
+            },
+          ],
+        },
+      ),
+    }
+    setupSnapshotMocks({
+      groupType: 'FRIEND',
+      sharedExpenses: [
+        sharedExpense,
+        sharedExpense,
+        {
+          id: 'shared-unauthorized',
+          expenseId: 'shared-exp-unauthorized',
+          participants: [
+            {
+              ledgerParticipantId: 'lp-removed-self',
+              accountId: 'acct-self',
+              removedAt: new Date('2026-01-01T00:00:00Z'),
+            },
+            {
+              ledgerParticipantId: 'lp-other',
+              accountId: 'acct-other',
+            },
+          ],
+        },
+        {
+          id: 'shared-draft',
+          expenseId: null,
+          participants: [
+            { ledgerParticipantId: 'lp-shared-self', accountId: 'acct-self' },
+            { ledgerParticipantId: 'lp-shared-peer', accountId: 'acct-other' },
+          ],
+        },
+      ],
+      sharedComments: [
+        {
+          id: 'shared-cmt-1',
+          expenseId: 'shared-exp-1',
+          authorAccountId: 'acct-other',
+          authorName: 'Bob',
+          text: 'Paid cash',
+          createdAt: new Date('2026-06-02T00:00:00Z'),
+        },
+        {
+          id: 'shared-cmt-2',
+          expenseId: 'shared-exp-1',
+          authorAccountId: 'acct-self',
+          authorName: 'Alice',
+          text: 'Thanks!',
+          createdAt: new Date('2026-06-03T00:00:00Z'),
+        },
+      ],
+    })
+
+    const result = await makeCaller('acct-self').offlineSnapshot({
+      groupId: 'grp-1',
+    })
+
+    expect(result.sharedExpenses).toHaveLength(1)
+    const shared = result.sharedExpenses[0]!
+    expect(shared).toMatchObject({
+      id: 'shared-1',
+      expenseId: 'shared-exp-1',
+      currency: '$',
+      currencyCode: 'USD',
+      isDraft: false,
+      createdByAccountId: 'acct-self',
+    })
+    expect(shared.participants).toEqual([
+      {
+        id: 'lp-shared-self',
+        accountId: 'acct-self',
+        name: 'acct-self',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+      {
+        id: 'lp-shared-peer',
+        accountId: 'acct-other',
+        name: 'Bob',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+    ])
+    expect(shared.expense).toMatchObject({
+      id: 'shared-exp-1',
+      title: 'Shared dinner',
+      amount: 2400,
+      createdByAccountId: 'acct-self',
+    })
+    expect(shared.expense?.documents).toEqual([
+      {
+        id: 'doc-shared',
+        fileName: 'receipt.jpg',
+        contentType: 'image/jpeg',
+        width: 800,
+        height: 600,
+      },
+    ])
+    expect(shared.comments.map((comment) => comment.id)).toEqual([
+      'shared-cmt-1',
+      'shared-cmt-2',
+    ])
+    expect(shared.comments[0]).toMatchObject({
+      body: 'Paid cash',
+      author: { accountId: 'acct-other', name: 'Bob', image: null },
+      canDelete: false,
+    })
+    expect(shared.comments[1]).toMatchObject({
+      body: 'Thanks!',
+      author: { accountId: 'acct-self', name: 'Alice', image: null },
+      canDelete: true,
+    })
+    expect(shared.activities).toEqual([])
+    expect(JSON.stringify(result)).not.toContain('https://')
+
+    const detailCall = prismaMock.sharedExpense.findMany.mock.calls
+      .map(
+        (call) =>
+          call[0] as {
+            where?: unknown
+            select?: Record<string, unknown>
+          },
+      )
+      .find((args) => !(args.select && 'fxSnapshots' in args.select))
+    expect(detailCall?.where).toEqual({
+      expenseId: { not: null },
+      AND: [
+        { participants: { some: { accountId: 'acct-self', removedAt: null } } },
+        {
+          OR: [
+            {
+              participants: {
+                some: { accountId: { in: ['acct-other'] }, removedAt: null },
+              },
+            },
+          ],
+        },
+      ],
+    })
+  })
+
+  it('keeps shared-expense details empty for non-friend groups', async () => {
+    setupSnapshotMocks({ groupType: 'GROUP', sharedExpenses: [] })
+
+    const result = await makeCaller('acct-self').offlineSnapshot({
+      groupId: 'grp-1',
+    })
+
+    expect(result.sharedExpenses).toEqual([])
+    expect(prismaMock.sharedExpense.findMany).not.toHaveBeenCalled()
+  })
+
+  it('snapshots pending-invite shared expenses with minimized fields', async () => {
+    setupSnapshotMocks({
+      groupType: 'FRIEND',
+      pendingInvite: true,
+      sharedExpenses: [
+        {
+          id: 'shared-pending',
+          expenseId: 'shared-pending-exp',
+          participants: [
+            {
+              ledgerParticipantId: 'lp-shared-self',
+              accountId: 'acct-self',
+            },
+            {
+              ledgerParticipantId: 'lp-shared-pending',
+              accountId: null,
+              name: 'Pending Sam',
+              pendingFriendGroupId: 'grp-1',
+            },
+          ],
+          expense: bulkRow(
+            'pending-shared-ledger',
+            'lp-shared-self',
+            ['lp-shared-self', 'lp-shared-pending'],
+            {
+              id: 'shared-pending-exp',
+              title: 'Pending dinner',
+              documents: [
+                {
+                  id: 'doc-pending',
+                  fileName: 'receipt.png',
+                  contentType: 'image/png',
+                  width: 100,
+                  height: 200,
+                  url: 'https://private.example.com/receipt.png',
+                } as never,
+              ],
+            },
+          ),
+        },
+        // Unrelated peer/pending participants must never enter this
+        // pending-invite snapshot even though the viewer participates.
+        {
+          id: 'shared-unrelated',
+          expenseId: 'shared-unrelated-exp',
+          participants: [
+            {
+              ledgerParticipantId: 'lp-shared-self',
+              accountId: 'acct-self',
+            },
+            {
+              ledgerParticipantId: 'lp-shared-other-pending',
+              accountId: null,
+              name: 'Other Pending',
+              pendingFriendGroupId: 'grp-other',
+            },
+          ],
+        },
+      ],
+    })
+
+    const result = await makeCaller('acct-self').offlineSnapshot({
+      groupId: 'grp-1',
+    })
+
+    expect(result.sharedExpenses).toHaveLength(1)
+    const shared = result.sharedExpenses[0]!
+    expect(shared.participants).toEqual([
+      {
+        id: 'lp-shared-self',
+        accountId: 'acct-self',
+        name: 'acct-self',
+        image: null,
+        removed: false,
+        pending: false,
+      },
+      {
+        id: 'lp-shared-pending',
+        accountId: null,
+        name: 'Pending Sam',
+        image: null,
+        removed: false,
+        pending: true,
+      },
+    ])
+    expect(Object.keys(shared.participants[1]!).sort()).toEqual(
+      ['accountId', 'id', 'image', 'name', 'pending', 'removed'].sort(),
+    )
+    expect(shared.expense?.documents).toEqual([
+      {
+        id: 'doc-pending',
+        fileName: 'receipt.png',
+        contentType: 'image/png',
+        width: 100,
+        height: 200,
+      },
+    ])
+    const serialized = JSON.stringify(shared)
+    expect(serialized).not.toContain('https://')
+    expect(serialized).not.toContain('pending@example.com')
+    expect(serialized).not.toContain('pendingFriendGroupId')
+    expect(serialized).not.toContain('fxSnapshots')
+
+    const detailCall = prismaMock.sharedExpense.findMany.mock.calls
+      .map(
+        (call) =>
+          call[0] as {
+            where?: unknown
+            select?: Record<string, unknown>
+          },
+      )
+      .find((args) => !(args.select && 'fxSnapshots' in args.select))
+    expect(detailCall?.where).toMatchObject({
+      AND: [
+        { participants: { some: { accountId: 'acct-self', removedAt: null } } },
+        {
+          OR: [
+            {
+              participants: {
+                some: { pendingFriendGroupId: 'grp-1', removedAt: null },
+              },
+            },
+          ],
+        },
+      ],
+    })
+  })
+
+  it('replaces legacy pending invite emails in offline shared expenses', async () => {
+    const legacyEmail = 'legacy-pending-offline@test.example'
+    setupSnapshotMocks({
+      groupType: 'FRIEND',
+      pendingInvite: true,
+      pendingInviteEmail: legacyEmail,
+      pendingInviteTemporaryName: null,
+      sharedExpenses: [
+        {
+          id: 'shared-legacy-pending',
+          expenseId: 'shared-legacy-pending-exp',
+          participants: [
+            {
+              ledgerParticipantId: 'lp-shared-self',
+              accountId: 'acct-self',
+            },
+            {
+              ledgerParticipantId: 'lp-shared-pending',
+              accountId: null,
+              name: legacyEmail,
+              pendingFriendGroupId: 'grp-1',
+            },
+          ],
+          expense: bulkRow(
+            'pending-shared-ledger',
+            'lp-shared-self',
+            ['lp-shared-self', 'lp-shared-pending'],
+            {
+              id: 'shared-legacy-pending-exp',
+              title: 'Legacy pending dinner',
+            },
+          ),
+        },
+      ],
+    })
+
+    const result = await makeCaller('acct-self').offlineSnapshot({
+      groupId: 'grp-1',
+    })
+
+    expect(result.sharedExpenses).toHaveLength(1)
+    expect(
+      result.sharedExpenses[0]!.participants.find(
+        (participant) => participant.id === 'lp-shared-pending',
+      ),
+    ).toMatchObject({
+      accountId: null,
+      name: 'Pending invite',
+      pending: true,
+    })
+    expect(JSON.stringify(result.sharedExpenses)).not.toContain(legacyEmail)
   })
 })

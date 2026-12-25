@@ -16,6 +16,7 @@ import {
   type OfflineExpenseDetail,
   type OfflineExpenseListItem,
   type OfflineGroupData,
+  type OfflineSharedExpense,
   type OfflineSnapshotOutput,
 } from '@spliit/api/offline-contract'
 import { expenseApiSchema } from '@spliit/domain'
@@ -34,6 +35,7 @@ export type {
   OfflineExpenseDetail,
   OfflineExpenseListItem,
   OfflineGroupData,
+  OfflineSharedExpense,
   OfflineSnapshotOutput,
 }
 

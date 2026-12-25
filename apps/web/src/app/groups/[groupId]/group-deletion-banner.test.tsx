@@ -61,6 +61,7 @@ function setGroup(
   role: 'ADMIN' | 'MEMBER' = 'ADMIN',
   scheduledDeletionAt = new Date('2099-12-31T12:00:00.000Z'),
   groupType: 'GROUP' | 'FRIEND' = 'GROUP',
+  archived = false,
 ) {
   mocks.useCurrentGroup.mockReturnValue({
     isLoading: false,
@@ -68,6 +69,7 @@ function setGroup(
     group: {
       id: 'group-1',
       groupType,
+      archived,
       scheduledDeletionAt,
       deletionRequestedById: 'acct-admin',
       members: [
@@ -140,6 +142,39 @@ describe('GroupDeletionBanner', () => {
     expect(
       screen.getByRole('button', { name: 'Cancel deletion' }),
     ).toBeVisible()
+  })
+
+  it('uses archive copy, neutral styling, and archival cancellation for pending archival', async () => {
+    setGroup('ADMIN', new Date('2099-12-31T12:00:00.000Z'), 'FRIEND', true)
+    const { user } = render(<GroupDeletionBanner />)
+
+    const banner = screen.getByTestId('group-deletion-banner')
+    expect(banner).toBeVisible()
+    expect(banner).not.toHaveClass('text-destructive')
+    expect(screen.getByText('Archive friend ledger')).toBeVisible()
+    expect(
+      screen.getByText(
+        'This friend ledger has settled shared-expense history. It becomes read-only for seven days and is then archived instead of permanently deleted, preserving its history and settlements. Either of you can cancel during that time.',
+      ),
+    ).toBeVisible()
+    const time = banner.querySelector('time')
+    expect(time).toHaveTextContent(/2099/)
+    expect(time).toHaveAttribute('dateTime', '2099-12-31T12:00:00.000Z')
+    expect(
+      screen.queryByText(/scheduled for deletion/i),
+    ).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(mocks.cancelMutate).toHaveBeenCalledWith({ groupId: 'group-1' })
+
+    await mocks.mutationOptions?.onSuccess?.(
+      { cancelled: true },
+      { groupId: 'group-1' },
+    )
+    expect(mocks.toast).toHaveBeenCalledWith({
+      description:
+        'Archiving was cancelled. Your friend ledger is active again.',
+    })
   })
 
   it('does not show cancel to a non-admin member', () => {

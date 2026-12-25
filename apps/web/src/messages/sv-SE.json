@@ -2736,8 +2736,15 @@
         "button": "Ta bort vänbalans",
         "dialog": {
           "title": "Schemalägga borttagning av vänbalansen?",
-          "description": "Din vänbalans med {name} blir skrivskyddad och tas bort permanent om sju dagar. En av er kan avbryta borttagningen innan dess."
-        }
+          "description": "Din vänbalans med {name} blir skrivskyddad och tas bort permanent om sju dagar. En av er kan avbryta borttagningen innan dess.",
+          "archiveTitle": "Schemalägga den här vänbalansen för arkivering?",
+          "archiveDescription": "Din vänbalans med {name} har en reglerad historik för delade utgifter. Den blir skrivskyddad i sju dagar och arkiveras sedan i stället för att tas bort permanent. Dess utgifter, regleringar och delade historik bevaras. Ni kan båda avbryta innan dess.",
+          "archiveKeptTitle": "Ingenting tas bort permanent",
+          "archiveKeptDescription": "Om du inte avbryter flyttas vänbalansen till Arkiverad och behåller:",
+          "archivePrompt": "Om du vill schemalägga arkivering av din vänbalans med {name} skriver du namnet exakt som det visas nedan.",
+          "archiveConfirm": "Schemalägg arkivering"
+        },
+        "sectionDescriptionArchived": "Den här vänbalansen har en reglerad historik för delade utgifter. Den blir skrivskyddad i sju dagar och arkiveras sedan i stället för att tas bort permanent, och historiken och regleringarna bevaras. Ni kan båda avbryta under den tiden."
       }
     },
     "importGroup": "Importera grupp",
@@ -2814,7 +2821,18 @@
       "deletionCancelled": "Den schemalagda borttagningen av din vänbalans med {name} har avbrutits.",
       "deletionCancelledUnnamed": "Den schemalagda borttagningen av din vänbalans har avbrutits.",
       "deletionCompleted": "Din vänbalans med {name} har tagits bort permanent.",
-      "deletionCompletedUnnamed": "Din vänbalans har tagits bort permanent."
+      "deletionCompletedUnnamed": "Din vänbalans har tagits bort permanent.",
+      "archiveCompleted": "Din vänbalans arkiverades. Dess utgifter och regleringar är fortfarande tillgängliga.",
+      "archiveCancelled": "Arkiveringen avbröts. Din vänbalans är aktiv igen."
+    },
+    "allSharedExpenses": "Alla delade utgifter",
+    "archiveSection": {
+      "friend": {
+        "title": "Arkivera vänbalans",
+        "description": "Arkivering fryser den här vänbalansen utan att ta bort historiken för delade utgifter eller regleringar. Inga nya utgifter kan läggas till eller ändras, och du kan återställa den från arkivet när som helst.",
+        "archive": "Arkivera vänbalans",
+        "unarchive": "Återställ vänbalans från arkiv"
+      }
     }
   },
   "Header": {
@@ -3415,7 +3433,8 @@
     "invalidColor": "Ange en giltig hexfärg, till exempel #1A2B3C.",
     "itemQuantityMaxDecimals": "Postens antal får ha högst 3 decimaler.",
     "itemQuantityPositive": "Postens antal måste vara större än 0.",
-    "amountPositive": "Beloppet måste vara större än noll."
+    "amountPositive": "Beloppet måste vara större än noll.",
+    "sharedSettlementNotAllowed": "Regleringsbetalningar kan inte användas i delade utgifter."
   },
   "Settings": {
     "title": "Inställningar"
@@ -3586,7 +3605,13 @@
       "uploadsWriteTitle": "Ladda upp dokument",
       "uploadsWriteDescription": "Bifoga kvittofoton och andra dokument till utgifter i dina grupper.",
       "aiScanTitle": "Skanna kvitton och röstmeddelanden",
-      "aiScanDescription": "Läsa ut utgiftsuppgifter från kvittofoton och röstinspelningar. Varje skanning räknas mot ditt kontos AI-användningsgräns, precis som när du själv skannar i Spliit Cloud."
+      "aiScanDescription": "Läsa ut utgiftsuppgifter från kvittofoton och röstinspelningar. Varje skanning räknas mot ditt kontos AI-användningsgräns, precis som när du själv skannar i Spliit Cloud.",
+      "sharedExpensesReadTitle": "Läsa delade utgifter",
+      "sharedExpensesReadDescription": "Delade utgifter som du delar direkt med vänner, inklusive belopp, datum, kategorier, deltagare och hur var och en delas.",
+      "sharedExpensesManageTitle": "Skapa och redigera delade utgifter",
+      "sharedExpensesManageDescription": "Starta delade utgifter med vänner, ändra utkast eller publicerade delade utgifter och uppdatera vilka som är med.",
+      "sharedExpensesDeleteTitle": "Ta bort delade utgifter",
+      "sharedExpensesDeleteDescription": "Ta bort delade utgifter permanent och överge utkast. Det går inte att ångra."
     },
     "login": {
       "missingTitle": "Auktoriseringsbegäran saknas",
@@ -4118,7 +4143,10 @@
     "scopeInvitationsManage": "Bjuda in personer",
     "scopeInvitationsAccept": "Gå med i grupper",
     "scopeUploadsWrite": "Ladda upp dokument",
-    "scopeAiScan": "Skanna kvitton"
+    "scopeAiScan": "Skanna kvitton",
+    "scopeSharedExpensesRead": "Läsa delade utgifter",
+    "scopeSharedExpensesManage": "Hantera delade utgifter",
+    "scopeSharedExpensesDelete": "Ta bort delade utgifter"
   },
   "PwaUpdate": {
     "waitingFailed": "Spliit Cloud kunde inte tillämpa uppdateringen.",
@@ -4759,7 +4787,8 @@
         "title": "Så här skaffar du din bankexport",
         "trigger": "Hur ska min bank-CSV se ut?"
       },
-      "otherAppImporterNote": "Importerar du utgifter från Splitwise eller en annan app? Använd <importer>gruppimporten</importer> och välj en befintlig grupp för att behålla varje utgifts ursprungliga fördelning."
+      "otherAppImporterNote": "Importerar du utgifter från Splitwise eller en annan app? Använd <importer>gruppimporten</importer> och välj en befintlig grupp för att behålla varje utgifts ursprungliga fördelning.",
+      "sharedExpenseImportHint": "Delar du en CSV med vänner? Importera raderna som delade utgifter i stället."
     }
   },
   "Sponsor": {
@@ -5276,7 +5305,10 @@
       "participants": "Deltagare",
       "removed": "Borttagen",
       "backHome": "Tillbaka till startsidan",
-      "pageTitle": "Delad utgift"
+      "pageTitle": "Delad utgift",
+      "duplicate": "Duplicera",
+      "duplicating": "Duplicerar…",
+      "duplicateError": "Kunde inte duplicera den här delade utgiften."
     },
     "form": {
       "createTitle": "Ny delad utgift",
@@ -5295,7 +5327,7 @@
     },
     "new": {
       "title": "Fördela med vänner",
-      "description": "Välj vänner som redan har en vänbalans med dig i samma valuta.",
+      "description": "Välj en vän för att lägga till en utgift direkt i deras vänbalans, eller välj flera för att dela en utgift.",
       "currencyLabel": "Valuta",
       "friendsLabel": "Vänner",
       "selectedCount": "Valda vänner: {count}",
@@ -5304,11 +5336,304 @@
       "creatingDraft": "Skapar utkast…",
       "selectAtLeastOne": "Välj minst en vän för att fortsätta.",
       "noFriendsTitle": "Inga vänner att fördela med än",
-      "noFriendsDescription": "Delade utgifter använder dina befintliga vänbalanser för en-till-en i samma valuta. Skapa en vänbalans först och kom sedan tillbaka för att fördela en utgift.",
+      "noFriendsDescription": "Delade utgifter använder dina en-till-en-vänbalanser. Skapa en vänbalans först och kom sedan tillbaka för att lägga till en utgift.",
       "createFriend": "Skapa en vänbalans",
       "loadError": "Kunde inte ladda dina vänner.",
       "retry": "Försök igen",
-      "draftError": "Kunde inte starta den delade utgiften."
+      "draftError": "Kunde inte starta den delade utgiften.",
+      "addFriend": "Lägg till vän",
+      "searchPlaceholder": "Sök vänner",
+      "searchLabel": "Sök vänner",
+      "clearSearch": "Rensa sökning",
+      "noSearchResults": "Inga vänner matchar \"{query}\".",
+      "showAllFriends": "Visa alla vänner",
+      "invited": "Inbjuden",
+      "recentTitle": "Senaste kombinationerna",
+      "expenseCurrencyLabel": "Utgiftens valuta",
+      "directLedgerHint": "Den här utgiften registreras direkt i din vänbalans med {name}."
+    },
+    "sharedBadge": "Delad",
+    "pendingInvite": "Väntande inbjudan",
+    "all": {
+      "title": "Delade utgifter",
+      "description": "Varje utgift du delar med vänner, på ett ställe.",
+      "searchPlaceholder": "Sök delade utgifter…",
+      "searchLabel": "Sök delade utgifter",
+      "clearSearch": "Rensa sökning",
+      "loadError": "Kunde inte läsa in delade utgifter.",
+      "retry": "Försök igen",
+      "emptyFiltered": "Inga delade utgifter matchar din sökning.",
+      "empty": "Inga delade utgifter än.",
+      "emptyDescription": "Dela en utgift med vänner så visas den här."
+    },
+    "fx": {
+      "title": "Omräknade skulder",
+      "description": "Kurser låses när du sparar. Granska varje målvaluta innan du fortsätter.",
+      "rate": "1 {from} = {rate} {to}",
+      "rateDate": "Kursdatum {date}",
+      "lookupDate": "Uppslagsdatum {date}",
+      "convertedTo": "omräknat till {amount}",
+      "manualRequired": "Ange en manuell kurs för {code} för att fortsätta.",
+      "manualUnavailable": "Ingen vänbalans för målvalutan är känd än. Försök igen när kursleverantören är nåbar.",
+      "destination": {
+        "none": "Ingen vänbalans för paret än",
+        "noneDescription": "Den här skulden stannar i den delade balansen tills vänbalansen för paret finns."
+      },
+      "manualRateLabel": "Manuell kurs för {code}",
+      "manualRateHint": "Lämna tomt för att använda den aktuella kursen.",
+      "manualRateInvalid": "Ange en kurs större än noll.",
+      "resetRate": "Återställ",
+      "resetRateAria": "Återställ kursen för {code}",
+      "loading": "Uppdaterar omräkning…",
+      "loadingInitial": "Läser in omräknade skulder…",
+      "previousPreview": "Föregående förhandsgranskning",
+      "offline": "Återanslut för att förhandsgranska omräknade skulder. Kurser kontrolleras innan du kan spara.",
+      "invalidObligations": "Slutför en giltig fördelning för att förhandsgranska omräknade skulder.",
+      "invalidInput": "Lägg till ett utgiftsdatum och en valuta för att förhandsgranska omräknade skulder.",
+      "error": {
+        "title": "Kunde inte läsa in livekurser",
+        "provider": "Växelkursleverantören är inte tillgänglig. Försök igen eller ange en manuell kurs för målvalutan.",
+        "generic": "Kunde inte förhandsgranska omräknade skulder.",
+        "retry": "Försök igen"
+      },
+      "impact": {
+        "title": "Ändringar från den sparade versionen",
+        "description": "Jämfört med den sparade utgiften. Inget ändras förrän du sparar.",
+        "noChanges": "Inga skuld- eller kursändringar.",
+        "loading": "Läser in sparad omräkning…",
+        "debtsTitle": "Skuldändringar",
+        "ratesTitle": "Kursändringar",
+        "pair": "{from} → {to}",
+        "original": "Ursprunglig",
+        "converted": "Omräknad",
+        "before": "Sparad: {value}",
+        "after": "Ny: {value}",
+        "none": "Inte inställd",
+        "unavailable": "Kunde inte läsa in den sparade omräkningen för jämförelse.",
+        "waiting": "Väntar på den uppdaterade omräkningen för jämförelse.",
+        "status": {
+          "changed": "Ändrad",
+          "added": "Tillagd",
+          "removed": "Borttagen"
+        }
+      },
+      "pending": {
+        "badge": "Väntar på godkännande",
+        "hint": "Skapas först efter att {name} godkänner."
+      },
+      "saved": {
+        "title": "Sparade växelkurser",
+        "description": "Kurserna sparades med utgiften. Ingen livekurs slås upp."
+      },
+      "source": {
+        "market": "Marknadskurs",
+        "manual": "Manuell kurs",
+        "sameCurrency": "Samma valuta",
+        "unavailable": "Kurs ej tillgänglig"
+      },
+      "destinationPickerLabel": "Lägg till målvaluta",
+      "destinationPickerPlaceholder": "Välj en valuta",
+      "destinationPickerHint": "Välj valutan för vänbalansen som du vill konvertera till. Valutor för vänbalanser föreslås när de är tillgängliga."
+    },
+    "import": {
+      "success": "{imported} delade utgifter importerade.",
+      "importError": "Importen kunde inte slutföras.",
+      "title": "Importera delade utgifter",
+      "description": "Ta in en export från Spliit, Splitwise, Cospend, Tricount eller Settle Up i delade utgifter med vänner.",
+      "successTitle": "Importen är klar",
+      "offline": "Anslut till internet för att importera delade utgifter.",
+      "errorTitle": "Importen behöver uppmärksamhet",
+      "loadFriendsError": "Kunde inte läsa in dina vänbalanser.",
+      "fileLabel": "Exportfil",
+      "parsing": "Läser exporten…",
+      "fileHint": "CSV eller Spliit JSON. Filerna tolkas på den här enheten.",
+      "sourceLabel": "Grupp att importera",
+      "mappingTitle": "Vem är vem",
+      "mappingDescription": "Matcha varje person i filen mot dig själv eller en vänbalans. Väntande inbjudningar stöds.",
+      "choosePerson": "Välj person",
+      "you": "Du",
+      "invitedSuffix": "Inbjuden",
+      "noSelection": "Välj minst en giltig utgift.",
+      "fixSelectedRows": "Åtgärda eller avmarkera rader med problem för att importera.",
+      "done": "Klart",
+      "cancel": "Stäng",
+      "parseError": "Filen kunde inte tolkas.",
+      "duplicate": {
+        "error": "Kunde inte kontrollera dubbletter.",
+        "importAnyway": "Importera ändå",
+        "checking": "Kontrollerar dubbletter…",
+        "retry": "Försök med kontrollen igen"
+      },
+      "importing": "Importerar…",
+      "importButton": "Importera {selected} delade utgifter",
+      "missingMappings": "Matcha varje person som används av de valda utgifterna.",
+      "rowsTitle": "Utgifter att importera",
+      "rowsDescription": "Välj de utgifter som ska skapas som delade utgifter.",
+      "selectedCount": "{selected} av {total} valda",
+      "noRows": "Inga utgifter hittades i den här filen.",
+      "issues": {
+        "missingTitle": "Titeln måste vara minst två tecken.",
+        "invalidAmount": "Beloppet får inte vara noll.",
+        "invalidDate": "Datumet är ogiltigt.",
+        "settlementCategory": "Regleringsrader kan inte importeras.",
+        "missingCurrency": "Valuta saknas.",
+        "unmappedParticipant": "Matcha varje person på den här raden.",
+        "noFriend": "Matcha minst en person mot en vänbalans.",
+        "currencyMismatch": "Valutan {currency} kan inte användas med vänbalansens valuta ({friendCurrency}).",
+        "invalidShares": "Fördelningsandelarna är ogiltiga."
+      },
+      "trigger": "Importera delade utgifter"
+    },
+    "manageParticipants": {
+      "trigger": "Hantera deltagare",
+      "title": "Hantera deltagare",
+      "description": "Lägg till eller ta bort personer på den här delade utgiften. Granska de uppdaterade andelarna innan du sparar.",
+      "loading": "Läser in deltagare…",
+      "loadError": "Kunde inte läsa in deltagare.",
+      "noAccess": "Du kan inte hantera deltagare på den här delade utgiften.",
+      "retry": "Försök igen",
+      "offline": "Återanslut för att göra ändringar",
+      "currentTitle": "På den här utgiften",
+      "currentDescription": "Avmarkera alla som inte längre ska vara med i den här delade utgiften.",
+      "creatorBadge": "Skapare",
+      "pendingBadge": "Väntande inbjudan",
+      "removingBadge": "Tar bort",
+      "addedBadge": "Lägger till",
+      "restoredBadge": "Lägger tillbaka",
+      "removeLabel": "Ta bort {name}",
+      "removeShort": "Ta bort",
+      "removeAddedLabel": "Ta bort {name} från tillägg",
+      "noSearchResults": "Inga vänner matchar din sökning.",
+      "selectEveryone": "Välj alla",
+      "balanceSummary": "Betalat {paid} · Andel {share}",
+      "afterBalanceSummary": "Efter: Betalat {paid} · Andel {share}",
+      "newParticipantHint": "Ny deltagare",
+      "redirectNote": "Belopp fördelas jämnt mellan personerna du väljer.",
+      "addTitle": "Lägg till personer",
+      "addDescription": "Välj vänner som redan har en vänbalans med dig, inklusive väntande inbjudningar.",
+      "searchPlaceholder": "Sök vänner…",
+      "noFriendsTitle": "Ingen mer att lägga till",
+      "noFriendsDescription": "Alla du kan dela med är redan med på den här utgiften.",
+      "addFriendLabel": "Lägg till {name}",
+      "addPrefix": "Lägg till ",
+      "friendPendingMeta": "Väntande inbjudan · {currency}",
+      "friendMeta": "{currency}",
+      "includeAddedLabel": "Inkludera nya personer i fördelningen",
+      "includeAddedDescription": "Deras andel fördelas jämnt med den aktuella fördelningen; befintliga förhållanden förblir samma.",
+      "reallocateTitle": "Fördela om beloppen för {name}",
+      "reallocatePaidByLabel": "Betalat {amount}",
+      "reallocatePaidByHelp": "Välj vem som tar över den här betalningen. Den fördelas jämnt mellan personerna du väljer.",
+      "reallocatePaidForLabel": "Andel {amount}",
+      "reallocatePaidForHelp": "Välj vem som får den här andelen. Den fördelas jämnt mellan personerna du väljer.",
+      "reallocateTargetsLegend": "Välj mottagare",
+      "preview": "Förhandsgranska ändringar",
+      "previewing": "Förhandsgranskar…",
+      "save": "Spara ändringar",
+      "saving": "Sparar…",
+      "cancel": "Avbryt",
+      "previewReady": "Andelarna är redo att sparas.",
+      "previewBlocked": "Slutför omfördelningarna innan du sparar.",
+      "previewHint": "Förhandsgranska ändringar för att se de exakta uppdaterade andelarna innan du sparar.",
+      "previewError": "Kunde inte förhandsgranska de här ändringarna.",
+      "saveError": "Kunde inte spara deltagarändringar.",
+      "saved": "Deltagare uppdaterade.",
+      "conflict": "Den här delade utgiften ändrades medan du redigerade den. Stäng och öppna igen för att läsa in den senaste versionen.",
+      "noChanges": "Välj minst en person att lägga till eller ta bort.",
+      "blockers": {
+        "cannotRemoveCreator": "Du kan inte ta bort dig själv från den delade utgiften.",
+        "cannotRemoveLastParticipant": "En delad utgift behöver minst två deltagare.",
+        "paidByReallocationRequired": "Välj vem som tar över beloppet som {name} har betalat.",
+        "paidForReallocationRequired": "Välj vem som får andelen som tilldelats {name}.",
+        "duplicateReallocationInstruction": "Endast en omfördelning kan anges per deltagare.",
+        "duplicateReallocationTarget": "En mottagare kan bara förekomma en gång i en omfördelning.",
+        "emptyReallocationTargets": "Välj minst en person som ska få det omfördelade beloppet.",
+        "invalidReallocationTarget": "Välj endast återstående eller nyligen tillagda deltagare.",
+        "invalidShares": "Den resulterande andelsfördelningen är inte giltig.",
+        "unknownReallocationParticipant": "En omfördelning avser en deltagare som inte tas bort.",
+        "unknownRemovedParticipant": "En deltagare som tas bort är inte längre aktiv."
+      }
+    },
+    "recurrence": {
+      "intervalInvalid": "Ange ett upprepningsintervall från 1 till 99.",
+      "countInvalid": "Ange minst en förekomst.",
+      "endDateInvalid": "Välj ett slutdatum.",
+      "saveError": "Kunde inte spara det återkommande schemat.",
+      "actionError": "Kunde inte uppdatera det återkommande schemat.",
+      "title": "Upprepa den här utgiften",
+      "description": "Gör den här delade utgiften till ett återkommande schema.",
+      "ruleSummary": "Varje {interval} {frequency}",
+      "occurrenceCount": "Skapad: {created}",
+      "nextOccurrence": "Nästa förekomst: {date}",
+      "completedDescription": "Det här återkommande schemat har slutförts.",
+      "cancelledDescription": "Framtida förekomster är avbrutna.",
+      "creatorOnly": "Endast skaparen kan hantera det återkommande schemat.",
+      "intervalLabel": "Upprepa varje",
+      "frequencyLabel": "Frekvens",
+      "endLabel": "Slutar",
+      "countLabel": "Antal förekomster",
+      "endDateLabel": "Slutdatum",
+      "saving": "Sparar…",
+      "saveSchedule": "Spara schema",
+      "startRepeating": "Starta upprepning",
+      "cancelEdit": "Avbryt",
+      "pausing": "Pausar…",
+      "pause": "Pausa",
+      "resuming": "Återupptar…",
+      "resume": "Återuppta",
+      "editSchedule": "Redigera schema",
+      "cancelSchedule": "Avbryt schema",
+      "cancelConfirmTitle": "Avbryta det här återkommande schemat?",
+      "cancelConfirmDescription": "Befintliga förekomster finns kvar i historiken. Inga nya förekomster skapas.",
+      "cancelling": "Avbryter…",
+      "cancelConfirmAction": "Avbryt framtida förekomster",
+      "cancelConfirmKeep": "Behåll schema",
+      "endOption": {
+        "INDEFINITE": "Aldrig",
+        "COUNT": "Efter ett antal förekomster",
+        "DATE": "På ett datum"
+      },
+      "frequencyOption": {
+        "DAILY": "Dagligen",
+        "WEEKLY": "Veckovis",
+        "MONTHLY": "Månadsvis",
+        "YEARLY": "Årligen"
+      },
+      "frequencyUnit": {
+        "DAILY": "dagar",
+        "WEEKLY": "veckor",
+        "MONTHLY": "månader",
+        "YEARLY": "år"
+      },
+      "notScheduled": "Inte schemalagd",
+      "loadError": "Kunde inte läsa in det återkommande schemat.",
+      "loading": "Läser in återkommande schema…",
+      "manageDescription": "Ställ in eller hantera hur den här utgiften upprepas.",
+      "manageTitle": "Återkommande schema",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "PAUSED": "Pausad",
+        "COMPLETED": "Slutförd",
+        "CANCELLED": "Avbruten"
+      }
+    },
+    "settlementAwareness": {
+      "title": "Regleringsstatus",
+      "scopeNote": "Regleringsstatus gäller hela vänbalansen, inklusive andra delade utgifter och regleringsbetalningar. Den markerar inte den här enskilda utgiften som betald eller reglerad.",
+      "thisExpenseOwesYou": "{name} är skyldig dig {amount} för den här utgiften.",
+      "thisExpenseYouOwe": "Du är skyldig {name} {amount} för den här utgiften.",
+      "pendingBadge": "Väntande inbjudan",
+      "ledgerSettled": "Reglerat med {name} i din vänbalans.",
+      "ledgerYouOwe": "I hela din vänbalans är du skyldig {name} {amount}.",
+      "ledgerOwesYou": "I hela din vänbalans är {name} skyldig dig {amount}.",
+      "ledgerUnknown": "Regleringsstatus med {name} kan inte bekräftas än.",
+      "unknownMissingFx": "Den här utgiften kunde inte räknas om till vänbalansens valuta, så den kanske inte ingår i den balansen.",
+      "unknownProjection": "Den här utgiften återspeglas inte i den vänbalansen än, så den kanske inte ingår i den balansen.",
+      "pendingNote": "Det här är en väntande vänbalans för inbjudan.",
+      "ledgerUnavailable": "Ingen vänbalans är tillgänglig för att kontrollera reglering med {name}.",
+      "openLedger": "Öppna vänbalans",
+      "openLedgerLabel": "Öppna vänbalans med {name}",
+      "openPendingLedger": "Öppna väntande vänbalans",
+      "openPendingLedgerLabel": "Öppna väntande vänbalans med {name}"
     }
   }
 }

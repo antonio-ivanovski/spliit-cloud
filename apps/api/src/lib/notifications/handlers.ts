@@ -8,6 +8,7 @@ import {
 } from '@spliit/domain/notifications'
 
 import { getAffectedParticipantIds } from '../api/expense-activity-diff'
+import { resolveSharedExpenseRecipientAccountIds } from './shared-expense'
 import type {
   ActivityNotificationEvent,
   ActivityNotificationIntent,
@@ -105,6 +106,17 @@ async function expenseParticipantAccounts(
   event: ActivityNotificationEvent,
   client: HandlerClient,
 ): Promise<Recipient[]> {
+  if (event.sharedExpenseId) {
+    // Shared expenses have no Group: the explicit active participant list is
+    // the entire access and recipient scope. Removed participants, pending
+    // invitees (accountId null), and deleted accounts are excluded, and
+    // previous comment authors / expense split rows never widen this scope.
+    const accountIds = await resolveSharedExpenseRecipientAccountIds({
+      sharedExpenseId: event.sharedExpenseId,
+      client,
+    })
+    return accountIds.map((id) => ({ id }))
+  }
   if (isExpenseCommentEvent(event)) {
     const expenseId = event.subject?.id
     if (!expenseId) return []

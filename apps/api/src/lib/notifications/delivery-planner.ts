@@ -25,7 +25,6 @@ import {
 } from '@spliit/jobs'
 
 import { randomId } from '../api/shared'
-import { getWebBaseUrl } from '../auth/urls'
 import { resolveNotificationChannelsForIntents } from './coordinator-policy'
 import {
   deliverySnapshotV1Schema,
@@ -43,6 +42,13 @@ import {
   personalShareForRecipient,
   type PersonalExpenseShare,
 } from './personal-expense-share'
+import {
+  activityBaseLink,
+  activityExpenseLink,
+  loadActiveSharedExpenseAccounts,
+  SHARED_EXPENSE_GROUP_NAME,
+  SHARED_EXPENSE_GROUP_TYPE,
+} from './shared-expense'
 import type { ActivityNotificationEvent } from './types'
 
 type PlannerClient = Prisma.TransactionClient
@@ -289,35 +295,71 @@ async function preloadSnapshotContext(args: {
           name: string
           preference: { locale: string | null; timeZone: string | null } | null
         }>)
-  const groupRow = await tx.group.findUnique({
-    where: { id: event.groupId },
-    select: {
-      id: true,
-      name: true,
-      groupType: true,
-      members: {
-        where: { status: 'ACTIVE' },
-        select: { account: { select: { id: true, name: true } } },
-        take: 2,
-      },
-      invitations: {
-        where: { status: 'PENDING' },
-        select: { temporaryName: true },
-        take: 1,
-        orderBy: { createdAt: 'desc' },
-      },
-    },
-  })
-  // Separate count query (sequential: the planner transaction holds a single
-  // pg connection). Tolerates mocks/legacy rows that resolve without it.
-  let memberCount: number | null = null
-  try {
-    const count = await tx.groupMember.count({
-      where: { groupId: event.groupId, status: 'ACTIVE' },
+  let group: PreloadedSnapshotContext['group'] = null
+  if (event.sharedExpenseId) {
+    // Group-less shared expense: synthesize the group/member context from the
+    // active participant list so per-recipient labels and snapshots stay
+    // consistent without touching a Group row.
+    const shared = await loadActiveSharedExpenseAccounts({
+      sharedExpenseId: event.sharedExpenseId,
+      client: tx,
     })
-    if (typeof count === 'number') memberCount = count
-  } catch {
-    memberCount = null
+    group = {
+      id: shared?.id ?? event.sharedExpenseId,
+      name: SHARED_EXPENSE_GROUP_NAME,
+      groupType: SHARED_EXPENSE_GROUP_TYPE,
+      memberCount: null,
+      members: (shared?.accounts ?? []).map((account) => ({
+        account: { id: account.id, name: account.name },
+      })),
+      pendingTemporaryName: undefined,
+    }
+  } else {
+    const groupRow = await tx.group.findUnique({
+      where: { id: event.groupId },
+      select: {
+        id: true,
+        name: true,
+        groupType: true,
+        members: {
+          where: { status: 'ACTIVE' },
+          select: { account: { select: { id: true, name: true } } },
+          take: 2,
+        },
+        invitations: {
+          where: { status: 'PENDING' },
+          select: { temporaryName: true },
+          take: 1,
+          orderBy: { createdAt: 'desc' },
+        },
+      },
+    })
+    // Separate count query (sequential: the planner transaction holds a single
+    // pg connection). Tolerates mocks/legacy rows that resolve without it.
+    let memberCount: number | null = null
+    try {
+      const count = await tx.groupMember.count({
+        where: { groupId: event.groupId, status: 'ACTIVE' },
+      })
+      if (typeof count === 'number') memberCount = count
+    } catch {
+      memberCount = null
+    }
+    group = groupRow
+      ? {
+          id: groupRow.id,
+          name: groupRow.name,
+          groupType: String(groupRow.groupType),
+          memberCount,
+          members: ((groupRow as { members?: ExpenseNotificationMember[] })
+            .members ?? []) as ExpenseNotificationMember[],
+          pendingTemporaryName: (
+            groupRow as {
+              invitations?: Array<{ temporaryName: string | null }>
+            }
+          ).invitations?.[0]?.temporaryName as string | undefined,
+        }
+      : null
   }
 
   const accountsById = new Map<
@@ -337,21 +379,6 @@ async function preloadSnapshotContext(args: {
       timeZone: account.preference?.timeZone ?? null,
     })
   }
-  const group = groupRow
-    ? {
-        id: groupRow.id,
-        name: groupRow.name,
-        groupType: String(groupRow.groupType),
-        memberCount,
-        members: ((groupRow as { members?: ExpenseNotificationMember[] })
-          .members ?? []) as ExpenseNotificationMember[],
-        pendingTemporaryName: (
-          groupRow as {
-            invitations?: Array<{ temporaryName: string | null }>
-          }
-        ).invitations?.[0]?.temporaryName as string | undefined,
-      }
-    : null
 
   let expense: PreloadedSnapshotContext['expense'] = null
   const snapshotKind = pickSnapshotKind(event)
@@ -434,7 +461,7 @@ async function preloadSnapshotContext(args: {
         }
       : null
     if (expense && needsEnrichment && row) {
-      expenseShares = await loadExpenseShares(tx, row)
+      expenseShares = await loadExpenseShares(tx, row, event.sharedExpenseId)
       if (expenseShares) {
         await topUpPayerAccountNames(tx, expenseShares, accountsById)
         const payers = resolveExpensePayers(expenseShares, accountsById)
@@ -482,6 +509,7 @@ async function loadExpenseShares(
       paidFor: Array<{ ledgerParticipantId: string; shares: number }>
     } | null
   },
+  sharedExpenseId?: string,
 ): Promise<PreloadedSnapshotContext['expenseShares']> {
   try {
     const participantIds = new Set<string>()
@@ -497,17 +525,40 @@ async function loadExpenseShares(
       participantIds.add(entry.ledgerParticipantId)
     }
     if (participantIds.size === 0) return null
-    const participants = await tx.ledgerParticipant.findMany({
-      where: { id: { in: [...participantIds] } },
-      select: { id: true, groupMember: { select: { accountId: true } } },
-    })
     const participantIdByAccountId = new Map<string, string>()
-    for (const participant of participants) {
-      if (participant.groupMember) {
-        participantIdByAccountId.set(
-          participant.groupMember.accountId,
-          participant.id,
-        )
+    if (sharedExpenseId) {
+      // Shared-expense ledger participants have no GroupMember; link them to
+      // accounts through the explicit shared participant rows instead.
+      const sharedParticipants =
+        (await tx.sharedExpenseParticipant.findMany({
+          where: {
+            sharedExpenseId,
+            removedAt: null,
+            accountId: { not: null },
+            ledgerParticipantId: { in: [...participantIds] },
+          },
+          select: { ledgerParticipantId: true, accountId: true },
+        })) ?? []
+      for (const participant of sharedParticipants) {
+        if (participant.accountId) {
+          participantIdByAccountId.set(
+            participant.accountId,
+            participant.ledgerParticipantId,
+          )
+        }
+      }
+    } else {
+      const participants = await tx.ledgerParticipant.findMany({
+        where: { id: { in: [...participantIds] } },
+        select: { id: true, groupMember: { select: { accountId: true } } },
+      })
+      for (const participant of participants) {
+        if (participant.groupMember) {
+          participantIdByAccountId.set(
+            participant.groupMember.accountId,
+            participant.id,
+          )
+        }
       }
     }
     const balances = getBalances([
@@ -709,7 +760,7 @@ function buildSnapshot(args: {
           : {}),
       }
     : { id: event.groupId, name: '', type: 'GROUP' }
-  const baseLink = `${getWebBaseUrl()}/groups/${event.groupId}`
+  const baseLink = activityBaseLink(event)
   const kind = pickSnapshotKind(event)
   const hasViewableExpense =
     kind === 'expense_created' ||
@@ -718,9 +769,10 @@ function buildSnapshot(args: {
     kind === 'recurring_created' ||
     kind === 'recurring_occurrence' ||
     kind === 'settlement'
-  const link =
-    hasViewableExpense && expense
-      ? `${baseLink}/expenses/${encodeURIComponent(expense.id)}`
+  const link = event.sharedExpenseId
+    ? baseLink
+    : hasViewableExpense && expense
+      ? activityExpenseLink(event, expense.id)
       : baseLink
   const unsubscribeCategory = category
   // Per-recipient share for the "how much you owe" line. Only
@@ -1120,6 +1172,36 @@ function pushBodyForSnapshot(args: {
   } = args
   const withPersonal = (body: string) =>
     truncatePushBody(personalSuffix ? `${body} · ${personalSuffix}` : body)
+  if (kind === 'expense_comment') {
+    const title =
+      expense?.description ||
+      (parsed && parsed.kind === 'expense_comment'
+        ? parsed.expenseTitle
+        : 'expense')
+    const excerpt =
+      parsed && parsed.kind === 'expense_comment'
+        ? (parsed.excerpt?.trim() ?? '')
+        : ''
+    const groupPart = groupDisplayName ? ` in ${groupDisplayName}` : ''
+    const excerptPart = excerpt ? `: "${excerpt}"` : ''
+    return withPersonal(
+      `${actorLabel} commented on "${title}"${groupPart}${excerptPart}`,
+    )
+  }
+  if (kind === 'expense_deleted') {
+    const title =
+      expense?.description ||
+      (parsed && parsed.kind === 'expense' ? parsed.title : undefined) ||
+      'expense'
+    const stoppedSuffix =
+      parsed && parsed.kind === 'expense' && parsed.stopped
+        ? ' and the recurrence was stopped'
+        : ''
+    const groupPart = groupDisplayName ? ` from ${groupDisplayName}` : ''
+    return withPersonal(
+      `${actorLabel} removed "${title}"${groupPart}${stoppedSuffix}`,
+    )
+  }
   if (
     kind === 'expense_created' ||
     kind === 'recurring_created' ||

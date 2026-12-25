@@ -25,7 +25,7 @@ import type { DiffableGroup } from './group-activity-diff'
 import { getGroupChangeSummary } from './group-activity-diff'
 import { accountSummarySelect } from './selects/account-summary'
 import { randomId } from './shared'
-import { friendGroupParticipatesInSharedExpense } from './shared-expenses/access'
+import { friendGroupHasActiveSharedExpense } from './shared-expenses/access'
 
 /**
  * Create a cloud group with its accounting Ledger. The current account is added
@@ -175,12 +175,12 @@ export async function updateGroup(
       }
       if (
         existingGroup.groupType === GroupType.FRIEND &&
-        (await friendGroupParticipatesInSharedExpense(tx, groupId))
+        (await friendGroupHasActiveSharedExpense(tx, groupId))
       ) {
         throw new TRPCError({
           code: 'PRECONDITION_FAILED',
           message:
-            'Cannot change the currency of a friend ledger with active shared expenses.',
+            'Cannot change the currency of a friend ledger with active shared obligations. Use the currency swap flow to redenominate them explicitly.',
         })
       }
     }

@@ -62,6 +62,9 @@ export const DELETED_MEMBER_DISPLAY_NAME = 'Deleted member'
 /** Prefix for denormalized creator references that cannot be nulled. */
 export const DELETED_ACCOUNT_MARKER_PREFIX = 'deleted:'
 
+/** Non-personal placeholder stored in erased invitation/request snapshots. */
+const DELETED_ACCOUNT_EMAIL = 'deleted@account.placeholder.local'
+
 export function deletedAccountMarker(accountId: string): string {
   return `${DELETED_ACCOUNT_MARKER_PREFIX}${accountId}`
 }
@@ -629,7 +632,13 @@ async function executeLockedAccountDeletion(
         generation: generation ?? null,
         status: 'EXECUTING',
       },
-      data: { status: 'EXECUTED', executedAt: now },
+      data: {
+        status: 'EXECUTED',
+        executedAt: now,
+        emailSnapshot: DELETED_ACCOUNT_EMAIL,
+        displayNameSnapshot: DELETED_MEMBER_DISPLAY_NAME,
+        displayNameOverride: null,
+      },
     })
     return { executed: false, reason: 'account-gone' }
   }
@@ -648,7 +657,16 @@ async function executeLockedAccountDeletion(
 
   await prisma.accountDeletionRequest.update({
     where: { accountId, generation: generation ?? null, status: 'EXECUTING' },
-    data: { status: 'EXECUTED', executedAt: now, jobId: null },
+    data: {
+      status: 'EXECUTED',
+      executedAt: now,
+      jobId: null,
+      // The request row remains as a non-personal tombstone; personal
+      // snapshots are no longer needed once execution has completed.
+      emailSnapshot: DELETED_ACCOUNT_EMAIL,
+      displayNameSnapshot: DELETED_MEMBER_DISPLAY_NAME,
+      displayNameOverride: null,
+    },
   })
 
   const recipient = request.emailSnapshot
@@ -672,6 +690,11 @@ async function runDeletionSteps(
   const now = new Date()
   await exitGroups(accountId, settleBalances)
   await revokePendingSentInvitations(accountId, now)
+  await revokeReceivedInvitations({
+    email: request.emailSnapshot,
+    replacementName,
+    now,
+  })
   const commentIds = await scrubAuthoredContent(accountId, replacementName)
   // Scrub membership subjects and invitation labels before detaching links.
   await scrubActivityAttribution(accountId, commentIds, replacementName)
@@ -815,11 +838,125 @@ async function revokePendingSentInvitations(
 }
 
 /**
+ * Pending invitations addressed to the erased account are revoked instead of
+ * staying claimable by a future account that reuses the same address. Any
+ * invitation history still carrying the address is anonymized to the same
+ * non-personal placeholder; pre-accept ledger participants are converted to the
+ * erased-member label without touching their expense shares.
+ */
+async function revokeReceivedInvitations(args: {
+  email: string
+  replacementName: string
+  now: Date
+}): Promise<void> {
+  const { email, replacementName, now } = args
+  if (!email) return
+  const pending =
+    (await prisma.groupInvitation.findMany({
+      where: {
+        email: { equals: email, mode: 'insensitive' },
+        status: GroupInvitationStatus.PENDING,
+      },
+      select: { id: true, groupId: true, ledgerParticipantId: true },
+    })) ?? []
+  const pendingLedgerParticipantIds = pending
+    .map((invitation) => invitation.ledgerParticipantId)
+    .filter((id): id is string => id != null)
+  if (pendingLedgerParticipantIds.length > 0) {
+    await prisma.ledgerParticipant.updateMany({
+      where: { id: { in: pendingLedgerParticipantIds } },
+      data: {
+        kind: 'UNLINKED_PARTICIPANT',
+        displayName: replacementName,
+        groupMemberId: null,
+        removedAt: now,
+      },
+    })
+  }
+  const pendingGroupIds = [...new Set(pending.map((entry) => entry.groupId))]
+  if (pendingGroupIds.length > 0) {
+    const pendingSharedParticipants =
+      (await prisma.sharedExpenseParticipant.findMany({
+        where: {
+          pendingFriendGroupId: { in: pendingGroupIds },
+          removedAt: null,
+        },
+        select: { id: true, ledgerParticipantId: true },
+      })) ?? []
+    if (pendingSharedParticipants.length > 0) {
+      await prisma.ledgerParticipant.updateMany({
+        where: {
+          id: {
+            in: pendingSharedParticipants.map(
+              (participant) => participant.ledgerParticipantId,
+            ),
+          },
+        },
+        data: {
+          kind: 'UNLINKED_PARTICIPANT',
+          displayName: replacementName,
+          groupMemberId: null,
+          removedAt: now,
+        },
+      })
+      await prisma.sharedExpenseParticipant.updateMany({
+        where: {
+          id: {
+            in: pendingSharedParticipants.map((participant) => participant.id),
+          },
+        },
+        data: {
+          accountId: null,
+          pendingFriendGroupId: null,
+          removedAt: now,
+        },
+      })
+    }
+  }
+  if (pending.length > 0) {
+    const pendingInvitationIds = pending.map((entry) => entry.id)
+    const replacement = Prisma.sql`to_jsonb(${replacementName}::text)`
+    await prisma.$executeRaw`
+      UPDATE "Activity"
+      SET "data" = jsonb_set("data", '{displayLabel}', ${replacement})
+      WHERE "subjectType" = 'INVITATION'
+        AND "subjectId" IN (${Prisma.join(pendingInvitationIds)})
+        AND "data" ? 'displayLabel'
+    `
+    await prisma.groupInvitation.updateMany({
+      where: { id: { in: pendingInvitationIds } },
+      data: {
+        status: GroupInvitationStatus.REVOKED,
+        revokedAt: now,
+        ledgerParticipantId: null,
+        email: DELETED_ACCOUNT_EMAIL,
+        temporaryName: replacementName,
+        label: null,
+      },
+    })
+  }
+  await prisma.groupInvitation.updateMany({
+    where: { email: { equals: email, mode: 'insensitive' } },
+    data: {
+      email: DELETED_ACCOUNT_EMAIL,
+      temporaryName: replacementName,
+      label: null,
+    },
+  })
+}
+
+/**
  * Convert every participant backed by the account's memberships into a
  * name-only row. Splits and balances keep pointing at the participant, so other
  * members' books are untouched — only the account link is severed. Also
  * detaches split presets and subgroup links the leave flow would have removed
  * (covers archived groups that could not be left).
+ *
+ * Shared-expense obligations involving the erased account are released from
+ * pair-ledger projections by marking the shared participant removed (never by
+ * reassigning its shares to another account) while the canonical shared
+ * expense, its shares, and its anonymized ledger participant remain preserved.
+ * No native settlement rows are fabricated for synthetic shared obligations.
  */
 async function migrateParticipants(
   accountId: string,
@@ -853,7 +990,7 @@ async function migrateParticipants(
     })
     await prisma.sharedExpenseParticipant.updateMany({
       where: { accountId },
-      data: { accountId: null, removedAt: now },
+      data: { accountId: null, pendingFriendGroupId: null, removedAt: now },
     })
   }
   if (participants.length > 0) {
@@ -862,7 +999,7 @@ async function migrateParticipants(
     await prisma.groupInvitation.updateMany({
       where: { ledgerParticipantId: { in: participants.map(({ id }) => id) } },
       data: {
-        email: 'deleted@account.placeholder.local',
+        email: DELETED_ACCOUNT_EMAIL,
         temporaryName: replacementName,
       },
     })

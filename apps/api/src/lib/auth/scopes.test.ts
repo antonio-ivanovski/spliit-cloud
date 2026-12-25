@@ -67,6 +67,31 @@ describe('scope catalogue', () => {
     expect(DESTRUCTIVE_SCOPES).toContain(SPLIIT_SCOPES.budgetsDelete)
   })
 
+  it('keeps shared-expense scopes explicit and out of existing grants', () => {
+    for (const scope of [
+      SPLIIT_SCOPES.sharedExpensesRead,
+      SPLIIT_SCOPES.sharedExpensesManage,
+      SPLIIT_SCOPES.sharedExpensesDelete,
+    ]) {
+      expect(DEFAULT_CLIENT_SCOPES).not.toContain(scope)
+      expect(API_RESOURCE_DISCOVERY_SCOPES).not.toContain(scope)
+      expect(ALL_SCOPES).toContain(scope)
+    }
+    expect(DESTRUCTIVE_SCOPES).toContain(SPLIIT_SCOPES.sharedExpensesDelete)
+    expect(
+      hasScope(
+        ['spliit:groups:read', ASSISTANT_WRITE_SCOPE],
+        SPLIIT_SCOPES.sharedExpensesRead,
+      ),
+    ).toBe(false)
+    expect(
+      hasScope(
+        [SPLIIT_SCOPES.expensesManage, SPLIIT_SCOPES.expensesDelete],
+        SPLIIT_SCOPES.sharedExpensesRead,
+      ),
+    ).toBe(false)
+  })
+
   it('keeps the read scope the MCP assistant already requests', () => {
     expect(DEFAULT_CLIENT_SCOPES).toContain(SPLIIT_SCOPES.groupsRead)
   })
@@ -128,6 +153,23 @@ describe('expandScopes', () => {
     expect(expanded.has(SPLIIT_SCOPES.groupsDelete)).toBe(false)
   })
 
+  it('treats shared-expense manage and delete as implying shared-expense read only', () => {
+    for (const scope of [
+      SPLIIT_SCOPES.sharedExpensesManage,
+      SPLIIT_SCOPES.sharedExpensesDelete,
+    ]) {
+      const expanded = expandScopes([scope])
+      expect(expanded.has(SPLIIT_SCOPES.sharedExpensesRead)).toBe(true)
+      expect(expanded.has(SPLIIT_SCOPES.groupsRead)).toBe(false)
+      expect(expanded.has(SPLIIT_SCOPES.expensesRead)).toBe(false)
+    }
+    expect(
+      expandScopes([SPLIIT_SCOPES.sharedExpensesManage]).has(
+        SPLIIT_SCOPES.sharedExpensesDelete,
+      ),
+    ).toBe(false)
+  })
+
   it('treats budget manage and delete as implying budget read only', () => {
     for (const scope of [
       SPLIIT_SCOPES.budgetsManage,
@@ -178,6 +220,11 @@ describe('scopesSatisfying', () => {
       SPLIIT_SCOPES.groupsRead,
       SPLIIT_SCOPES.groupsManage,
       SPLIIT_SCOPES.groupsDelete,
+    ])
+    expect(scopesSatisfying(SPLIIT_SCOPES.sharedExpensesRead)).toEqual([
+      SPLIIT_SCOPES.sharedExpensesRead,
+      SPLIIT_SCOPES.sharedExpensesManage,
+      SPLIIT_SCOPES.sharedExpensesDelete,
     ])
   })
 

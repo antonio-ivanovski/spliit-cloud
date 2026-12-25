@@ -552,6 +552,173 @@ describe('EmailDeliverySenderImpl', () => {
     }
   })
 
+  it('renders an archive-scheduled deletion notice without permanent-deletion claims', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-02T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+        memberCount: 2,
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'scheduled',
+      archive: true,
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        participants: [
+          { name: 'Alice', netBalance: 2500 },
+          { name: 'Bob', netBalance: -2500, isSelf: true },
+        ],
+      },
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-archive-scheduled',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] Archival scheduled for your friend ledger with Alice',
+    )
+    expect(message.html).toContain('Archival scheduled')
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain(
+        'Alice scheduled your friend ledger with Alice to be archived on or after',
+      )
+      expect(body).toContain(
+        'Its shared history and settlements will be preserved.',
+      )
+      expect(body).toContain(
+        'The friend ledger is read-only while archival is pending. Either of you can cancel the archival from Settings before it runs.',
+      )
+      expect(body).toContain(
+        'Archiving the friend ledger does not settle these balances',
+      )
+      expect(body).toContain('before it is archived.')
+      expect(body).toContain(
+        'Before archival, you can export the friend ledger',
+      )
+      expect(body).toContain('View friend ledger')
+      expect(body).not.toContain('permanently')
+      expect(body).not.toContain('Deletion scheduled')
+      expect(body).not.toContain('Deleting the friend ledger')
+    }
+  })
+
+  it('renders an archive-cancelled deletion notice without permanent-deletion claims', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-05T12:00:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'cancelled',
+      archive: true,
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-archive-cancelled',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] Archival cancelled for your friend ledger with Alice',
+    )
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain(
+        'Alice cancelled the scheduled archival of your friend ledger with Alice. The friend ledger is active again and nothing was archived or deleted.',
+      )
+      expect(body).toContain('View friend ledger')
+      expect(body).not.toContain('permanently')
+      expect(body).not.toContain('Deletion cancelled')
+    }
+  })
+
+  it('renders the final archived notice with preserved-history copy and no deletion claim', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      email: 'bob@example.com',
+      emailVerified: true,
+    } as never)
+    const snapshot = deliverySnapshotV1Schema.parse({
+      version: 1,
+      kind: 'group_deletion',
+      category: 'GROUP_DELETION',
+      occurredAt: '2026-07-10T08:30:00.000Z',
+      actor: { id: 'acct-alice', name: 'Alice', type: 'ACCOUNT' },
+      recipient: { accountId: 'acct-bob', displayName: 'Bob' },
+      group: {
+        id: 'grp-1',
+        name: '',
+        type: 'FRIEND',
+        displayName: 'your friend ledger with Alice',
+      },
+      link: 'http://localhost:3000/groups/grp-1',
+      event: 'archived',
+      archive: true,
+      scheduledDeletionAt: '2026-07-09T12:00:00.000Z',
+      balances: {
+        currencyCode: 'EUR',
+        participants: [
+          { name: 'Alice', netBalance: 2500 },
+          { name: 'Bob', netBalance: -2500, isSelf: true },
+        ],
+      },
+    })
+
+    await emailSender.send({
+      deliveryId: 'delivery-group-deletion-archive-final',
+      snapshot,
+      recipientAccountId: 'acct-bob',
+    })
+
+    const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe(
+      '[Spliit Cloud] Your friend ledger with Alice was archived',
+    )
+    expect(message.html).toContain('Friend ledger archived')
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain('Alice archived your friend ledger with Alice on')
+      expect(body).toContain('Its history and settlements are preserved.')
+      expect(body).toContain(
+        'These balances were not settled automatically when the friend ledger was archived.',
+      )
+      expect(body).toContain('View friend ledger')
+      expect(body).toContain('http://localhost:3000/groups/grp-1')
+      expect(body).not.toContain('permanently deleted')
+      expect(body).not.toContain('was deleted')
+      expect(body).not.toContain('View your friends')
+    }
+  })
+
   it('renders multi-currency balance sections and warns when converted totals are zero', async () => {
     prismaMock.user.findUnique.mockResolvedValue({
       email: 'bob@example.com',

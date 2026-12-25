@@ -8,6 +8,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useLocale } from '@/i18n/react'
 import { detectDeviceTimeZone } from '@/lib/account-preferences'
+import {
+  isSharedExpenseAccessDeniedError,
+  useOfflineSharedExpenseComments,
+} from '@/lib/offline/read-hooks'
 import { isOfflineWriteError } from '@/lib/offline/write-guard'
 import { usePwaUpdateBlocker } from '@/lib/pwa-update-blockers'
 import { useIdempotentCreate } from '@/lib/use-idempotent-create'
@@ -30,8 +34,9 @@ type CommentItem = {
 }
 
 /**
- * Online-only comments for canonical shared expenses. Mirrors the group expense
- * comments UI while using the shared-expense comment endpoints.
+ * Read-only offline / live comments for canonical shared expenses. Mirrors the
+ * group expense comments UI while using the shared-expense comment endpoints;
+ * downloaded comment history renders without write controls while offline.
  */
 export function SharedExpenseComments({
   sharedExpenseId,
@@ -62,11 +67,27 @@ export function SharedExpenseComments({
   )
   const createMutation = trpc.sharedExpenses.comments.create.useMutation()
   const deleteMutation = trpc.sharedExpenses.comments.delete.useMutation()
+  // Server denial wins over cached live comments and downloaded history.
+  const accessDenied = isSharedExpenseAccessDeniedError(commentsQuery.error)
+  // Offline read-only: downloaded shared-expense details carry the comment
+  // history. Writes stay online-only and the downloaded list is used only
+  // while the live list cannot run.
+  const offlineComments = useOfflineSharedExpenseComments(sharedExpenseId)
+  const downloadedComments = (offlineComments.data?.comments ?? null) as
+    | CommentItem[]
+    | null
+  const useOfflineSource =
+    !accessDenied && !isOnline && downloadedComments !== null
 
-  const canComment = isOnline && !readOnly
+  const canComment = isOnline && !readOnly && !accessDenied
 
   const invalidateComments = async () => {
-    await utils.sharedExpenses.comments.list.invalidate({ sharedExpenseId })
+    await Promise.all([
+      utils.sharedExpenses.comments.list.invalidate({ sharedExpenseId }),
+      // Comments are part of the shared-expense activity timeline returned by
+      // the detail query; refresh it so new/deleted comments appear/disappear.
+      utils.sharedExpenses.get.invalidate({ sharedExpenseId }),
+    ])
   }
 
   const handleCreate = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -113,13 +134,19 @@ export function SharedExpenseComments({
     }
   }
 
-  const queryData = commentsQuery.data as
-    | { comments?: CommentItem[] }
-    | CommentItem[]
-    | undefined
-  const comments = Array.isArray(queryData)
-    ? queryData
-    : (queryData?.comments ?? [])
+  const queryData = accessDenied
+    ? undefined
+    : (commentsQuery.data as
+        | { comments?: CommentItem[] }
+        | CommentItem[]
+        | undefined)
+  const comments = accessDenied
+    ? []
+    : useOfflineSource
+      ? (downloadedComments ?? [])
+      : Array.isArray(queryData)
+        ? queryData
+        : (queryData?.comments ?? [])
 
   return (
     <section
@@ -133,15 +160,19 @@ export function SharedExpenseComments({
         {t('commentsTitle')}
       </h3>
 
-      {!isOnline ? (
+      {accessDenied ? (
+        <p className="text-sm text-destructive" role="alert">
+          {t('commentsError')}
+        </p>
+      ) : !isOnline && !useOfflineSource ? (
         <output className="block text-sm text-muted-foreground">
           {tOffline('OfflineReadOnly.reconnectToEdit')}
         </output>
-      ) : commentsQuery.isLoading ? (
+      ) : commentsQuery.isLoading && !useOfflineSource ? (
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {t('commentsLoading')}
         </p>
-      ) : commentsQuery.error ? (
+      ) : commentsQuery.error && !useOfflineSource ? (
         <div className="space-y-2" role="alert">
           <p className="text-sm text-destructive">{t('commentsError')}</p>
           <Button
@@ -183,19 +214,22 @@ export function SharedExpenseComments({
                       accountTimeZone,
                     )}
                   </time>
-                  {!readOnly && comment.canDelete && isOnline && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="-me-2 -mt-2 h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
-                      aria-label={t('commentDelete')}
-                      disabled={deletingCommentId === comment.id}
-                      onClick={() => void handleDelete(comment.id)}
-                    >
-                      <Trash className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Button>
-                  )}
+                  {!accessDenied &&
+                    !readOnly &&
+                    comment.canDelete &&
+                    isOnline && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="-me-2 -mt-2 h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
+                        aria-label={t('commentDelete')}
+                        disabled={deletingCommentId === comment.id}
+                        onClick={() => void handleDelete(comment.id)}
+                      >
+                        <Trash className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Button>
+                    )}
                 </div>
                 <p className="mt-1 text-sm break-words whitespace-pre-wrap">
                   {comment.body}
@@ -263,6 +297,12 @@ export function SharedExpenseComments({
             </p>
           )}
         </form>
+      )}
+
+      {!accessDenied && !isOnline && useOfflineSource && (
+        <output className="block text-sm text-muted-foreground">
+          {tOffline('OfflineReadOnly.reconnectToEdit')}
+        </output>
       )}
 
       {deleteMutation.error && !isOfflineWriteError(deleteMutation.error) && (
