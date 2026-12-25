@@ -1274,12 +1274,11 @@ export const invitationsRouter = createTRPCRouter({
         groupId: invitation.groupId,
         accountId: ctx.auth.user.id,
       })
-      assertCanManagePendingInvitation({
+      assertCanRegenerateLinkInvitation({
         group,
         memberRole: member.role,
         accountId: ctx.auth.user.id,
         invitation,
-        requestedRole: undefined,
       })
       const result = await regenerateLinkInvitation({
         invitationId: input.invitationId,
@@ -1425,6 +1424,64 @@ function assertCanManagePendingInvitation(args: {
     throw new TRPCError({
       code: 'FORBIDDEN',
       message: 'Members can only assign the member role',
+    })
+  }
+}
+
+/**
+ * Regeneration has one narrow exception to the friend-ledger invitation
+ * lock-down: the inviter may rotate the single-use link while the pair has not
+ * been linked yet. This keeps the ledger recoverable after the link expires or
+ * the original URL is lost without reopening email/re-role/revoke edits.
+ */
+function assertCanRegenerateLinkInvitation(args: {
+  group: {
+    archived: boolean
+    groupType: GroupType
+    friendPairKey: string | null
+  }
+  memberRole: GroupRole
+  accountId: string
+  invitation: {
+    invitedById: string | null
+    status: GroupInvitationStatus
+    type: GroupInvitationType
+    isMultiUse: boolean
+    linkToken: string | null
+  }
+}) {
+  if (args.group.archived) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'Archived groups cannot manage invitations',
+    })
+  }
+  if (args.group.groupType === GroupType.FRIEND) {
+    const canRotatePendingFriendLink =
+      args.group.friendPairKey == null &&
+      args.invitation.type === GroupInvitationType.LINK &&
+      args.invitation.isMultiUse === false &&
+      args.invitation.linkToken === null
+    if (!canRotatePendingFriendLink) {
+      throw new TRPCError({
+        code: 'FORBIDDEN',
+        message: 'friendLedgerNotEditable',
+      })
+    }
+  }
+  if (args.invitation.status !== GroupInvitationStatus.PENDING) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'Only pending invitations can be managed',
+    })
+  }
+  if (
+    args.memberRole !== 'ADMIN' &&
+    args.invitation.invitedById !== args.accountId
+  ) {
+    throw new TRPCError({
+      code: 'FORBIDDEN',
+      message: 'You can only manage invitations you created',
     })
   }
 }

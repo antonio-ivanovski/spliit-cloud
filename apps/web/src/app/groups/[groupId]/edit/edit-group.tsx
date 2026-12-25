@@ -28,6 +28,7 @@ import {
   useIsReadOnlyGroupViewer,
 } from '../current-group-context'
 import { ExportOptionsCard } from '../export-options-card'
+import { FriendInviteLinkCard } from '../friend-invite-link'
 import { SplitPresetsCard } from '../members/split-presets-card'
 import { useGroupAccessSearch } from '../use-group-access-search'
 import { DeleteGroupDialog } from './delete-group-dialog'
@@ -110,6 +111,7 @@ export const EditGroup = () => {
 
   return (
     <div className="flex flex-col gap-3">
+      <FriendInviteLinkCard />
       <GroupForm
         group={data?.group}
         currentMemberRole={currentMember?.role}

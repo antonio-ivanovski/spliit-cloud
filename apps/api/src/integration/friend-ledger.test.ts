@@ -71,6 +71,7 @@ describe('Friend ledger — real DB', () => {
       'dup-b',
       'pending-dn',
       'pending-dn2',
+      'rotate',
     ].map((prefix) => `${prefix}-${runId}@test.example`),
   ]
   const trackedGroupIds: string[] = []
@@ -608,6 +609,114 @@ describe('Friend ledger — real DB', () => {
     } finally {
       await prisma.user
         .delete({ where: { id: linkRecipientId } })
+        .catch(() => {})
+    }
+  })
+
+  // ───────────────────────────────────────────────────────────────────
+  // 13.7b: rotate a pending friend link (live + expired recovery)
+  // ───────────────────────────────────────────────────────────────────
+  it('regenerateLink: rotates an awaiting friend link, recovers an expired one, and keeps the ledger', async () => {
+    const rotateRecipientId = `acct-rotate-${runId}`
+    const rotateRecipientEmail = `rotate-${runId}@test.example`
+    await prisma.user.create({
+      data: {
+        id: rotateRecipientId,
+        email: rotateRecipientEmail,
+        emailVerified: true,
+        name: 'Rotate Friend',
+      },
+    })
+
+    try {
+      const created = await makeCaller().create({
+        requestId: crypto.randomUUID(),
+        friendFormValues: {
+          useLink: true,
+          temporaryName: 'Resend Friend',
+          currency: '$',
+          currencyCode: 'USD',
+        },
+      })
+      trackGroup(created.groupId)
+      const invitation = await prisma.groupInvitation.findFirst({
+        where: {
+          groupId: created.groupId,
+          type: GroupInvitationType.LINK,
+        },
+      })
+      expect(invitation).not.toBeNull()
+      expect(invitation!.status).toBe(GroupInvitationStatus.PENDING)
+
+      const firstToken = new URL(created.inviteUrl!).searchParams.get('invite')!
+      const live = await makeInvitationsCaller().regenerateLink({
+        invitationId: invitation!.id,
+      })
+      const secondToken = new URL(live.inviteUrl).searchParams.get('invite')!
+      expect(secondToken).not.toBe(firstToken)
+      expect(live.invitation.id).toBe(invitation!.id)
+      expect(live.invitation.temporaryName).toBe('Resend Friend')
+      expect(
+        (await makeInvitationsCaller().previewLink({ token: firstToken }))
+          .preview,
+      ).toBeNull()
+
+      await prisma.groupInvitation.update({
+        where: { id: invitation!.id },
+        data: { expiresAt: new Date(Date.now() - 60_000) },
+      })
+      const expiredPreview = await makeInvitationsCaller().previewLink({
+        token: secondToken,
+      })
+      expect(expiredPreview.preview).toMatchObject({
+        usable: false,
+        reason: 'expired',
+      })
+
+      const recovered = await makeInvitationsCaller().regenerateLink({
+        invitationId: invitation!.id,
+      })
+      const thirdToken = new URL(recovered.inviteUrl).searchParams.get(
+        'invite',
+      )!
+      expect(thirdToken).not.toBe(secondToken)
+      expect(
+        new Date(recovered.invitation.expiresAt!).getTime(),
+      ).toBeGreaterThan(Date.now())
+
+      await expect(
+        makeInvitationsCaller({
+          accountId: rotateRecipientId,
+          email: rotateRecipientEmail,
+          name: 'Rotate Friend',
+        }).regenerateLink({ invitationId: invitation!.id }),
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+
+      const accepted = await makeInvitationsCaller({
+        accountId: rotateRecipientId,
+        email: rotateRecipientEmail,
+        name: 'Rotate Friend',
+      }).acceptLink({ token: thirdToken, expectedGroupId: created.groupId })
+      expect(accepted.groupId).toBe(created.groupId)
+      expect(
+        (await prisma.groupInvitation.findUnique({
+          where: { id: invitation!.id },
+        }))!.status,
+      ).toBe(GroupInvitationStatus.ACCEPTED)
+      expect(
+        (await prisma.group.findUnique({
+          where: { id: created.groupId },
+        }))!.friendPairKey,
+      ).not.toBeNull()
+
+      await expect(
+        makeInvitationsCaller().regenerateLink({
+          invitationId: invitation!.id,
+        }),
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    } finally {
+      await prisma.user
+        .delete({ where: { id: rotateRecipientId } })
         .catch(() => {})
     }
   })

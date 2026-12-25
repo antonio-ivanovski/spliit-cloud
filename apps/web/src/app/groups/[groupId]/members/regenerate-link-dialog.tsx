@@ -24,6 +24,11 @@ type RegenerateState = {
   isPending: boolean
 }
 
+type RegenerateInvitation = Pick<
+  PendingInvitation,
+  'id' | 'isShared' | 'isMultiUse'
+>
+
 type RegenerateView = 'confirm' | 'generating' | 'linkReady'
 
 export function RegenerateLinkDialog({
@@ -33,7 +38,7 @@ export function RegenerateLinkDialog({
   finalFocusRef,
   onOpenChange,
 }: {
-  invitation: PendingInvitation | null
+  invitation: RegenerateInvitation | null
   groupName: string
   regenerateLink: RegenerateState
   finalFocusRef?: React.RefObject<HTMLButtonElement | null>

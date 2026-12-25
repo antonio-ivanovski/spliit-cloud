@@ -2625,9 +2625,17 @@ describe('invitationsRouter.updatePending', () => {
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
   })
 
-  it('rejects updates in FRIEND groups', async () => {
+  it('rejects updates in FRIEND groups, including link invitations', async () => {
     await authAs('acct-admin')
-    seedUpdateContext({ group: { groupType: 'FRIEND' } })
+    seedUpdateContext({
+      group: { groupType: 'FRIEND' },
+      invitation: {
+        type: 'LINK',
+        email: 'aGVsbG8@link.placeholder.local',
+        tokenHash: 'old-hash',
+        expiresAt: NOW,
+      },
+    })
 
     await expect(
       makeCaller('acct-admin').updatePending({
@@ -2709,6 +2717,7 @@ describe('invitationsRouter.regenerateLink', () => {
   function seedRegenerateContext(args: {
     callerRole?: 'ADMIN' | 'MEMBER'
     invitation?: Partial<{
+      type: 'EMAIL' | 'LINK'
       email: string
       temporaryName: string | null
       role: 'ADMIN' | 'MEMBER'
@@ -2716,8 +2725,22 @@ describe('invitationsRouter.regenerateLink', () => {
       invitedById: string
       tokenHash: string | null
       expiresAt: Date | null
+      isMultiUse: boolean
+      linkToken: string | null
+    }>
+    group?: Partial<{
+      archived: boolean
+      groupType: 'GROUP' | 'FRIEND'
+      friendPairKey: string | null
+      scheduledDeletionAt: Date | null
     }>
   }) {
+    const group = {
+      archived: args.group?.archived ?? false,
+      groupType: args.group?.groupType ?? 'GROUP',
+      friendPairKey: args.group?.friendPairKey ?? null,
+      scheduledDeletionAt: args.group?.scheduledDeletionAt ?? null,
+    }
     const invitation = {
       id: 'inv-1',
       groupId: 'grp-1',
@@ -2732,7 +2755,9 @@ describe('invitationsRouter.regenerateLink', () => {
       ledgerParticipantId: 'lp-bob',
       invitedById: 'acct-admin',
       tokenHash: 'old-hash',
-      group: { archived: false, groupType: 'GROUP' },
+      isMultiUse: false,
+      linkToken: null,
+      group,
       ...args.invitation,
     }
     prismaMock.group.findUnique.mockResolvedValue({
@@ -2740,6 +2765,7 @@ describe('invitationsRouter.regenerateLink', () => {
       name: 'Roadtrip 2026',
       ledgerId: 'ledger-1',
       ledger: { id: 'ledger-1', currencyCode: null },
+      ...group,
     } as never)
     prismaMock.groupMember.findUnique.mockResolvedValue({
       groupId: 'grp-1',
@@ -2813,6 +2839,58 @@ describe('invitationsRouter.regenerateLink', () => {
       canRevoke: true,
     })
     expect(result.invitation.expiresAt).not.toBeNull()
+  })
+
+  it('regenerates a pending link invitation for an awaiting FRIEND ledger', async () => {
+    await authAs('acct-admin')
+    seedRegenerateContext({
+      group: { groupType: 'FRIEND', friendPairKey: null },
+    })
+
+    const result = await makeCaller('acct-admin').regenerateLink({
+      invitationId: 'inv-1',
+    })
+
+    expect(result.inviteUrl).toMatch(
+      /^http:\/\/localhost:3000\/groups\/[^/?]+\?invite=/,
+    )
+    expect(prismaMock.groupInvitation.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ status: 'PENDING' }),
+        data: expect.objectContaining({
+          tokenHash: expect.not.stringMatching(/^old-hash$/) as string,
+        }),
+      }),
+    )
+  })
+
+  it('rejects regenerating a FRIEND link after the pair is linked', async () => {
+    await authAs('acct-admin')
+    seedRegenerateContext({
+      group: { groupType: 'FRIEND', friendPairKey: 'acct-admin:acct-peer' },
+    })
+
+    await expect(
+      makeCaller('acct-admin').regenerateLink({ invitationId: 'inv-1' }),
+    ).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+      message: 'friendLedgerNotEditable',
+    })
+  })
+
+  it('rejects regenerating a non-link invitation in a FRIEND ledger', async () => {
+    await authAs('acct-admin')
+    seedRegenerateContext({
+      group: { groupType: 'FRIEND', friendPairKey: null },
+      invitation: { type: 'EMAIL', tokenHash: null, email: 'peer@example.com' },
+    })
+
+    await expect(
+      makeCaller('acct-admin').regenerateLink({ invitationId: 'inv-1' }),
+    ).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+      message: 'friendLedgerNotEditable',
+    })
   })
 
   it('rejects regeneration of an email invitation', async () => {
