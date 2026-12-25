@@ -204,7 +204,7 @@
     "exportPdfSuccess": "Informe PDF baixat.",
     "exportPdfRetryBounds": "Torna-ho a provar",
     "exportBundleTitle": "Paquet de còpia de seguretat de Spliit Cloud",
-    "exportBundlePurpose": "Dades del grup portables amb despeses, configuració i documents adjunts.",
+    "exportBundlePurpose": "Dades portables amb despeses, configuració i documents adjunts.",
     "exportBundleAction": "Baixa el paquet",
     "globalArchived": "arxivat",
     "globalHidden": "amagat",
@@ -213,7 +213,11 @@
     "hiddenExpensesShowLess": "Mostra menys",
     "hiddenExpenses_one": "{count} despesa oculta que no t'implica",
     "hiddenExpenses_many": "{count} despeses ocultes que no t'impliquen",
-    "hiddenExpenses_other": "{count} despeses ocultes que no t'impliquen"
+    "hiddenExpenses_other": "{count} despeses ocultes que no t'impliquen",
+    "friend": {
+      "description": "Aquí trobaràs les despeses d'aquest registre d'amistat.",
+      "noExpenses": "Aquest registre d'amistat encara no té despeses."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Rebut per <strong>{paidBy}</strong> · assignat a <paidFor></paidFor>",
@@ -243,7 +247,7 @@
     "loadingRecent": "Arregant els grups recents…",
     "starred": "Preferits",
     "archived": "Grups arxivats",
-    "backToGroups": "Torna als grups",
+    "backToGroups": "Torna a l'inici",
     "removeRecent": "Suprimeix dels grups recents",
     "RecentRemovedToast": {
       "title": "El grup ha estat eliminat",
@@ -288,7 +292,7 @@
     "bannerArchived": "Aquest grup està arxivat. No es poden afegir despeses noves.",
     "bannerUnarchive": "Desarxivar",
     "bannerUnarchiveSuccess": "Grup desarxivat.",
-    "invitationBannerTitle": "Has estat convidat a aquest grup",
+    "invitationBannerTitle": "Has estat convidat",
     "invitationBannerDescription": "Accepta per unir-te com a membre, o rebutja per descartar la invitació.",
     "invitationAccept": "Acceptar",
     "invitationDecline": "Rebutjar",
@@ -299,7 +303,7 @@
     "pendingInviteeSettingsTitle": "La configuració del grup està bloquejada",
     "pendingInviteeSettingsDescription": "Has d'acceptar la invitació abans de poder canviar la configuració del grup o convidar membres.",
     "pendingInviteeExpenseTitle": "Les despeses són només de lectura",
-    "pendingInviteeExpenseDescription": "Accepta la invitació superior per començar a afegir o editar despeses. Fins aleshores, les dades existents del grup són visibles però no es poden modificar.",
+    "pendingInviteeExpenseDescription": "Accepta la invitació superior per començar a afegir o editar despeses. Fins aleshores, les dades existents són visibles però no es poden modificar.",
     "archivedReadOnly": "Aquest grup està arxivat. Les despeses ja no es poden afegir o modificar.",
     "backToExpenses": "Torna a despeses",
     "Unauthorized": {
@@ -692,9 +696,9 @@
           "invitations": "Invitacions pendents",
           "receipts": "Fitxers de rebuts pujats"
         },
-        "outstandingDebts": "Suprimir aquest grup no liquida els deutes pendents.",
+        "outstandingDebts": "La supressió no liquida els deutes pendents.",
         "notificationInfo": "Els membres amb un correu verificat rebran una notificació per correu electrònic.",
-        "exportInfo": "Fins aleshores, els membres poden exportar les dades del grup des de Configuració.",
+        "exportInfo": "Fins aleshores, els membres poden exportar les dades des de Configuració.",
         "scheduling": "Programant…"
       },
       "error": {
@@ -702,7 +706,16 @@
       },
       "toast": {
         "deleted": "Grup suprimit.",
-        "scheduled": "S'ha programat la supressió del grup d'aquí a set dies."
+        "scheduled": "S'ha programat la supressió d'aquí a set dies."
+      },
+      "friend": {
+        "sectionTitle": "Suprimeix el registre d'amistat",
+        "sectionDescription": "Aquest registre d'amistat esdevé només de lectura durant set dies abans de la supressió definitiva. Qualsevol dels dos pot cancel·lar-ho durant aquest temps.",
+        "button": "Suprimeix el registre d'amistat",
+        "dialog": {
+          "title": "Vols programar la supressió d'aquest registre d'amistat?",
+          "description": "El teu registre d'amistat amb {name} passarà a ser només de lectura i se suprimirà definitivament d'aquí a set dies. Qualsevol dels dos pot cancel·lar la supressió abans d'aleshores."
+        }
       }
     },
     "createGroupCard": {
@@ -724,7 +737,7 @@
       "title": "Registra despeses amb una amistat"
     },
     "importGroup": "Importa un grup",
-    "exportDescription": "Baixa les despeses del grup com a informe PDF, full de càlcul CSV o còpia de seguretat JSON.",
+    "exportDescription": "Imprimeix les despeses com a informe PDF o baixa-les com a CSV o JSON.",
     "allExpenses": "Totes les despeses",
     "viewOnlyBannerTitle": "Accés només de lectura",
     "viewOnlyBannerDescription": "Pots explorar aquest grup, però no hi pots afegir, editar, eliminar ni comentar elements, liquidar saldos o descarregar-ne les dades.",
@@ -749,7 +762,7 @@
       "openSettings": "Obre la configuració del grup",
       "notNow": "Ara no"
     },
-    "groupTabsHint": "Vols reordenar les pestanyes del grup o amagar les que no fas servir?",
+    "groupTabsHint": "Vols reordenar les pestanyes o amagar les que no fas servir?",
     "groupTabsHintLink": "Personalitza les pestanyes a la configuració del compte",
     "linkInvitationFullTitle": "Aquest enllaç d'invitació és ple",
     "linkInvitationFullDescription": "Totes les places d'aquest enllaç ja s'han fet servir. Demana a un membre del grup que en comparteixi un de nou.",
@@ -762,13 +775,26 @@
       "unknownRequester": "Un administrador",
       "cancel": "Cancel·la la supressió",
       "cancelling": "Cancel·lant…",
-      "cancelSuccess": "S'ha cancel·lat la supressió del grup.",
+      "cancelSuccess": "S'ha cancel·lat la supressió programada.",
       "scheduledBadge": "Se suprimeix el {date}",
-      "readOnlyNotice": "Aquest grup és només de lectura perquè està programat per a la supressió."
+      "readOnlyNotice": "Els canvis estan desactivats perquè la supressió està programada.",
+      "friend": {
+        "bannerTitle": "Aquest registre d'amistat està programat per a la supressió",
+        "bannerDescription": "{requester} ha programat la supressió d'aquest registre d'amistat per al {date}. Fins aleshores, encara pots veure i exportar les dades del registre."
+      }
     },
     "sharedExpenseCard": {
       "title": "Divideix despeses amb amics",
       "description": "Divideix una despesa amb diversos amics."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} t'ha convidat a compartir despeses a Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Ja comparteixes despeses amb {name}",
+      "linkInvitationAlreadyMemberDescription": "Ja tens un registre d'amistat amb {name}. L'enllaç d'invitació no cal.",
+      "deletionCancelled": "S'ha cancel·lat la supressió programada del teu registre d'amistat amb {name}.",
+      "deletionCancelledUnnamed": "S'ha cancel·lat la supressió programada del teu registre d'amistat.",
+      "deletionCompleted": "El teu registre d'amistat amb {name} s'ha suprimit definitivament.",
+      "deletionCompletedUnnamed": "El teu registre d'amistat s'ha suprimit definitivament."
     }
   },
   "GroupForm": {
@@ -818,8 +844,8 @@
       "createDescription": "Els saldos, els totals i qui deu a qui es calculen en aquesta moneda. Tria la moneda que carreguen realment les targetes, normalment la teva moneda habitual.",
       "editDescription": "Els saldos, els totals i qui deu a qui es calculen en aquesta moneda. En canviar-la, NO es convertiran les despeses ja introduïdes, excepte quan la moneda tingui unitats menors diferents de l'actual (per exemple, en canviar de dòlars nord-americans a iens japonesos)",
       "customOption": "Personalitzat",
-      "lockedAfterExpenses": "La moneda està bloquejada perquè aquest grup ja té despeses.",
-      "lockedRedirectDescription": "Aquest grup ja té despeses, així que la moneda de liquidació no es pot canviar directament. Tria una moneda per obrir l'eina d'intercanvi — cada despesa es converteix amb una vista prèvia per despesa.",
+      "lockedAfterExpenses": "La moneda està bloquejada perquè ja hi ha despeses.",
+      "lockedRedirectDescription": "Ja hi ha despeses, així que la moneda de liquidació no es pot canviar directament. Tria una moneda per obrir l'eina d'intercanvi — cada despesa es converteix amb una vista prèvia per despesa.",
       "swapConfirmTitle": "Descartar els canvis sense desar?",
       "swapConfirmDescription": "Tens canvis sense desar en aquesta configuració. Si continues a l'eina d'intercanvi, es descartaran i {code} quedarà preseleccionat com a moneda nova.",
       "swapConfirmContinue": "Continua a l'intercanvi",
@@ -874,12 +900,18 @@
       "preview": "Els rebuts en {entry} es liquiden com a {settlement}.",
       "showOption": "Introdueixes despeses en una altra moneda?"
     },
-    "pendingDeletionNotice": "La configuració és només de lectura perquè aquest grup està programat per a la supressió.",
+    "pendingDeletionNotice": "La configuració és només de lectura perquè la supressió està programada.",
     "SettlementViewField": {
       "label": "Vista de liquidació predeterminada",
       "description": "Tria quina vista de saldos s'obre per defecte. Els membres poden continuar canviant de vista a cada visita.",
       "simplified": "Simplificada",
       "direct": "Directa"
+    },
+    "friend": {
+      "title": "Informació del registre d'amistat",
+      "informationLabel": "Informació",
+      "informationPlaceholder": "Quina informació és rellevant per a tu i el teu amic?",
+      "readOnlyNote": "Accepta la invitació per canviar la configuració del registre d'amistat."
     }
   },
   "ExpenseForm": {
@@ -1068,7 +1100,7 @@
     "save": "Desar",
     "saving": "Desant…",
     "cancel": "Cancel·lar",
-    "conversionUnavailable": "Per a seleccionar una moneda diferent per despesa i convertir quantitats, tria una moneda no personalitzada per al grup.",
+    "conversionUnavailable": "Per a seleccionar una moneda diferent per despesa i convertir quantitats, tria una moneda de liquidació no personalitzada.",
     "conversionRateField": {
       "useApi": "Emprar les tases de Frankfurter",
       "useCustom": "Utilitzar tasa personalitzada",
@@ -1249,7 +1281,7 @@
       "stopTracking": "Deixa de seguir",
       "modified": "Modificat",
       "loading": "Carregant les predefinicions de divisió…",
-      "confirmSharedOverwrite": "Vols sobreescriure aquest preajust de divisió compartit? Els altres membres del grup veuran el canvi.",
+      "confirmSharedOverwrite": "Vols sobreescriure aquest preajust de divisió compartit? Els altres membres veuran el canvi.",
       "loadedLabel": "Preajust carregat",
       "actions": "Accions del preajust",
       "payerDistribution": "Distribució dels pagadors",
@@ -1353,12 +1385,12 @@
     "removedBadge": "Eliminat",
     "currencyDisplay": {
       "label": "Moneda",
-      "group": "Moneda del grup ({currency})",
+      "group": "Moneda de liquidació ({currency})",
       "original": "Original",
       "title": "Tria com veure els saldos",
       "groupDescription": "Converteix totes les despeses a {currency} per a una vista combinada.",
       "originalDescription": "Mantén cada despesa en la moneda en què es va introduir.",
-      "originalNote": "Els pagaments de liquidació normalment es registren en la moneda del grup. Aquesta vista en moneda original és un llibre major per moneda independent, de manera que els saldos poden semblar pendents aquí fins i tot quan el pla en moneda del grup està liquidat. Preferiu la vista en moneda del grup per liquidar."
+      "originalNote": "Els pagaments de liquidació normalment es registren en la moneda de liquidació. Aquesta vista en moneda original és un llibre major per moneda independent, de manera que els saldos poden semblar pendents aquí fins i tot quan el pla en moneda de liquidació està liquidat. Prefereix la vista en moneda de liquidació per liquidar."
     },
     "direction": {
       "toReceive": "Per rebre",
@@ -1417,7 +1449,7 @@
     "Settlements": {
       "title": "Liquidacions suggerides",
       "description": "Fes servir aquests pagaments per liquidar els saldos amb el mínim de transferències.",
-      "noSettlements": "Tothom del grup té els comptes liquidats 😁",
+      "noSettlements": "Tothom té els comptes liquidats 😁",
       "owes": "<strong>{from}</strong> deu a <strong>{to}</strong>",
       "markAsPaid": "Marcar com a pagat",
       "markAsPaidAria": "Marca {amount} de {from} a {to} com a pagat"
@@ -1445,10 +1477,9 @@
       "yourShare": "El teu percentatge"
     },
     "Dashboard": {
-      "description": "Una instantània de com aquest grup gasta plegat.",
       "lifetime": "Despesa acumulada",
       "selectedPeriod": "Període seleccionat",
-      "lifetimeDescription": "Al llarg de tot l’historial del grup",
+      "lifetimeDescription": "Al llarg de tot l’historial",
       "expenseCount_one": "{count} despesa",
       "expenseCount_many": "{count} despeses",
       "expenseCount_other": "{count} despeses",
@@ -1461,13 +1492,13 @@
       "participants": "Parts dels participants",
       "participantsDescription": "Com s’han repartit les despeses",
       "emptyTitle": "Encara no hi ha despeses per mostrar",
-      "emptyDescription": "Afegeix una despesa per començar a construir la història de despeses d’aquest grup.",
-      "error": "No s’han pogut carregar les estadístiques del grup.",
+      "emptyDescription": "Afegeix una despesa per començar a construir la història de despeses.",
       "granularity": {
         "DAY": "dia",
         "WEEK": "setmana",
         "MONTH": "mes"
       },
+      "description": "Una instantània de com es sumen les despeses.",
       "title": "Activitat de despesa",
       "periods": {
         "LATEST_ACTIVITY": "Activitat més recent",
@@ -1477,6 +1508,7 @@
         "YEAR": "1A",
         "CUSTOM": "Personalitzat"
       },
+      "error": "No s’han pogut carregar les estadístiques.",
       "retry": "Torna-ho a provar",
       "customRange": {
         "from": "Des de",
@@ -1505,6 +1537,10 @@
       "earlierThisYear": "A inicis d'aquest any",
       "lastYear": "El darrer any",
       "older": "Activitat anterior"
+    },
+    "friend": {
+      "description": "Resum de tota l'activitat d'aquest registre d'amistat.",
+      "noActivity": "Encara no hi ha activitat en aquest registre d'amistat."
     }
   },
   "Information": {
@@ -2413,18 +2449,18 @@
       },
       "save": "Desa la predefinició",
       "description": "Desa distribucions habituals de pagadors i participants i carrega-les en crear una despesa.",
-      "shared": "Compartit amb el grup",
+      "shared": "Compartit amb tothom",
       "personal": "Només jo",
       "defaults": "Valors predeterminats",
       "defaultsDescription": "Tria quin repartiment compatible s'utilitza en començar una despesa nova.",
       "paidBy": "Pagat per",
       "paidFor": "Pagat per a",
-      "groupPaidBy": "Pagador del grup",
-      "groupPaidFor": "Repartiment del grup",
+      "groupPaidBy": "Pagador compartit",
+      "groupPaidFor": "Repartiment compartit",
       "myPaidBy": "El meu pagador",
       "myPaidFor": "El meu repartiment",
       "noPreset": "Cap predefinit",
-      "useGroupDefault": "Usa el valor del grup",
+      "useGroupDefault": "Usa el predeterminat compartit",
       "noPresetPersonal": "Cap predefinit",
       "participants": "Persones participants",
       "duplicate": "Duplica el valor predefinit",
@@ -2434,12 +2470,12 @@
       "name": "Nom",
       "actions": "Accions del preajust",
       "myDefault": "El meu valor predeterminat",
-      "groupDefault": "Valor predeterminat del grup",
+      "groupDefault": "Valor predeterminat compartit",
       "setMyDefault": "Estableix com a predeterminat meu",
-      "setGroupDefault": "Estableix com a predeterminat del grup",
-      "clearGroupDefault": "Esborra el predeterminat del grup",
+      "setGroupDefault": "Estableix com a predeterminat compartit",
+      "clearGroupDefault": "Esborra el predeterminat compartit",
       "mine": "Meu",
-      "group": "Grup",
+      "group": "Compartit",
       "resetDistribution": "Restableix la distribució",
       "selectNone": "No seleccionis cap",
       "selectAll": "Selecciona-ho tot",
@@ -2449,7 +2485,7 @@
       "noPresetForPaidBy": "Sense predefinició personal per a Pagat per",
       "noPresetForPaidFor": "Sense predefinició personal per a Pagat per a",
       "removeMyDefault": "Suprimeix {name} com a valor predeterminat meu",
-      "removeGroupDefault": "Suprimeix {name} com a valor predeterminat del grup",
+      "removeGroupDefault": "Suprimeix {name} com a valor predeterminat compartit",
       "namePlaceholderAuto": "Generat automàticament: {name}",
       "autoName": {
         "paidBySingle": "{name} paga",
@@ -2466,8 +2502,8 @@
         "paidByGroup": "{names} paguen {value}",
         "paidForGroup": "{names} deuen {value}"
       },
-      "descriptionVisibility": "Els presets compartits amb el grup són visibles per a tothom; els presets «Només jo» es mantenen privats al teu compte.",
-      "descriptionDefaults": "Estableix valors predeterminats independents per a qui paga i per a qui participa en la divisió. Els administradors poden triar els valors predeterminats del grup, i els teus valors personals els substitueixen."
+      "descriptionVisibility": "Els presets compartits són visibles per a tothom; els presets «Només jo» es mantenen privats al teu compte.",
+      "descriptionDefaults": "Estableix valors predeterminats independents per a qui paga i per a qui participa en la divisió. Els administradors poden triar els valors predeterminats compartits, i els teus valors personals els substitueixen."
     }
   },
   "AccountSettings": {
@@ -2989,7 +3025,7 @@
       "notInvolved": "No ets implicat o implicada"
     },
     "group": {
-      "updated": "{participant} ha actualitzat la configuració del grup",
+      "updated": "{participant} ha actualitzat la configuració",
       "archived": "{participant} ha arxivat el grup",
       "unarchived": "{participant} ha desarxivat el grup",
       "changedFields": {
@@ -3390,7 +3426,8 @@
         "deleteExpense": "Per suprimir permanentment la despesa <target>{name}</target>, escriu-ne el títol exactament com es mostra a continuació.",
         "deleteRecurringExpense": "Per confirmar la supressió de <target>{name}</target>, escriu el títol de la despesa exactament com es mostra a continuació.",
         "removeParticipant": "Per eliminar <target>{name}</target> d’aquest grup, escriu-ne el nom exactament com es mostra a continuació.",
-        "deleteAccount": "Per suprimir permanentment el teu compte, escriu <target>{name}</target> exactament com es mostra a continuació."
+        "deleteAccount": "Per suprimir permanentment el teu compte, escriu <target>{name}</target> exactament com es mostra a continuació.",
+        "deleteFriendLedger": "Per suprimir permanentment el teu registre d'amistat amb <target>{name}</target>, escriu el nom exactament com es mostra a continuació."
       },
       "placeholder": "Escriu «{name}» aquí",
       "mismatch": "No coincideix. Escriu exactament {name}.",
@@ -3681,11 +3718,11 @@
     "history": "Historial de períodes",
     "historyDescription": "Els períodes anteriors es recalculen amb el límit i l'àmbit actuals.",
     "noHistory": "Encara no hi ha períodes completats.",
-    "deleteDescription": "Suprimeix permanentment aquest pressupost i el seu historial d’alertes. Les despeses del grup no es veuran afectades.",
+    "deleteDescription": "Suprimeix permanentment aquest pressupost i el seu historial d’alertes. Les despeses no es veuran afectades.",
     "validation": "Completa tots els camps obligatoris del pressupost.",
     "form": {
       "description": "Defineix el límit, el període, les categories i els participants que segueix aquest pressupost.",
-      "notAllowed": "Només els administradors del grup poden gestionar pressupostos.",
+      "notAllowed": "Només els administradors poden gestionar pressupostos.",
       "name": "Nom del pressupost",
       "namePlaceholder": "Per exemple, compres de la llar",
       "amount": "Import",
@@ -3707,11 +3744,11 @@
       "overlapHint": "Una despesa pot comptar en més d'un pressupost si els àmbits se superposen.",
       "notificationRecipients": "Les alertes arriben als membres del compte inclosos en l'àmbit de participants amb les notificacions activades.",
       "allSubcategories": "totes les subcategories",
-      "pendingDeletion": "Els pressupostos són només de lectura perquè aquest grup està programat per a la supressió."
+      "pendingDeletion": "Els pressupostos són només de lectura perquè la supressió està programada."
     },
     "empty": {
       "title": "Encara no hi ha pressupostos",
-      "description": "Crea un pressupost compartit per fer seguiment de la despesa de tot el grup o de participants seleccionats."
+      "description": "Crea un pressupost compartit per fer seguiment de la despesa de tothom o de participants seleccionats."
     },
     "period": {
       "weekly": "Setmanal",
@@ -3814,7 +3851,8 @@
     "itemsTotalNote": "L'import de la despesa serà el total dels articles.",
     "sourceOfTruth": "Quin total és correcte?",
     "useExpenseTotal": "Total del rebut {total}",
-    "useItemsTotal": "Total dels articles {items}"
+    "useItemsTotal": "Total dels articles {items}",
+    "friendLedgerLabel": "Registre d'amistat"
   },
   "Feedback": {
     "navigationLabel": "Comentaris",
@@ -4134,7 +4172,6 @@
       "description": "Porta diverses despeses des d'una exportació bancària, de targeta de crèdit o un altre CSV/TSV a aquest grup. No es desa res fins que confirmis la importació.",
       "start": "Inicia importació",
       "archivedNotice": "Aquest grup està arxivat.",
-      "readOnlyNotice": "Només els membres actius del grup poden importar despeses.",
       "steps": {
         "choose": {
           "title": "Tria un fitxer",
@@ -4148,7 +4185,8 @@
           "title": "Revisa i importa",
           "detail": "Revisa duplicats i confirma la importació."
         }
-      }
+      },
+      "readOnlyNotice": "Només els membres actius poden importar despeses."
     },
     "categorize": {
       "title": "Categoritza les despeses",
@@ -4161,7 +4199,7 @@
         },
         "calibrate": {
           "title": "Revisa mostres petites",
-          "detail": "Corregeix els suggeriments perquè la següent ronda aprengui les categories del teu grup."
+          "detail": "Corregeix els suggeriments perquè la següent ronda aprengui les teves categories."
         },
         "review": {
           "title": "Revisa totes les despeses",
@@ -4174,7 +4212,7 @@
       }
     },
     "swap": {
-      "title": "Intercanvia la moneda del grup",
+      "title": "Intercanvia la moneda de liquidació",
       "description": "Canvia la moneda de liquidació quan ja hi ha despeses. Cada despesa es converteix i es mostra per fila abans que canviï res.",
       "start": "Intercanvia la moneda",
       "steps": {
@@ -4195,6 +4233,10 @@
           "detail": "Tria la moneda de liquidació nova."
         }
       }
+    },
+    "friend": {
+      "description": "Accions massives i utilitats per a aquest registre d'amistat.",
+      "importDescription": "Porta diverses despeses des d'una exportació bancària, de targeta de crèdit o un altre CSV/TSV a aquest registre d'amistat. No es desa res fins que confirmis la importació."
     }
   },
   "ExpenseImport": {
@@ -4203,11 +4245,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Tipus de canvi no disponible per a {base}→{target} el {date} després de diversos intents ({upstream}). No s'ha importat res; torna-ho a provar d'aquí a un minut.",
       "IMPORT_GROUP_ARCHIVED": "Aquest grup està arxivat",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Aquest grup està arxivat i no admet importacions",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "La moneda del grup ha canviat mentre es preparava la importació. Torna-ho a provar.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "La moneda de liquidació ha canviat mentre es preparava la importació. Torna-ho a provar.",
       "IMPORT_GROUP_NOT_FOUND": "Grup no trobat",
       "IMPORT_INVALID_PARTICIPANT": "ID de participant no vàlid: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Fila {rowNumber}: els articles superen el total de la despesa",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Les importacions de fitxers de despeses requereixen un codi de moneda ISO per al grup",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Les importacions de fitxers de despeses requereixen un codi de moneda ISO",
       "IMPORT_NO_ROWS_SELECTED": "Selecciona almenys una fila de despeses",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "El total de repartiments entre files supera el límit de 200_000"
     },
@@ -4216,7 +4258,7 @@
       "distributionPaidFor": "Pagat per a",
       "equalShare": "Part igual",
       "paidByDescription": "Tria un pagador o una distribució proporcional que es pugui copiar a cada fila.",
-      "paidByFootnote": "Moneda del grup: {currencyCode}. Aquests valors proporcionals es reutilitzen a cada despesa generada.",
+      "paidByFootnote": "Moneda de liquidació: {currencyCode}. Aquests valors proporcionals es reutilitzen a cada despesa generada.",
       "paidByTitle": "Pagat per",
       "paidForDescription": "Tria els participants i un repartiment proporcional. Els imports fixos i el desglossament per articles estan disponibles quan edites una despesa individual.",
       "paidForTitle": "Pagat per a",
@@ -4646,7 +4688,7 @@
       "chooseAnotherFile": "Tria un altre fitxer",
       "chooseMatchingExpenses": "Tria despeses coincidents",
       "continueToMapping": "Continua al mapeig",
-      "currencyRequiredDescription": "Tria una moneda ISO per a aquest grup abans d'importar despeses.",
+      "currencyRequiredDescription": "Tria una moneda ISO abans d'importar despeses.",
       "currencyRequiredTitle": "Moneda requerida",
       "delimiterDetectedAs": "(detectat com a {name})",
       "delimiterLabel": "Delimitador",
@@ -4658,7 +4700,7 @@
       "desktopRecommendedTitle": "Es recomana escriptori",
       "detectedSuffix": " (detectat)",
       "dismissDesktopRecommendation": "Descarta recomanació d'escriptori",
-      "doneCardDescription": "El lot és a l'activitat del grup i cada despesa es pot editar normalment.",
+      "doneCardDescription": "El lot és a l'activitat i cada despesa es pot editar normalment.",
       "draftUnavailableDescription": "Les edicions de files importades es guarden només en memòria. Tria de nou el fitxer d'origen per continuar.",
       "draftUnavailableTitle": "Aquest esborrany ja no està disponible",
       "dropFile": "Deixa anar l'exportació aquí o fes clic per triar un fitxer",
@@ -4685,8 +4727,8 @@
       "filterErrors": "Errors ({count})",
       "filterReady": "A punt ({count})",
       "filterWarnings": "Avisos ({count})",
-      "groupUnavailableFallback": "No s'ha pogut carregar el grup.",
-      "groupUnavailableTitle": "Grup no disponible",
+      "groupUnavailableFallback": "No s'ha pogut carregar el registre.",
+      "groupUnavailableTitle": "Registre no disponible",
       "headerRowLabel": "Fila de capçalera",
       "importAnotherFile": "Importa un altre fitxer",
       "importAnyway": "Importa de totes maneres",
@@ -4705,7 +4747,7 @@
       "leaveAndDiscard": "Surt i descarta",
       "leaveImportDescription": "El fitxer i tots els esborranys de despeses assignades es guarden només en memòria i es perdran.",
       "leaveImportTitle": "Sortir d'aquesta importació?",
-      "loadingGroup": "Carregant grup…",
+      "loadingGroup": "Carregant registre…",
       "mappingFailed": "No s'ha pogut avaluar el mapeig.",
       "mappingPreviewFailed": "No s'ha pogut avaluar la vista prèvia del mapeig.",
       "mappingPreviewRetryHint": "Torna al pas de fitxer i intenta preparar els mapeigs de nou.",
@@ -4713,7 +4755,7 @@
       "matchingExpensesNotice_one": "{count} despesa té títols coincidents o similars.",
       "matchingExpensesNotice_other": "{count} despeses tenen títols coincidents o similars.",
       "noValidExpenses": "No s'han generat despeses vàlides. Revisa els mapeigs de camps.",
-      "notMemberMessage": "Només els membres actius del grup poden importar despeses.",
+      "notMemberMessage": "Només els membres actius poden importar despeses.",
       "optionalMappingsDescription": "Origen de categoria, notes, ID de transacció i compte",
       "optionalMappingsTitle": "Mapeigs de camps opcionals",
       "parsingFile": "Interpretant fitxer…",
@@ -4729,7 +4771,7 @@
       "selectExpense": "Selecciona almenys una despesa vàlida.",
       "similarTitle": "Títol similar",
       "stayHere": "Queda't aquí",
-      "stepDoneDescription": "Les teves despeses seleccionades s'han afegit al grup.",
+      "stepDoneDescription": "Les teves despeses seleccionades s'han importat.",
       "stepDoneTitle": "Importació completa",
       "stepFileDescription": "Selecciona una exportació bancària i confirma que les columnes s'interpreten bé.",
       "stepFileTitle": "Tria fitxer",
@@ -4904,7 +4946,7 @@
     "attachmentsNeedConnection": "Connecta't per veure els adjunts",
     "needsConnection": "Aquesta funció necessita connexió",
     "expenseMissing": "Aquesta despesa no està disponible ara mateix. Reconnecta per carregar-la.",
-    "groupMissing": "Aquest grup no està disponible ara mateix. Reconnecta per carregar-lo.",
+    "groupMissing": "Aquest registre no està disponible ara mateix. Reconnecta per carregar-lo.",
     "balancesStale": "Els saldos poden estar desactualitzats.",
     "dataUnavailable": "Algunes dades no estan disponibles. Reconnecta per carregar-les.",
     "dataStale": "Algunes dades poden estar desactualitzades."
@@ -5069,14 +5111,13 @@
     "title": "Actualització de l'app disponible"
   },
   "Swap": {
-    "title": "Intercanvia la moneda del grup",
-    "description": "Converteix cada despesa a una moneda de liquidació nova i després canvia el registre del grup. No canvia res fins que confirmis la vista prèvia.",
-    "groupUnavailable": "No s'ha pogut carregar el grup.",
+    "title": "Intercanvia la moneda de liquidació",
+    "description": "Converteix cada despesa a una moneda de liquidació nova i després canvia a aquesta moneda. No canvia res fins que confirmis la vista prèvia.",
+    "groupUnavailable": "No s'ha pogut carregar el registre.",
     "backToTools": "Torna a Eines",
     "backToGroup": "Tornar al grup",
     "continue": "Continua",
     "retry": "Torna-ho a intentar",
-    "offlineNotice": "Reconnecta per intercanviar la moneda del grup.",
     "confirmCta": "Continua per confirmar",
     "confirm": {
       "title": "Confirma l'intercanvi de moneda",
@@ -5117,7 +5158,7 @@
       "filterLabel": "Filtra la vista prèvia per resultat",
       "showingXofY": "Mostrant {filtered} de {count}",
       "noRows": "Cap despesa coincideix amb els filtres actuals.",
-      "truncated": "Grup gran: la vista prèvia mostra les primeres {shown} de {count} despeses. Només es poden intercanviar els grups amb un màxim de 5000 despeses.",
+      "truncated": "Vista prèvia gran: es mostren les primeres {shown} de {count} despeses. Només es poden intercanviar els registres amb un màxim de 5000 despeses.",
       "loadingWithCount": "Obtenint tipus i planificant {count} despeses…",
       "loadingMore": "Carregant més despeses… {loaded} de {count}",
       "becomesLabel": "Queda",
@@ -5146,15 +5187,16 @@
       "exact-to-custom": "Aquesta despesa fa servir un import exacte, així que es converteix amb un tipus personalitzat.",
       "fixed-fallback": "Convertit amb la conversió fixa — no hi havia cap tipus de mercat disponible."
     },
+    "offlineNotice": "Reconnecta per intercanviar la moneda de liquidació.",
     "archivedNotice": "Aquest grup està arxivat. Desarxivar el grup per intercanviar la moneda.",
-    "customLedgerNotice": "Aquest grup fa servir un codi de moneda personalitzat, així que els tipus automàtics no estan disponibles.",
+    "customLedgerNotice": "Aquest registre fa servir un codi de moneda personalitzat, així que els tipus automàtics no estan disponibles.",
     "target": {
       "title": "Moneda nova",
-      "description": "Tria la moneda en què el grup liquidarà a partir d'ara.",
+      "description": "Tria la moneda en què es liquidarà a partir d'ara.",
       "label": "Moneda de liquidació nova",
       "sameAsCurrent": "Tria una moneda diferent de l'actual.",
-      "intro": "L'intercanvi converteix cada despesa a la moneda nova i després canvia el registre del grup. Els saldos, els totals i qui deu a qui es calculen en la moneda nova a partir d'aquest moment. Això no es pot desfer.",
-      "currentLabel": "Moneda actual del grup",
+      "intro": "L'intercanvi converteix cada despesa a la moneda nova i després canvia la moneda de liquidació. Els saldos, els totals i qui deu a qui es calculen en la moneda nova a partir d'aquest moment. Això no es pot desfer.",
+      "currentLabel": "Moneda de liquidació actual",
       "currentHint": "Els saldos, els totals i qui deu a qui es calculen en {current} avui.",
       "targetHint": "Cada import en {from} es converteix en {name} ({to}) amb els tipus que triïs al pas següent. Les despeses noves seran en {to} per defecte.",
       "placeholder": "Selecciona una moneda"
@@ -5176,10 +5218,14 @@
     },
     "progressAriaLabel": "Progrés de l'intercanvi",
     "entryNotice": {
-      "title": "Continuació des de la configuració del grup",
-      "body": "Has triat {to} ({name}) com a moneda de liquidació nova. No es pot fer un canvi directe perquè aquest grup ja té despeses — segueix els passos de sota i cada despesa es convertirà amb una vista prèvia per despesa abans de desar res."
+      "title": "Continuació des de la configuració",
+      "body": "Has triat {to} ({name}) com a moneda de liquidació nova. No es pot fer un canvi directe perquè ja hi ha despeses — segueix els passos de sota i cada despesa es convertirà amb una vista prèvia per despesa abans de desar res."
     },
-    "adminOnlyNotice": "Només els administradors poden intercanviar la moneda del grup — demana a un administrador que ho faci des d'Eines."
+    "adminOnlyNotice": "Només els administradors poden intercanviar la moneda de liquidació — demana a un administrador que ho faci des d'Eines.",
+    "friend": {
+      "backToGroup": "Tornar al registre d'amistat",
+      "doneBackToGroup": "Torna al registre d'amistat"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Tria com vols convertir l'arxiu seleccionat en una despesa.",

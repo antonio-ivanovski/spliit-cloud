@@ -7,7 +7,7 @@ import { render, screen } from '@/test/test-utils'
 const state = vi.hoisted(() => ({
   groupContext: null as {
     groupId: string
-    group: { id: string; archived: boolean }
+    group: { id: string; archived: boolean; groupType?: 'GROUP' | 'FRIEND' }
     viewer: { canMutate: boolean } | null
     currentInvitation: null
   } | null,
@@ -64,8 +64,31 @@ describe('GroupToolsPage', () => {
 
     expect(screen.getByRole('button', { name: 'Start import' })).toBeDisabled()
     expect(
-      screen.getByText('Only active group members can import expenses.'),
+      screen.getByText('Only active members can import expenses.'),
     ).toBeInTheDocument()
+
+    state.groupContext = null
+  })
+
+  it('uses friend-ledger copy for FRIEND ledgers', () => {
+    state.groupContext = {
+      groupId: 'group-1',
+      group: { id: 'group-1', archived: false, groupType: 'FRIEND' },
+      viewer: { canMutate: true },
+      currentInvitation: null,
+    }
+
+    render(<GroupToolsPage />)
+
+    expect(
+      screen.getByText('Bulk actions and utilities for this friend ledger.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/into this friend ledger.*confirm the import/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Bulk actions and utilities for this group.'),
+    ).not.toBeInTheDocument()
 
     state.groupContext = null
   })

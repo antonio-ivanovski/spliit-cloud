@@ -605,6 +605,53 @@ describe('RecentGroupList', () => {
 
   // ── Empty state (no groups at all) ──────────────────────────────────
 
+  it('renders friend-ledger deletion notices with the localized friend copy', () => {
+    mocks.mockUseOverviewQuery.mockReturnValue({
+      data: {
+        groups: [],
+        stats: {
+          balanceSummaries: [],
+        },
+        deletionNotices: [
+          {
+            groupId: 'friend-named',
+            groupName: 'Alice & Bob',
+            event: 'cancelled',
+            groupType: 'FRIEND',
+            friendName: 'Bob',
+          },
+          {
+            groupId: 'friend-unnamed',
+            groupName: 'Alice & Carol',
+            event: 'deleted',
+            groupType: 'FRIEND',
+          },
+          {
+            groupId: 'regular-group',
+            groupName: 'Beach trip',
+            event: 'cancelled',
+            groupType: 'GROUP',
+          },
+        ],
+      },
+      isLoading: false,
+    })
+
+    render(<RecentGroupList />)
+
+    expect(
+      screen.getByText(
+        'Scheduled deletion canceled for your friend ledger with Bob.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Your friend ledger was permanently deleted.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Deletion of “Beach trip” was canceled.'),
+    ).toBeInTheDocument()
+  })
+
   it('shows inline create cards when no groups at all', () => {
     mocks.mockUseOverviewQuery.mockReturnValue({
       data: {

@@ -117,6 +117,7 @@ export const EditGroup = () => {
         currentMemberRole={currentMember?.role}
         readOnly={isReadOnlyViewer || currentMember?.role === 'MEMBER'}
         archived={!!group?.archived}
+        isFriendLedger={isFriendLedger}
         hideNameField={isFriendLedger}
         hideAppearance={isFriendLedger}
         currencyLocked={!!data?.hasExpenses}
@@ -206,10 +207,18 @@ export const EditGroup = () => {
         <Card className="mb-2 border-destructive/40 bg-destructive/5">
           <CardHeader>
             <CardTitle className="text-destructive">
-              {tGroups('delete.sectionTitle')}
+              {tGroups(
+                isFriendLedger
+                  ? 'delete.friend.sectionTitle'
+                  : 'delete.sectionTitle',
+              )}
             </CardTitle>
             <CardDescription>
-              {tGroups('delete.sectionDescription')}
+              {tGroups(
+                isFriendLedger
+                  ? 'delete.friend.sectionDescription'
+                  : 'delete.sectionDescription',
+              )}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -220,7 +229,9 @@ export const EditGroup = () => {
               onClick={() => setDeleteDialogOpen(true)}
             >
               <Trash className="me-2 h-4 w-4" />
-              {tGroups('delete.button')}
+              {tGroups(
+                isFriendLedger ? 'delete.friend.button' : 'delete.button',
+              )}
             </Button>
           </CardContent>
         </Card>
@@ -234,6 +245,7 @@ export const EditGroup = () => {
       <DeleteGroupDialog
         open={deleteDialogOpen}
         groupName={displayName || group?.name || ''}
+        isFriendLedger={isFriendLedger}
         scheduling={deleteMutation.isPending}
         showDebtWarning={outstandingBalanceState !== false}
         onOpenChange={setDeleteDialogOpen}

@@ -616,6 +616,7 @@ function renderSnapshotEmail(args: {
         : null
       return renderGroupDeletionEmail({
         event: snapshot.event,
+        isFriendLedger: snapshot.group.type === 'FRIEND',
         brandBaseUrl,
         groupDisplayName,
         actorName: actorLabel,

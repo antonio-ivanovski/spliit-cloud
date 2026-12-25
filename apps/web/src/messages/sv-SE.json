@@ -515,7 +515,7 @@
     },
     "fallback": "En aktivitet registrerades",
     "group": {
-      "updated": "{participant} uppdaterade gruppinställningarna",
+      "updated": "{participant} uppdaterade inställningarna",
       "archived": "{participant} arkiverade gruppen",
       "unarchived": "{participant} återställde gruppen från arkivet",
       "changedFields": {
@@ -594,6 +594,10 @@
       "earlierThisYear": "Tidigare i år",
       "lastYear": "Förra året",
       "older": "Äldre aktivitet"
+    },
+    "friend": {
+      "description": "Översikt över all aktivitet i den här vänbalansen.",
+      "noActivity": "Det finns ännu ingen aktivitet i den här vänbalansen."
     }
   },
   "Auth": {
@@ -671,12 +675,12 @@
     "removedBadge": "Borttagen",
     "currencyDisplay": {
       "label": "Valuta",
-      "group": "Gruppvaluta ({currency})",
+      "group": "Regleringsvaluta ({currency})",
       "original": "Original",
       "title": "Välj hur balanser ska visas",
       "groupDescription": "Konvertera alla utgifter till {currency} för en samlad vy.",
       "originalDescription": "Behåll varje utgift i den valuta den registrerades i.",
-      "originalNote": "Regleringsbetalningar registreras vanligtvis i gruppens valuta. Den här originalvalutavyn är ett separat reskontra per valuta, så balanserna kan se oreglerade ut här även när planen i gruppvaluta är reglerad. Använd gruppvalutavyn vid reglering."
+      "originalNote": "Regleringsbetalningar registreras vanligtvis i regleringsvalutan. Den här originalvalutavyn är en separat reskontra per valuta, så balanserna kan se oreglerade ut här även när planen i regleringsvalutan är reglerad. Använd regleringsvalutavyn vid reglering."
     },
     "direction": {
       "toReceive": "Att få",
@@ -735,7 +739,7 @@
     "Settlements": {
       "title": "Föreslagna regleringar",
       "description": "Använd dessa betalningar för att reglera balanserna med så få överföringar som möjligt.",
-      "noSettlements": "Alla i din grupp är kvitt 😁",
+      "noSettlements": "Alla är kvitt 😁",
       "owes": "<strong>{from}</strong> är skyldig <strong>{to}</strong>",
       "markAsPaid": "Markera som betald",
       "markAsPaidAria": "Markera {amount} från {from} till {to} som betald"
@@ -1054,7 +1058,8 @@
         "deleteExpense": "För att ta bort utgiften <target>{name}</target> permanent skriver du dess titel exakt som den visas nedan.",
         "deleteRecurringExpense": "För att bekräfta borttagningen av <target>{name}</target> skriver du utgiftens titel exakt som den visas nedan.",
         "removeParticipant": "För att ta bort <target>{name}</target> från gruppen skriver du namnet exakt som det visas nedan.",
-        "deleteAccount": "För att ta bort ditt konto permanent skriver du <target>{name}</target> exakt som det visas nedan."
+        "deleteAccount": "För att ta bort ditt konto permanent skriver du <target>{name}</target> exakt som det visas nedan.",
+        "deleteFriendLedger": "För att ta bort din vänbalans med <target>{name}</target> permanent skriver du namnet exakt som det visas nedan."
       },
       "placeholder": "Skriv ”{name}” här",
       "mismatch": "Stämmer inte. Skriv {name} exakt.",
@@ -1701,7 +1706,7 @@
     "categoryField": {
       "label": "Kategori"
     },
-    "conversionUnavailable": "För att ange en annan valuta per utgift och konvertera belopp, välj en icke-anpassad valuta för gruppen.",
+    "conversionUnavailable": "För att ange en annan valuta per utgift och konvertera belopp, välj en icke-anpassad regleringsvaluta.",
     "conversionRateField": {
       "useApi": "Använd växelkurs",
       "useCustom": "Använd anpassad kurs",
@@ -1865,7 +1870,7 @@
       "stopTracking": "Sluta följa",
       "modified": "Ändrad",
       "loading": "Läser in delningsmallar…",
-      "confirmSharedOverwrite": "Skriva över den här delningsförinställningen? Övriga gruppmedlemmar ser ändringen.",
+      "confirmSharedOverwrite": "Skriva över den här delningsförinställningen? Andra medlemmar ser ändringen.",
       "loadedLabel": "Förinställning laddad",
       "actions": "Åtgärder för förinställning",
       "payerDistribution": "Fördelning mellan betalare",
@@ -2079,7 +2084,7 @@
     "exportPdfSuccess": "PDF-rapport nedladdad.",
     "exportPdfRetryBounds": "Försök igen",
     "exportBundleTitle": "Spliit Cloud-säkerhetspaket",
-    "exportBundlePurpose": "Flyttbara gruppdata med utgifter, inställningar och bifogade dokument.",
+    "exportBundlePurpose": "Flyttbara data med utgifter, inställningar och bifogade dokument.",
     "exportBundleAction": "Ladda ner paketet",
     "globalArchived": "arkiverad",
     "globalHidden": "dold",
@@ -2087,7 +2092,11 @@
     "globalIncludeArchivedScopeNote": "Gäller endast när inga grupper är valda.",
     "hiddenExpensesShowLess": "Visa mindre",
     "hiddenExpenses_one": "{count} dold utgift där du inte är inblandad",
-    "hiddenExpenses_other": "{count} dolda utgifter där du inte är inblandad"
+    "hiddenExpenses_other": "{count} dolda utgifter där du inte är inblandad",
+    "friend": {
+      "description": "Här är utgifterna i den här vänbalansen.",
+      "noExpenses": "Den här vänbalansen har inga utgifter ännu."
+    }
   },
   "Footer": {
     "madeIn": "Gjord med kärlek av <github>open source-communityn</github> ❤️",
@@ -2144,8 +2153,8 @@
       "createDescription": "Balanser, summor och vem som är skyldig vem vad beräknas i denna valuta. Välj det som korten faktiskt debiterar, vanligtvis din hemvaluta.",
       "editDescription": "Balanser, summor och vem som är skyldig vem vad beräknas i denna valuta. Att ändra detta konverterar INTE redan angivna utgifter, förutom när valutan har andra ”minsta enheter” än den nuvarande (t.ex. byte från US-dollar till japanska yen)",
       "customOption": "Anpassad",
-      "lockedAfterExpenses": "Valutan är låst eftersom gruppen redan har utgifter.",
-      "lockedRedirectDescription": "Den här gruppen har redan utgifter, så regleringsvalutan kan inte ändras direkt. Välj en valuta för att öppna bytesverktyget — varje utgift konverteras med en förhandsvisning per rad.",
+      "lockedAfterExpenses": "Valutan är låst eftersom det redan finns utgifter.",
+      "lockedRedirectDescription": "Det finns redan utgifter, så regleringsvalutan kan inte ändras direkt. Välj en valuta för att öppna bytesverktyget — varje utgift konverteras med en förhandsvisning per rad.",
       "swapConfirmTitle": "Kassera osparade ändringar?",
       "swapConfirmDescription": "Du har osparade ändringar i de här inställningarna. Om du fortsätter till bytesverktyget kasseras de och {code} förväljs som ny valuta.",
       "swapConfirmContinue": "Fortsätt till bytet",
@@ -2241,12 +2250,18 @@
       "preview": "Kvitton i {entry} regleras som {settlement}.",
       "showOption": "Matar du in utgifter i en annan valuta?"
     },
-    "pendingDeletionNotice": "Inställningar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning.",
+    "pendingDeletionNotice": "Inställningar är skrivskyddade eftersom borttagning är schemalagd.",
     "SettlementViewField": {
       "label": "Standardvy för reglering",
       "description": "Välj vilken saldovy som öppnas som standard. Medlemmar kan fortfarande byta vy vid varje besök.",
       "simplified": "Förenklad",
       "direct": "Direkt"
+    },
+    "friend": {
+      "title": "Information om vänbalansen",
+      "informationLabel": "Uppgifter",
+      "informationPlaceholder": "Vilken information är relevant för dig och din vän?",
+      "readOnlyNote": "Acceptera inbjudan för att ändra inställningarna för vänbalansen."
     }
   },
   "Groups": {
@@ -2641,7 +2656,7 @@
     "bannerArchived": "Denna grupp är arkiverad. Inga nya utgifter kan läggas till.",
     "bannerUnarchive": "Återställ från arkiv",
     "bannerUnarchiveSuccess": "Grupp återställd från arkiv.",
-    "invitationBannerTitle": "Du har blivit inbjuden till denna grupp",
+    "invitationBannerTitle": "Du har blivit inbjuden",
     "invitationBannerDescription": "Acceptera för att gå med som medlem, eller avböj för att kassera inbjudan.",
     "invitationAccept": "Acceptera",
     "invitationDecline": "Avböj",
@@ -2652,10 +2667,10 @@
     "pendingInviteeSettingsTitle": "Gruppinställningar är låsta",
     "pendingInviteeSettingsDescription": "Du måste acceptera inbjudan innan du kan ändra gruppinställningar eller bjuda in medlemmar.",
     "pendingInviteeExpenseTitle": "Utgifter är skrivskyddade",
-    "pendingInviteeExpenseDescription": "Acceptera inbjudan ovan för att börja lägga till eller redigera utgifter. Tills dess är gruppens befintliga data synlig men kan inte ändras.",
+    "pendingInviteeExpenseDescription": "Acceptera inbjudan ovan för att börja lägga till eller redigera utgifter. Tills dess är befintliga data synlig men kan inte ändras.",
     "archivedReadOnly": "Denna grupp är arkiverad. Utgifter kan inte längre läggas till eller ändras.",
     "backToExpenses": "Tillbaka till utgifter",
-    "backToGroups": "Tillbaka till grupper",
+    "backToGroups": "Tillbaka till startsidan",
     "removeRecent": "Ta bort från senaste grupper",
     "RecentRemovedToast": {
       "title": "Gruppen har tagits bort",
@@ -2703,9 +2718,9 @@
           "invitations": "Väntande inbjudningar",
           "receipts": "Uppladdade kvittofiler"
         },
-        "outstandingDebts": "Att ta bort den här gruppen reglerar inte utestående skulder.",
+        "outstandingDebts": "Borttagning reglerar inte utestående skulder.",
         "notificationInfo": "Medlemmar med en verifierad e-postadress meddelas via e-post.",
-        "exportInfo": "Medlemmar kan exportera gruppens data från Inställningar fram till dess.",
+        "exportInfo": "Medlemmar kan exportera data från Inställningar fram till dess.",
         "scheduling": "Schemalägger…"
       },
       "error": {
@@ -2713,7 +2728,16 @@
       },
       "toast": {
         "deleted": "Grupp borttagen.",
-        "scheduled": "Gruppen är schemalagd för borttagning om sju dagar."
+        "scheduled": "Borttagning är schemalagd om sju dagar."
+      },
+      "friend": {
+        "sectionTitle": "Ta bort vänbalans",
+        "sectionDescription": "Vänbalansen blir skrivskyddad i sju dagar innan den tas bort permanent. En av er kan avbryta borttagningen under den tiden.",
+        "button": "Ta bort vänbalans",
+        "dialog": {
+          "title": "Schemalägga borttagning av vänbalansen?",
+          "description": "Din vänbalans med {name} blir skrivskyddad och tas bort permanent om sju dagar. En av er kan avbryta borttagningen innan dess."
+        }
       }
     },
     "importGroup": "Importera grupp",
@@ -2733,7 +2757,7 @@
       "title": "Denna inbjudningslänk är ogiltig",
       "description": "Länken är felaktig eller matchar ingen inbjudan till denna grupp."
     },
-    "exportDescription": "Ladda ner gruppens utgifter som en PDF-rapport, ett CSV-kalkylblad eller en JSON-säkerhetskopia.",
+    "exportDescription": "Skriv ut utgifterna som en PDF-rapport eller ladda ner dem som CSV eller JSON.",
     "allExpenses": "Alla utgifter",
     "viewOnlyBannerTitle": "Endast visning",
     "viewOnlyBannerDescription": "Du kan utforska den här gruppen, men du kan inte lägga till, redigera eller ta bort något, kommentera, reglera saldon eller ladda ned dess data.",
@@ -2758,7 +2782,7 @@
       "openSettings": "Öppna gruppens inställningar",
       "notNow": "Inte nu"
     },
-    "groupTabsHint": "Vill du ändra ordningen på gruppflikarna eller dölja dem du inte använder?",
+    "groupTabsHint": "Vill du ändra ordningen på flikarna eller dölja dem du inte använder?",
     "groupTabsHintLink": "Anpassa flikar i dina kontoinställningar",
     "linkInvitationFullTitle": "Den här inbjudningslänken är full",
     "linkInvitationFullDescription": "Alla platser på den här länken är använda. Be en gruppmedlem dela en ny länk.",
@@ -2771,13 +2795,26 @@
       "unknownRequester": "En administratör",
       "cancel": "Avbryt borttagning",
       "cancelling": "Avbryter…",
-      "cancelSuccess": "Borttagningen av gruppen har avbrutits.",
+      "cancelSuccess": "Schemalagd borttagning har avbrutits.",
       "scheduledBadge": "Tas bort {date}",
-      "readOnlyNotice": "Den här gruppen är skrivskyddad eftersom den är schemalagd för borttagning."
+      "readOnlyNotice": "Ändringar är inaktiverade eftersom borttagning är schemalagd.",
+      "friend": {
+        "bannerTitle": "Den här vänbalansen är schemalagd för borttagning",
+        "bannerDescription": "{requester} har schemalagt den här vänbalansen för borttagning {date}. Fram till dess kan du fortfarande visa och exportera vänbalansens data."
+      }
     },
     "sharedExpenseCard": {
       "title": "Fördela med vänner",
       "description": "Fördela en utgift med flera vänner."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} bjöd in dig att dela utgifter på Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Du delar redan utgifter med {name}",
+      "linkInvitationAlreadyMemberDescription": "Du har redan en vänbalans med {name}. Inbjudningslänken behövs inte.",
+      "deletionCancelled": "Den schemalagda borttagningen av din vänbalans med {name} har avbrutits.",
+      "deletionCancelledUnnamed": "Den schemalagda borttagningen av din vänbalans har avbrutits.",
+      "deletionCompleted": "Din vänbalans med {name} har tagits bort permanent.",
+      "deletionCompletedUnnamed": "Din vänbalans har tagits bort permanent."
     }
   },
   "Header": {
@@ -3240,18 +3277,18 @@
       },
       "save": "Spara mall",
       "description": "Spara betalare och deltagarfördelningar för att återanvända dem när du skapar en utgift.",
-      "shared": "Delad med gruppen",
+      "shared": "Delad med alla",
       "personal": "Bara jag",
       "defaults": "Standardvärden",
       "defaultsDescription": "Välj vilken kompatibel delning som ska användas när en ny utgift startar.",
       "paidBy": "Betalad av",
       "paidFor": "Betalad för",
-      "groupPaidBy": "Gruppens betalare",
-      "groupPaidFor": "Gruppens delning",
+      "groupPaidBy": "Delad betalare",
+      "groupPaidFor": "Delad fördelning",
       "myPaidBy": "Min betalare",
       "myPaidFor": "Min delning",
       "noPreset": "Ingen mall",
-      "useGroupDefault": "Använd gruppens standard",
+      "useGroupDefault": "Använd delad standard",
       "noPresetPersonal": "Ingen mall",
       "participants": "Deltagare",
       "duplicate": "Duplicera förinställning",
@@ -3261,12 +3298,12 @@
       "name": "Namn",
       "actions": "Åtgärder för förinställning",
       "myDefault": "Min standard",
-      "groupDefault": "Gruppens standard",
+      "groupDefault": "Delad standard",
       "setMyDefault": "Använd som min standard",
-      "setGroupDefault": "Använd som gruppens standard",
-      "clearGroupDefault": "Ta bort gruppens standard",
+      "setGroupDefault": "Använd som delad standard",
+      "clearGroupDefault": "Ta bort delad standard",
       "mine": "Min",
-      "group": "Grupp",
+      "group": "Delad",
       "resetDistribution": "Återställ fördelning",
       "selectNone": "Välj ingen",
       "selectAll": "Välj alla",
@@ -3276,7 +3313,7 @@
       "noPresetForPaidBy": "Ingen personlig mall för Betalad av",
       "noPresetForPaidFor": "Ingen personlig mall för Betalad för",
       "removeMyDefault": "Ta bort {name} som min standard",
-      "removeGroupDefault": "Ta bort {name} som gruppens standard",
+      "removeGroupDefault": "Ta bort {name} som delad standard",
       "namePlaceholderAuto": "Skapas automatiskt: {name}",
       "autoName": {
         "paidBySingle": "{name} betalar",
@@ -3294,7 +3331,7 @@
         "paidForGroup": "{names} är skyldiga {value}"
       },
       "descriptionVisibility": "Delade förinställningar syns för alla, medan personliga förinställningar förblir privata för ditt konto.",
-      "descriptionDefaults": "Ange separata standarder för betalare och fördelning. Administratörer kan välja gruppstandarder, och dina personliga standarder har företräde."
+      "descriptionDefaults": "Ange separata standarder för betalare och fördelning. Administratörer kan välja delade standarder, och dina personliga standarder har företräde."
     }
   },
   "OfflineBanner": {
@@ -3391,10 +3428,9 @@
   },
   "Stats": {
     "Dashboard": {
-      "description": "En översikt av hur denna grupp spenderar tillsammans.",
       "lifetime": "Livstidsutgifter",
       "selectedPeriod": "Vald period",
-      "lifetimeDescription": "Över gruppens hela historik",
+      "lifetimeDescription": "Över hela historiken",
       "expenseCount_one": "{count} utgift",
       "expenseCount_other": "{count} utgifter",
       "spendingOverTime": "Utgifter över tid",
@@ -3406,8 +3442,8 @@
       "participants": "Deltagarandelar",
       "participantsDescription": "Hur utgifterna delades",
       "emptyTitle": "Inga utgifter att visa ännu",
-      "emptyDescription": "Lägg till en utgift för att börja bygga denna grupps utgiftsberättelse.",
-      "error": "Vi kunde inte ladda gruppstatistiken.",
+      "emptyDescription": "Lägg till en utgift för att börja bygga en utgiftshistorik.",
+      "error": "Vi kunde inte ladda statistiken.",
       "retry": "Försök igen",
       "customRange": {
         "from": "Från",
@@ -3418,6 +3454,7 @@
         "WEEK": "vecka",
         "MONTH": "månad"
       },
+      "description": "En översikt av hur utgifterna summeras.",
       "title": "Utgiftsaktivitet",
       "periods": {
         "LATEST_ACTIVITY": "Senaste aktiviteten",
@@ -3648,15 +3685,15 @@
     "history": "Periodhistorik",
     "historyDescription": "Tidigare perioder räknas om med budgetens aktuella gräns och omfattning.",
     "noHistory": "Inga avslutade perioder ännu.",
-    "deleteDescription": "Ta bort denna budget och dess varningshistorik permanent. Gruppens utgifter påverkas inte.",
     "empty": {
       "title": "Inga budgetar ännu",
-      "description": "Skapa en gemensam budget för att följa utgifter för hela gruppen eller utvalda deltagare."
+      "description": "Skapa en gemensam budget för att följa utgifter för alla eller utvalda deltagare."
     },
+    "deleteDescription": "Ta bort denna budget och dess varningshistorik permanent. Utgifterna påverkas inte.",
     "validation": "Fyll i alla obligatoriska budgetfält.",
     "form": {
       "description": "Ange gräns, period, kategorier och deltagare som budgeten ska följa.",
-      "notAllowed": "Endast gruppadministratörer kan hantera budgetar.",
+      "notAllowed": "Endast administratörer kan hantera budgetar.",
       "name": "Budgetnamn",
       "namePlaceholder": "Till exempel hushållets matinköp",
       "amount": "Belopp",
@@ -3678,7 +3715,7 @@
       "overlapHint": "En utgift kan räknas i flera budgetar när deras omfång överlappar.",
       "notificationRecipients": "Aviseringar skickas till kontomedlemmar i deltagarurvalet som har aktiverat budgetaviseringar.",
       "allSubcategories": "alla underkategorier",
-      "pendingDeletion": "Budgetar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning."
+      "pendingDeletion": "Budgetar är skrivskyddade eftersom borttagning är schemalagd."
     },
     "period": {
       "weekly": "Veckovis",
@@ -3785,7 +3822,8 @@
     "itemsTotalNote": "Utgiftsbeloppet sätts till artikelsumman.",
     "sourceOfTruth": "Vilken summa stämmer?",
     "useExpenseTotal": "Totalsumman på kvittot {total}",
-    "useItemsTotal": "Artikelsumma {items}"
+    "useItemsTotal": "Artikelsumma {items}",
+    "friendLedgerLabel": "Vänbalans"
   },
   "Feedback": {
     "navigationLabel": "Återkoppling",
@@ -4105,7 +4143,6 @@
       "description": "Ta in flera utgifter från en bank-, kreditkorts- eller annan CSV/TSV-export till gruppen. Inget sparas förrän du bekräftar importen.",
       "start": "Starta import",
       "archivedNotice": "Den här gruppen är arkiverad.",
-      "readOnlyNotice": "Endast aktiva gruppmedlemmar kan importera utgifter.",
       "steps": {
         "choose": {
           "title": "Välj en fil",
@@ -4119,7 +4156,8 @@
           "title": "Granska och importera",
           "detail": "Kontrollera dubletter och bekräfta importen."
         }
-      }
+      },
+      "readOnlyNotice": "Endast aktiva medlemmar kan importera utgifter."
     },
     "categorize": {
       "title": "Kategorisera utgifter",
@@ -4132,7 +4170,7 @@
         },
         "calibrate": {
           "title": "Granska små urval",
-          "detail": "Korrigera förslag så att nästa omgång lär sig din grupps kategorier."
+          "detail": "Korrigera förslag så att nästa omgång lär sig dina kategorier."
         },
         "review": {
           "title": "Granska varje utgift",
@@ -4145,7 +4183,7 @@
       }
     },
     "swap": {
-      "title": "Byt gruppvaluta",
+      "title": "Byt regleringsvaluta",
       "description": "Ändra regleringsvalutan efter att utgifter finns. Varje utgift konverteras och förhandsvisas per rad innan något ändras.",
       "start": "Byt valuta",
       "steps": {
@@ -4166,6 +4204,10 @@
           "detail": "Välj den nya regleringsvalutan."
         }
       }
+    },
+    "friend": {
+      "description": "Massåtgärder och verktyg för den här vänbalansen.",
+      "importDescription": "Ta in flera utgifter från en bank-, kreditkorts- eller annan CSV/TSV-export till den här vänbalansen. Inget sparas förrän du bekräftar importen."
     }
   },
   "ExpenseImport": {
@@ -4174,11 +4216,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Växelkurs saknas för {base}→{target} den {date} efter nya försök ({upstream}). Inget importerades; försök igen om en minut.",
       "IMPORT_GROUP_ARCHIVED": "Den här gruppen är arkiverad",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Den här gruppen är arkiverad och kan inte ta emot importer",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Gruppvalutan ändrades medan importen förbereddes. Försök igen.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Regleringsvalutan ändrades medan importen förbereddes. Försök igen.",
       "IMPORT_GROUP_NOT_FOUND": "Gruppen hittades inte",
       "IMPORT_INVALID_PARTICIPANT": "Ogiltigt deltagar-ID: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Rad {rowNumber}: delbeloppen överstiger utgiftens totalbelopp",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Filimport av utgifter kräver en ISO-valutakod för gruppen",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Filimport av utgifter kräver en ISO-valutakod",
       "IMPORT_NO_ROWS_SELECTED": "Välj minst en utgiftsrad",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Det totala antalet fördelningsposter över alla rader överstiger gränsen 200_000"
     },
@@ -4187,7 +4229,7 @@
       "distributionPaidFor": "Betald för",
       "equalShare": "Lika andel",
       "paidByDescription": "Välj en betalare eller en proportionell fördelning som kan kopieras till varje rad.",
-      "paidByFootnote": "Gruppvaluta: {currencyCode}. De här proportionella standardvärdena återanvänds för varje utgift som skapas.",
+      "paidByFootnote": "Regleringsvaluta: {currencyCode}. De här proportionella standardvärdena återanvänds för varje utgift som skapas.",
       "paidByTitle": "Betald av",
       "paidForDescription": "Välj deltagare och en proportionell fördelning. Fasta belopp och uppdelning per artikel finns när du redigerar en enskild utgift.",
       "paidForTitle": "Betald för",
@@ -4615,7 +4657,7 @@
       "chooseAnotherFile": "Välj en annan fil",
       "chooseMatchingExpenses": "Välj matchande utgifter",
       "continueToMapping": "Fortsätt till mappning",
-      "currencyRequiredDescription": "Välj en ISO-valuta för gruppen innan du importerar utgifter.",
+      "currencyRequiredDescription": "Välj en ISO-valuta innan du importerar utgifter.",
       "currencyRequiredTitle": "Valuta krävs",
       "delimiterDetectedAs": "(identifierad som {name})",
       "delimiterLabel": "Avgränsare",
@@ -4627,7 +4669,7 @@
       "desktopRecommendedTitle": "Dator rekommenderas",
       "detectedSuffix": " (identifierad)",
       "dismissDesktopRecommendation": "Avfärda datorrekommendation",
-      "doneCardDescription": "Batchen finns i gruppens aktivitetsflöde och varje utgift kan redigeras som vanligt.",
+      "doneCardDescription": "Batchen finns i aktivitetsflödet och varje utgift kan redigeras som vanligt.",
       "draftUnavailableDescription": "Redigeringar av importerade rader sparas bara i minnet. Välj källfilen igen för att fortsätta.",
       "draftUnavailableTitle": "Utkastet är inte längre tillgängligt",
       "dropFile": "Släpp exporten här eller klicka för att välja en fil",
@@ -4654,8 +4696,8 @@
       "filterErrors": "Fel ({count})",
       "filterReady": "Redo ({count})",
       "filterWarnings": "Varningar ({count})",
-      "groupUnavailableFallback": "Gruppen kunde inte läsas in.",
-      "groupUnavailableTitle": "Grupp saknas",
+      "groupUnavailableFallback": "Det gick inte att läsa in reskontran.",
+      "groupUnavailableTitle": "Reskontra saknas",
       "headerRowLabel": "Rubrikrad",
       "importAnotherFile": "Importera en annan fil",
       "importAnyway": "Importera ändå",
@@ -4672,14 +4714,14 @@
       "leaveAndDiscard": "Lämna och kasta",
       "leaveImportDescription": "Filen och alla mappade utgiftsutkast sparas bara i minnet och går förlorade.",
       "leaveImportTitle": "Lämna importen?",
-      "loadingGroup": "Läser in grupp …",
+      "loadingGroup": "Läser in reskontra…",
       "mappingFailed": "Mappningen kunde inte utvärderas.",
       "mappingPreviewFailed": "Mappningsförhandsvisningen kunde inte utvärderas.",
       "mappingPreviewRetryHint": "Gå tillbaka till filsteget och förbered mappningarna igen.",
       "matchingExpensesNotice_one": "{count} utgift har matchande eller liknande titlar.",
       "matchingExpensesNotice_other": "{count} utgifter har matchande eller liknande titlar.",
       "noValidExpenses": "Inga giltiga utgifter skapades. Kontrollera fältmappningarna.",
-      "notMemberMessage": "Endast aktiva gruppmedlemmar kan importera utgifter.",
+      "notMemberMessage": "Endast aktiva medlemmar kan importera utgifter.",
       "optionalMappingsDescription": "Kategorikälla, anteckningar, transaktions-ID och konto",
       "optionalMappingsTitle": "Valfria fältmappningar",
       "parsingFile": "Tolkar fil …",
@@ -4695,7 +4737,7 @@
       "selectExpense": "Välj minst en giltig utgift.",
       "similarTitle": "Liknande titel",
       "stayHere": "Stanna här",
-      "stepDoneDescription": "Dina valda utgifter lades till i gruppen.",
+      "stepDoneDescription": "Dina valda utgifter importerades.",
       "stepDoneTitle": "Import klar",
       "stepFileDescription": "Välj en bankexport och bekräfta att kolumnerna tolkas korrekt.",
       "stepFileTitle": "Välj fil",
@@ -4870,7 +4912,7 @@
     "attachmentsNeedConnection": "Anslut för att visa bilagor",
     "needsConnection": "Den här funktionen behöver anslutning",
     "expenseMissing": "Den här utgiften är inte tillgänglig just nu. Anslut igen för att läsa in den.",
-    "groupMissing": "Den här gruppen är inte tillgänglig just nu. Anslut igen för att läsa in den.",
+    "groupMissing": "Den här reskontran är inte tillgänglig just nu. Anslut igen för att läsa in den.",
     "balancesStale": "Saldon kan vara inaktuella.",
     "dataUnavailable": "Vissa uppgifter är inte tillgängliga. Anslut igen för att läsa in dem.",
     "dataStale": "Vissa uppgifter kan vara inaktuella."
@@ -5035,14 +5077,13 @@
     "title": "Appuppdatering tillgänglig"
   },
   "Swap": {
-    "title": "Byt gruppvaluta",
-    "description": "Konvertera varje utgift till en ny regleringsvaluta och vänd sedan gruppens reskontra. Ingenting ändras förrän du bekräftar förhandsvisningen.",
-    "groupUnavailable": "Det gick inte att läsa in gruppen.",
+    "title": "Byt regleringsvaluta",
+    "description": "Konvertera varje utgift till en ny regleringsvaluta och byt sedan till den. Ingenting ändras förrän du bekräftar förhandsvisningen.",
+    "groupUnavailable": "Det gick inte att läsa in reskontran.",
     "backToTools": "Tillbaka till Verktyg",
     "backToGroup": "Tillbaka till gruppen",
     "continue": "Fortsätt",
     "retry": "Försök igen",
-    "offlineNotice": "Anslut igen för att byta gruppens valuta.",
     "confirmCta": "Fortsätt till bekräftelse",
     "confirm": {
       "title": "Bekräfta valutabyte",
@@ -5083,7 +5124,7 @@
       "filterLabel": "Filtrera förhandsvisning efter utfall",
       "showingXofY": "Visar {filtered} av {count}",
       "noRows": "Inga utgifter matchar de aktuella filtren.",
-      "truncated": "Stor grupp: förhandsvisningen visar de första {shown} av {count} utgifter. Endast grupper med upp till 5000 utgifter kan bytas.",
+      "truncated": "Stor förhandsvisning: visar de första {shown} av {count} utgifter. Endast reskontror med upp till 5000 utgifter kan bytas.",
       "loadingWithCount": "Hämtar kurser och planerar {count} utgifter …",
       "loadingMore": "Läser in fler utgifter … {loaded} av {count}",
       "becomesLabel": "Blir",
@@ -5112,15 +5153,16 @@
       "exact-to-custom": "Den här utgiften använde ett exakt belopp och konverteras därför till en anpassad kurs.",
       "fixed-fallback": "Omräknad med den fasta omräkningen – ingen marknadskurs var tillgänglig."
     },
+    "offlineNotice": "Anslut igen för att byta regleringsvaluta.",
     "archivedNotice": "Denna grupp är arkiverad. Återställ den från arkivet för att byta valuta.",
-    "customLedgerNotice": "Denna grupp använder en egen valutakod, så automatiska kurser är inte tillgängliga.",
+    "customLedgerNotice": "Den här reskontran använder en egen valutakod, så automatiska kurser är inte tillgängliga.",
     "target": {
       "title": "Ny valuta",
-      "description": "Välj den valuta som gruppen ska reglera i från och med nu.",
+      "description": "Välj den valuta som ska användas vid reglering från och med nu.",
       "label": "Ny regleringsvaluta",
       "sameAsCurrent": "Välj en annan valuta än den nuvarande.",
-      "intro": "Bytet konverterar varje utgift till den nya valutan och vänder sedan gruppens reskontra. Balanser, summor och vem som är skyldig vem beräknas från och med då i den nya valutan. Detta går inte att ångra.",
-      "currentLabel": "Nuvarande gruppvaluta",
+      "intro": "Bytet konverterar varje utgift till den nya valutan och byter regleringsvaluta. Balanser, summor och vem som är skyldig vem beräknas från och med då i den nya valutan. Detta går inte att ångra.",
+      "currentLabel": "Nuvarande regleringsvaluta",
       "currentHint": "Balanser, summor och vem som är skyldig vem beräknas i dag i {current}.",
       "targetHint": "Varje {from}-belopp blir {name} ({to}) med de kurser du väljer i nästa steg. Nya utgifter får {to} som standard.",
       "placeholder": "Välj en valuta"
@@ -5142,10 +5184,14 @@
     },
     "progressAriaLabel": "Bytets förlopp",
     "entryNotice": {
-      "title": "Fortsätter från gruppinställningarna",
-      "body": "Du valde {to} ({name}) som ny regleringsvaluta. En direkt ändring är inte möjlig eftersom den här gruppen redan har utgifter — gå igenom stegen nedan så konverteras varje utgift med en förhandsvisning per rad innan något sparas."
+      "title": "Fortsätter från inställningarna",
+      "body": "Du valde {to} ({name}) som ny regleringsvaluta. En direkt ändring är inte möjlig eftersom det redan finns utgifter — gå igenom stegen nedan så konverteras varje utgift med en förhandsvisning per rad innan något sparas."
     },
-    "adminOnlyNotice": "Endast administratörer kan byta gruppvaluta — be en administratör att göra det från Verktyg."
+    "adminOnlyNotice": "Endast administratörer kan byta regleringsvaluta — be en administratör att göra det från Verktyg.",
+    "friend": {
+      "backToGroup": "Tillbaka till vänbalansen",
+      "doneBackToGroup": "Tillbaka till vänbalansen"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Välj hur den valda filen ska bli till en utgift.",

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { CurrentGroupProvider } from '@/app/groups/[groupId]/current-group-context'
 import {
   AiExpensePreview,
   type AiExpenseDraft,
@@ -34,6 +35,18 @@ const group = {
   ],
 } as never
 
+const friendGroup = {
+  id: 'group-1',
+  name: 'fri-ledger-xyz',
+  groupType: 'FRIEND',
+  currency: '$',
+  currencyCode: 'USD',
+  participants: [
+    { id: 'p1', name: 'Ann' },
+    { id: 'p2', name: 'Bo' },
+  ],
+} as never
+
 const USD = getCurrency('USD')!
 
 function receiptDraft(
@@ -53,12 +66,12 @@ function receiptDraft(
   }
 }
 
-function renderPreview(draft: AiExpenseDraft) {
+function renderPreview(draft: AiExpenseDraft, renderGroup = group) {
   return render(
     <AiExpensePreview
       open
       onOpenChange={() => undefined}
-      group={group}
+      group={renderGroup}
       currentLedgerParticipantId={null}
       draft={draft}
     />,
@@ -335,5 +348,50 @@ describe('AiExpensePreview large gap', () => {
     })
     expect(totalRadio()).toBeChecked()
     expect(itemsRadio()).not.toBeChecked()
+  })
+})
+
+describe('AiExpensePreview ledger label', () => {
+  it('keeps the regular group label and name for GROUP ledgers', () => {
+    renderPreview(receiptDraft([], 1000))
+
+    expect(screen.getByText('Group')).toBeInTheDocument()
+    expect(screen.getByText('Trip')).toBeInTheDocument()
+  })
+
+  it('shows the friend label and resolved display name for FRIEND ledgers', () => {
+    render(
+      <CurrentGroupProvider
+        isLoading={false}
+        groupId="group-1"
+        group={friendGroup}
+        displayName="Alice & Bob"
+        currentLedgerParticipantId="p1"
+        currentMember={null}
+        currentInvitation={null}
+        linkInviteState={null}
+        viewer={undefined}
+      >
+        <AiExpensePreview
+          open
+          onOpenChange={() => undefined}
+          group={friendGroup}
+          currentLedgerParticipantId="p1"
+          draft={receiptDraft([], 1000)}
+        />
+      </CurrentGroupProvider>,
+    )
+
+    expect(screen.getByText('Friend ledger')).toBeInTheDocument()
+    expect(screen.getByText('Alice & Bob')).toBeInTheDocument()
+    expect(screen.queryByText('fri-ledger-xyz')).not.toBeInTheDocument()
+    expect(screen.queryByText('Group')).not.toBeInTheDocument()
+  })
+
+  it('falls back to the friend label when group context is unavailable', () => {
+    renderPreview(receiptDraft([], 1000), friendGroup)
+
+    expect(screen.getAllByText('Friend ledger')).toHaveLength(2)
+    expect(screen.queryByText('fri-ledger-xyz')).not.toBeInTheDocument()
   })
 })

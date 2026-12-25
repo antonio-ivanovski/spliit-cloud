@@ -95,7 +95,8 @@
         "deleteExpense": "Để xóa vĩnh viễn khoản chi <target>{name}</target>, hãy nhập chính xác tiêu đề như hiển thị bên dưới.",
         "deleteRecurringExpense": "Để xác nhận xóa <target>{name}</target>, hãy nhập chính xác tiêu đề khoản chi như hiển thị bên dưới.",
         "removeParticipant": "Để xóa <target>{name}</target> khỏi nhóm này, hãy nhập chính xác tên như hiển thị bên dưới.",
-        "deleteAccount": "Để xóa vĩnh viễn tài khoản, hãy nhập <target>{name}</target> chính xác như hiển thị bên dưới."
+        "deleteAccount": "Để xóa vĩnh viễn tài khoản, hãy nhập <target>{name}</target> chính xác như hiển thị bên dưới.",
+        "deleteFriendLedger": "Để xóa vĩnh viễn sổ bạn bè với <target>{name}</target>, hãy nhập chính xác tên như hiển thị bên dưới."
       },
       "placeholder": "Nhập “{name}” vào đây",
       "mismatch": "Không khớp. Nhập chính xác {name}.",
@@ -236,7 +237,7 @@
     "exportPdfSuccess": "Đã tải báo cáo PDF.",
     "exportPdfRetryBounds": "Thử lại",
     "exportBundleTitle": "Gói sao lưu Spliit Cloud",
-    "exportBundlePurpose": "Dữ liệu nhóm có thể chuyển đổi, gồm chi phí, cài đặt và tài liệu đính kèm.",
+    "exportBundlePurpose": "Dữ liệu có thể chuyển đổi, gồm chi phí, cài đặt và tài liệu đính kèm.",
     "exportBundleAction": "Tải gói dữ liệu",
     "globalArchived": "đã lưu trữ",
     "globalHidden": "đã ẩn",
@@ -244,7 +245,11 @@
     "globalIncludeArchivedScopeNote": "Chỉ áp dụng khi chưa chọn nhóm nào.",
     "hiddenExpensesShowLess": "Thu gọn",
     "hiddenExpenses_one": "{count} chi phí ẩn không liên quan đến bạn",
-    "hiddenExpenses_other": "{count} chi phí ẩn không liên quan đến bạn"
+    "hiddenExpenses_other": "{count} chi phí ẩn không liên quan đến bạn",
+    "friend": {
+      "description": "Đây là các chi phí trong sổ bạn bè này.",
+      "noExpenses": "Sổ bạn bè này chưa có chi phí nào."
+    }
   },
   "ExpenseCard": {
     "paidBy": "Được trả bởi <strong>{paidBy}</strong> · chia cho <paidFor></paidFor>",
@@ -363,7 +368,7 @@
       "button": "Xóa nhóm",
       "toast": {
         "deleted": "Đã xóa nhóm.",
-        "scheduled": "Nhóm đã được lên lịch xóa sau bảy ngày."
+        "scheduled": "Việc xóa đã được lên lịch sau bảy ngày."
       },
       "error": {
         "generic": "Không thể lên lịch xóa. Vui lòng thử lại."
@@ -382,10 +387,19 @@
         "cancel": "Hủy",
         "confirm": "Lên lịch xóa",
         "deleting": "Đang xóa…",
-        "outstandingDebts": "Việc xóa nhóm này không tất toán các khoản nợ còn tồn đọng.",
+        "outstandingDebts": "Việc xóa không tất toán các khoản nợ còn tồn đọng.",
         "notificationInfo": "Thành viên có email đã xác minh sẽ được thông báo qua email.",
-        "exportInfo": "Thành viên có thể xuất dữ liệu của nhóm từ Cài đặt cho đến lúc đó.",
+        "exportInfo": "Thành viên có thể xuất dữ liệu từ Cài đặt cho đến lúc đó.",
         "scheduling": "Đang lên lịch…"
+      },
+      "friend": {
+        "sectionTitle": "Xóa sổ bạn bè",
+        "sectionDescription": "Sổ bạn bè này sẽ chuyển sang chỉ đọc trong bảy ngày trước khi bị xóa vĩnh viễn. Một trong hai bạn có thể hủy trong thời gian đó.",
+        "button": "Xóa sổ bạn bè",
+        "dialog": {
+          "title": "Lên lịch xóa sổ bạn bè này?",
+          "description": "Sổ bạn bè với {name} sẽ trở thành chỉ đọc và bị xóa vĩnh viễn sau bảy ngày. Một trong hai bạn có thể hủy việc xóa trước thời hạn đó."
+        }
       }
     },
     "archivedBadge": "Đã lưu trữ",
@@ -394,7 +408,7 @@
     "bannerArchived": "Nhóm đã lưu trữ",
     "bannerUnarchive": "Bỏ lưu trữ",
     "bannerUnarchiveSuccess": "Đã bỏ lưu trữ.",
-    "invitationBannerTitle": "Lời mời",
+    "invitationBannerTitle": "Bạn đã được mời",
     "invitationBannerDescription": "Bạn đã được mời tham gia nhóm.",
     "invitationAccept": "Chấp nhận",
     "invitationDecline": "Từ chối",
@@ -405,10 +419,10 @@
     "pendingInviteeSettingsTitle": "Cài đặt nhóm bị khóa",
     "pendingInviteeSettingsDescription": "Chấp nhận lời mời để chỉnh sửa.",
     "pendingInviteeExpenseTitle": "Chi phí chỉ đọc",
-    "pendingInviteeExpenseDescription": "Bạn chưa thể thêm chi phí.",
+    "pendingInviteeExpenseDescription": "Chấp nhận lời mời ở trên để bắt đầu thêm hoặc sửa chi phí. Cho đến lúc đó, dữ liệu hiện có vẫn xem được nhưng không thể chỉnh sửa.",
     "archivedReadOnly": "Nhóm đã lưu trữ — chỉ đọc.",
     "backToExpenses": "Về chi phí",
-    "backToGroups": "Về danh sách nhóm",
+    "backToGroups": "Về trang chủ",
     "removeRecent": "Xóa",
     "RecentRemovedToast": {
       "title": "Đã xóa",
@@ -821,7 +835,7 @@
       "description": "Chia chi phí nhóm."
     },
     "importGroup": "Nhập dữ liệu",
-    "exportDescription": "Tải chi phí của nhóm xuống dưới dạng báo cáo PDF, bảng tính CSV hoặc bản sao lưu JSON.",
+    "exportDescription": "In chi phí dưới dạng báo cáo PDF, hoặc tải xuống dưới dạng CSV hay JSON.",
     "allExpenses": "Tất cả chi phí",
     "viewOnlyBannerTitle": "Quyền chỉ xem",
     "viewOnlyBannerDescription": "Bạn có thể xem nhóm này nhưng không thể thêm, sửa, xóa, bình luận, tất toán số dư hoặc tải dữ liệu xuống.",
@@ -846,7 +860,7 @@
       "openSettings": "Mở cài đặt nhóm",
       "notNow": "Để sau"
     },
-    "groupTabsHint": "Muốn sắp xếp lại các tab nhóm hoặc ẩn những tab bạn không dùng?",
+    "groupTabsHint": "Muốn sắp xếp lại các tab hoặc ẩn những tab bạn không dùng?",
     "groupTabsHintLink": "Tùy chỉnh các tab trong cài đặt tài khoản",
     "linkInvitationFullTitle": "Liên kết mời này đã đầy",
     "linkInvitationFullDescription": "Liên kết này đã hết lượt tham gia. Hãy nhờ một thành viên trong nhóm chia sẻ liên kết mới.",
@@ -859,13 +873,26 @@
       "unknownRequester": "Một quản trị viên",
       "cancel": "Hủy việc xóa",
       "cancelling": "Đang hủy…",
-      "cancelSuccess": "Đã hủy việc xóa nhóm.",
+      "cancelSuccess": "Đã hủy lịch xóa.",
       "scheduledBadge": "Sẽ xóa {date}",
-      "readOnlyNotice": "Nhóm này ở chế độ chỉ đọc vì đã được lên lịch xóa."
+      "readOnlyNotice": "Thay đổi bị vô hiệu hóa vì việc xóa đã được lên lịch.",
+      "friend": {
+        "bannerTitle": "Sổ bạn bè này đã được lên lịch xóa",
+        "bannerDescription": "{requester} đã lên lịch xóa sổ bạn bè này vào ngày {date}. Cho đến lúc đó, bạn vẫn có thể xem và xuất dữ liệu của sổ."
+      }
     },
     "sharedExpenseCard": {
       "title": "Chia chi phí với bạn bè",
       "description": "Chia sẻ một khoản chi phí với nhiều bạn bè."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} đã mời bạn chia sẻ chi phí trên Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Bạn đã chia sẻ chi phí với {name}",
+      "linkInvitationAlreadyMemberDescription": "Bạn đã có sổ bạn bè với {name}. Không cần liên kết mời.",
+      "deletionCancelled": "Đã hủy lịch xóa sổ bạn bè với {name}.",
+      "deletionCancelledUnnamed": "Đã hủy lịch xóa sổ bạn bè.",
+      "deletionCompleted": "Sổ bạn bè với {name} đã bị xóa vĩnh viễn.",
+      "deletionCompletedUnnamed": "Sổ bạn bè đã bị xóa vĩnh viễn."
     }
   },
   "Auth": {
@@ -1500,8 +1527,8 @@
       "createDescription": "Số dư, tổng cộng và ai nợ ai bao nhiêu được tính bằng loại tiền này. Hãy chọn loại tiền mà thẻ thực sự tính phí, thường là tiền nước bạn.",
       "editDescription": "Số dư, tổng cộng và ai nợ ai bao nhiêu được tính bằng loại tiền này. Việc đổi loại tiền KHÔNG chuyển đổi các chi phí đã nhập, trừ khi loại tiền mới có 'đơn vị nhỏ' khác loại tiền hiện tại (ví dụ đổi từ Đô la Mỹ sang Yên Nhật).",
       "customOption": "Tùy chỉnh",
-      "lockedAfterExpenses": "Không thể thay đổi sau khi có chi phí.",
-      "lockedRedirectDescription": "Nhóm này đã có chi phí nên không thể đổi trực tiếp loại tiền tất toán. Hãy chọn một loại tiền để mở công cụ đổi — mọi chi phí sẽ được chuyển đổi và xem trước từng dòng.",
+      "lockedAfterExpenses": "Loại tiền đã bị khóa vì đã có chi phí.",
+      "lockedRedirectDescription": "Đã có chi phí nên không thể đổi trực tiếp loại tiền tất toán. Hãy chọn một loại tiền để mở công cụ đổi — mọi chi phí sẽ được chuyển đổi và xem trước từng dòng.",
       "swapConfirmTitle": "Hủy các thay đổi chưa lưu?",
       "swapConfirmDescription": "Bạn có thay đổi chưa lưu trong cài đặt này. Tiếp tục đến công cụ đổi sẽ hủy các thay đổi đó và chọn sẵn {code} làm loại tiền mới.",
       "swapConfirmContinue": "Tiếp tục đến công cụ đổi",
@@ -1578,12 +1605,18 @@
       "preview": "Hóa đơn bằng {entry} được tất toán thành {settlement}.",
       "showOption": "Đang nhập chi phí bằng loại tiền khác?"
     },
-    "pendingDeletionNotice": "Cài đặt chỉ đọc vì nhóm này đã được lên lịch xóa.",
+    "pendingDeletionNotice": "Cài đặt chỉ đọc vì việc xóa đã được lên lịch.",
     "SettlementViewField": {
       "label": "Chế độ xem tất toán mặc định",
       "description": "Chọn chế độ xem số dư mở mặc định. Thành viên vẫn có thể chuyển chế độ xem mỗi lần truy cập.",
       "simplified": "Đơn giản hóa",
       "direct": "Trực tiếp"
+    },
+    "friend": {
+      "title": "Thông tin sổ bạn bè",
+      "informationLabel": "Thông tin",
+      "informationPlaceholder": "Thông tin nào phù hợp với bạn và người bạn của bạn?",
+      "readOnlyNote": "Chấp nhận lời mời để thay đổi cài đặt sổ bạn bè."
     }
   },
   "ExpenseForm": {
@@ -1741,7 +1774,7 @@
         "replaceItemsHint": "Thay thế danh sách mục."
       }
     },
-    "conversionUnavailable": "Để đặt một loại tiền khác cho từng chi phí và chuyển đổi số tiền, hãy chọn một loại tiền không phải tùy chỉnh cho nhóm.",
+    "conversionUnavailable": "Để đặt một loại tiền khác cho từng chi phí và chuyển đổi số tiền, hãy chọn một loại tiền tất toán không tùy chỉnh.",
     "conversionRateField": {
       "useApi": "Tự động",
       "useCustom": "Tùy chỉnh",
@@ -1956,7 +1989,7 @@
       "stopTracking": "Dừng theo dõi",
       "modified": "Đã sửa đổi",
       "loading": "Đang tải preset chia…",
-      "confirmSharedOverwrite": "Ghi đè preset phân chia được chia sẻ này? Các thành viên khác trong nhóm sẽ thấy thay đổi.",
+      "confirmSharedOverwrite": "Ghi đè preset phân chia được chia sẻ này? Các thành viên khác sẽ thấy thay đổi.",
       "loadedLabel": "Đã tải preset",
       "actions": "Thao tác preset",
       "payerDistribution": "Phần chia người trả",
@@ -2060,12 +2093,12 @@
     "removedBadge": "Đã xóa",
     "currencyDisplay": {
       "label": "Hiển thị",
-      "group": "Theo nhóm {currency}",
+      "group": "Loại tiền tất toán ({currency})",
       "original": "Theo loại gốc",
       "title": "Chọn cách xem số dư",
       "groupDescription": "Quy đổi mọi chi phí sang {currency} để xem tổng hợp.",
       "originalDescription": "Giữ nguyên loại tiền gốc của từng chi phí.",
-      "originalNote": "Các khoản thanh toán tất toán thường được ghi bằng loại tiền nhóm. Chế độ xem theo loại tiền gốc là một sổ riêng cho từng loại tiền, nên số dư có thể trông chưa tất toán ngay cả khi kế hoạch theo loại tiền nhóm đã xong. Nên dùng chế độ xem theo loại tiền nhóm khi tất toán."
+      "originalNote": "Các khoản thanh toán tất toán thường được ghi bằng loại tiền tất toán. Chế độ xem theo loại tiền gốc là một sổ riêng cho từng loại tiền, nên số dư có thể trông chưa tất toán ngay cả khi kế hoạch theo loại tiền tất toán đã xong. Nên dùng chế độ xem theo loại tiền tất toán khi tất toán."
     },
     "view": {
       "label": "Giao diện",
@@ -2124,7 +2157,7 @@
     "Settlements": {
       "title": "Tất toán đề xuất",
       "description": "Dùng các khoản thanh toán này để tất toán số dư với ít lần chuyển khoản nhất.",
-      "noSettlements": "Mọi số dư trong nhóm của bạn đã được tất toán 😁",
+      "noSettlements": "Mọi số dư đã được tất toán 😁",
       "owes": "<strong>{from}</strong> nợ <strong>{to}</strong>",
       "markAsPaid": "Đánh dấu đã tất toán",
       "markAsPaidAria": "Đánh dấu đã tất toán {amount} {from} → {to}"
@@ -2152,7 +2185,7 @@
       "yourShare": "Phần của bạn"
     },
     "Dashboard": {
-      "description": "Thống kê chi phí.",
+      "description": "Tóm tắt cách các khoản chi cộng lại.",
       "title": "Thống kê",
       "periods": {
         "LATEST_ACTIVITY": "Gần đây",
@@ -2164,7 +2197,7 @@
       },
       "lifetime": "Từ đầu",
       "selectedPeriod": "Kỳ đã chọn",
-      "lifetimeDescription": "Thống kê từ đầu đến nay.",
+      "lifetimeDescription": "Trong toàn bộ lịch sử",
       "expenseCount_zero": "{count} chi phí",
       "expenseCount_one": "{count} chi phí",
       "expenseCount_two": "{count} chi phí",
@@ -2185,8 +2218,8 @@
       "participants": "Thành viên",
       "participantsDescription": "Chi phí theo thành viên.",
       "emptyTitle": "Chưa có dữ liệu",
-      "emptyDescription": "Chưa đủ dữ liệu.",
-      "error": "Lỗi tải thống kê.",
+      "emptyDescription": "Thêm một khoản chi để bắt đầu xây dựng lịch sử chi tiêu.",
+      "error": "Không thể tải thống kê.",
       "retry": "Thử lại",
       "customRange": {
         "from": "Từ",
@@ -2215,6 +2248,10 @@
       "earlierThisYear": "Đầu năm",
       "lastYear": "Năm ngoái",
       "older": "Cũ hơn"
+    },
+    "friend": {
+      "description": "Tổng quan mọi hoạt động trong sổ bạn bè này.",
+      "noActivity": "Chưa có hoạt động nào trong sổ bạn bè này."
     }
   },
   "Information": {
@@ -3007,18 +3044,18 @@
       },
       "save": "Lưu mẫu",
       "description": "Lưu các phân bổ người trả và người tham gia thường dùng, rồi tải khi tạo khoản chi.",
-      "shared": "Chia sẻ với nhóm",
+      "shared": "Chia sẻ với mọi người",
       "personal": "Chỉ mình tôi",
       "defaults": "Mặc định",
       "defaultsDescription": "Chọn cách chia phù hợp dùng khi bắt đầu khoản chi mới.",
       "paidBy": "Người trả",
       "paidFor": "Trả cho",
-      "groupPaidBy": "Người trả của nhóm",
-      "groupPaidFor": "Cách chia của nhóm",
+      "groupPaidBy": "Người trả chung",
+      "groupPaidFor": "Cách chia chung",
       "myPaidBy": "Người trả của tôi",
       "myPaidFor": "Cách chia của tôi",
       "noPreset": "Không có cài đặt",
-      "useGroupDefault": "Dùng mặc định của nhóm",
+      "useGroupDefault": "Dùng mặc định chung",
       "noPresetPersonal": "Không có cài đặt",
       "participants": "Người tham gia",
       "duplicate": "Nhân bản cài đặt sẵn",
@@ -3028,12 +3065,12 @@
       "name": "Tên",
       "actions": "Thao tác preset",
       "myDefault": "Mặc định của tôi",
-      "groupDefault": "Mặc định của nhóm",
+      "groupDefault": "Mặc định chung",
       "setMyDefault": "Đặt làm mặc định của tôi",
-      "setGroupDefault": "Đặt làm mặc định của nhóm",
-      "clearGroupDefault": "Xóa mặc định của nhóm",
+      "setGroupDefault": "Đặt làm mặc định chung",
+      "clearGroupDefault": "Xóa mặc định chung",
       "mine": "Của tôi",
-      "group": "Nhóm",
+      "group": "Dùng chung",
       "resetDistribution": "Đặt lại phần chia",
       "selectNone": "Bỏ chọn tất cả",
       "selectAll": "Chọn tất cả",
@@ -3043,7 +3080,7 @@
       "noPresetForPaidBy": "Không có mẫu cá nhân cho Người trả",
       "noPresetForPaidFor": "Không có mẫu cá nhân cho Trả cho",
       "removeMyDefault": "Xóa {name} khỏi mặc định của tôi",
-      "removeGroupDefault": "Xóa {name} khỏi mặc định của nhóm",
+      "removeGroupDefault": "Xóa {name} khỏi mặc định chung",
       "namePlaceholderAuto": "Tự động tạo: {name}",
       "autoName": {
         "paidBySingle": "{name} trả",
@@ -3060,8 +3097,8 @@
         "paidByGroup": "{names} trả {value}",
         "paidForGroup": "{names} chịu {value}"
       },
-      "descriptionVisibility": "Các preset Chia sẻ với nhóm hiển thị với mọi người; preset Chỉ mình tôi chỉ hiển thị với tài khoản của bạn.",
-      "descriptionDefaults": "Đặt mặc định riêng cho “Người trả” và “Người chịu phí”. Quản trị viên có thể chọn mặc định của nhóm, còn mặc định cá nhân của bạn sẽ ghi đè."
+      "descriptionVisibility": "Các preset dùng chung hiển thị với mọi người; preset Chỉ mình tôi chỉ hiển thị với tài khoản của bạn.",
+      "descriptionDefaults": "Đặt mặc định riêng cho “Người trả” và “Người chịu phí”. Quản trị viên có thể chọn mặc định chung, còn mặc định cá nhân của bạn sẽ ghi đè."
     }
   },
   "Activities": {
@@ -3093,7 +3130,7 @@
       "notInvolved": "Bạn không liên quan"
     },
     "group": {
-      "updated": "{participant} đã cập nhật cài đặt nhóm",
+      "updated": "{participant} đã cập nhật cài đặt",
       "archived": "{participant} đã lưu trữ nhóm",
       "unarchived": "{participant} đã bỏ lưu trữ nhóm",
       "changedFields": {
@@ -3723,19 +3760,19 @@
     "history": "Lịch sử các kỳ",
     "historyDescription": "Các kỳ trước được tính lại theo giới hạn và phạm vi hiện tại của ngân sách này.",
     "noHistory": "Chưa có kỳ nào hoàn tất.",
-    "deleteDescription": "Xóa vĩnh viễn ngân sách này và lịch sử cảnh báo của ngân sách. Các khoản chi của nhóm sẽ không bị ảnh hưởng.",
     "daysRemaining_zero": "Còn {count} ngày",
     "daysRemaining_two": "Còn {count} ngày",
     "daysRemaining_few": "Còn {count} ngày",
     "daysRemaining_many": "Còn {count} ngày",
     "empty": {
       "title": "Chưa có ngân sách",
-      "description": "Tạo ngân sách dùng chung để theo dõi chi tiêu của cả nhóm hoặc những người tham gia đã chọn."
+      "description": "Tạo ngân sách dùng chung để theo dõi chi tiêu của mọi người hoặc những người tham gia đã chọn."
     },
+    "deleteDescription": "Xóa vĩnh viễn ngân sách này và lịch sử cảnh báo của ngân sách. Các khoản chi sẽ không bị ảnh hưởng.",
     "validation": "Hoàn tất tất cả các trường ngân sách bắt buộc.",
     "form": {
       "description": "Đặt hạn mức, kỳ, danh mục và người tham gia mà ngân sách này theo dõi.",
-      "notAllowed": "Chỉ quản trị viên nhóm mới có thể quản lý ngân sách.",
+      "notAllowed": "Chỉ quản trị viên mới có thể quản lý ngân sách.",
       "name": "Tên ngân sách",
       "namePlaceholder": "Ví dụ: thực phẩm gia đình",
       "amount": "Số tiền",
@@ -3757,7 +3794,7 @@
       "overlapHint": "Một khoản chi có thể được tính vào nhiều ngân sách khi phạm vi chồng lấn.",
       "notificationRecipients": "Cảnh báo được gửi đến thành viên tài khoản trong phạm vi người tham gia đã bật thông báo ngân sách.",
       "allSubcategories": "tất cả danh mục con",
-      "pendingDeletion": "Ngân sách chỉ đọc vì nhóm này đã được lên lịch xóa."
+      "pendingDeletion": "Ngân sách chỉ đọc vì việc xóa đã được lên lịch."
     },
     "period": {
       "weekly": "Hàng tuần",
@@ -3860,7 +3897,8 @@
     "itemsTotalNote": "Số tiền khoản chi được đặt thành tổng các mục.",
     "sourceOfTruth": "Tổng nào đúng?",
     "useExpenseTotal": "Tổng biên lai {total}",
-    "useItemsTotal": "Tổng các mục {items}"
+    "useItemsTotal": "Tổng các mục {items}",
+    "friendLedgerLabel": "Sổ bạn bè"
   },
   "Feedback": {
     "navigationLabel": "Phản hồi",
@@ -4180,7 +4218,6 @@
       "description": "Mang nhiều chi phí từ bản xuất CSV/TSV ngân hàng, thẻ tín dụng hoặc nguồn khác vào nhóm này. Chưa lưu gì cho đến khi bạn xác nhận nhập.",
       "start": "Bắt đầu nhập",
       "archivedNotice": "Nhóm này đã được lưu trữ.",
-      "readOnlyNotice": "Chỉ thành viên đang hoạt động của nhóm mới có thể nhập chi phí.",
       "steps": {
         "choose": {
           "title": "Chọn tệp",
@@ -4194,7 +4231,8 @@
           "title": "Xem lại và nhập",
           "detail": "Kiểm tra bản trùng và xác nhận nhập."
         }
-      }
+      },
+      "readOnlyNotice": "Chỉ thành viên đang hoạt động mới có thể nhập chi phí."
     },
     "categorize": {
       "title": "Phân loại chi phí",
@@ -4207,7 +4245,7 @@
         },
         "calibrate": {
           "title": "Xem lại các mẫu nhỏ",
-          "detail": "Sửa các gợi ý để vòng tiếp theo học được các phân loại của nhóm."
+          "detail": "Sửa các gợi ý để vòng tiếp theo học được các phân loại của bạn."
         },
         "review": {
           "title": "Xem lại mọi khoản chi",
@@ -4220,7 +4258,7 @@
       }
     },
     "swap": {
-      "title": "Đổi tiền tệ nhóm",
+      "title": "Đổi loại tiền tất toán",
       "description": "Đổi loại tiền tất toán sau khi đã có chi phí. Mọi chi phí được chuyển đổi và xem trước từng dòng trước khi có gì thay đổi.",
       "start": "Đổi tiền tệ",
       "steps": {
@@ -4241,6 +4279,10 @@
           "detail": "Chọn loại tiền tất toán mới."
         }
       }
+    },
+    "friend": {
+      "description": "Các thao tác hàng loạt và tiện ích cho sổ bạn bè này.",
+      "importDescription": "Mang nhiều chi phí từ bản xuất CSV/TSV ngân hàng, thẻ tín dụng hoặc nguồn khác vào sổ bạn bè này. Chưa lưu gì cho đến khi bạn xác nhận nhập."
     }
   },
   "ExpenseImport": {
@@ -4249,11 +4291,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Không có tỷ giá cho {base}→{target} vào {date} sau nhiều lần thử ({upstream}). Chưa nhập gì cả; vui lòng thử lại sau một phút.",
       "IMPORT_GROUP_ARCHIVED": "Nhóm này đã được lưu trữ",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Nhóm này đã được lưu trữ và không thể nhận nhập liệu",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Loại tiền của nhóm đã thay đổi trong khi chuẩn bị nhập. Vui lòng thử lại.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Loại tiền tất toán đã thay đổi trong khi chuẩn bị nhập. Vui lòng thử lại.",
       "IMPORT_GROUP_NOT_FOUND": "Không tìm thấy nhóm",
       "IMPORT_INVALID_PARTICIPANT": "ID người tham gia không hợp lệ: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Hàng {rowNumber}: tổng các mục vượt quá tổng chi phí",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Nhập chi phí từ tệp yêu cầu mã tiền tệ ISO cho nhóm",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Nhập chi phí từ tệp yêu cầu mã tiền tệ ISO",
       "IMPORT_NO_ROWS_SELECTED": "Chọn ít nhất một hàng chi phí",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Tổng số mục chia trên các hàng vượt quá giới hạn 200_000"
     },
@@ -4262,7 +4304,7 @@
       "distributionPaidFor": "Trả cho",
       "equalShare": "Chia đều",
       "paidByDescription": "Chọn một người trả hoặc một cách chia theo tỷ lệ có thể sao chép cho mọi hàng.",
-      "paidByFootnote": "Loại tiền của nhóm: {currencyCode}. Các mặc định theo tỷ lệ này được dùng lại cho mọi chi phí được tạo.",
+      "paidByFootnote": "Loại tiền tất toán: {currencyCode}. Các mặc định theo tỷ lệ này được dùng lại cho mọi chi phí được tạo.",
       "paidByTitle": "Người trả",
       "paidForDescription": "Chọn người tham gia và cách chia theo tỷ lệ. Số tiền cố định và chia theo mục có sẵn khi sửa từng chi phí.",
       "paidForTitle": "Trả cho",
@@ -4690,7 +4732,7 @@
       "chooseAnotherFile": "Chọn tệp khác",
       "chooseMatchingExpenses": "Chọn chi phí khớp",
       "continueToMapping": "Tiếp tục tới ánh xạ",
-      "currencyRequiredDescription": "Chọn loại tiền ISO cho nhóm này trước khi nhập chi phí.",
+      "currencyRequiredDescription": "Chọn loại tiền ISO trước khi nhập chi phí.",
       "currencyRequiredTitle": "Yêu cầu tiền tệ",
       "delimiterDetectedAs": "(được phát hiện là {name})",
       "delimiterLabel": "Dấu phân tách",
@@ -4702,7 +4744,7 @@
       "desktopRecommendedTitle": "Nên dùng máy tính",
       "detectedSuffix": " (được phát hiện)",
       "dismissDesktopRecommendation": "Bỏ qua khuyến nghị máy tính",
-      "doneCardDescription": "Đợt nhập nằm trong nguồn hoạt động của nhóm và mỗi chi phí có thể sửa như thường.",
+      "doneCardDescription": "Đợt nhập đã có trong bảng hoạt động và mỗi chi phí có thể được chỉnh sửa như bình thường.",
       "draftUnavailableDescription": "Chỉnh sửa hàng đã nhập chỉ được giữ trong bộ nhớ. Chọn lại tệp nguồn để tiếp tục.",
       "draftUnavailableTitle": "Bản nháp đó không còn nữa",
       "dropFile": "Thả bản xuất của bạn vào đây hoặc nhấn để chọn tệp",
@@ -4729,8 +4771,8 @@
       "filterErrors": "Lỗi ({count})",
       "filterReady": "Sẵn sàng ({count})",
       "filterWarnings": "Cảnh báo ({count})",
-      "groupUnavailableFallback": "Không thể tải nhóm.",
-      "groupUnavailableTitle": "Nhóm không khả dụng",
+      "groupUnavailableFallback": "Không thể tải sổ cái.",
+      "groupUnavailableTitle": "Sổ cái không khả dụng",
       "headerRowLabel": "Hàng tiêu đề",
       "importAnotherFile": "Nhập tệp khác",
       "importAnyway": "Vẫn nhập",
@@ -4747,14 +4789,14 @@
       "leaveAndDiscard": "Rời đi và hủy bỏ",
       "leaveImportDescription": "Tệp và mọi bản nháp chi phí đã ánh xạ chỉ được giữ trong bộ nhớ và sẽ mất.",
       "leaveImportTitle": "Rời khỏi lần nhập này?",
-      "loadingGroup": "Đang tải nhóm…",
+      "loadingGroup": "Đang tải sổ cái…",
       "mappingFailed": "Không thể đánh giá ánh xạ.",
       "mappingPreviewFailed": "Không thể đánh giá bản xem trước ánh xạ.",
       "mappingPreviewRetryHint": "Quay lại bước tệp và thử chuẩn bị ánh xạ lại.",
       "matchingExpensesNotice_one": "{count} chi phí có tiêu đề khớp hoặc tương tự.",
       "matchingExpensesNotice_other": "{count} chi phí có tiêu đề khớp hoặc tương tự.",
       "noValidExpenses": "Không tạo được chi phí hợp lệ nào. Kiểm tra ánh xạ trường.",
-      "notMemberMessage": "Chỉ thành viên đang hoạt động của nhóm mới có thể nhập chi phí.",
+      "notMemberMessage": "Chỉ thành viên đang hoạt động mới có thể nhập chi phí.",
       "optionalMappingsDescription": "Nguồn danh mục, ghi chú, ID giao dịch và tài khoản",
       "optionalMappingsTitle": "Ánh xạ trường tùy chọn",
       "parsingFile": "Đang phân tích tệp…",
@@ -4770,7 +4812,7 @@
       "selectExpense": "Chọn ít nhất một chi phí hợp lệ.",
       "similarTitle": "Tiêu đề tương tự",
       "stayHere": "Ở lại đây",
-      "stepDoneDescription": "Các chi phí đã chọn của bạn đã được thêm vào nhóm.",
+      "stepDoneDescription": "Các chi phí bạn đã chọn đã được nhập.",
       "stepDoneTitle": "Nhập hoàn tất",
       "stepFileDescription": "Chọn bản xuất ngân hàng và xác nhận các cột được phân tích đúng.",
       "stepFileTitle": "Chọn tệp",
@@ -4945,7 +4987,7 @@
     "attachmentsNeedConnection": "Kết nối để xem đính kèm",
     "needsConnection": "Tính năng này cần mạng",
     "expenseMissing": "Chi phí này hiện không khả dụng. Kết nối lại để tải chi phí.",
-    "groupMissing": "Nhóm này hiện không khả dụng. Kết nối lại để tải nhóm.",
+    "groupMissing": "Sổ cái này hiện không khả dụng. Kết nối lại để tải sổ cái.",
     "balancesStale": "Số dư có thể đã cũ.",
     "dataUnavailable": "Một số dữ liệu không khả dụng. Kết nối lại để tải dữ liệu.",
     "dataStale": "Một số dữ liệu có thể đã lỗi thời."
@@ -5110,14 +5152,14 @@
     "title": "Có bản cập nhật ứng dụng"
   },
   "Swap": {
-    "title": "Đổi tiền tệ nhóm",
-    "description": "Chuyển mọi chi phí sang loại tiền tất toán mới, rồi lật sổ cái của nhóm. Chưa có gì thay đổi cho đến khi bạn xác nhận bản xem trước.",
-    "groupUnavailable": "Không tải được nhóm.",
+    "title": "Đổi loại tiền tất toán",
+    "description": "Chuyển mọi chi phí sang loại tiền tất toán mới, rồi chuyển sang loại tiền đó. Chưa có gì thay đổi cho đến khi bạn xác nhận bản xem trước.",
+    "groupUnavailable": "Không tải được sổ cái.",
     "backToTools": "Quay lại Công cụ",
     "backToGroup": "Quay lại nhóm",
     "continue": "Tiếp tục",
     "retry": "Thử lại",
-    "offlineNotice": "Hãy kết nối lại để đổi tiền tệ của nhóm.",
+    "offlineNotice": "Hãy kết nối lại để đổi loại tiền tất toán.",
     "archivedNotice": "Nhóm này đã được lưu trữ. Bỏ lưu trữ để đổi tiền tệ.",
     "confirmCta": "Tiếp tục để xác nhận",
     "confirm": {
@@ -5159,7 +5201,7 @@
       "filterLabel": "Lọc bản xem trước theo kết quả",
       "showingXofY": "Hiển thị {filtered} trong số {count}",
       "noRows": "Không có chi phí nào khớp với bộ lọc hiện tại.",
-      "truncated": "Nhóm lớn: bản xem trước hiển thị {shown} trong số {count} chi phí đầu tiên. Chỉ những nhóm có tối đa 5000 chi phí mới có thể đổi.",
+      "truncated": "Bản xem trước lớn: hiển thị {shown} trong số {count} chi phí đầu tiên. Chỉ những sổ cái có tối đa 5000 chi phí mới có thể đổi.",
       "loadingWithCount": "Đang lấy tỷ giá và lên kế hoạch cho {count} chi phí…",
       "loadingMore": "Đang tải thêm chi phí… {loaded} trong số {count}",
       "becomesLabel": "Thành",
@@ -5188,14 +5230,14 @@
       "exact-to-custom": "Chi phí này đã dùng số tiền chính xác nên được chuyển đổi theo tỷ giá tùy chỉnh.",
       "fixed-fallback": "Được chuyển đổi theo quy đổi cố định — không có tỷ giá thị trường."
     },
-    "customLedgerNotice": "Nhóm này dùng mã tiền tệ tùy chỉnh nên không có tỷ giá tự động.",
+    "customLedgerNotice": "Sổ cái này dùng mã tiền tệ tùy chỉnh nên không có tỷ giá tự động.",
     "target": {
       "title": "Loại tiền mới",
-      "description": "Chọn loại tiền nhóm sẽ dùng để tất toán từ nay về sau.",
+      "description": "Chọn loại tiền để tất toán từ nay về sau.",
       "label": "Loại tiền tất toán mới",
       "sameAsCurrent": "Hãy chọn loại tiền khác với hiện tại.",
-      "intro": "Việc đổi sẽ chuyển mọi chi phí sang loại tiền mới rồi lật sổ cái của nhóm. Số dư, tổng cộng và ai nợ ai được tính bằng loại tiền mới từ thời điểm đó trở đi. Thao tác này không thể hoàn tác.",
-      "currentLabel": "Loại tiền hiện tại của nhóm",
+      "intro": "Việc đổi sẽ chuyển mọi chi phí sang loại tiền mới và chuyển loại tiền tất toán. Số dư, tổng cộng và ai nợ ai được tính bằng loại tiền mới từ thời điểm đó trở đi. Thao tác này không thể hoàn tác.",
+      "currentLabel": "Loại tiền tất toán hiện tại",
       "currentHint": "Số dư, tổng cộng và ai nợ ai hiện đang tính bằng {current}.",
       "targetHint": "Mọi số tiền {from} sẽ thành {name} ({to}) theo tỷ giá bạn chọn ở bước tiếp theo. Chi phí mới sẽ mặc định dùng {to}.",
       "placeholder": "Chọn loại tiền…"
@@ -5217,10 +5259,14 @@
     },
     "progressAriaLabel": "Tiến trình đổi",
     "entryNotice": {
-      "title": "Tiếp tục từ cài đặt nhóm",
-      "body": "Bạn đã chọn {to} ({name}) làm loại tiền tất toán mới. Không thể đổi trực tiếp vì nhóm này đã có chi phí — hãy làm theo các bước bên dưới, mọi chi phí sẽ được chuyển đổi và xem trước từng dòng trước khi có gì được lưu."
+      "title": "Tiếp tục từ cài đặt",
+      "body": "Bạn đã chọn {to} ({name}) làm loại tiền tất toán mới. Không thể đổi trực tiếp vì đã có chi phí — hãy làm theo các bước bên dưới, mọi chi phí sẽ được chuyển đổi và xem trước từng dòng trước khi có gì được lưu."
     },
-    "adminOnlyNotice": "Chỉ quản trị viên mới có thể đổi tiền tệ nhóm — hãy nhờ quản trị viên thực hiện từ Công cụ."
+    "adminOnlyNotice": "Chỉ quản trị viên mới có thể đổi loại tiền tất toán — hãy nhờ quản trị viên thực hiện từ Công cụ.",
+    "friend": {
+      "backToGroup": "Quay lại sổ bạn bè",
+      "doneBackToGroup": "Quay lại sổ bạn bè"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Chọn cách biến tệp đã chọn thành một khoản chi.",

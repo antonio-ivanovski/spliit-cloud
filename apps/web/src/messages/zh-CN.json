@@ -202,14 +202,18 @@
     "exportPdfSuccess": "PDF 报告已下载。",
     "exportPdfRetryBounds": "重试",
     "exportBundleTitle": "Spliit Cloud 备份包",
-    "exportBundlePurpose": "包含支出、设置和附件的可移植群组数据。",
+    "exportBundlePurpose": "包含支出、设置和附件的可移植数据。",
     "exportBundleAction": "下载数据包",
     "globalArchived": "已归档",
     "globalHidden": "已隐藏",
     "globalIncludeArchived": "包含已归档的群组",
     "globalIncludeArchivedScopeNote": "仅在未选择任何群组时适用。",
     "hiddenExpensesShowLess": "收起",
-    "hiddenExpenses_other": "与您无关的 {count} 笔隐藏支出"
+    "hiddenExpenses_other": "与您无关的 {count} 笔隐藏支出",
+    "friend": {
+      "description": "以下是此好友账本中的支出。",
+      "noExpenses": "此好友账本中还没有任何支出。"
+    }
   },
   "ExpenseCard": {
     "receivedBy": "收款人：<strong>{paidBy}</strong> · 分配给 <paidFor></paidFor>",
@@ -237,7 +241,7 @@
     "loadingRecent": "加载最近的群组……",
     "starred": "已收藏",
     "archived": "已归档的群组",
-    "backToGroups": "返回群组",
+    "backToGroups": "返回首页",
     "removeRecent": "从最近的群组中删除",
     "RecentRemovedToast": {
       "title": "群组已删除",
@@ -282,7 +286,7 @@
     "bannerArchived": "此群组已归档。无法添加新支出。",
     "bannerUnarchive": "取消归档",
     "bannerUnarchiveSuccess": "群组已取消归档。",
-    "invitationBannerTitle": "您已被邀请加入此群组",
+    "invitationBannerTitle": "您已被邀请",
     "invitationBannerDescription": "接受以成员身份加入，或拒绝以忽略邀请。",
     "invitationAccept": "接受",
     "invitationDecline": "拒绝",
@@ -293,7 +297,7 @@
     "pendingInviteeSettingsTitle": "群组设置已锁定",
     "pendingInviteeSettingsDescription": "您需要先接受邀请，才能更改群组设置或邀请成员。",
     "pendingInviteeExpenseTitle": "支出为只读",
-    "pendingInviteeExpenseDescription": "接受以上邀请以开始添加或编辑支出。在此之前，群组的现有数据可见但无法修改。",
+    "pendingInviteeExpenseDescription": "接受以上邀请以开始添加或编辑支出。在此之前，现有数据可见但无法修改。",
     "archivedReadOnly": "此群组已归档。无法再添加或修改支出。",
     "backToExpenses": "返回支出",
     "Unauthorized": {
@@ -682,9 +686,9 @@
           "invitations": "待处理的邀请",
           "receipts": "已上传的收据文件"
         },
-        "outstandingDebts": "删除此群组不会结算未结清的欠款。",
+        "outstandingDebts": "删除不会结算未结清的欠款。",
         "notificationInfo": "拥有已验证邮箱的成员将收到邮件通知。",
-        "exportInfo": "在此之前，成员可以从设置中导出群组数据。",
+        "exportInfo": "在此之前，成员可以从设置中导出数据。",
         "scheduling": "安排中…"
       },
       "error": {
@@ -692,7 +696,16 @@
       },
       "toast": {
         "deleted": "群组已删除。",
-        "scheduled": "群组已安排在 7 天后删除。"
+        "scheduled": "删除已安排在 7 天后进行。"
+      },
+      "friend": {
+        "sectionTitle": "删除好友账本",
+        "sectionDescription": "此好友账本在永久删除前将变为只读状态，为期 7 天。在此期间，你们中的任何一方都可以取消删除。",
+        "button": "删除好友账本",
+        "dialog": {
+          "title": "安排删除此好友账本？",
+          "description": "您与 {name} 的好友账本将变为只读，并在 7 天后被永久删除。在此之前，你们中的任何一方都可以取消删除。"
+        }
       }
     },
     "createGroupCard": {
@@ -712,7 +725,7 @@
       "title": "记录与好友的共同支出"
     },
     "importGroup": "导入群组",
-    "exportDescription": "将群组支出下载为 PDF 报告、CSV 电子表格或 JSON 备份。",
+    "exportDescription": "将支出打印为 PDF 报告，或下载为 CSV 或 JSON。",
     "allExpenses": "所有支出",
     "viewOnlyBannerTitle": "仅限查看的访问权限",
     "viewOnlyBannerDescription": "您可以浏览此群组，但无法添加、编辑、删除、发表评论、结算余额或下载其数据。",
@@ -737,7 +750,7 @@
       "openSettings": "打开群组设置",
       "notNow": "暂不"
     },
-    "groupTabsHint": "想要重新排序群组标签页，或隐藏不用的标签页吗？",
+    "groupTabsHint": "想要重新排序标签页，或隐藏不用的标签页吗？",
     "groupTabsHintLink": "在账户设置中自定义标签页",
     "linkInvitationFullTitle": "此邀请链接已满",
     "linkInvitationFullDescription": "此链接的加入名额已用完。请让群组成员分享新链接。",
@@ -750,13 +763,26 @@
       "unknownRequester": "管理员",
       "cancel": "取消删除",
       "cancelling": "取消中…",
-      "cancelSuccess": "已取消删除群组。",
+      "cancelSuccess": "已取消删除安排。",
       "scheduledBadge": "将于 {date} 删除",
-      "readOnlyNotice": "此群组已安排删除，因此为只读状态。"
+      "readOnlyNotice": "由于已安排删除，无法进行更改。",
+      "friend": {
+        "bannerTitle": "此好友账本已安排删除",
+        "bannerDescription": "{requester} 已安排于 {date} 删除此好友账本。在此之前，您仍可以查看和导出其数据。"
+      }
     },
     "sharedExpenseCard": {
       "title": "与好友分摊",
       "description": "与多位好友分摊一笔支出。"
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} 邀请您在 Spliit Cloud 上共享支出。",
+      "linkInvitationAlreadyMemberTitle": "您已经与 {name} 共享支出",
+      "linkInvitationAlreadyMemberDescription": "您已经与 {name} 有一个好友账本，无需使用邀请链接。",
+      "deletionCancelled": "已取消您与 {name} 的好友账本的删除安排。",
+      "deletionCancelledUnnamed": "已取消您的好友账本的删除安排。",
+      "deletionCompleted": "您与 {name} 的好友账本已被永久删除。",
+      "deletionCompletedUnnamed": "您的好友账本已被永久删除。"
     }
   },
   "GroupForm": {
@@ -806,8 +832,8 @@
       "createDescription": "余额、总额以及谁欠谁均以此货币计算。请选择银行卡实际扣款的货币，通常是本国货币。",
       "editDescription": "余额、总额以及谁欠谁均以此货币计算。更改此项不会转换已输入的支出，除非新货币与当前货币的“辅币单位”不同（例如从美元更改为日元）",
       "customOption": "自定义",
-      "lockedAfterExpenses": "该组已有支出，因此货币已锁定。",
-      "lockedRedirectDescription": "该群组已有支出，因此无法直接更改结算货币。选择一种货币即可打开更换工具——每笔支出都会通过逐笔支出预览进行换算。",
+      "lockedAfterExpenses": "由于已有支出，货币已锁定。",
+      "lockedRedirectDescription": "已有支出，因此无法直接更改结算货币。选择一种货币即可打开更换工具——每笔支出都会通过逐笔支出预览进行换算。",
       "swapConfirmTitle": "放弃未保存的更改？",
       "swapConfirmDescription": "这些设置有未保存的更改。前往更换工具将放弃这些更改，并将 {code} 预选为新货币。",
       "swapConfirmContinue": "继续更换",
@@ -862,12 +888,18 @@
       "preview": "{entry} 的小票将按 {settlement} 结算。",
       "showOption": "用其他货币录入支出？"
     },
-    "pendingDeletionNotice": "此群组已安排删除，因此设置为只读状态。",
+    "pendingDeletionNotice": "由于已安排删除，设置为只读状态。",
     "SettlementViewField": {
       "label": "默认结算视图",
       "description": "选择默认打开的余额视图。成员每次访问仍可切换视图。",
       "simplified": "简化",
       "direct": "直接"
+    },
+    "friend": {
+      "title": "好友账本信息",
+      "informationLabel": "信息",
+      "informationPlaceholder": "哪些信息与您和您的好友有关？",
+      "readOnlyNote": "接受邀请后即可更改好友账本设置。"
     }
   },
   "ExpenseForm": {
@@ -1056,6 +1088,7 @@
     "save": "保存",
     "saving": "保存中……",
     "cancel": "取消",
+    "conversionUnavailable": "要为每笔支出设置不同的货币并转换金额，请选择非自定义的结算货币。",
     "conversionRateField": {
       "useApi": "使用Frankfurter提供的汇率",
       "useCustom": "使用自定义汇率",
@@ -1075,7 +1108,6 @@
       "dateMismatch": "汇率日期：{date}",
       "via": "经 {currencies}"
     },
-    "conversionUnavailable": "要为每笔支出设置不同的货币并转换金额，请为群组选择非自定义货币。",
     "participant": {
       "pending": "（已邀请）",
       "removed": "（已移除）"
@@ -1235,7 +1267,7 @@
       "stopTracking": "停止跟踪",
       "modified": "已修改",
       "loading": "正在加载拆分预设…",
-      "confirmSharedOverwrite": "要覆盖这个共享分摊预设吗？其他群组成员会看到此更改。",
+      "confirmSharedOverwrite": "要覆盖这个共享分摊预设吗？其他成员会看到此更改。",
       "loadedLabel": "已加载预设",
       "actions": "预设操作",
       "payerDistribution": "付款人分配",
@@ -1339,12 +1371,12 @@
     "removedBadge": "已移除",
     "currencyDisplay": {
       "label": "货币",
-      "group": "群组货币 ({currency})",
+      "group": "结算货币 ({currency})",
       "original": "原始",
       "title": "选择余额显示方式",
       "groupDescription": "将所有支出转换为{currency}，以单一合并视图查看。",
       "originalDescription": "保留每笔支出原本输入的货币。",
-      "originalNote": "结算付款通常以群组货币记录。此原始货币视图是按货币分开的账本，因此即使群组货币的结算方案已完成，这里也可能显示为未结清。结算时建议使用群组货币视图。"
+      "originalNote": "结算付款通常以结算货币记录。此原始货币视图是按货币分开的账本，因此即使结算货币的结算方案已完成，这里也可能显示为未结清。结算时建议使用结算货币视图。"
     },
     "direction": {
       "toReceive": "待收款",
@@ -1403,7 +1435,7 @@
     "Settlements": {
       "title": "建议结算",
       "description": "使用这些付款，以尽可能少的转账次数结清余额。",
-      "noSettlements": "群组中所有人的余额均已结清 😁",
+      "noSettlements": "所有人都已结清 😁",
       "owes": "<strong>{from}</strong> 欠 <strong>{to}</strong>",
       "markAsPaid": "标记为已支付",
       "markAsPaidAria": "将 {from} 向 {to} 的 {amount} 标记为已付款"
@@ -1431,7 +1463,7 @@
       "yourShare": "你的总计份额"
     },
     "Dashboard": {
-      "description": "快速了解这个群组的共同支出情况。",
+      "description": "快速了解支出如何汇总。",
       "title": "支出动态",
       "periods": {
         "LATEST_ACTIVITY": "最近活动",
@@ -1443,7 +1475,7 @@
       },
       "lifetime": "历史总支出",
       "selectedPeriod": "所选期间",
-      "lifetimeDescription": "涵盖群组完整历史",
+      "lifetimeDescription": "涵盖完整历史",
       "expenseCount_one": "{count} 笔支出",
       "expenseCount_other": "{count} 笔支出",
       "spendingOverTime": "支出趋势",
@@ -1460,8 +1492,8 @@
       "participants": "参与者分摊",
       "participantsDescription": "支出的分摊情况",
       "emptyTitle": "暂时没有可显示的支出",
-      "emptyDescription": "添加一笔支出，开始记录此群组的支出情况。",
-      "error": "无法加载群组统计信息。",
+      "emptyDescription": "添加一笔支出，开始建立支出历史。",
+      "error": "无法加载统计信息。",
       "retry": "重试",
       "customRange": {
         "from": "从",
@@ -1490,6 +1522,10 @@
       "earlierThisYear": "这年早些时候",
       "lastYear": "上年",
       "older": "较早的活动"
+    },
+    "friend": {
+      "description": "此好友账本中所有活动的总览。",
+      "noActivity": "此好友账本中还没有任何活动。"
     }
   },
   "Information": {
@@ -2396,18 +2432,18 @@
       },
       "save": "保存预设",
       "description": "保存付款人和参与者的分摊方式，以便创建支出时重复使用。",
-      "shared": "与群组共享",
+      "shared": "与所有人共享",
       "personal": "仅自己",
       "defaults": "默认设置",
       "defaultsDescription": "选择新建支出时使用的兼容分摊方式。",
       "paidBy": "付款人",
       "paidFor": "付款对象",
-      "groupPaidBy": "群组付款人",
-      "groupPaidFor": "群组分摊",
+      "groupPaidBy": "共享付款人",
+      "groupPaidFor": "共享分摊",
       "myPaidBy": "我的付款人",
       "myPaidFor": "我的分摊",
       "noPreset": "无预设",
-      "useGroupDefault": "使用群组默认设置",
+      "useGroupDefault": "使用共享默认设置",
       "noPresetPersonal": "无预设",
       "participants": "参与者",
       "duplicate": "复制预设",
@@ -2417,12 +2453,12 @@
       "name": "名称",
       "actions": "预设操作",
       "myDefault": "我的默认预设",
-      "groupDefault": "群组默认预设",
+      "groupDefault": "共享默认预设",
       "setMyDefault": "设为我的默认预设",
-      "setGroupDefault": "设为群组默认预设",
-      "clearGroupDefault": "清除群组默认预设",
+      "setGroupDefault": "设为共享默认预设",
+      "clearGroupDefault": "清除共享默认预设",
       "mine": "我的",
-      "group": "群组",
+      "group": "共享",
       "resetDistribution": "重置分配",
       "selectNone": "不选择任何人",
       "selectAll": "全选",
@@ -2432,7 +2468,7 @@
       "noPresetForPaidBy": "付款人没有个人预设",
       "noPresetForPaidFor": "付款对象没有个人预设",
       "removeMyDefault": "从我的默认预设中移除 {name}",
-      "removeGroupDefault": "从群组默认预设中移除 {name}",
+      "removeGroupDefault": "从共享默认预设中移除 {name}",
       "namePlaceholderAuto": "自动生成：{name}",
       "autoName": {
         "paidBySingle": "{name} 支付",
@@ -2449,8 +2485,8 @@
         "paidByGroup": "{names}支付{value}",
         "paidForGroup": "{names}承担{value}"
       },
-      "descriptionVisibility": "与群组共享的预设对所有人可见；“仅自己”预设只对你的账户可见。",
-      "descriptionDefaults": "分别设置付款人和分摊对象的默认选项。管理员可以选择群组默认选项，而你的个人默认选项会覆盖群组默认选项。"
+      "descriptionVisibility": "共享预设对所有人可见；“仅自己”预设只对你的账户可见。",
+      "descriptionDefaults": "分别设置付款人和分摊对象的默认选项。管理员可以选择共享默认选项，而你的个人默认选项会覆盖共享默认选项。"
     }
   },
   "AccountSettings": {
@@ -2972,7 +3008,7 @@
       "notInvolved": "您无需支付"
     },
     "group": {
-      "updated": "{participant} 更新了群组设置",
+      "updated": "{participant} 更新了设置",
       "archived": "{participant} 归档了群组",
       "unarchived": "{participant} 恢复了群组",
       "changedFields": {
@@ -3352,7 +3388,8 @@
         "deleteExpense": "要永久删除支出<target>{name}</target>，请输入与下方显示完全一致的标题。",
         "deleteRecurringExpense": "要确认删除<target>{name}</target>，请输入与下方显示完全一致的支出标题。",
         "removeParticipant": "要从此群组中移除<target>{name}</target>，请输入与下方显示完全一致的姓名。",
-        "deleteAccount": "要永久删除您的账户，请输入与下方显示完全一致的<target>{name}</target>。"
+        "deleteAccount": "要永久删除您的账户，请输入与下方显示完全一致的<target>{name}</target>。",
+        "deleteFriendLedger": "要永久删除您与<target>{name}</target>的好友账本，请输入与下方显示完全一致的名称。"
       },
       "placeholder": "请在此输入 “{name}”",
       "mismatch": "不匹配。请准确输入 {name}。",
@@ -3638,15 +3675,15 @@
     "history": "周期记录",
     "historyDescription": "之前的周期会根据此预算当前的限额和范围重新计算。",
     "noHistory": "尚无已完成的周期。",
-    "deleteDescription": "永久删除此预算及其提醒记录。群组支出不会受到影响。",
     "empty": {
       "title": "尚无预算",
-      "description": "创建共享预算，以跟踪整个群组或所选参与者的支出。"
+      "description": "创建共享预算，以跟踪所有人或所选参与者的支出。"
     },
+    "deleteDescription": "永久删除此预算及其提醒记录。支出不会受到影响。",
     "validation": "请填写所有必填的预算字段。",
     "form": {
       "description": "设置此预算跟踪的限额、周期、类别和参与者。",
-      "notAllowed": "只有群组管理员可以管理预算。",
+      "notAllowed": "只有管理员可以管理预算。",
       "name": "预算名称",
       "namePlaceholder": "例如：家庭杂货",
       "amount": "金额",
@@ -3668,7 +3705,7 @@
       "overlapHint": "当范围重叠时，一笔支出可能计入多个预算。",
       "notificationRecipients": "提醒会发送给参与者范围内且已开启预算通知的账户成员。",
       "allSubcategories": "所有子类别",
-      "pendingDeletion": "此群组已安排删除，因此预算为只读状态。"
+      "pendingDeletion": "由于已安排删除，预算为只读状态。"
     },
     "period": {
       "weekly": "每周",
@@ -3775,7 +3812,8 @@
     "itemsTotalNote": "支出金额将设为项目合计。",
     "sourceOfTruth": "哪个总额正确？",
     "useExpenseTotal": "收据总额 {total}",
-    "useItemsTotal": "项目合计 {items}"
+    "useItemsTotal": "项目合计 {items}",
+    "friendLedgerLabel": "好友账本"
   },
   "Feedback": {
     "navigationLabel": "反馈",
@@ -4095,7 +4133,6 @@
       "description": "从银行、信用卡或其他 CSV/TSV 导出中将多笔支出带入此群组，确认导入前不会保存任何内容。",
       "start": "开始导入",
       "archivedNotice": "此群组已归档。",
-      "readOnlyNotice": "仅活跃群组成员可以导入支出。",
       "steps": {
         "choose": {
           "title": "选择文件",
@@ -4109,7 +4146,8 @@
           "title": "复核并导入",
           "detail": "检查重复并确认导入。"
         }
-      }
+      },
+      "readOnlyNotice": "仅活跃成员可以导入支出。"
     },
     "categorize": {
       "title": "分类支出",
@@ -4122,7 +4160,7 @@
         },
         "calibrate": {
           "title": "检查小样本",
-          "detail": "修正建议，让下一轮学习你们群组的分类。"
+          "detail": "修正建议，让下一轮学习您的分类。"
         },
         "review": {
           "title": "检查所有支出",
@@ -4135,7 +4173,7 @@
       }
     },
     "swap": {
-      "title": "更换群组货币",
+      "title": "更换结算货币",
       "description": "在支出已存在后更改结算货币。所有支出都会换算，并在变更前逐行预览。",
       "start": "更换货币",
       "steps": {
@@ -4156,6 +4194,10 @@
           "detail": "选择新的结算货币。"
         }
       }
+    },
+    "friend": {
+      "description": "此好友账本的批量操作和实用工具。",
+      "importDescription": "从银行、信用卡或其他 CSV/TSV 导出中将多笔支出导入此好友账本。确认导入前不会保存任何内容。"
     }
   },
   "ExpenseImport": {
@@ -4164,11 +4206,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "重试后仍无法获取 {date} {base}→{target} 的汇率（{upstream}）。未导入任何内容，请稍后再试。",
       "IMPORT_GROUP_ARCHIVED": "此群组已归档",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "此群组已归档，无法接受导入",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "准备导入期间群组货币已更改，请重试。",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "准备导入期间结算货币已更改，请重试。",
       "IMPORT_GROUP_NOT_FOUND": "未找到群组",
       "IMPORT_INVALID_PARTICIPANT": "无效的参与者 ID：{participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "第 {rowNumber} 行：项目金额超过支出总额",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "文件支出导入需要群组的 ISO 货币代码",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "文件支出导入需要 ISO 货币代码",
       "IMPORT_NO_ROWS_SELECTED": "请至少选择一行支出",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "所有行的分账条目总数超过 200_000 上限"
     },
@@ -4177,7 +4219,7 @@
       "distributionPaidFor": "分摊对象",
       "equalShare": "均摊",
       "paidByDescription": "选择一位付款人，或选择可复制到每一行的比例分配。",
-      "paidByFootnote": "群组货币：{currencyCode}。此比例默认值将用于所有生成的支出。",
+      "paidByFootnote": "结算货币：{currencyCode}。此比例默认值将用于所有生成的支出。",
       "paidByTitle": "付款人",
       "paidForDescription": "选择参与者和比例分摊。固定金额和项目明细可在编辑单笔支出时使用。",
       "paidForTitle": "分摊对象",
@@ -4603,7 +4645,7 @@
       "chooseAnotherFile": "选择另一个文件",
       "chooseMatchingExpenses": "选择相符的支出",
       "continueToMapping": "继续映射",
-      "currencyRequiredDescription": "导入支出前，请先为此群组选择 ISO 货币。",
+      "currencyRequiredDescription": "导入支出前，请先选择 ISO 货币。",
       "currencyRequiredTitle": "需要货币",
       "delimiterDetectedAs": "（检测为 {name}）",
       "delimiterLabel": "分隔符",
@@ -4615,7 +4657,7 @@
       "desktopRecommendedTitle": "建议使用桌面端",
       "detectedSuffix": "（已检测）",
       "dismissDesktopRecommendation": "不再提示桌面端建议",
-      "doneCardDescription": "该批次已记入群组动态，每笔支出都可正常编辑。",
+      "doneCardDescription": "该批次已记入动态，每笔支出都可正常编辑。",
       "draftUnavailableDescription": "导入行的编辑仅保留在内存中，请重新选择来源文件以继续。",
       "draftUnavailableTitle": "该草稿已不可用",
       "dropFile": "将导出文件拖到此处，或点击选择文件",
@@ -4642,8 +4684,8 @@
       "filterErrors": "错误（{count}）",
       "filterReady": "就绪（{count}）",
       "filterWarnings": "警告（{count}）",
-      "groupUnavailableFallback": "无法加载群组。",
-      "groupUnavailableTitle": "群组不可用",
+      "groupUnavailableFallback": "无法加载账本。",
+      "groupUnavailableTitle": "账本不可用",
       "headerRowLabel": "表头行",
       "importAnotherFile": "导入另一个文件",
       "importAnyway": "仍要导入",
@@ -4658,13 +4700,13 @@
       "leaveAndDiscard": "离开并放弃",
       "leaveImportDescription": "文件和所有已映射的支出草稿仅保留在内存中，将会丢失。",
       "leaveImportTitle": "离开此次导入？",
-      "loadingGroup": "正在加载群组…",
+      "loadingGroup": "正在加载账本…",
       "mappingFailed": "无法评估映射。",
       "mappingPreviewFailed": "无法评估映射预览。",
       "mappingPreviewRetryHint": "请回到文件步骤，重新准备映射。",
       "matchingExpensesNotice_other": "{count} 笔支出有相符或相似的标题。",
       "noValidExpenses": "未生成有效支出，请检查字段映射。",
-      "notMemberMessage": "仅活跃群组成员可以导入支出。",
+      "notMemberMessage": "仅活跃成员可以导入支出。",
       "optionalMappingsDescription": "类别来源、备注、交易 ID 和账户",
       "optionalMappingsTitle": "可选字段映射",
       "parsingFile": "正在解析文件…",
@@ -4680,7 +4722,7 @@
       "selectExpense": "请至少选择一笔有效支出。",
       "similarTitle": "相似标题",
       "stayHere": "留在此处",
-      "stepDoneDescription": "所选支出已添加到群组。",
+      "stepDoneDescription": "所选支出已导入。",
       "stepDoneTitle": "导入完成",
       "stepFileDescription": "选择银行导出，并确认列解析正确。",
       "stepFileTitle": "选择文件",
@@ -4855,7 +4897,7 @@
     "attachmentsNeedConnection": "连接后查看附件",
     "needsConnection": "此功能需要连接",
     "expenseMissing": "这笔支出目前不可用。请重新连接以加载。",
-    "groupMissing": "此群组目前不可用。请重新连接以加载。",
+    "groupMissing": "此账本目前不可用。请重新连接以加载。",
     "balancesStale": "余额可能已过期。",
     "dataUnavailable": "部分数据暂不可用。请重新连接以加载。",
     "dataStale": "部分数据可能已过时。"
@@ -5020,14 +5062,14 @@
     "title": "应用更新可用"
   },
   "Swap": {
-    "title": "更换群组货币",
-    "description": "将所有支出转换为新的结算货币，然后切换群组账本。在确认预览之前不会发生任何变化。",
-    "groupUnavailable": "无法加载该群组。",
+    "title": "更换结算货币",
+    "description": "将所有支出转换为新的结算货币，然后切换到该货币。在确认预览之前不会发生任何变化。",
+    "groupUnavailable": "无法加载该账本。",
     "backToTools": "返回工具",
     "backToGroup": "返回群组",
     "continue": "继续",
     "retry": "重试",
-    "offlineNotice": "重新连接后即可更换群组货币。",
+    "offlineNotice": "重新连接后即可更换结算货币。",
     "archivedNotice": "此群组已归档。请取消归档后再更换货币。",
     "confirmCta": "继续确认",
     "confirm": {
@@ -5069,7 +5111,7 @@
       "filterLabel": "按结果筛选预览",
       "showingXofY": "显示 {count} 笔中的 {filtered} 笔",
       "noRows": "没有符合当前筛选条件的支出。",
-      "truncated": "群组较大：预览仅显示 {count} 笔支出中的前 {shown} 笔，仅支出不超过 5000 笔的群组可以更换。",
+      "truncated": "预览较大：仅显示 {count} 笔支出中的前 {shown} 笔，仅支出不超过 5000 笔的账本可以更换。",
       "loadingWithCount": "正在获取汇率并规划 {count} 笔支出…",
       "loadingMore": "正在加载更多支出…{loaded}/{count}",
       "becomesLabel": "转换后",
@@ -5098,14 +5140,14 @@
       "exact-to-custom": "此笔支出使用了精确金额，因此按自定义汇率换算。",
       "fixed-fallback": "使用固定换算转换，没有可用的市场汇率。"
     },
-    "customLedgerNotice": "此群组使用自定义货币代码，因此无法使用自动汇率。",
+    "customLedgerNotice": "此账本使用自定义货币代码，因此无法使用自动汇率。",
     "target": {
       "title": "新货币",
-      "description": "选择今后群组将用于结算的货币。",
+      "description": "选择今后用于结算的货币。",
       "label": "新的结算货币",
       "sameAsCurrent": "请选择与当前货币不同的货币。",
-      "intro": "更换会将所有支出转换为新货币，然后切换群组账本。从那时起，余额、总额以及谁欠谁均以新货币计算。此操作无法撤销。",
-      "currentLabel": "当前群组货币",
+      "intro": "更换会将所有支出转换为新货币，并切换结算货币。从那时起，余额、总额以及谁欠谁均以新货币计算。此操作无法撤销。",
+      "currentLabel": "当前结算货币",
       "currentHint": "目前余额、总额以及谁欠谁均以 {current} 计算。",
       "targetHint": "{from} 金额将按下一步所选汇率变为 {name} ({to})。新支出将默认使用 {to}。",
       "placeholder": "选择货币"
@@ -5127,10 +5169,14 @@
     },
     "progressAriaLabel": "更换进度",
     "entryNotice": {
-      "title": "从群组设置继续",
-      "body": "您已选择 {to}（{name}）作为新的结算货币。由于该群组已有支出，无法直接更改——请按以下步骤操作，每笔支出都会通过逐笔支出预览换算，确认后才会保存。"
+      "title": "从设置继续",
+      "body": "您已选择 {to}（{name}）作为新的结算货币。由于已有支出，无法直接更改——请按以下步骤操作，每笔支出都会通过逐笔支出预览换算，确认后才会保存。"
     },
-    "adminOnlyNotice": "只有管理员才能更换群组货币，请让管理员从工具中执行。"
+    "adminOnlyNotice": "只有管理员才能更换结算货币，请让管理员从工具中执行。",
+    "friend": {
+      "backToGroup": "返回好友账本",
+      "doneBackToGroup": "返回好友账本"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "选择如何将所选文件转为一笔消费。",

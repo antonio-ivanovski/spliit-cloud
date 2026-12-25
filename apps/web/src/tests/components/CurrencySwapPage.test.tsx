@@ -130,13 +130,14 @@ vi.mock('@/lib/use-online-status', () => ({
   useOnlineStatus: () => true,
 }))
 
-function setupGroup() {
+function setupGroup(groupType: 'GROUP' | 'FRIEND' = 'GROUP') {
   vi.mocked(useCurrentGroupOrNull).mockReturnValue({
     groupId: 'group-1',
     group: {
       id: 'group-1',
       currencyCode: 'USD',
       archived: false,
+      groupType,
     } as never,
     currentMember: { role: 'ADMIN' },
     displayName: 'Trip',
@@ -150,7 +151,7 @@ describe('CurrencySwapPage settings entry', () => {
     render(<CurrencySwapPage />)
 
     expect(
-      await screen.findByText('Continuing from group settings'),
+      await screen.findByText('Continuing from settings'),
     ).toBeInTheDocument()
     expect(
       screen.getByText(
@@ -174,7 +175,7 @@ describe('CurrencySwapPage settings entry', () => {
     render(<CurrencySwapPage />)
 
     expect(
-      screen.queryByText('Continuing from group settings'),
+      screen.queryByText('Continuing from settings'),
     ).not.toBeInTheDocument()
     // Falls back to the default currency (USD == ledger), so nothing is
     // preselected: no target hint, and the picker stays on an empty value.
@@ -185,6 +186,77 @@ describe('CurrencySwapPage settings entry', () => {
     ).not.toBeInTheDocument()
 
     searchState.target = undefined
+  })
+})
+
+describe('CurrencySwapPage friend ledger', () => {
+  it('links back to the friend ledger and uses friend back-link copy', async () => {
+    searchState.target = undefined
+    setupGroup('FRIEND')
+    render(<CurrencySwapPage />)
+
+    const backLink = await screen.findByRole('link', {
+      name: 'Back to friend ledger',
+    })
+    expect(backLink).toHaveAttribute('href', '/groups/$groupId')
+    expect(
+      screen.queryByRole('link', { name: 'Back to Tools' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('uses the done-screen friend copy after swapping', async () => {
+    searchState.target = 'EUR'
+    setupGroup('FRIEND')
+    previewState.pages = [
+      {
+        oldCode: 'USD',
+        newCode: 'EUR',
+        expenseCount: 1,
+        truncated: false,
+        rows: [
+          {
+            id: 'row-1',
+            expenseId: 'e1',
+            title: 'Clean expense',
+            expenseDate: '2026-10-09',
+            kind: 'simple',
+            oldAmount: 1000,
+            newAmount: 900,
+            newOriginalAmount: null,
+            newOriginalCurrency: null,
+            newConversionRate: null,
+            newConversionSource: null,
+            rateUsed: 0.9,
+            rateDate: '2026-10-09',
+          },
+        ],
+        missingRateCount: 0,
+        sumOld: 1000,
+        sumNew: 900,
+        budgetCount: 0,
+        activeRecurringCount: 0,
+        seriesTemplateCount: 0,
+        warnings: [],
+      },
+    ]
+    const { user } = render(<CurrencySwapPage />)
+
+    await user.click(screen.getByRole('button', { name: 'Continue' }))
+    await user.click(screen.getByRole('button', { name: 'Preview conversion' }))
+    await user.click(
+      screen.getByRole('button', { name: 'Continue to confirm' }),
+    )
+    await user.click(screen.getByRole('button', { name: /swap 1 expense/i }))
+
+    expect(
+      await screen.findByRole('link', { name: 'Back to the friend ledger' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Back to the group' }),
+    ).not.toBeInTheDocument()
+
+    searchState.target = undefined
+    previewState.pages = null
   })
 })
 
@@ -205,7 +277,7 @@ describe('CurrencySwapPage access', () => {
 
     expect(
       await screen.findByText(
-        'Only admins can swap the group currency — ask an admin to run it from Tools.',
+        'Only admins can swap the settlement currency — ask an admin to run it from Tools.',
       ),
     ).toBeInTheDocument()
     expect(

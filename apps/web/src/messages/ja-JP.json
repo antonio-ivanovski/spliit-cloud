@@ -202,14 +202,18 @@
     "exportPdfSuccess": "PDFレポートをダウンロードしました。",
     "exportPdfRetryBounds": "再試行",
     "exportBundleTitle": "Spliit Cloudバックアップバンドル",
-    "exportBundlePurpose": "支出、設定、添付書類を含む移行可能なグループデータです。",
+    "exportBundlePurpose": "支出、設定、添付書類を含む移行可能なデータです。",
     "exportBundleAction": "バンドルをダウンロード",
     "globalArchived": "アーカイブ済み",
     "globalHidden": "非表示",
     "globalIncludeArchived": "アーカイブ済みのグループを含める",
     "globalIncludeArchivedScopeNote": "グループが選択されていない場合にのみ適用されます。",
     "hiddenExpensesShowLess": "表示を減らす",
-    "hiddenExpenses_other": "あなたに関係しない非表示の支出 {count} 件"
+    "hiddenExpenses_other": "あなたに関係しない非表示の支出 {count} 件",
+    "friend": {
+      "description": "この友だち用台帳の支出はこちらです。",
+      "noExpenses": "この友だち用台帳にはまだ支出がありません。"
+    }
   },
   "ExpenseCard": {
     "receivedBy": "<strong>{paidBy}</strong>が受取 · <paidFor></paidFor>に配分",
@@ -237,7 +241,7 @@
     "loadingRecent": "最近のグループをロード中…",
     "starred": "スター付き",
     "archived": "アーカイブ済みグループ",
-    "backToGroups": "グループ一覧に戻る",
+    "backToGroups": "ホームに戻る",
     "removeRecent": "最近のグループから削除",
     "RecentRemovedToast": {
       "title": "グループが削除されました",
@@ -282,7 +286,7 @@
     "bannerArchived": "このグループはアーカイブされています。新しい支出は追加できません。",
     "bannerUnarchive": "アーカイブを解除",
     "bannerUnarchiveSuccess": "グループのアーカイブを解除しました。",
-    "invitationBannerTitle": "このグループに招待されました",
+    "invitationBannerTitle": "招待されました",
     "invitationBannerDescription": "メンバーとして参加するには承認するか、招待を拒否するには辞退してください。",
     "invitationAccept": "承認",
     "invitationDecline": "辞退",
@@ -293,7 +297,7 @@
     "pendingInviteeSettingsTitle": "グループ設定はロックされています",
     "pendingInviteeSettingsDescription": "グループ設定を変更したりメンバーを招待したりするには、招待を承認する必要があります。",
     "pendingInviteeExpenseTitle": "支出は読み取り専用です",
-    "pendingInviteeExpenseDescription": "上の招待を承認すると、支出の追加や編集ができるようになります。それまでは、グループの既存データは表示できますが変更はできません。",
+    "pendingInviteeExpenseDescription": "上の招待を承認すると、支出の追加や編集ができるようになります。それまでは、既存のデータは表示できますが変更はできません。",
     "archivedReadOnly": "このグループはアーカイブされています。支出の追加や変更はできません。",
     "backToExpenses": "支出に戻る",
     "Unauthorized": {
@@ -682,9 +686,9 @@
           "invitations": "保留中の招待",
           "receipts": "アップロード済みのレシートファイル"
         },
-        "outstandingDebts": "このグループを削除しても、未精算の残高は精算されません。",
+        "outstandingDebts": "削除しても、未精算の残高は精算されません。",
         "notificationInfo": "確認済みのメールアドレスを持つメンバーには、メールで通知されます。",
-        "exportInfo": "それまでは、メンバーは設定からグループのデータをエクスポートできます。",
+        "exportInfo": "それまでは、メンバーは設定からデータをエクスポートできます。",
         "scheduling": "予約中…"
       },
       "error": {
@@ -692,7 +696,16 @@
       },
       "toast": {
         "deleted": "グループを削除しました。",
-        "scheduled": "グループの削除を7日後に予約しました。"
+        "scheduled": "削除を7日後に予約しました。"
+      },
+      "friend": {
+        "sectionTitle": "友だち用台帳を削除",
+        "sectionDescription": "この友だち用台帳は、完全に削除されるまで7日間読み取り専用になります。その間はどちらからでも削除をキャンセルできます。",
+        "button": "友だち用台帳を削除",
+        "dialog": {
+          "title": "この友だち用台帳の削除を予約しますか？",
+          "description": "{name}との友だち用台帳は読み取り専用になり、7日後に完全に削除されます。それまでは、どちらからでも削除をキャンセルできます。"
+        }
       }
     },
     "createGroupCard": {
@@ -712,7 +725,7 @@
       "title": "友人との支出を記録"
     },
     "importGroup": "グループをインポート",
-    "exportDescription": "グループの支出をPDFレポート、CSVスプレッドシート、JSONバックアップとしてダウンロードします。",
+    "exportDescription": "支出をPDFレポートとして印刷したり、CSVやJSONとしてダウンロードしたりできます。",
     "allExpenses": "すべての支出",
     "viewOnlyBannerTitle": "閲覧のみのアクセス",
     "viewOnlyBannerDescription": "このグループを閲覧できますが、追加、編集、削除、コメント、残高の精算、データのダウンロードはできません。",
@@ -737,7 +750,7 @@
       "openSettings": "グループ設定を開く",
       "notNow": "今はしない"
     },
-    "groupTabsHint": "グループタブを並び替えたり、使わないタブを非表示にしたいですか？",
+    "groupTabsHint": "タブを並び替えたり、使わないタブを非表示にしたいですか？",
     "groupTabsHintLink": "アカウント設定でタブをカスタマイズ",
     "linkInvitationFullTitle": "この招待リンクは満員です",
     "linkInvitationFullDescription": "このリンクの参加枠はすべて使用されました。グループのメンバーに新しいリンクの共有を依頼してください。",
@@ -750,13 +763,26 @@
       "unknownRequester": "管理者",
       "cancel": "削除をキャンセル",
       "cancelling": "キャンセル中…",
-      "cancelSuccess": "グループの削除をキャンセルしました。",
+      "cancelSuccess": "削除の予約をキャンセルしました。",
       "scheduledBadge": "{date} に削除予定",
-      "readOnlyNotice": "このグループは削除予定のため、読み取り専用です。"
+      "readOnlyNotice": "削除予定のため、変更は無効になっています。",
+      "friend": {
+        "bannerTitle": "この友だち用台帳は削除予定です",
+        "bannerDescription": "{requester} が {date} にこの友だち用台帳の削除を予約しました。それまでは、データの閲覧とエクスポートが可能です。"
+      }
     },
     "sharedExpenseCard": {
       "title": "友人と割り勘",
       "description": "1件の支出を複数の友人と割り勘できます。"
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} から Spliit Cloud で支出を共有するよう招待されました。",
+      "linkInvitationAlreadyMemberTitle": "{name}とはすでに支出を共有しています",
+      "linkInvitationAlreadyMemberDescription": "{name}との友だち用台帳はすでにあります。この招待リンクは不要です。",
+      "deletionCancelled": "{name}との友だち用台帳の削除予約をキャンセルしました。",
+      "deletionCancelledUnnamed": "友だち用台帳の削除予約をキャンセルしました。",
+      "deletionCompleted": "{name}との友だち用台帳を完全に削除しました。",
+      "deletionCompletedUnnamed": "友だち用台帳を完全に削除しました。"
     }
   },
   "GroupForm": {
@@ -806,8 +832,8 @@
       "createDescription": "残高、合計、誰が誰にいくら支払う必要があるかはこの通貨で計算されます。カードで実際に請求される通貨を選びましょう。通常は自国の通貨です。",
       "editDescription": "残高、合計、誰が誰にいくら支払う必要があるかはこの通貨で計算されます。これを変更しても、既に入力された支出は換算されません。ただし、現在の通貨と変更先の通貨で小数単位（例：米ドルから日本円へ）の扱いが異なる場合は例外です",
       "customOption": "カスタム",
-      "lockedAfterExpenses": "このグループには既に支出があるため、通貨はロックされています。",
-      "lockedRedirectDescription": "このグループには既に支出があるため、精算通貨を直接変更できません。通貨を選ぶとスワップツールが開きます。すべての支出は支出ごとのプレビューで換算されます。",
+      "lockedAfterExpenses": "既に支出があるため、通貨はロックされています。",
+      "lockedRedirectDescription": "既に支出があるため、精算通貨を直接変更できません。通貨を選ぶとスワップツールが開きます。すべての支出は支出ごとのプレビューで換算されます。",
       "swapConfirmTitle": "保存されていない変更を破棄しますか？",
       "swapConfirmDescription": "この設定には保存されていない変更があります。スワップツールに進むと変更は破棄され、{code}が新しい通貨として事前に選択されます。",
       "swapConfirmContinue": "スワップに進む",
@@ -862,12 +888,18 @@
       "preview": "{entry} のレシートは {settlement} として精算されます。",
       "showOption": "他の通貨で支出を入力しますか？"
     },
-    "pendingDeletionNotice": "このグループは削除予定のため、設定は読み取り専用です。",
+    "pendingDeletionNotice": "削除予定のため、設定は読み取り専用です。",
     "SettlementViewField": {
       "label": "デフォルトの精算表示",
       "description": "デフォルトで開く残高表示を選択します。メンバーは訪問のたびに表示を切り替えられます。",
       "simplified": "簡易",
       "direct": "直接"
+    },
+    "friend": {
+      "title": "友だち用台帳の情報",
+      "informationLabel": "情報",
+      "informationPlaceholder": "あなたと友だちに関連する情報を入力",
+      "readOnlyNote": "友だち用台帳の設定を変更するには、招待を承認してください。"
     }
   },
   "ExpenseForm": {
@@ -1056,7 +1088,7 @@
     "save": "保存",
     "saving": "保存中…",
     "cancel": "キャンセル",
-    "conversionUnavailable": "支出ごとに異なる通貨を設定して金額を換算するには、グループの通貨をカスタム以外の通貨に設定してください。",
+    "conversionUnavailable": "支出ごとに異なる通貨を設定して金額を換算するには、カスタム以外の精算通貨を選択してください。",
     "conversionRateField": {
       "useApi": "Frankfurterのレートを使用する",
       "useCustom": "カスタムレートを使用する",
@@ -1235,7 +1267,7 @@
       "stopTracking": "追跡を停止",
       "modified": "変更済み",
       "loading": "分割プリセットを読み込み中…",
-      "confirmSharedOverwrite": "この共有分割プリセットを上書きしますか？他のグループメンバーにも変更が表示されます。",
+      "confirmSharedOverwrite": "この共有分割プリセットを上書きしますか？他のメンバーにも変更が表示されます。",
       "loadedLabel": "プリセットを読み込み済み",
       "actions": "プリセットの操作",
       "payerDistribution": "支払う人の分配",
@@ -1339,12 +1371,12 @@
     "removedBadge": "削除済み",
     "currencyDisplay": {
       "label": "通貨",
-      "group": "グループ通貨 ({currency})",
+      "group": "精算通貨 ({currency})",
       "original": "元の通貨",
       "title": "残高の表示方式を選択",
       "groupDescription": "すべての支出を{currency}に変換して1つの統合ビューで表示します。",
       "originalDescription": "各支出は入力された通貨のまま表示します。",
-      "originalNote": "精算の支払いは通常、グループ通貨で記録されます。この元通貨表示は通貨ごとの別台帳のため、グループ通貨の精算が完了していても、ここでは未精算に見えることがあります。精算にはグループ通貨表示の利用をおすすめします。"
+      "originalNote": "精算の支払いは通常、精算通貨で記録されます。この元通貨表示は通貨ごとの別台帳のため、精算通貨で精算済みでも、ここでは未精算に見えることがあります。精算には精算通貨表示の利用をおすすめします。"
     },
     "direction": {
       "toReceive": "受け取り",
@@ -1403,7 +1435,7 @@
     "Settlements": {
       "title": "提案された精算",
       "description": "送金回数をできるだけ少なくして残高を精算するための支払いです。",
-      "noSettlements": "全員の精算が完了しています 😁",
+      "noSettlements": "全員の精算が完了しました 😁",
       "owes": "<strong>{from}</strong>は<strong>{to}</strong>に借りがあります",
       "markAsPaid": "支払い済みとしてマーク",
       "markAsPaidAria": "{from}から{to}への{amount}を支払い済みとしてマーク"
@@ -1431,7 +1463,7 @@
       "yourShare": "あなたの総シェア"
     },
     "Dashboard": {
-      "description": "このグループの支出の概要です。",
+      "description": "支出がどのように積み上がっているかの概要です。",
       "title": "支出の状況",
       "periods": {
         "LATEST_ACTIVITY": "最近のアクティビティ",
@@ -1443,7 +1475,7 @@
       },
       "lifetime": "累計支出",
       "selectedPeriod": "選択した期間",
-      "lifetimeDescription": "グループの全期間",
+      "lifetimeDescription": "全期間",
       "expenseCount_one": "{count} 件の支出",
       "expenseCount_other": "{count} 件の支出",
       "spendingOverTime": "期間別の支出",
@@ -1460,8 +1492,8 @@
       "participants": "参加者ごとの負担",
       "participantsDescription": "支出の分担",
       "emptyTitle": "表示する支出はまだありません",
-      "emptyDescription": "支出を追加して、このグループの支出の記録を始めましょう。",
-      "error": "グループの統計情報を読み込めませんでした。",
+      "emptyDescription": "支出を追加して、支出の記録を作り始めましょう。",
+      "error": "統計情報を読み込めませんでした。",
       "retry": "再試行",
       "customRange": {
         "from": "開始",
@@ -1490,6 +1522,10 @@
       "earlierThisYear": "今年初め",
       "lastYear": "昨年",
       "older": "過去のアクティビティ"
+    },
+    "friend": {
+      "description": "この友だち用台帳のすべてのアクティビティの概要です。",
+      "noActivity": "この友だち用台帳にはまだアクティビティがありません。"
     }
   },
   "Information": {
@@ -2396,18 +2432,18 @@
       },
       "save": "プリセットを保存",
       "description": "支払者と参加者の分配を保存し、支出の作成時に再利用します。",
-      "shared": "グループと共有",
+      "shared": "全員と共有",
       "personal": "自分のみ",
       "defaults": "デフォルト",
       "defaultsDescription": "新しい支出の開始時に使う互換性のある分割を選択します。",
       "paidBy": "支払者",
       "paidFor": "支払い対象",
-      "groupPaidBy": "グループの支払者",
-      "groupPaidFor": "グループの分割",
+      "groupPaidBy": "共有の支払者",
+      "groupPaidFor": "共有の分割",
       "myPaidBy": "自分の支払者",
       "myPaidFor": "自分の分割",
       "noPreset": "プリセットなし",
-      "useGroupDefault": "グループのデフォルトを使用",
+      "useGroupDefault": "共有のデフォルトを使用",
       "noPresetPersonal": "プリセットなし",
       "participants": "参加者",
       "duplicate": "プリセットを複製",
@@ -2417,12 +2453,12 @@
       "name": "名前",
       "actions": "プリセットの操作",
       "myDefault": "自分のデフォルト",
-      "groupDefault": "グループのデフォルト",
+      "groupDefault": "共有のデフォルト",
       "setMyDefault": "自分のデフォルトに設定",
-      "setGroupDefault": "グループのデフォルトに設定",
-      "clearGroupDefault": "グループのデフォルトを解除",
+      "setGroupDefault": "共有のデフォルトに設定",
+      "clearGroupDefault": "共有のデフォルトを解除",
       "mine": "自分",
-      "group": "グループ",
+      "group": "共有",
       "resetDistribution": "分配をリセット",
       "selectNone": "すべて解除",
       "selectAll": "すべて選択",
@@ -2432,7 +2468,7 @@
       "noPresetForPaidBy": "支払者の個人プリセットなし",
       "noPresetForPaidFor": "支払対象の個人プリセットなし",
       "removeMyDefault": "自分のデフォルトから{name}を外す",
-      "removeGroupDefault": "グループのデフォルトから{name}を外す",
+      "removeGroupDefault": "共有のデフォルトから{name}を外す",
       "namePlaceholderAuto": "自動生成: {name}",
       "autoName": {
         "paidBySingle": "{name}が支払う",
@@ -2449,8 +2485,8 @@
         "paidByGroup": "{names}が{value}を支払う",
         "paidForGroup": "{names}が{value}を負担"
       },
-      "descriptionVisibility": "グループと共有するプリセットは全員に表示され、「自分のみ」のプリセットは自分のアカウントにのみ表示されます。",
-      "descriptionDefaults": "支払者と負担者のデフォルトを個別に設定できます。管理者はグループのデフォルトを選択でき、個人のデフォルトで上書きできます。"
+      "descriptionVisibility": "共有プリセットは全員に表示され、「自分のみ」プリセットは自分のアカウントにのみ表示されます。",
+      "descriptionDefaults": "支払者と負担者のデフォルトを個別に設定できます。管理者は共有のデフォルトを選択でき、個人のデフォルトで上書きできます。"
     }
   },
   "AccountSettings": {
@@ -2972,7 +3008,7 @@
       "notInvolved": "あなたは関係していません"
     },
     "group": {
-      "updated": "{participant}がグループ設定を更新しました",
+      "updated": "{participant}が設定を更新しました",
       "archived": "{participant}がグループをアーカイブしました",
       "unarchived": "{participant}がグループをアーカイブから復元しました",
       "changedFields": {
@@ -3352,7 +3388,8 @@
         "deleteExpense": "支出<target>{name}</target>を完全に削除するには、以下に表示されているタイトルを正確に入力してください。",
         "deleteRecurringExpense": "<target>{name}</target>の削除を確定するには、以下に表示されている支出タイトルを正確に入力してください。",
         "removeParticipant": "<target>{name}</target>をこのグループから削除するには、以下に表示されている名前を正確に入力してください。",
-        "deleteAccount": "アカウントを完全に削除するには、以下に表示されているとおりに<target>{name}</target>を正確に入力してください。"
+        "deleteAccount": "アカウントを完全に削除するには、以下に表示されているとおりに<target>{name}</target>を正確に入力してください。",
+        "deleteFriendLedger": "<target>{name}</target>との友だち用台帳を完全に削除するには、以下に表示されている名前を正確に入力してください。"
       },
       "placeholder": "ここに「{name}」を入力してください",
       "mismatch": "一致しません。{name}を正確に入力してください。",
@@ -3638,15 +3675,15 @@
     "history": "期間履歴",
     "historyDescription": "過去の期間は、この予算の現在の上限と範囲で再計算されます。",
     "noHistory": "完了した期間はまだありません。",
-    "deleteDescription": "この予算とアラート履歴を完全に削除します。グループの支出には影響しません。",
     "empty": {
       "title": "予算はまだありません",
-      "description": "グループ全体または選択した参加者の支出を追跡する共有予算を作成します。"
+      "description": "全員または選択した参加者の支出を追跡する共有予算を作成します。"
     },
+    "deleteDescription": "この予算とアラート履歴を完全に削除します。支出には影響しません。",
     "validation": "予算の必須項目をすべて入力してください。",
     "form": {
       "description": "この予算で追跡する上限、期間、カテゴリー、参加者を設定します。",
-      "notAllowed": "グループ管理者のみが予算を管理できます。",
+      "notAllowed": "管理者のみが予算を管理できます。",
       "name": "予算名",
       "namePlaceholder": "例：家庭の食料品",
       "amount": "金額",
@@ -3668,7 +3705,7 @@
       "overlapHint": "範囲が重なる場合、支出は複数の予算に計上されます。",
       "notificationRecipients": "参加者の範囲に含まれ、予算通知を有効にしているアカウントメンバーに通知されます。",
       "allSubcategories": "すべてのサブカテゴリ",
-      "pendingDeletion": "このグループは削除予定のため、予算は読み取り専用です。"
+      "pendingDeletion": "削除予定のため、予算は読み取り専用です。"
     },
     "period": {
       "weekly": "毎週",
@@ -3775,7 +3812,8 @@
     "itemsTotalNote": "支出額は品目の合計に設定されます。",
     "sourceOfTruth": "どちらの合計が正しいですか？",
     "useExpenseTotal": "レシートの合計 {total}",
-    "useItemsTotal": "品目の合計 {items}"
+    "useItemsTotal": "品目の合計 {items}",
+    "friendLedgerLabel": "友だち用台帳"
   },
   "Feedback": {
     "navigationLabel": "フィードバック",
@@ -4095,7 +4133,6 @@
       "description": "銀行やクレジットカードなどの CSV/TSV エクスポートから複数の支出をこのグループに取り込みます。確定するまで何も保存されません。",
       "start": "インポートを開始",
       "archivedNotice": "このグループはアーカイブ済みです。",
-      "readOnlyNotice": "有効なグループメンバーのみが支出をインポートできます。",
       "steps": {
         "choose": {
           "title": "ファイルを選択",
@@ -4109,7 +4146,8 @@
           "title": "レビューしてインポート",
           "detail": "重複を確認し、インポートを確定します。"
         }
-      }
+      },
+      "readOnlyNotice": "有効なメンバーのみが支出をインポートできます。"
     },
     "categorize": {
       "title": "支出を分類",
@@ -4122,7 +4160,7 @@
         },
         "calibrate": {
           "title": "小さなサンプルを確認",
-          "detail": "提案を修正すると、次のラウンドでグループのカテゴリを学習します。"
+          "detail": "提案を修正すると、次のラウンドではあなたのカテゴリを学習します。"
         },
         "review": {
           "title": "すべての支出を確認",
@@ -4135,7 +4173,7 @@
       }
     },
     "swap": {
-      "title": "グループ通貨のスワップ",
+      "title": "精算通貨のスワップ",
       "description": "支出の入力後に精算通貨を変更します。変更前に、すべての支出が明細ごとに換算・プレビューされます。",
       "start": "通貨をスワップ",
       "steps": {
@@ -4156,6 +4194,10 @@
           "detail": "新しい精算通貨を選びます。"
         }
       }
+    },
+    "friend": {
+      "description": "この友だち用台帳の一括操作とユーティリティ。",
+      "importDescription": "銀行やクレジットカードなどの CSV/TSV エクスポートから複数の支出をこの友だち用台帳に取り込みます。インポートを確定するまで何も保存されません。"
     }
   },
   "ExpenseImport": {
@@ -4164,11 +4206,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "{date} の {base}→{target} の為替レートを取得できませんでした（再試行後、{upstream}）。何もインポートされませんでした。しばらくしてから再試行してください。",
       "IMPORT_GROUP_ARCHIVED": "このグループはアーカイブ済みです",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "このグループはアーカイブ済みのため、インポートを受け付けられません",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "インポートの準備中にグループの通貨が変更されました。再試行してください。",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "インポートの準備中に精算通貨が変更されました。再試行してください。",
       "IMPORT_GROUP_NOT_FOUND": "グループが見つかりません",
       "IMPORT_INVALID_PARTICIPANT": "無効な参加者 ID です：{participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "行 {rowNumber}：品目の合計が支出の合計を超えています",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "ファイルからの支出インポートには、グループの ISO 通貨コードが必要です",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "ファイルからの支出インポートには、ISO 通貨コードが必要です",
       "IMPORT_NO_ROWS_SELECTED": "少なくとも 1 件の支出行を選択してください",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "行をまたぐ分割エントリの合計が上限 200_000 を超えています"
     },
@@ -4177,7 +4219,7 @@
       "distributionPaidFor": "支払対象",
       "equalShare": "均等割り",
       "paidByDescription": "1 人の支払者、またはすべての行にコピーできる按分を選択してください。",
-      "paidByFootnote": "グループ通貨：{currencyCode}。この按分の既定値は、生成されるすべての支出に再利用されます。",
+      "paidByFootnote": "精算通貨：{currencyCode}。この按分の既定値は、生成されるすべての支出に再利用されます。",
       "paidByTitle": "支払者",
       "paidForDescription": "参加者と按分を選んでください。固定金額や品目別の内訳は、個々の支出の編集時に利用できます。",
       "paidForTitle": "支払対象",
@@ -4603,7 +4645,7 @@
       "chooseAnotherFile": "別のファイルを選択",
       "chooseMatchingExpenses": "一致する支出を選択",
       "continueToMapping": "マッピングに進む",
-      "currencyRequiredDescription": "支出をインポートする前に、このグループの ISO 通貨を選んでください。",
+      "currencyRequiredDescription": "支出をインポートする前に、ISO 通貨を選んでください。",
       "currencyRequiredTitle": "通貨が必要です",
       "delimiterDetectedAs": "（{name} として検出）",
       "delimiterLabel": "区切り文字",
@@ -4615,7 +4657,7 @@
       "desktopRecommendedTitle": "デスクトップを推奨",
       "detectedSuffix": " （検出）",
       "dismissDesktopRecommendation": "デスクトップ推奨を閉じる",
-      "doneCardDescription": "一括分はグループのアクティビティフィードにあり、各支出は通常通り編集できます。",
+      "doneCardDescription": "一括分はアクティビティフィードにあり、各支出は通常通り編集できます。",
       "draftUnavailableDescription": "取り込んだ行の編集はメモリにのみ保持されます。続けるにはソースファイルを選び直してください。",
       "draftUnavailableTitle": "その下書きは利用できません",
       "dropFile": "エクスポートをここにドロップするか、クリックしてファイルを選択",
@@ -4642,8 +4684,8 @@
       "filterErrors": "エラー（{count}）",
       "filterReady": "準備完了（{count}）",
       "filterWarnings": "警告（{count}）",
-      "groupUnavailableFallback": "グループを読み込めませんでした。",
-      "groupUnavailableTitle": "グループを利用できません",
+      "groupUnavailableFallback": "台帳を読み込めませんでした。",
+      "groupUnavailableTitle": "台帳を利用できません",
       "headerRowLabel": "ヘッダー行",
       "importAnotherFile": "別のファイルをインポート",
       "importAnyway": "そのままインポート",
@@ -4658,13 +4700,13 @@
       "leaveAndDiscard": "破棄して離れる",
       "leaveImportDescription": "ファイルとマッピング済みの支出下書きはメモリにのみ保持され、失われます。",
       "leaveImportTitle": "このインポートを離れますか？",
-      "loadingGroup": "グループを読み込んでいます…",
+      "loadingGroup": "台帳を読み込んでいます…",
       "mappingFailed": "マッピングを評価できませんでした。",
       "mappingPreviewFailed": "マッピングプレビューを評価できませんでした。",
       "mappingPreviewRetryHint": "ファイル手順に戻り、マッピングの準備をやり直してください。",
       "matchingExpensesNotice_other": "{count} 件の支出に一致または類似のタイトルがあります。",
       "noValidExpenses": "有効な支出が生成されませんでした。項目のマッピングを確認してください。",
-      "notMemberMessage": "有効なグループメンバーのみが支出をインポートできます。",
+      "notMemberMessage": "有効なメンバーのみが支出をインポートできます。",
       "optionalMappingsDescription": "カテゴリソース、メモ、取引 ID、口座",
       "optionalMappingsTitle": "任意の項目マッピング",
       "parsingFile": "ファイルを解析しています…",
@@ -4680,7 +4722,7 @@
       "selectExpense": "少なくとも 1 件の有効な支出を選択してください。",
       "similarTitle": "類似タイトル",
       "stayHere": "ここに留まる",
-      "stepDoneDescription": "選択した支出がグループに追加されました。",
+      "stepDoneDescription": "選択した支出がインポートされました。",
       "stepDoneTitle": "インポート完了",
       "stepFileDescription": "銀行エクスポートを選び、列が正しく解析されているか確認してください。",
       "stepFileTitle": "ファイルを選択",
@@ -4855,7 +4897,7 @@
     "attachmentsNeedConnection": "添付を見るには接続してください",
     "needsConnection": "この機能には接続が必要です",
     "expenseMissing": "この支出は現在利用できません。読み込むには再接続してください。",
-    "groupMissing": "このグループは現在利用できません。読み込むには再接続してください。",
+    "groupMissing": "この台帳は現在利用できません。読み込むには再接続してください。",
     "balancesStale": "残高が古い可能性があります。",
     "dataUnavailable": "一部のデータを利用できません。読み込むには再接続してください。",
     "dataStale": "一部のデータが最新でない可能性があります。"
@@ -5020,14 +5062,14 @@
     "title": "アプリの更新があります"
   },
   "Swap": {
-    "title": "グループ通貨のスワップ",
-    "description": "すべての支出を新しい精算通貨に換算し、グループの台帳を切り替えます。プレビューで確認するまでは何も変更されません。",
-    "groupUnavailable": "グループを読み込めませんでした。",
+    "title": "精算通貨のスワップ",
+    "description": "すべての支出を新しい精算通貨に換算し、その通貨に切り替えます。プレビューで確認するまでは何も変更されません。",
+    "groupUnavailable": "台帳を読み込めませんでした。",
     "backToTools": "ツールに戻る",
     "backToGroup": "グループに戻る",
     "continue": "続行",
     "retry": "再試行",
-    "offlineNotice": "グループ通貨をスワップするには再接続してください。",
+    "offlineNotice": "精算通貨をスワップするには再接続してください。",
     "archivedNotice": "このグループはアーカイブ済みです。通貨をスワップするにはアーカイブを解除してください。",
     "confirmCta": "確認に進む",
     "confirm": {
@@ -5069,7 +5111,7 @@
       "filterLabel": "結果でプレビューを絞り込む",
       "showingXofY": "{count}件中{filtered}件を表示",
       "noRows": "現在のフィルターに一致する支出はありません。",
-      "truncated": "大規模なグループ：プレビューでは{count}件中最初の{shown}件の支出を表示します。支出が5000件までのグループのみスワップできます。",
+      "truncated": "大規模なプレビュー：{count}件中最初の{shown}件の支出を表示します。支出が5000件までの台帳のみスワップできます。",
       "loadingWithCount": "レートを取得して{count}件の支出を準備しています…",
       "loadingMore": "さらに支出を読み込んでいます…{count}件中{loaded}件",
       "becomesLabel": "変換後",
@@ -5098,14 +5140,14 @@
       "exact-to-custom": "この支出では請求総額が指定されているため、カスタムレートで換算されます。",
       "fixed-fallback": "固定換算で換算されました。市場レートがありませんでした。"
     },
-    "customLedgerNotice": "このグループはカスタム通貨コードを使用しているため、自動レートは利用できません。",
+    "customLedgerNotice": "この台帳はカスタム通貨コードを使用しているため、自動レートは利用できません。",
     "target": {
       "title": "新しい通貨",
-      "description": "これからグループで精算に使う通貨を選んでください。",
+      "description": "これから精算に使う通貨を選んでください。",
       "label": "新しい精算通貨",
       "sameAsCurrent": "現在の通貨とは異なる通貨を選んでください。",
-      "intro": "スワップでは、すべての支出を新しい通貨に換算してから、グループの台帳を切り替えます。それ以降、残高、合計、誰が誰にいくら支払う必要があるかは新しい通貨で計算されます。この操作は取り消せません。",
-      "currentLabel": "現在のグループ通貨",
+      "intro": "スワップでは、すべての支出を新しい通貨に換算してから、精算通貨を切り替えます。それ以降、残高、合計、誰が誰にいくら支払う必要があるかは新しい通貨で計算されます。この操作は取り消せません。",
+      "currentLabel": "現在の精算通貨",
       "currentHint": "現在、残高、合計、誰が誰にいくら支払う必要があるかは{current}で計算されています。",
       "targetHint": "{from}の金額は、次のステップで選ぶレートで{name}（{to}）になります。新しい支出はデフォルトで{to}になります。",
       "placeholder": "通貨を選択"
@@ -5127,10 +5169,14 @@
     },
     "progressAriaLabel": "スワップの進行状況",
     "entryNotice": {
-      "title": "グループ設定から続行",
-      "body": "新しい精算通貨として{to}（{name}）を選びました。このグループには既に支出があるため、直接変更できません。以下の手順に沿って進めると、保存前にすべての支出が支出ごとのプレビューで換算されます。"
+      "title": "設定から続行",
+      "body": "新しい精算通貨として{to}（{name}）を選びました。既に支出があるため、直接変更できません。以下の手順に沿って進めると、保存前にすべての支出が支出ごとのプレビューで換算されます。"
     },
-    "adminOnlyNotice": "グループ通貨をスワップできるのは管理者のみです。ツールから管理者に実行を依頼してください。"
+    "adminOnlyNotice": "精算通貨をスワップできるのは管理者のみです。ツールから管理者に実行を依頼してください。",
+    "friend": {
+      "backToGroup": "友だち用台帳に戻る",
+      "doneBackToGroup": "友だち用台帳に戻る"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "選択したファイルを支出にする方法を選んでください。",

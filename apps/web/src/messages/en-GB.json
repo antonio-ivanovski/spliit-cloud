@@ -30,7 +30,11 @@
     "deletionCancelled": "Deletion of “{name}” was cancelled.",
     "deletion": {
       "cancelling": "Cancelling…",
-      "cancelSuccess": "Group deletion cancelled."
+      "cancelSuccess": "Scheduled deletion cancelled."
+    },
+    "friend": {
+      "deletionCancelled": "Scheduled deletion cancelled for your friend ledger with {name}.",
+      "deletionCancelledUnnamed": "Scheduled deletion cancelled for your friend ledger."
     }
   },
   "AccountSettings": {

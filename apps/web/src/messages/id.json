@@ -202,14 +202,18 @@
     "exportPdfSuccess": "Laporan PDF diunduh.",
     "exportPdfRetryBounds": "Coba lagi",
     "exportBundleTitle": "Bundel cadangan Spliit Cloud",
-    "exportBundlePurpose": "Data grup portabel dengan pengeluaran, pengaturan, dan dokumen terlampir.",
+    "exportBundlePurpose": "Data portabel dengan pengeluaran, pengaturan, dan dokumen terlampir.",
     "exportBundleAction": "Unduh bundel",
     "globalArchived": "diarsipkan",
     "globalHidden": "tersembunyi",
     "globalIncludeArchived": "Sertakan grup yang diarsipkan",
     "globalIncludeArchivedScopeNote": "Hanya berlaku jika tidak ada grup yang dipilih.",
     "hiddenExpensesShowLess": "Tampilkan lebih sedikit",
-    "hiddenExpenses_other": "{count} pengeluaran tersembunyi yang tidak melibatkan Anda"
+    "hiddenExpenses_other": "{count} pengeluaran tersembunyi yang tidak melibatkan Anda",
+    "friend": {
+      "description": "Berikut adalah pengeluaran di catatan keuangan teman ini.",
+      "noExpenses": "Catatan keuangan teman ini belum berisi pengeluaran apa pun."
+    }
   },
   "ExpenseCard": {
     "paidBy": "Dibayar oleh <strong>{paidBy}</strong> · dibagi antara <paidFor></paidFor>",
@@ -237,7 +241,7 @@
     "loadingRecent": "Memuat grup terbaru…",
     "starred": "Berbintang",
     "archived": "Grup terarsipkan",
-    "backToGroups": "Kembali ke grup",
+    "backToGroups": "Kembali ke beranda",
     "removeRecent": "Hapus dari grup terbaru",
     "RecentRemovedToast": {
       "title": "Grup telah dihapus",
@@ -282,7 +286,7 @@
     "bannerArchived": "Grup ini diarsipkan. Tidak ada pengeluaran baru yang dapat ditambahkan.",
     "bannerUnarchive": "Batalkan pengarsipan",
     "bannerUnarchiveSuccess": "Pengarsipan grup dibatalkan.",
-    "invitationBannerTitle": "Anda telah diundang ke grup ini",
+    "invitationBannerTitle": "Anda telah diundang",
     "invitationBannerDescription": "Terima untuk bergabung sebagai anggota, atau tolak untuk mengabaikan undangan.",
     "invitationAccept": "Terima",
     "invitationDecline": "Tolak",
@@ -293,7 +297,7 @@
     "pendingInviteeSettingsTitle": "Pengaturan grup terkunci",
     "pendingInviteeSettingsDescription": "Anda perlu menerima undangan sebelum dapat mengubah pengaturan grup atau mengundang anggota.",
     "pendingInviteeExpenseTitle": "Pengeluaran bersifat hanya-baca",
-    "pendingInviteeExpenseDescription": "Terima undangan di atas untuk mulai menambahkan atau mengedit pengeluaran. Sampai saat itu, data grup yang ada terlihat tetapi tidak dapat diubah.",
+    "pendingInviteeExpenseDescription": "Terima undangan di atas untuk mulai menambahkan atau mengedit pengeluaran. Sampai saat itu, data yang ada dapat dilihat tetapi tidak dapat diubah.",
     "archivedReadOnly": "Grup ini diarsipkan. Pengeluaran tidak dapat lagi ditambahkan atau diubah.",
     "backToExpenses": "Kembali ke pengeluaran",
     "Unauthorized": {
@@ -682,9 +686,9 @@
           "invitations": "Undangan yang belum direspons",
           "receipts": "Berkas tanda terima yang diunggah"
         },
-        "outstandingDebts": "Menghapus grup ini tidak melunasi utang yang belum dilunasi.",
+        "outstandingDebts": "Penghapusan tidak melunasi utang yang belum dilunasi.",
         "notificationInfo": "Anggota dengan email terverifikasi akan menerima notifikasi melalui email.",
-        "exportInfo": "Anggota dapat mengekspor data grup dari Pengaturan sampai saat itu.",
+        "exportInfo": "Anggota dapat mengekspor data dari Pengaturan sampai saat itu.",
         "scheduling": "Menjadwalkan…"
       },
       "error": {
@@ -692,7 +696,16 @@
       },
       "toast": {
         "deleted": "Grup dihapus.",
-        "scheduled": "Grup dijadwalkan untuk dihapus dalam tujuh hari."
+        "scheduled": "Penghapusan dijadwalkan dalam tujuh hari."
+      },
+      "friend": {
+        "sectionTitle": "Hapus catatan keuangan teman",
+        "sectionDescription": "Catatan keuangan teman ini menjadi hanya-baca selama tujuh hari sebelum dihapus permanen. Salah satu dari Anda dapat membatalkannya selama itu.",
+        "button": "Hapus catatan keuangan teman",
+        "dialog": {
+          "title": "Jadwalkan catatan keuangan teman ini untuk dihapus?",
+          "description": "Catatan keuangan Anda dengan {name} akan menjadi hanya-baca dan dihapus permanen dalam tujuh hari. Salah satu dari Anda dapat membatalkan penghapusan sebelum itu."
+        }
       }
     },
     "createGroupCard": {
@@ -712,7 +725,7 @@
       "title": "Catat pengeluaran bersama teman"
     },
     "importGroup": "Impor grup",
-    "exportDescription": "Unduh pengeluaran grup sebagai laporan PDF, lembar kerja CSV, atau cadangan JSON.",
+    "exportDescription": "Cetak pengeluaran sebagai laporan PDF, atau unduh sebagai CSV atau JSON.",
     "allExpenses": "Semua pengeluaran",
     "viewOnlyBannerTitle": "Akses hanya lihat",
     "viewOnlyBannerDescription": "Anda dapat menjelajahi grup ini, tetapi tidak dapat menambah, mengedit, menghapus, berkomentar, melunasi saldo, atau mengunduh datanya.",
@@ -737,7 +750,7 @@
       "openSettings": "Buka pengaturan grup",
       "notNow": "Nanti saja"
     },
-    "groupTabsHint": "Ingin menyusun ulang tab grup atau menyembunyikan tab yang tidak digunakan?",
+    "groupTabsHint": "Ingin menyusun ulang tab atau menyembunyikan tab yang tidak digunakan?",
     "groupTabsHintLink": "Sesuaikan tab di pengaturan akun",
     "linkInvitationFullTitle": "Tautan undangan ini sudah penuh",
     "linkInvitationFullDescription": "Semua slot di tautan ini sudah terpakai. Minta anggota grup untuk membagikan tautan baru.",
@@ -750,13 +763,26 @@
       "unknownRequester": "Seorang admin",
       "cancel": "Batalkan penghapusan",
       "cancelling": "Membatalkan…",
-      "cancelSuccess": "Penghapusan grup dibatalkan.",
+      "cancelSuccess": "Penghapusan yang dijadwalkan dibatalkan.",
       "scheduledBadge": "Akan dihapus {date}",
-      "readOnlyNotice": "Grup ini bersifat hanya-baca karena dijadwalkan untuk dihapus."
+      "readOnlyNotice": "Perubahan dinonaktifkan karena penghapusan dijadwalkan.",
+      "friend": {
+        "bannerTitle": "Catatan keuangan teman ini dijadwalkan untuk dihapus",
+        "bannerDescription": "{requester} menjadwalkan catatan keuangan teman ini untuk dihapus pada {date}. Sampai saat itu, Anda masih dapat melihat dan mengekspor datanya."
+      }
     },
     "sharedExpenseCard": {
       "title": "Bagi pengeluaran dengan teman",
       "description": "Bagi satu pengeluaran dengan beberapa teman."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} mengundang Anda untuk berbagi pengeluaran di Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Anda sudah berbagi pengeluaran dengan {name}",
+      "linkInvitationAlreadyMemberDescription": "Anda sudah memiliki catatan keuangan dengan {name}. Tautan undangan tidak diperlukan.",
+      "deletionCancelled": "Penghapusan yang dijadwalkan untuk catatan keuangan Anda dengan {name} telah dibatalkan.",
+      "deletionCancelledUnnamed": "Penghapusan yang dijadwalkan untuk catatan keuangan teman Anda telah dibatalkan.",
+      "deletionCompleted": "Catatan keuangan Anda dengan {name} telah dihapus permanen.",
+      "deletionCompletedUnnamed": "Catatan keuangan teman Anda telah dihapus permanen."
     }
   },
   "GroupForm": {
@@ -780,8 +806,8 @@
       "createDescription": "Saldo, total, dan siapa berutang kepada siapa dihitung dalam mata uang ini. Pilih yang benar-benar ditagihkan kartu, biasanya mata uang negara asal.",
       "editDescription": "Saldo, total, dan siapa berutang kepada siapa dihitung dalam mata uang ini. Mengubah mata uang ini TIDAK akan mengonversi pengeluaran yang sudah dimasukkan, kecuali jika mata uang tersebut memiliki \"unit minor\" yang berbeda dari mata uang saat ini (misalnya, berubah dari Dolar AS ke Yen Jepang)",
       "customOption": "Kustom",
-      "lockedAfterExpenses": "Mata uang terkunci karena grup ini sudah memiliki pengeluaran.",
-      "lockedRedirectDescription": "Grup ini sudah memiliki pengeluaran, jadi mata uang pelunasan tidak dapat diubah langsung. Pilih mata uang untuk membuka alat tukar — setiap pengeluaran dikonversi dengan pratinjau per baris.",
+      "lockedAfterExpenses": "Mata uang terkunci karena sudah ada pengeluaran.",
+      "lockedRedirectDescription": "Sudah ada pengeluaran, jadi mata uang pelunasan tidak dapat diubah langsung. Pilih mata uang untuk membuka alat tukar — setiap pengeluaran dikonversi dengan pratinjau per baris.",
       "swapConfirmTitle": "Buang perubahan yang belum disimpan?",
       "swapConfirmDescription": "Anda memiliki perubahan yang belum disimpan pada pengaturan ini. Melanjutkan ke alat tukar akan membuang perubahan tersebut dan memilih {code} lebih dulu sebagai mata uang baru.",
       "swapConfirmContinue": "Lanjut ke penukaran",
@@ -862,12 +888,18 @@
       "preview": "Kuitansi dalam {entry} dilunasi sebagai {settlement}.",
       "showOption": "Memasukkan pengeluaran dalam mata uang lain?"
     },
-    "pendingDeletionNotice": "Pengaturan bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus.",
+    "pendingDeletionNotice": "Pengaturan bersifat hanya-baca karena penghapusan dijadwalkan.",
     "SettlementViewField": {
       "label": "Tampilan pelunasan bawaan",
       "description": "Pilih tampilan saldo yang terbuka secara bawaan. Anggota tetap dapat beralih tampilan setiap kali berkunjung.",
       "simplified": "Disederhanakan",
       "direct": "Langsung"
+    },
+    "friend": {
+      "title": "Informasi catatan keuangan teman",
+      "informationLabel": "Informasi",
+      "informationPlaceholder": "Informasi apa yang relevan bagi Anda dan teman Anda?",
+      "readOnlyNote": "Terima undangan untuk mengubah pengaturan catatan keuangan teman."
     }
   },
   "ExpenseForm": {
@@ -1025,7 +1057,7 @@
         "replaceItemsHint": "Ganti baris yang ada"
       }
     },
-    "conversionUnavailable": "Untuk menetapkan mata uang yang berbeda per pengeluaran dan mengonversi jumlahnya, pilih mata uang non-kustom untuk grup tersebut.",
+    "conversionUnavailable": "Untuk menetapkan mata uang yang berbeda per pengeluaran dan mengonversi jumlahnya, pilih mata uang pelunasan non-kustom.",
     "conversionRateField": {
       "useApi": "Gunakan kurs dari Frankfurter",
       "useCustom": "Gunakan kurs kustom",
@@ -1235,7 +1267,7 @@
       "stopTracking": "Hentikan pelacakan",
       "modified": "Diubah",
       "loading": "Memuat preset pembagian…",
-      "confirmSharedOverwrite": "Timpa preset pembagian bersama ini? Anggota grup lain akan melihat perubahannya.",
+      "confirmSharedOverwrite": "Timpa preset pembagian bersama ini? Anggota lain akan melihat perubahannya.",
       "loadedLabel": "Preset dimuat",
       "actions": "Aksi preset",
       "payerDistribution": "Pembagian pembayar",
@@ -1648,12 +1680,12 @@
     "removedBadge": "Dihapus",
     "currencyDisplay": {
       "label": "Mata uang",
-      "group": "Mata uang grup ({currency})",
+      "group": "Mata uang pelunasan ({currency})",
       "original": "Asli",
       "title": "Pilih cara melihat saldo",
       "groupDescription": "Konversi semua pengeluaran ke {currency} untuk satu tampilan gabungan.",
       "originalDescription": "Biarkan setiap pengeluaran dalam mata uang saat dimasukkan.",
-      "originalNote": "Pembayaran pelunasan biasanya dicatat dalam mata uang grup. Tampilan mata uang asli ini adalah buku besar terpisah per mata uang, sehingga saldo dapat terlihat belum dilunasi di sini meskipun rencana dalam mata uang grup sudah dilunasi. Gunakan tampilan mata uang grup saat melunasi."
+      "originalNote": "Pembayaran pelunasan biasanya dicatat dalam mata uang pelunasan. Tampilan mata uang asli ini adalah buku besar terpisah per mata uang, sehingga saldo dapat terlihat belum dilunasi di sini meskipun rencana dalam mata uang pelunasan sudah dilunasi. Gunakan tampilan mata uang pelunasan saat melunasi."
     },
     "direction": {
       "toReceive": "Akan menerima",
@@ -1712,7 +1744,7 @@
     "Settlements": {
       "title": "Pelunasan yang disarankan",
       "description": "Gunakan pembayaran ini untuk melunasi saldo dengan transfer sesedikit mungkin.",
-      "noSettlements": "Saldo semua orang di grup sudah lunas 😁",
+      "noSettlements": "Saldo semua orang sudah lunas 😁",
       "owes": "<strong>{from}</strong> berutang <strong>{to}</strong>",
       "markAsPaid": "Tandai sebagai telah dibayar",
       "markAsPaidAria": "Tandai {amount} dari {from} ke {to} sebagai sudah dibayar"
@@ -1740,10 +1772,9 @@
       "yourShare": "Total bagian Anda"
     },
     "Dashboard": {
-      "description": "Gambaran singkat cara grup ini berbelanja bersama.",
       "lifetime": "Total pengeluaran",
       "selectedPeriod": "Periode terpilih",
-      "lifetimeDescription": "Sepanjang riwayat lengkap grup",
+      "lifetimeDescription": "Sepanjang seluruh riwayat",
       "expenseCount_one": "{count} pengeluaran",
       "expenseCount_other": "{count} pengeluaran",
       "spendingOverTime": "Pengeluaran dari waktu ke waktu",
@@ -1755,13 +1786,13 @@
       "participants": "Bagian peserta",
       "participantsDescription": "Cara pengeluaran dibagi",
       "emptyTitle": "Belum ada pengeluaran untuk ditampilkan",
-      "emptyDescription": "Tambahkan pengeluaran untuk mulai membangun riwayat pengeluaran grup ini.",
-      "error": "Kami tidak dapat memuat statistik grup.",
+      "emptyDescription": "Tambahkan pengeluaran untuk mulai membangun riwayat pengeluaran.",
       "granularity": {
         "DAY": "hari",
         "WEEK": "minggu",
         "MONTH": "bulan"
       },
+      "description": "Gambaran singkat tentang bagaimana pengeluaran bertambah.",
       "title": "Aktivitas pengeluaran",
       "periods": {
         "LATEST_ACTIVITY": "Aktivitas terbaru",
@@ -1771,6 +1802,7 @@
         "YEAR": "1Th",
         "CUSTOM": "Kustom"
       },
+      "error": "Kami tidak dapat memuat statistik.",
       "retry": "Coba lagi",
       "customRange": {
         "from": "Dari",
@@ -1799,6 +1831,10 @@
       "earlierThisYear": "Awal tahun ini",
       "lastYear": "Tahun lalu",
       "older": "Aktivitas sebelumnya"
+    },
+    "friend": {
+      "description": "Ringkasan semua aktivitas di catatan keuangan teman ini.",
+      "noActivity": "Belum ada aktivitas di catatan keuangan teman ini."
     }
   },
   "Information": {
@@ -2394,18 +2430,18 @@
       },
       "save": "Simpan preset",
       "description": "Simpan pembagian pembayar dan peserta yang umum, lalu muat saat membuat pengeluaran.",
-      "shared": "Dibagikan dengan grup",
+      "shared": "Dibagikan dengan semua orang",
       "personal": "Hanya saya",
       "defaults": "Default",
       "defaultsDescription": "Pilih pembagian yang cocok untuk digunakan saat pengeluaran baru dimulai.",
       "paidBy": "Dibayar oleh",
       "paidFor": "Dibayar untuk",
-      "groupPaidBy": "Pembayar grup",
-      "groupPaidFor": "Pembagian grup",
+      "groupPaidBy": "Pembayar bersama",
+      "groupPaidFor": "Pembagian bersama",
       "myPaidBy": "Pembayar saya",
       "myPaidFor": "Pembagian saya",
       "noPreset": "Tidak ada preset",
-      "useGroupDefault": "Gunakan default grup",
+      "useGroupDefault": "Gunakan default bersama",
       "noPresetPersonal": "Tidak ada preset",
       "participants": "Peserta",
       "duplicate": "Duplikatkan prasetel",
@@ -2415,12 +2451,12 @@
       "name": "Nama",
       "actions": "Aksi preset",
       "myDefault": "Default saya",
-      "groupDefault": "Default grup",
+      "groupDefault": "Default bersama",
       "setMyDefault": "Jadikan default saya",
-      "setGroupDefault": "Jadikan default grup",
-      "clearGroupDefault": "Hapus default grup",
+      "setGroupDefault": "Jadikan default bersama",
+      "clearGroupDefault": "Hapus default bersama",
       "mine": "Saya",
-      "group": "Grup",
+      "group": "Bersama",
       "resetDistribution": "Atur ulang pembagian",
       "selectNone": "Jangan pilih apa pun",
       "selectAll": "Pilih semua",
@@ -2430,7 +2466,7 @@
       "noPresetForPaidBy": "Tidak ada preset pribadi untuk Dibayar oleh",
       "noPresetForPaidFor": "Tidak ada preset pribadi untuk Dibayar untuk",
       "removeMyDefault": "Hapus {name} dari default saya",
-      "removeGroupDefault": "Hapus {name} dari default grup",
+      "removeGroupDefault": "Hapus {name} dari default bersama",
       "namePlaceholderAuto": "Dibuat otomatis: {name}",
       "autoName": {
         "paidBySingle": "{name} membayar",
@@ -2447,8 +2483,8 @@
         "paidByGroup": "{names} membayar {value}",
         "paidForGroup": "{names} menanggung {value}"
       },
-      "descriptionVisibility": "Preset yang dibagikan dengan grup dapat dilihat semua orang; preset Hanya saya tetap pribadi untuk akun Anda.",
-      "descriptionDefaults": "Tetapkan default terpisah untuk “Dibayar oleh” dan “Dibayar untuk”. Admin dapat memilih default grup, sedangkan default pribadi Anda akan menggantikannya."
+      "descriptionVisibility": "Preset bersama dapat dilihat semua orang; preset Hanya saya tetap pribadi untuk akun Anda.",
+      "descriptionDefaults": "Tetapkan default terpisah untuk “Dibayar oleh” dan “Dibayar untuk”. Admin dapat memilih default bersama, sedangkan default pribadi Anda akan menggantikannya."
     }
   },
   "AccountSettings": {
@@ -2970,7 +3006,7 @@
       "notInvolved": "Anda tidak terlibat"
     },
     "group": {
-      "updated": "{participant} memperbarui pengaturan grup",
+      "updated": "{participant} memperbarui pengaturan",
       "archived": "{participant} mengarsipkan grup",
       "unarchived": "{participant} membatalkan pengarsipan grup",
       "changedFields": {
@@ -3350,7 +3386,8 @@
         "deleteExpense": "Untuk menghapus pengeluaran <target>{name}</target> secara permanen, ketik judulnya persis seperti yang ditampilkan di bawah.",
         "deleteRecurringExpense": "Untuk mengonfirmasi penghapusan <target>{name}</target>, ketik judul pengeluaran persis seperti yang ditampilkan di bawah.",
         "removeParticipant": "Untuk menghapus <target>{name}</target> dari grup ini, ketik namanya persis seperti yang ditampilkan di bawah.",
-        "deleteAccount": "Untuk menghapus akun Anda secara permanen, ketik <target>{name}</target> persis seperti yang ditampilkan di bawah."
+        "deleteAccount": "Untuk menghapus akun Anda secara permanen, ketik <target>{name}</target> persis seperti yang ditampilkan di bawah.",
+        "deleteFriendLedger": "Untuk menghapus catatan keuangan Anda dengan <target>{name}</target> secara permanen, ketik nama tersebut persis seperti yang ditampilkan di bawah."
       },
       "placeholder": "Ketik “{name}” di sini",
       "mismatch": "Tidak cocok. Ketik {name} dengan tepat.",
@@ -3637,19 +3674,19 @@
     "history": "Riwayat periode",
     "historyDescription": "Periode sebelumnya dihitung ulang dengan batas dan cakupan anggaran saat ini.",
     "noHistory": "Belum ada periode yang selesai.",
-    "deleteDescription": "Hapus anggaran ini beserta riwayat peringatannya secara permanen. Pengeluaran grup tidak akan terpengaruh.",
     "daysRemaining_zero": "{count} hari tersisa",
     "daysRemaining_two": "{count} hari tersisa",
     "daysRemaining_few": "{count} hari tersisa",
     "daysRemaining_many": "{count} hari tersisa",
     "empty": {
       "title": "Belum ada anggaran",
-      "description": "Buat anggaran bersama untuk memantau pengeluaran seluruh grup atau peserta yang dipilih."
+      "description": "Buat anggaran bersama untuk memantau pengeluaran semua orang atau peserta yang dipilih."
     },
+    "deleteDescription": "Hapus anggaran ini beserta riwayat peringatannya secara permanen. Pengeluaran tidak akan terpengaruh.",
     "validation": "Lengkapi semua kolom anggaran yang wajib diisi.",
     "form": {
       "description": "Atur batas, periode, kategori, dan peserta yang dipantau oleh anggaran ini.",
-      "notAllowed": "Hanya admin grup yang dapat mengelola anggaran.",
+      "notAllowed": "Hanya admin yang dapat mengelola anggaran.",
       "name": "Nama anggaran",
       "namePlaceholder": "Misalnya, belanja kebutuhan rumah tangga",
       "amount": "Jumlah",
@@ -3671,7 +3708,7 @@
       "overlapHint": "Pengeluaran dapat dihitung dalam beberapa anggaran jika cakupannya tumpang tindih.",
       "notificationRecipients": "Peringatan dikirim kepada anggota akun dalam cakupan peserta yang mengaktifkan notifikasi anggaran.",
       "allSubcategories": "semua subkategori",
-      "pendingDeletion": "Anggaran bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus."
+      "pendingDeletion": "Anggaran bersifat hanya-baca karena penghapusan dijadwalkan."
     },
     "period": {
       "weekly": "Mingguan",
@@ -3774,7 +3811,8 @@
     "itemsTotalNote": "Jumlah pengeluaran diatur ke total item.",
     "sourceOfTruth": "Total mana yang benar?",
     "useExpenseTotal": "Total struk {total}",
-    "useItemsTotal": "Total item {items}"
+    "useItemsTotal": "Total item {items}",
+    "friendLedgerLabel": "Catatan keuangan teman"
   },
   "Feedback": {
     "navigationLabel": "Masukan",
@@ -4094,7 +4132,6 @@
       "description": "Bawa beberapa pengeluaran dari ekspor CSV/TSV bank, kartu kredit, atau lainnya ke grup ini. Tidak ada yang disimpan hingga Anda mengonfirmasi impor.",
       "start": "Mulai impor",
       "archivedNotice": "Grup ini telah diarsipkan.",
-      "readOnlyNotice": "Hanya anggota grup aktif yang dapat mengimpor pengeluaran.",
       "steps": {
         "choose": {
           "title": "Pilih file",
@@ -4108,7 +4145,8 @@
           "title": "Tinjau dan impor",
           "detail": "Periksa duplikat dan konfirmasi impor."
         }
-      }
+      },
+      "readOnlyNotice": "Hanya anggota aktif yang dapat mengimpor pengeluaran."
     },
     "categorize": {
       "title": "Kategorikan pengeluaran",
@@ -4121,7 +4159,7 @@
         },
         "calibrate": {
           "title": "Tinjau sampel kecil",
-          "detail": "Perbaiki saran agar putaran berikutnya mempelajari kategori grup Anda."
+          "detail": "Perbaiki saran agar putaran berikutnya mempelajari kategori Anda."
         },
         "review": {
           "title": "Tinjau setiap pengeluaran",
@@ -4134,7 +4172,7 @@
       }
     },
     "swap": {
-      "title": "Tukar mata uang grup",
+      "title": "Tukar mata uang pelunasan",
       "description": "Ubah mata uang pelunasan setelah pengeluaran ada. Setiap pengeluaran dikonversi dan dipratinjau per baris sebelum ada yang berubah.",
       "start": "Tukar mata uang",
       "steps": {
@@ -4155,6 +4193,10 @@
           "detail": "Pilih mata uang pelunasan baru."
         }
       }
+    },
+    "friend": {
+      "description": "Tindakan massal dan utilitas untuk catatan keuangan teman ini.",
+      "importDescription": "Bawa beberapa pengeluaran dari ekspor CSV/TSV bank, kartu kredit, atau lainnya ke catatan keuangan teman ini. Tidak ada yang disimpan hingga Anda mengonfirmasi impor."
     }
   },
   "ExpenseImport": {
@@ -4163,11 +4205,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Nilai tukar tidak tersedia untuk {base}→{target} pada {date} setelah beberapa percobaan ({upstream}). Tidak ada yang diimpor; coba lagi dalam satu menit.",
       "IMPORT_GROUP_ARCHIVED": "Grup ini telah diarsipkan",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Grup ini telah diarsipkan dan tidak dapat menerima impor",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Mata uang grup berubah saat impor ini disiapkan. Silakan coba lagi.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Mata uang pelunasan berubah saat impor ini disiapkan. Silakan coba lagi.",
       "IMPORT_GROUP_NOT_FOUND": "Grup tidak ditemukan",
       "IMPORT_INVALID_PARTICIPANT": "ID peserta tidak valid: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Baris {rowNumber}: jumlah item melebihi total pengeluaran",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Impor file pengeluaran memerlukan kode mata uang ISO untuk grup",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Impor file pengeluaran memerlukan kode mata uang ISO",
       "IMPORT_NO_ROWS_SELECTED": "Pilih setidaknya satu baris pengeluaran",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Total entri pembagian di semua baris melebihi batas 200_000"
     },
@@ -4176,7 +4218,7 @@
       "distributionPaidFor": "Dibayar untuk",
       "equalShare": "Sama rata",
       "paidByDescription": "Pilih satu pembayar atau pembagian proporsional yang dapat disalin ke setiap baris.",
-      "paidByFootnote": "Mata uang grup: {currencyCode}. Default proporsional ini digunakan ulang untuk setiap pengeluaran yang dibuat.",
+      "paidByFootnote": "Mata uang pelunasan: {currencyCode}. Default proporsional ini digunakan ulang untuk setiap pengeluaran yang dibuat.",
       "paidByTitle": "Dibayar oleh",
       "paidForDescription": "Pilih peserta dan pembagian proporsional. Jumlah tetap dan perincian item tersedia saat mengedit pengeluaran individual.",
       "paidForTitle": "Dibayar untuk",
@@ -4602,7 +4644,7 @@
       "chooseAnotherFile": "Pilih file lain",
       "chooseMatchingExpenses": "Pilih pengeluaran yang cocok",
       "continueToMapping": "Lanjut ke pemetaan",
-      "currencyRequiredDescription": "Pilih mata uang ISO untuk grup ini sebelum mengimpor pengeluaran.",
+      "currencyRequiredDescription": "Pilih mata uang ISO sebelum mengimpor pengeluaran.",
       "currencyRequiredTitle": "Mata uang diperlukan",
       "delimiterDetectedAs": "(terdeteksi sebagai {name})",
       "delimiterLabel": "Pemisah",
@@ -4614,7 +4656,7 @@
       "desktopRecommendedTitle": "Disarankan memakai desktop",
       "detectedSuffix": " (terdeteksi)",
       "dismissDesktopRecommendation": "Abaikan rekomendasi desktop",
-      "doneCardDescription": "Batch ada di feed aktivitas grup dan setiap pengeluaran dapat diedit seperti biasa.",
+      "doneCardDescription": "Batch ada di feed aktivitas dan setiap pengeluaran dapat diedit seperti biasa.",
       "draftUnavailableDescription": "Edit baris yang diimpor hanya disimpan di memori. Pilih file sumber lagi untuk melanjutkan.",
       "draftUnavailableTitle": "Draf itu tidak lagi tersedia",
       "dropFile": "Jatuhkan ekspor Anda di sini atau klik untuk memilih file",
@@ -4641,8 +4683,8 @@
       "filterErrors": "Kesalahan ({count})",
       "filterReady": "Siap ({count})",
       "filterWarnings": "Peringatan ({count})",
-      "groupUnavailableFallback": "Grup tidak dapat dimuat.",
-      "groupUnavailableTitle": "Grup tidak tersedia",
+      "groupUnavailableFallback": "Buku besar tidak dapat dimuat.",
+      "groupUnavailableTitle": "Buku besar tidak tersedia",
       "headerRowLabel": "Baris judul",
       "importAnotherFile": "Impor file lain",
       "importAnyway": "Tetap impor",
@@ -4657,13 +4699,13 @@
       "leaveAndDiscard": "Tinggalkan dan buang",
       "leaveImportDescription": "File dan semua draf pengeluaran terpetakan hanya disimpan di memori dan akan hilang.",
       "leaveImportTitle": "Tinggalkan impor ini?",
-      "loadingGroup": "Memuat grup…",
+      "loadingGroup": "Memuat buku besar…",
       "mappingFailed": "Pemetaan tidak dapat dievaluasi.",
       "mappingPreviewFailed": "Pratinjau pemetaan tidak dapat dievaluasi.",
       "mappingPreviewRetryHint": "Kembali ke langkah file dan coba siapkan pemetaan lagi.",
       "matchingExpensesNotice_other": "{count} pengeluaran memiliki judul yang cocok atau mirip.",
       "noValidExpenses": "Tidak ada pengeluaran valid yang dihasilkan. Periksa pemetaan bidang.",
-      "notMemberMessage": "Hanya anggota grup aktif yang dapat mengimpor pengeluaran.",
+      "notMemberMessage": "Hanya anggota aktif yang dapat mengimpor pengeluaran.",
       "optionalMappingsDescription": "Sumber kategori, catatan, ID transaksi, dan akun",
       "optionalMappingsTitle": "Pemetaan bidang opsional",
       "parsingFile": "Mengurai file…",
@@ -4679,7 +4721,7 @@
       "selectExpense": "Pilih setidaknya satu pengeluaran yang valid.",
       "similarTitle": "Judul mirip",
       "stayHere": "Tetap di sini",
-      "stepDoneDescription": "Pengeluaran yang Anda pilih telah ditambahkan ke grup.",
+      "stepDoneDescription": "Pengeluaran yang Anda pilih telah diimpor.",
       "stepDoneTitle": "Impor selesai",
       "stepFileDescription": "Pilih ekspor bank dan pastikan kolomnya terurai dengan benar.",
       "stepFileTitle": "Pilih file",
@@ -4854,7 +4896,7 @@
     "attachmentsNeedConnection": "Sambung untuk lihat lampiran",
     "needsConnection": "Fitur ini butuh koneksi",
     "expenseMissing": "Pengeluaran ini sedang tidak tersedia. Sambungkan kembali untuk memuatnya.",
-    "groupMissing": "Grup ini sedang tidak tersedia. Sambungkan kembali untuk memuatnya.",
+    "groupMissing": "Buku besar ini sedang tidak tersedia. Sambungkan kembali untuk memuatnya.",
     "balancesStale": "Saldo mungkin kedaluwarsa.",
     "dataUnavailable": "Sebagian data tidak tersedia. Sambungkan kembali untuk memuatnya.",
     "dataStale": "Sebagian data mungkin sudah tidak terbaru."
@@ -5019,14 +5061,14 @@
     "title": "Pembaruan aplikasi tersedia"
   },
   "Swap": {
-    "title": "Tukar mata uang grup",
-    "description": "Konversi setiap pengeluaran ke mata uang pelunasan baru, lalu balikkan pembukuan grup. Tidak ada yang berubah hingga Anda mengonfirmasi pratinjau.",
-    "groupUnavailable": "Grup tidak dapat dimuat.",
+    "title": "Tukar mata uang pelunasan",
+    "description": "Konversi setiap pengeluaran ke mata uang pelunasan baru, lalu beralih ke mata uang tersebut. Tidak ada yang berubah hingga Anda mengonfirmasi pratinjau.",
+    "groupUnavailable": "Buku besar tidak dapat dimuat.",
     "backToTools": "Kembali ke Alat",
     "backToGroup": "Kembali ke grup",
     "continue": "Lanjutkan",
     "retry": "Coba lagi",
-    "offlineNotice": "Sambung kembali untuk menukar mata uang grup.",
+    "offlineNotice": "Sambung kembali untuk menukar mata uang pelunasan.",
     "archivedNotice": "Grup ini diarsipkan. Batalkan pengarsipan untuk menukar mata uang.",
     "confirmCta": "Lanjutkan untuk mengonfirmasi",
     "confirm": {
@@ -5068,7 +5110,7 @@
       "filterLabel": "Filter pratinjau berdasarkan hasil",
       "showingXofY": "Menampilkan {filtered} dari {count}",
       "noRows": "Tidak ada pengeluaran yang cocok dengan filter saat ini.",
-      "truncated": "Grup besar: pratinjau menampilkan {shown} dari {count} pengeluaran pertama. Hanya grup dengan maksimal 5000 pengeluaran yang dapat ditukar.",
+      "truncated": "Pratinjau besar: menampilkan {shown} dari {count} pengeluaran pertama. Hanya buku besar dengan maksimal 5000 pengeluaran yang dapat ditukar.",
       "loadingWithCount": "Mengambil kurs dan merencanakan {count} pengeluaran…",
       "loadingMore": "Memuat pengeluaran lainnya… {loaded} dari {count}",
       "becomesLabel": "Menjadi",
@@ -5097,14 +5139,14 @@
       "exact-to-custom": "Pengeluaran ini memakai jumlah pasti sehingga dikonversi dengan kurs kustom.",
       "fixed-fallback": "Dikonversi dengan konversi tetap — tidak ada kurs pasar yang tersedia."
     },
-    "customLedgerNotice": "Grup ini memakai kode mata uang kustom sehingga kurs otomatis tidak tersedia.",
+    "customLedgerNotice": "Buku besar ini memakai kode mata uang kustom sehingga kurs otomatis tidak tersedia.",
     "target": {
       "title": "Mata uang baru",
-      "description": "Pilih mata uang yang akan digunakan grup mulai sekarang.",
+      "description": "Pilih mata uang untuk pelunasan mulai sekarang.",
       "label": "Mata uang pelunasan baru",
       "sameAsCurrent": "Pilih mata uang yang berbeda dari yang sekarang.",
-      "intro": "Tukar mengonversi setiap pengeluaran ke mata uang baru, lalu membalikkan pembukuan grup. Saldo, total, dan siapa berutang kepada siapa dihitung dalam mata uang baru mulai saat itu. Tindakan ini tidak dapat dibatalkan.",
-      "currentLabel": "Mata uang grup saat ini",
+      "intro": "Tukar mengonversi setiap pengeluaran ke mata uang baru dan mengganti mata uang pelunasan. Saldo, total, dan siapa berutang kepada siapa dihitung dalam mata uang baru mulai saat itu. Tindakan ini tidak dapat dibatalkan.",
+      "currentLabel": "Mata uang pelunasan saat ini",
       "currentHint": "Saldo, total, dan siapa berutang kepada siapa saat ini dihitung dalam {current}.",
       "targetHint": "Setiap nominal {from} menjadi {name} ({to}) dengan kurs yang Anda pilih pada langkah berikutnya. Pengeluaran baru akan memakai {to} secara default.",
       "placeholder": "Pilih mata uang…"
@@ -5126,10 +5168,14 @@
     },
     "progressAriaLabel": "Kemajuan tukar",
     "entryNotice": {
-      "title": "Melanjutkan dari pengaturan grup",
-      "body": "Anda memilih {to} ({name}) sebagai mata uang pelunasan baru. Perubahan langsung tidak dimungkinkan karena grup ini sudah memiliki pengeluaran — ikuti langkah-langkah di bawah dan setiap pengeluaran akan dikonversi dengan pratinjau per baris sebelum ada yang disimpan."
+      "title": "Melanjutkan dari pengaturan",
+      "body": "Anda memilih {to} ({name}) sebagai mata uang pelunasan baru. Perubahan langsung tidak dimungkinkan karena sudah ada pengeluaran — ikuti langkah-langkah di bawah dan setiap pengeluaran akan dikonversi dengan pratinjau per baris sebelum ada yang disimpan."
     },
-    "adminOnlyNotice": "Hanya admin yang dapat menukar mata uang grup — minta admin menjalankannya dari Alat."
+    "adminOnlyNotice": "Hanya admin yang dapat menukar mata uang pelunasan — minta admin menjalankannya dari Alat.",
+    "friend": {
+      "backToGroup": "Kembali ke catatan keuangan teman",
+      "doneBackToGroup": "Kembali ke catatan keuangan teman"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Pilih cara mengubah file yang dipilih menjadi pengeluaran.",

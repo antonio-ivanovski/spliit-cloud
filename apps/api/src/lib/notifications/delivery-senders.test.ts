@@ -411,12 +411,28 @@ describe('EmailDeliverySenderImpl', () => {
       expect(body).toContain('UTC')
       expect(body).toContain('Alice is owed €25.00')
       expect(body).toContain('You owe €25.00')
-      expect(body).toContain('does not settle these balances')
       expect(body).toContain(
-        'admin must cancel the deletion to record payments',
+        'Deleting the friend ledger does not settle these balances',
       )
+      expect(body).toContain(
+        'The friend ledger is read-only while deletion is pending; either of you can cancel the deletion to record payments before it is permanently removed.',
+      )
+      expect(body).toContain(
+        'The friend ledger is read-only while deletion is pending. Either of you can cancel the deletion from Settings before it runs.',
+      )
+      expect(body).toContain(
+        'Before deletion, you can export the friend ledger',
+      )
+      expect(body).toContain('from Settings:')
+      expect(body).toContain('View friend ledger')
       expect(body).toContain('http://localhost:3000/groups/grp-1')
       expect(body).toContain('http://localhost:3000/groups/grp-1/edit')
+      expect(body).not.toContain('The group is read-only')
+      expect(body).not.toContain('group settings')
+      expect(body).not.toContain('Deleting the group')
+      expect(body).not.toContain('admin must cancel')
+      expect(body).not.toContain('View the group')
+      expect(body).not.toContain('View group')
     }
     expect(message.headers?.['List-Unsubscribe']).toBeUndefined()
   })
@@ -460,18 +476,29 @@ describe('EmailDeliverySenderImpl', () => {
 
     const message = sendEmailMock.mock.calls[0][0]
     expect(message.subject).toBe(
-      '[Spliit Cloud] your friend ledger with Alice was permanently deleted',
+      '[Spliit Cloud] Your friend ledger with Alice was permanently deleted',
     )
+    expect(message.html).toContain('Friend ledger permanently deleted')
     for (const body of [message.text, message.html]) {
       expect(body).toContain(
-        'your friend ledger with Alice was permanently deleted',
+        'Your friend ledger with Alice was permanently deleted',
       )
       expect(body).not.toContain('Someone permanently deleted')
+      expect(body).not.toContain('Group permanently deleted')
       expect(body).toContain('Balances (US$)')
       expect(body).toContain('Alice is owed US$25.00')
       expect(body).toContain('You owe US$25.00')
-      expect(body).toContain('not settled automatically')
+      expect(body).toContain(
+        'These balances were not settled automatically when the friend ledger was deleted.',
+      )
+      expect(body).toContain(
+        'Settle any outstanding amounts directly with your friend.',
+      )
+      expect(body).toContain('View your friends')
       expect(body).toContain('http://localhost:3000/groups')
+      expect(body).not.toContain('when the group was deleted')
+      expect(body).not.toContain('with the other participants')
+      expect(body).not.toContain('View your groups')
     }
   })
 
@@ -513,10 +540,15 @@ describe('EmailDeliverySenderImpl', () => {
         'Alice cancelled the scheduled deletion of your friend ledger with Alice',
       )
       expect(body).toContain(
-        'The group is active again and nothing was deleted',
+        'The friend ledger is active again and nothing was deleted',
       )
+      expect(body).toContain('View friend ledger')
       expect(body).toContain('http://localhost:3000/groups/grp-1')
       expect(body).not.toContain('does not settle')
+      expect(body).not.toContain('The group is active again')
+      expect(body).not.toContain('group settings')
+      expect(body).not.toContain('View the group')
+      expect(body).not.toContain('View group')
     }
   })
 
@@ -635,6 +667,8 @@ describe('EmailDeliverySenderImpl', () => {
     })
 
     const message = sendEmailMock.mock.calls[0][0]
+    expect(message.subject).toBe('[Spliit Cloud] Trip was permanently deleted')
+    expect(message.html).toContain('Group permanently deleted')
     for (const body of [message.text, message.html]) {
       expect(body).toContain('Balances (EUR, converted)')
       expect(body).toContain('Alice is owed €35.50')
@@ -642,7 +676,17 @@ describe('EmailDeliverySenderImpl', () => {
       expect(body).toContain('Balances in USD')
       expect(body).toContain('Alice owes $6.00')
       expect(body).toContain('You are owed $6.00')
-      expect(body).toContain('not settled automatically')
+      expect(body).toContain(
+        'These balances were not settled automatically when the group was deleted.',
+      )
+      expect(body).toContain(
+        'Settle any outstanding amounts directly with the other participants.',
+      )
+      expect(body).toContain('View your groups')
+      expect(body).toContain('http://localhost:3000/groups/grp-1')
+      expect(body).not.toContain('Friend ledger permanently deleted')
+      expect(body).not.toContain('with your friend')
+      expect(body).not.toContain('View your friends')
     }
   })
 

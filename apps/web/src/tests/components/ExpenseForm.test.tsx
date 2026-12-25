@@ -3640,9 +3640,9 @@ describe('ExpenseForm split presets', () => {
 
     expect(screen.getAllByText('Loaded preset')).toHaveLength(1)
     expect(screen.getAllByText(preset.name)).toHaveLength(1)
-    expect(screen.queryByText('Shared with group')).not.toBeInTheDocument()
+    expect(screen.queryByText('Shared with everyone')).not.toBeInTheDocument()
     expect(screen.queryByText('My default')).not.toBeInTheDocument()
-    expect(screen.queryByText('Group default')).not.toBeInTheDocument()
+    expect(screen.queryByText('Shared default')).not.toBeInTheDocument()
     expect(
       screen.queryByRole('button', { name: 'Preset actions' }),
     ).not.toBeInTheDocument()
@@ -3753,7 +3753,7 @@ describe('ExpenseForm split presets', () => {
       expect(screen.getAllByText('Loaded preset')).toHaveLength(1)
     })
     expect(screen.getByText(preset.name)).toBeInTheDocument()
-    expect(screen.getByText('Group default')).toBeInTheDocument()
+    expect(screen.getByText('Shared default')).toBeInTheDocument()
   })
 
   it('labels an automatically applied personal preset as my default', async () => {

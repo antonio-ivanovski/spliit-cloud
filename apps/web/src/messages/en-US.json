@@ -95,7 +95,8 @@
         "deleteExpense": "To permanently delete the expense <target>{name}</target>, type its title exactly as shown below.",
         "deleteRecurringExpense": "To confirm this deletion for <target>{name}</target>, type the expense title exactly as shown below.",
         "removeParticipant": "To remove <target>{name}</target> from this group, type their name exactly as shown below.",
-        "deleteAccount": "To permanently delete your account, type <target>{name}</target> exactly as shown below."
+        "deleteAccount": "To permanently delete your account, type <target>{name}</target> exactly as shown below.",
+        "deleteFriendLedger": "To permanently delete your friend ledger with <target>{name}</target>, type the name exactly as shown below."
       },
       "placeholder": "Type “{name}” here",
       "mismatch": "Doesn’t match. Type {name} exactly.",
@@ -236,7 +237,7 @@
     "exportPdfSuccess": "Print report opened.",
     "exportPdfRetryBounds": "Retry",
     "exportBundleTitle": "Spliit Cloud backup bundle",
-    "exportBundlePurpose": "Portable group data with expenses, settings, and attached documents.",
+    "exportBundlePurpose": "Portable data with expenses, settings, and attached documents.",
     "exportBundleAction": "Download bundle",
     "globalArchived": "archived",
     "globalHidden": "hidden",
@@ -248,7 +249,11 @@
     "hiddenExpenses_two": "{count} hidden expenses not involving you",
     "hiddenExpenses_few": "{count} hidden expenses not involving you",
     "hiddenExpenses_many": "{count} hidden expenses not involving you",
-    "hiddenExpenses_other": "{count} hidden expenses not involving you"
+    "hiddenExpenses_other": "{count} hidden expenses not involving you",
+    "friend": {
+      "description": "Here are the expenses in this friend ledger.",
+      "noExpenses": "This friend ledger doesn’t contain any expense yet."
+    }
   },
   "ExpenseCard": {
     "paidBy": "Paid by <strong>{paidBy}</strong> · split between <paidFor></paidFor>",
@@ -367,7 +372,7 @@
       "button": "Delete group",
       "toast": {
         "deleted": "Group deleted.",
-        "scheduled": "Group scheduled for deletion in seven days."
+        "scheduled": "Deletion scheduled in seven days."
       },
       "error": {
         "generic": "Could not schedule the deletion. Please try again."
@@ -386,10 +391,19 @@
         "cancel": "Cancel",
         "confirm": "Schedule deletion",
         "deleting": "Deleting…",
-        "outstandingDebts": "Deleting this group does not settle outstanding debts.",
+        "outstandingDebts": "Deletion does not settle outstanding debts.",
         "notificationInfo": "Members with a verified email will be notified by email.",
-        "exportInfo": "Members can export the group’s data from Settings until then.",
+        "exportInfo": "Members can export the data from Settings until then.",
         "scheduling": "Scheduling…"
+      },
+      "friend": {
+        "sectionTitle": "Delete friend ledger",
+        "sectionDescription": "This friend ledger becomes read-only for seven days before permanent deletion. Either of you can cancel during that time.",
+        "button": "Delete friend ledger",
+        "dialog": {
+          "title": "Schedule this friend ledger for deletion?",
+          "description": "Your friend ledger with {name} will become read-only and be permanently deleted in seven days. Either of you can cancel the deletion before then."
+        }
       }
     },
     "archivedBadge": "Archived",
@@ -398,7 +412,7 @@
     "bannerArchived": "This group is archived. No new expenses can be added.",
     "bannerUnarchive": "Unarchive",
     "bannerUnarchiveSuccess": "Group unarchived.",
-    "invitationBannerTitle": "You've been invited to this group",
+    "invitationBannerTitle": "You've been invited",
     "invitationBannerDescription": "Accept to join as a member, or decline to discard the invitation.",
     "invitationAccept": "Accept",
     "invitationDecline": "Decline",
@@ -409,10 +423,10 @@
     "pendingInviteeSettingsTitle": "Group settings are locked",
     "pendingInviteeSettingsDescription": "You need to accept the invitation before you can change group settings or invite members.",
     "pendingInviteeExpenseTitle": "Expenses are read-only",
-    "pendingInviteeExpenseDescription": "Accept the invitation above to start adding or editing expenses. Until then, the group's existing data is visible but cannot be modified.",
+    "pendingInviteeExpenseDescription": "Accept the invitation above to start adding or editing expenses. Until then, the existing data is visible but cannot be modified.",
     "archivedReadOnly": "This group is archived. Expenses can no longer be added or modified.",
     "backToExpenses": "Back to expenses",
-    "backToGroups": "Back to groups",
+    "backToGroups": "Back to home",
     "removeRecent": "Remove from recent groups",
     "RecentRemovedToast": {
       "title": "Group has been removed",
@@ -825,7 +839,7 @@
       "description": "Track shared expenses with friends, family, or roommates."
     },
     "importGroup": "Import group",
-    "exportDescription": "Print the group expenses as a PDF report, or download them as CSV or JSON.",
+    "exportDescription": "Print the expenses as a PDF report, or download them as CSV or JSON.",
     "allExpenses": "All expenses",
     "viewOnlyBannerTitle": "View-only access",
     "viewOnlyBannerDescription": "You can explore this group, but you cannot add, edit, delete, comment, settle balances, or download its data.",
@@ -850,7 +864,7 @@
       "openSettings": "Open group settings",
       "notNow": "Not now"
     },
-    "groupTabsHint": "Looking to reorder the group tabs or hide the ones you don't use?",
+    "groupTabsHint": "Looking to reorder the tabs or hide the ones you don't use?",
     "groupTabsHintLink": "Customize tabs in your account settings",
     "linkInvitationFullTitle": "This invite link is full",
     "linkInvitationFullDescription": "All join spots on this link have been used. Ask a group member to share a new one.",
@@ -863,13 +877,26 @@
       "unknownRequester": "An admin",
       "cancel": "Cancel deletion",
       "cancelling": "Canceling…",
-      "cancelSuccess": "Group deletion canceled.",
+      "cancelSuccess": "Scheduled deletion canceled.",
       "scheduledBadge": "Deleting {date}",
-      "readOnlyNotice": "This group is read-only because it’s scheduled for deletion."
+      "readOnlyNotice": "Changes are disabled because deletion is scheduled.",
+      "friend": {
+        "bannerTitle": "This friend ledger is scheduled for deletion",
+        "bannerDescription": "{requester} scheduled this friend ledger for deletion on {date}. Until then, you can still view and export its data."
+      }
     },
     "sharedExpenseCard": {
       "title": "Split with friends",
       "description": "Split one expense with several friends."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} invited you to share expenses on Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "You're already sharing expenses with {name}",
+      "linkInvitationAlreadyMemberDescription": "You already have a friend ledger with {name}. The invite link isn't needed.",
+      "deletionCancelled": "Scheduled deletion canceled for your friend ledger with {name}.",
+      "deletionCancelledUnnamed": "Scheduled deletion canceled for your friend ledger.",
+      "deletionCompleted": "Your friend ledger with {name} was permanently deleted.",
+      "deletionCompletedUnnamed": "Your friend ledger was permanently deleted."
     }
   },
   "Auth": {
@@ -1534,8 +1561,8 @@
       "createDescription": "Balances, totals and who-owes-whom are calculated in this currency. Pick what cards actually charge, usually your home currency.",
       "editDescription": "Balances, totals and who-owes-whom are calculated in this currency. Changing this will NOT convert expenses already entered, except when the currency has different \"minor units\" than the current one (e.g. changing from US Dollar to Japanese Yen)",
       "customOption": "Custom",
-      "lockedAfterExpenses": "The currency is locked because this group already has expenses.",
-      "lockedRedirectDescription": "This group already has expenses, so the settlement currency can't be changed directly. Pick a currency to open the swap tool — every expense is converted with a per-row preview.",
+      "lockedAfterExpenses": "The currency is locked because expenses already exist.",
+      "lockedRedirectDescription": "Expenses already exist, so the settlement currency can't be changed directly. Pick a currency to open the swap tool — every expense is converted with a per-row preview.",
       "swapConfirmTitle": "Discard unsaved changes?",
       "swapConfirmDescription": "You have unsaved changes to these settings. Continuing to the swap tool will discard them and preselect {code} as the new currency.",
       "swapConfirmContinue": "Continue to swap",
@@ -1612,12 +1639,18 @@
       "preview": "Receipts in {entry} settle as {settlement}.",
       "showOption": "Entering expenses in another currency?"
     },
-    "pendingDeletionNotice": "Settings are read-only because this group is scheduled for deletion.",
+    "pendingDeletionNotice": "Settings are read-only because deletion is scheduled.",
     "SettlementViewField": {
       "label": "Default settlement view",
       "description": "Choose which balances view opens by default. Members can still switch views on each visit.",
       "simplified": "Simplified",
       "direct": "Direct"
+    },
+    "friend": {
+      "title": "Friend ledger information",
+      "informationLabel": "Information",
+      "informationPlaceholder": "What information is relevant to you and your friend?",
+      "readOnlyNote": "Accept the invitation to change friend ledger settings."
     }
   },
   "ExpenseForm": {
@@ -1775,7 +1808,7 @@
         "replaceItemsHint": "Replace current rows"
       }
     },
-    "conversionUnavailable": "To set a different currency per expense and convert amounts, select a non-custom currency for the group.",
+    "conversionUnavailable": "To set a different currency per expense and convert amounts, select a non-custom settlement currency.",
     "conversionRateField": {
       "useApi": "Use exchange rate",
       "useCustom": "Use custom rate",
@@ -1990,7 +2023,7 @@
       "stopTracking": "Stop tracking",
       "modified": "Modified",
       "loading": "Loading split presets…",
-      "confirmSharedOverwrite": "Overwrite this shared split preset? Other group members will see the change.",
+      "confirmSharedOverwrite": "Overwrite this shared split preset? Other members will see the change.",
       "loadedLabel": "Loaded preset",
       "actions": "Preset actions",
       "payerDistribution": "Payer distribution",
@@ -2094,12 +2127,12 @@
     "removedBadge": "Removed",
     "currencyDisplay": {
       "label": "Currency",
-      "group": "Group currency ({currency})",
+      "group": "Settlement currency ({currency})",
       "original": "Original",
       "title": "Choose how to view balances",
       "groupDescription": "Convert all expenses to {currency} for one combined view.",
       "originalDescription": "Keep each expense in the currency it was entered in.",
-      "originalNote": "Settlement payments are usually recorded in the group currency. This original-currency view is a separate per-currency ledger, so balances can look unsettled here even when the group-currency plan is settled. Prefer the group currency view when settling."
+      "originalNote": "Settlement payments are usually recorded in the settlement currency. This original-currency view is a separate per-currency ledger, so balances can look unsettled here even when the settlement-currency plan is settled. Prefer the settlement currency view when settling."
     },
     "view": {
       "label": "View",
@@ -2158,7 +2191,7 @@
     "Settlements": {
       "title": "Suggested settlements",
       "description": "Use these payments to settle balances with as few transfers as possible.",
-      "noSettlements": "Everyone in your group is settled up 😁",
+      "noSettlements": "Everyone is settled up 😁",
       "owes": "<strong>{from}</strong> owes <strong>{to}</strong>",
       "markAsPaid": "Mark as paid",
       "markAsPaidAria": "Mark {amount} from {from} to {to} as paid"
@@ -2186,7 +2219,7 @@
       "yourShare": "Your total share"
     },
     "Dashboard": {
-      "description": "A snapshot of how this group spends together.",
+      "description": "A snapshot of how spending adds up.",
       "title": "Spending activity",
       "periods": {
         "LATEST_ACTIVITY": "Latest activity",
@@ -2198,7 +2231,7 @@
       },
       "lifetime": "Lifetime spending",
       "selectedPeriod": "Selected period",
-      "lifetimeDescription": "Across the group’s full history",
+      "lifetimeDescription": "Across the full history",
       "expenseCount_zero": "{count} expenses",
       "expenseCount_one": "{count} expense",
       "expenseCount_two": "{count} expenses",
@@ -2219,8 +2252,8 @@
       "participants": "Participant shares",
       "participantsDescription": "How the spending was shared",
       "emptyTitle": "No spending to show yet",
-      "emptyDescription": "Add an expense to start building this group’s spending story.",
-      "error": "We could not load the group statistics.",
+      "emptyDescription": "Add an expense to start building spending history.",
+      "error": "We could not load the statistics.",
       "retry": "Try again",
       "customRange": {
         "from": "From",
@@ -2249,6 +2282,10 @@
       "earlierThisYear": "Earlier this year",
       "lastYear": "Last year",
       "older": "Older activity"
+    },
+    "friend": {
+      "description": "Overview of all activity in this friend ledger.",
+      "noActivity": "There is not yet any activity in this friend ledger."
     }
   },
   "Information": {
@@ -3045,18 +3082,18 @@
       "cancel": "Cancel",
       "save": "Save preset",
       "description": "Save payer and participant splits to reuse when creating expenses.",
-      "shared": "Shared with group",
+      "shared": "Shared with everyone",
       "personal": "Only me",
       "defaults": "Defaults",
       "defaultsDescription": "Choose which compatible split to use when a new expense starts.",
       "paidBy": "Paid by",
       "paidFor": "Paid for",
-      "groupPaidBy": "Group paid by",
-      "groupPaidFor": "Group paid for",
+      "groupPaidBy": "Shared paid by",
+      "groupPaidFor": "Shared paid for",
       "myPaidBy": "My paid by",
       "myPaidFor": "My paid for",
       "noPreset": "No preset",
-      "useGroupDefault": "Use group default",
+      "useGroupDefault": "Use shared default",
       "noPresetPersonal": "No preset",
       "participants": "Participants",
       "duplicate": "Duplicate preset",
@@ -3066,12 +3103,12 @@
       "name": "Name",
       "actions": "Preset actions",
       "myDefault": "My default",
-      "groupDefault": "Group default",
+      "groupDefault": "Shared default",
       "setMyDefault": "Set as my default",
-      "setGroupDefault": "Set as group default",
-      "clearGroupDefault": "Clear group default",
+      "setGroupDefault": "Set as shared default",
+      "clearGroupDefault": "Clear shared default",
       "mine": "Mine",
-      "group": "Group",
+      "group": "Shared",
       "resetDistribution": "Reset distribution",
       "selectNone": "Select none",
       "selectAll": "Select all",
@@ -3081,7 +3118,7 @@
       "noPresetForPaidBy": "No personal preset for Paid by",
       "noPresetForPaidFor": "No personal preset for Paid for",
       "removeMyDefault": "Remove {name} as my default",
-      "removeGroupDefault": "Remove {name} as the group default",
+      "removeGroupDefault": "Remove {name} as the shared default",
       "namePlaceholderAuto": "Auto-generated: {name}",
       "autoName": {
         "paidBySingle": "{name} pays",
@@ -3098,8 +3135,8 @@
         "paidByGroup": "{names} pay {value}",
         "paidForGroup": "{names} owe {value}"
       },
-      "descriptionVisibility": "Shared with group presets are visible to everyone; Only me presets stay private to your account.",
-      "descriptionDefaults": "Set separate Paid by and Paid for defaults. Admins can choose group defaults, and your personal defaults override them."
+      "descriptionVisibility": "Shared presets are visible to everyone; Only me presets stay private to your account.",
+      "descriptionDefaults": "Set separate Paid by and Paid for defaults. Admins can choose shared defaults, and your personal defaults override them."
     }
   },
   "Activities": {
@@ -3131,7 +3168,7 @@
       "notInvolved": "You are not involved"
     },
     "group": {
-      "updated": "{participant} updated group settings",
+      "updated": "{participant} updated settings",
       "archived": "{participant} archived the group",
       "unarchived": "{participant} unarchived the group",
       "changedFields": {
@@ -3764,7 +3801,7 @@
     "archived": "Archived budgets",
     "empty": {
       "title": "No budgets yet",
-      "description": "Create a shared budget to track spending for the whole group or selected participants."
+      "description": "Create a shared budget to track spending for everyone or selected participants."
     },
     "matchingExpenses": "Matching expenses",
     "matchingExpensesDescription": "Expenses that contribute to this budget in the current period.",
@@ -3777,11 +3814,11 @@
     "history": "Period history",
     "historyDescription": "Earlier periods are recalculated using this budget's current limit and scope.",
     "noHistory": "No completed periods yet.",
-    "deleteDescription": "Permanently delete this budget and its alert history. Group expenses will not be affected.",
+    "deleteDescription": "Permanently delete this budget and its alert history. Expenses will not be affected.",
     "validation": "Complete all required budget fields.",
     "form": {
       "description": "Set the limit, period, categories, and participants this budget tracks.",
-      "notAllowed": "Only group admins can manage budgets.",
+      "notAllowed": "Only admins can manage budgets.",
       "name": "Budget name",
       "namePlaceholder": "For example, household groceries",
       "amount": "Amount",
@@ -3803,7 +3840,7 @@
       "overlapHint": "An expense can count toward more than one budget when their scopes overlap.",
       "notificationRecipients": "Alerts go to account members included in the participant scope who have budget notifications enabled.",
       "allSubcategories": "all subcategories",
-      "pendingDeletion": "Budgets are read-only because this group is scheduled for deletion."
+      "pendingDeletion": "Budgets are read-only because deletion is scheduled."
     },
     "period": {
       "weekly": "Weekly",
@@ -3902,7 +3939,8 @@
     "itemsTotalNote": "The expense amount is set to the items total.",
     "sourceOfTruth": "Which total is correct?",
     "useExpenseTotal": "Receipt total {total}",
-    "useItemsTotal": "Items total {items}"
+    "useItemsTotal": "Items total {items}",
+    "friendLedgerLabel": "Friend ledger"
   },
   "Feedback": {
     "navigationLabel": "Feedback",
@@ -4206,7 +4244,7 @@
       },
       "start": "Start import",
       "archivedNotice": "This group is archived.",
-      "readOnlyNotice": "Only active group members can import expenses."
+      "readOnlyNotice": "Only active members can import expenses."
     },
     "categorize": {
       "title": "Categorize expenses",
@@ -4219,7 +4257,7 @@
         },
         "calibrate": {
           "title": "Review small samples",
-          "detail": "Correct suggestions so the next round learns your group's categories."
+          "detail": "Correct suggestions so the next round learns your categories."
         },
         "review": {
           "title": "Review every expense",
@@ -4232,7 +4270,7 @@
       }
     },
     "swap": {
-      "title": "Swap group currency",
+      "title": "Swap settlement currency",
       "description": "Change the settlement currency after expenses exist. Every expense is converted and previewed per row before anything changes.",
       "start": "Swap currency",
       "steps": {
@@ -4253,6 +4291,10 @@
           "detail": "Check the summary and run the swap."
         }
       }
+    },
+    "friend": {
+      "description": "Bulk actions and utilities for this friend ledger.",
+      "importDescription": "Bring multiple expenses from a bank, credit-card, or other CSV/TSV export into this friend ledger. Nothing is saved until you confirm the import."
     }
   },
   "ExpenseImport": {
@@ -4282,7 +4324,7 @@
       "chooseAnotherFile": "Choose another file",
       "chooseMatchingExpenses": "Choose matching expenses",
       "continueToMapping": "Continue to mapping",
-      "currencyRequiredDescription": "Choose an ISO currency for this group before importing expenses.",
+      "currencyRequiredDescription": "Choose an ISO currency before importing expenses.",
       "currencyRequiredTitle": "Currency required",
       "delimiterDetectedAs": "(detected as {name})",
       "delimiterLabel": "Delimiter",
@@ -4294,7 +4336,7 @@
       "desktopRecommendedTitle": "Desktop recommended",
       "detectedSuffix": " (detected)",
       "dismissDesktopRecommendation": "Dismiss desktop recommendation",
-      "doneCardDescription": "The batch is in the group activity feed and each expense can be edited normally.",
+      "doneCardDescription": "The batch is in the activity feed and each expense can be edited normally.",
       "draftUnavailableDescription": "Imported row edits are kept only in memory. Choose the source file again to continue.",
       "draftUnavailableTitle": "That draft is no longer available",
       "dropFile": "Drop your export here or click to choose a file",
@@ -4321,8 +4363,8 @@
       "filterErrors": "Errors ({count})",
       "filterReady": "Ready ({count})",
       "filterWarnings": "Warnings ({count})",
-      "groupUnavailableFallback": "The group could not be loaded.",
-      "groupUnavailableTitle": "Group unavailable",
+      "groupUnavailableFallback": "The ledger could not be loaded.",
+      "groupUnavailableTitle": "Ledger unavailable",
       "headerRowLabel": "Header row",
       "importAnotherFile": "Import another file",
       "importAnyway": "Import anyway",
@@ -4341,7 +4383,7 @@
       "leaveAndDiscard": "Leave and discard",
       "leaveImportDescription": "The file and all mapped expense drafts are kept only in memory and will be lost.",
       "leaveImportTitle": "Leave this import?",
-      "loadingGroup": "Loading group…",
+      "loadingGroup": "Loading ledger…",
       "mappingFailed": "The mapping could not be evaluated.",
       "mappingPreviewFailed": "The mapping preview could not be evaluated.",
       "mappingPreviewRetryHint": "Return to the file step and try preparing the mappings again.",
@@ -4349,7 +4391,7 @@
       "matchingExpensesNotice_one": "{count} expense has matching or similar titles.",
       "matchingExpensesNotice_other": "{count} expenses have matching or similar titles.",
       "noValidExpenses": "No valid expenses were produced. Check the field mappings.",
-      "notMemberMessage": "Only active group members can import expenses.",
+      "notMemberMessage": "Only active members can import expenses.",
       "optionalMappingsDescription": "Category source, notes, transaction ID, and account",
       "optionalMappingsTitle": "Optional field mappings",
       "parsingFile": "Parsing file…",
@@ -4365,7 +4407,7 @@
       "selectExpense": "Select at least one valid expense.",
       "similarTitle": "Similar title",
       "stayHere": "Stay here",
-      "stepDoneDescription": "Your selected expenses were added to the group.",
+      "stepDoneDescription": "Your selected expenses were imported.",
       "stepDoneTitle": "Import complete",
       "stepFileDescription": "Select a bank export and confirm that its columns are parsed correctly.",
       "stepFileTitle": "Choose file",
@@ -4612,7 +4654,7 @@
       "distributionPaidFor": "Paid for",
       "equalShare": "Equal share",
       "paidByDescription": "Choose one payer or a proportional distribution that can be copied to every row.",
-      "paidByFootnote": "Group currency: {currencyCode}. These proportional defaults are reused for every generated expense.",
+      "paidByFootnote": "Settlement currency: {currencyCode}. These proportional defaults are reused for every generated expense.",
       "paidByTitle": "Paid by",
       "paidForDescription": "Choose the participants and a proportional split. Fixed amounts and itemization are available when editing an individual expense.",
       "paidForTitle": "Paid for",
@@ -4771,11 +4813,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Exchange rate unavailable for {base}→{target} on {date} after retries ({upstream}). Nothing was imported; please retry in a minute.",
       "IMPORT_GROUP_ARCHIVED": "This group is archived",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "This group is archived and cannot accept imports",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "The group currency changed while preparing this import. Please retry.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "The settlement currency changed while preparing this import. Please retry.",
       "IMPORT_GROUP_NOT_FOUND": "Group not found",
       "IMPORT_INVALID_PARTICIPANT": "Invalid participant ID: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Row {rowNumber}: item amounts exceed the expense total",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Expense file imports require an ISO currency code for the group",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Expense file imports require an ISO currency code",
       "IMPORT_NO_ROWS_SELECTED": "Select at least one expense row",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Total split entries across rows exceeds the limit of 200_000"
     },
@@ -4977,7 +5019,7 @@
     "attachmentsNeedConnection": "Connect to view attachments",
     "needsConnection": "This feature needs a connection",
     "expenseMissing": "This expense is unavailable right now. Reconnect to load it.",
-    "groupMissing": "This group is unavailable right now. Reconnect to load it.",
+    "groupMissing": "This ledger is unavailable right now. Reconnect to load it.",
     "balancesStale": "Balances may be out of date.",
     "dataUnavailable": "Some data is unavailable. Reconnect to load it.",
     "dataStale": "Some data may be out of date."
@@ -5142,23 +5184,23 @@
     "title": "App update available"
   },
   "Swap": {
-    "title": "Swap group currency",
-    "description": "Convert every expense into a new settlement currency, then flip the group ledger. Nothing changes until you confirm the preview.",
-    "groupUnavailable": "The group could not be loaded.",
+    "title": "Swap settlement currency",
+    "description": "Convert every expense into a new settlement currency, then switch to it. Nothing changes until you confirm the preview.",
+    "groupUnavailable": "The ledger could not be loaded.",
     "backToTools": "Back to Tools",
     "backToGroup": "Back to group",
     "continue": "Continue",
     "retry": "Retry",
-    "offlineNotice": "Reconnect to swap the group currency.",
+    "offlineNotice": "Reconnect to swap the settlement currency.",
     "archivedNotice": "This group is archived. Unarchive it to swap currencies.",
-    "customLedgerNotice": "This group uses a custom currency code, so automatic rates aren't available.",
+    "customLedgerNotice": "This ledger uses a custom currency code, so automatic rates aren't available.",
     "target": {
       "title": "New currency",
-      "description": "Choose the currency the group will settle in from now on.",
+      "description": "Choose the currency to settle in from now on.",
       "label": "New settlement currency",
       "sameAsCurrent": "Pick a currency different from the current one.",
-      "intro": "Swap converts every expense into the new currency and then flips the group ledger. Balances, totals and who-owes-whom are calculated in the new currency from that point on. This cannot be undone.",
-      "currentLabel": "Current group currency",
+      "intro": "Swap converts every expense into the new currency and switches the settlement currency. Balances, totals and who-owes-whom are calculated in the new currency from that point on. This cannot be undone.",
+      "currentLabel": "Current settlement currency",
       "currentHint": "Balances, totals and who-owes-whom are calculated in {current} today.",
       "targetHint": "Every {from} amount becomes {name} ({to}) at the rates you choose on the next step. New expenses will default to {to}.",
       "placeholder": "Select a currency"
@@ -5176,7 +5218,7 @@
       "filterLabel": "Filter preview by outcome",
       "showingXofY": "Showing {filtered} of {count}",
       "noRows": "No expenses match the current filters.",
-      "truncated": "Large group: preview shows the first {shown} of {count} expenses. Only groups with up to 5000 expenses can be swapped.",
+      "truncated": "Large preview: showing the first {shown} of {count} expenses. Only ledgers with up to 5000 expenses can be swapped.",
       "loadingWithCount": "Fetching rates and planning {count} expenses…",
       "loadingMore": "Loading more expenses… {loaded} of {count}",
       "becomesLabel": "Becomes",
@@ -5249,10 +5291,14 @@
     },
     "progressAriaLabel": "Swap progress",
     "entryNotice": {
-      "title": "Continuing from group settings",
-      "body": "You picked {to} ({name}) as the new settlement currency. A direct change isn't possible because this group already has expenses — work through the steps below and every expense will be converted with a per-row preview before anything is saved."
+      "title": "Continuing from settings",
+      "body": "You picked {to} ({name}) as the new settlement currency. A direct change isn't possible because expenses already exist — work through the steps below and every expense will be converted with a per-row preview before anything is saved."
     },
-    "adminOnlyNotice": "Only admins can swap the group currency — ask an admin to run it from Tools."
+    "adminOnlyNotice": "Only admins can swap the settlement currency — ask an admin to run it from Tools.",
+    "friend": {
+      "backToGroup": "Back to friend ledger",
+      "doneBackToGroup": "Back to the friend ledger"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Pick how to turn the selected file into an expense.",

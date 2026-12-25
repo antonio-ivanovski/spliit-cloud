@@ -60,12 +60,14 @@ import { GroupDeletionBanner } from './group-deletion-banner'
 function setGroup(
   role: 'ADMIN' | 'MEMBER' = 'ADMIN',
   scheduledDeletionAt = new Date('2099-12-31T12:00:00.000Z'),
+  groupType: 'GROUP' | 'FRIEND' = 'GROUP',
 ) {
   mocks.useCurrentGroup.mockReturnValue({
     isLoading: false,
     groupId: 'group-1',
     group: {
       id: 'group-1',
+      groupType,
       scheduledDeletionAt,
       deletionRequestedById: 'acct-admin',
       members: [
@@ -111,7 +113,7 @@ describe('GroupDeletionBanner', () => {
       { groupId: 'group-1' },
     )
     expect(mocks.toast).toHaveBeenCalledWith({
-      description: expect.stringMatching(/group deletion cancel/i),
+      description: 'Scheduled deletion canceled.',
     })
     expect(mocks.invalidateAccountGroupLists).toHaveBeenCalled()
     expect(mocks.invalidateGroupGet).toHaveBeenCalledWith({
@@ -120,6 +122,24 @@ describe('GroupDeletionBanner', () => {
     expect(mocks.invalidateGroupDetails).toHaveBeenCalledWith({
       groupId: 'group-1',
     })
+  })
+
+  it('uses friend-ledger copy for a scheduled friend ledger deletion', () => {
+    setGroup('ADMIN', new Date('2099-12-31T12:00:00.000Z'), 'FRIEND')
+    render(<GroupDeletionBanner />)
+
+    expect(
+      screen.getByText('This friend ledger is scheduled for deletion'),
+    ).toBeVisible()
+    const description = screen.getByText(
+      /scheduled this friend ledger for deletion/i,
+    )
+    expect(description).toHaveTextContent(
+      'Alice scheduled this friend ledger for deletion',
+    )
+    expect(
+      screen.getByRole('button', { name: 'Cancel deletion' }),
+    ).toBeVisible()
   })
 
   it('does not show cancel to a non-admin member', () => {

@@ -114,12 +114,14 @@ vi.mock('@/app/groups/[groupId]/edit/edit-group-mutations', () => ({
 
 vi.mock('@/components/group-form', () => ({
   GroupForm: (props: {
+    isFriendLedger?: boolean
     hideNameField?: boolean
     readOnly?: boolean
     additionalSettings?: React.ReactNode
   }) => (
     <div
       data-testid="group-form"
+      data-is-friend-ledger={String(props.isFriendLedger)}
       data-hide-name-field={String(props.hideNameField)}
       data-read-only={String(props.readOnly)}
       data-has-additional-settings={String(!!props.additionalSettings)}
@@ -236,7 +238,15 @@ describe('EditGroup', () => {
     render(<EditGroup />)
 
     expect(
-      screen.getByRole('heading', { name: 'Delete group' }),
+      screen.getByRole('heading', { name: 'Delete friend ledger' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'This friend ledger becomes read-only for seven days before permanent deletion. Either of you can cancel during that time.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Delete friend ledger' }),
     ).toBeInTheDocument()
   })
 
@@ -252,6 +262,10 @@ describe('EditGroup', () => {
     render(<EditGroup />)
 
     expect(screen.getByTestId('group-form')).toBeInTheDocument()
+    expect(screen.getByTestId('group-form')).toHaveAttribute(
+      'data-is-friend-ledger',
+      'true',
+    )
   })
 
   it('keeps group settings as independent visible cards', () => {
@@ -267,7 +281,7 @@ describe('EditGroup', () => {
 
     expect(
       screen.getByText(
-        "Looking to reorder the group tabs or hide the ones you don't use?",
+        "Looking to reorder the tabs or hide the ones you don't use?",
       ),
     ).toBeInTheDocument()
     const link = screen.getByRole('link', {
@@ -341,6 +355,10 @@ describe('EditGroup', () => {
     render(<EditGroup />)
 
     expect(screen.getByLabelText('Group name')).toBeInTheDocument()
+    expect(screen.getByTestId('group-form')).toHaveAttribute(
+      'data-is-friend-ledger',
+      'false',
+    )
   })
 
   it('renders the Public View-only link card below Group information', () => {

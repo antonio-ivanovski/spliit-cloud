@@ -61,6 +61,7 @@ export function GroupDeletionBanner() {
 
   if (!group || !scheduledDeletionAt) return null
 
+  const isFriendLedger = group.groupType === 'FRIEND'
   const requester =
     getGroupDeletionRequesterName(group) ?? t('deletion.unknownRequester')
   const date = formatGroupDeletionDateTime(scheduledDeletionAt, i18n.language)
@@ -83,9 +84,22 @@ export function GroupDeletionBanner() {
   return (
     <Alert variant="destructive" data-testid="group-deletion-banner">
       <Trash2 className="size-4" aria-hidden="true" />
-      <AlertTitle>{t('deletion.bannerTitle')}</AlertTitle>
+      <AlertTitle>
+        {t(
+          isFriendLedger
+            ? 'deletion.friend.bannerTitle'
+            : 'deletion.bannerTitle',
+        )}
+      </AlertTitle>
       <AlertDescription className="flex flex-col items-start gap-2">
-        <span>{t('deletion.bannerDescription', { date, requester })}</span>
+        <span>
+          {t(
+            isFriendLedger
+              ? 'deletion.friend.bannerDescription'
+              : 'deletion.bannerDescription',
+            { date, requester },
+          )}
+        </span>
         {canCancel ? (
           <div className="flex flex-col items-start gap-1.5">
             <Button

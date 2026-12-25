@@ -329,11 +329,14 @@ export async function planGroupDeletionNotifications(
 
   const activeMembers = (group.members ?? []).filter((member) => member.account)
 
+  const groupType = String(group.groupType)
+  const isFriendLedger = groupType === 'FRIEND'
   const displayMembers = activeMembers.map((member) => ({
     account: { id: member.accountId, name: member.account.name },
   }))
   const pendingTemporaryName =
     group.invitations?.[0]?.temporaryName ?? undefined
+  const pendingTemporaryNameTrimmed = pendingTemporaryName?.trim() || undefined
 
   let actorSnapshot: {
     id: string
@@ -391,12 +394,19 @@ export async function planGroupDeletionNotifications(
   for (const member of activeMembers) {
     const recipientAccountId = member.accountId
     const groupDisplayName = resolveGroupDisplayName(
-      String(group.groupType),
+      groupType,
       group.name,
       displayMembers,
       recipientAccountId,
       pendingTemporaryName,
     )
+    const friendName = isFriendLedger
+      ? (activeMembers
+          .filter((member) => member.accountId !== recipientAccountId)
+          .map((member) => member.account.name?.trim())
+          .find((name): name is string => Boolean(name)) ??
+        pendingTemporaryNameTrimmed)
+      : undefined
 
     const email = member.account.email?.trim() ?? ''
     if (
@@ -496,6 +506,8 @@ export async function planGroupDeletionNotifications(
           event,
           groupId: group.id,
           groupName: groupDisplayName,
+          groupType,
+          ...(friendName ? { friendName } : {}),
         } as Prisma.InputJsonValue,
         status: 'SENT',
         sentAt: occurredAt,

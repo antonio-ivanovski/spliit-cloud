@@ -464,18 +464,32 @@ export function RecentGroupList() {
   return (
     <>
       <WelcomeBar name={account?.name} />
-      {data?.deletionNotices?.map(({ groupId, groupName, event }) => (
-        <PageInset key={groupId}>
-          <Alert>
-            <AlertCircle aria-hidden="true" />
-            <AlertDescription className="wrap-anywhere">
-              {event === 'cancelled'
+      {data?.deletionNotices?.map(
+        ({ groupId, groupName, event, groupType, friendName }) => {
+          const description =
+            groupType === 'FRIEND'
+              ? event === 'cancelled'
+                ? friendName
+                  ? t('friend.deletionCancelled', { name: friendName })
+                  : t('friend.deletionCancelledUnnamed')
+                : friendName
+                  ? t('friend.deletionCompleted', { name: friendName })
+                  : t('friend.deletionCompletedUnnamed')
+              : event === 'cancelled'
                 ? t('deletionCancelled', { name: groupName })
-                : t('deletionCompleted', { name: groupName })}
-            </AlertDescription>
-          </Alert>
-        </PageInset>
-      ))}
+                : t('deletionCompleted', { name: groupName })
+          return (
+            <PageInset key={groupId}>
+              <Alert>
+                <AlertCircle aria-hidden="true" />
+                <AlertDescription className="wrap-anywhere">
+                  {description}
+                </AlertDescription>
+              </Alert>
+            </PageInset>
+          )
+        },
+      )}
       <PendingInvitations />
       {body}
       {scanOpen ? (

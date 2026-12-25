@@ -207,7 +207,7 @@
     "exportPdfSuccess": "PDF-Bericht heruntergeladen.",
     "exportPdfRetryBounds": "Erneut versuchen",
     "exportBundleTitle": "Spliit-Cloud-Backup-Paket",
-    "exportBundlePurpose": "Übertragbare Gruppendaten mit Ausgaben, Einstellungen und angehängten Dokumenten.",
+    "exportBundlePurpose": "Übertragbare Daten mit Ausgaben, Einstellungen und angehängten Dokumenten.",
     "exportBundleAction": "Paket herunterladen",
     "globalArchived": "archiviert",
     "globalHidden": "ausgeblendet",
@@ -215,7 +215,11 @@
     "globalIncludeArchivedScopeNote": "Gilt nur, wenn keine Gruppen ausgewählt sind.",
     "hiddenExpensesShowLess": "Weniger anzeigen",
     "hiddenExpenses_one": "{count} ausgeblendete Ausgabe, an der du nicht beteiligt bist",
-    "hiddenExpenses_other": "{count} ausgeblendete Ausgaben, an denen du nicht beteiligt bist"
+    "hiddenExpenses_other": "{count} ausgeblendete Ausgaben, an denen du nicht beteiligt bist",
+    "friend": {
+      "description": "Hier sind die Ausgaben in diesem Freundeskonto.",
+      "noExpenses": "Dieses Freundeskonto enthält noch keine Ausgaben."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Erhalten von <strong>{paidBy}</strong> · zugeordnet zu <paidFor></paidFor>",
@@ -280,7 +284,7 @@
     "bannerArchived": "Diese Gruppe ist archiviert. Es können keine neuen Ausgaben hinzugefügt werden.",
     "bannerUnarchive": "Wiederherstellen",
     "bannerUnarchiveSuccess": "Gruppe wiederhergestellt.",
-    "invitationBannerTitle": "Du wurdest zu dieser Gruppe eingeladen",
+    "invitationBannerTitle": "Du wurdest eingeladen",
     "invitationBannerDescription": "Akzeptieren, um als Mitglied beizutreten, oder ablehnen, um die Einladung zu verwerfen.",
     "invitationAccept": "Akzeptieren",
     "invitationDecline": "Ablehnen",
@@ -294,6 +298,7 @@
     "pendingInviteeExpenseDescription": "Akzeptiere die obige Einladung, um Ausgaben hinzuzufügen oder zu bearbeiten. Bis dahin sind die vorhandenen Daten sichtbar, können aber nicht geändert werden.",
     "archivedReadOnly": "Diese Gruppe ist archiviert. Es können keine Ausgaben mehr hinzugefügt oder geändert werden.",
     "backToExpenses": "Zurück zu den Ausgaben",
+    "backToGroups": "Zurück zur Startseite",
     "removeRecent": "Aus letzten Gruppen entfernen",
     "RecentRemovedToast": {
       "title": "Gruppe wurde entfernt",
@@ -684,7 +689,6 @@
       "cta": "Diese Gruppe importieren",
       "backToHome": "Zur Startseite"
     },
-    "backToGroups": "Zurück zu den Gruppen",
     "delete": {
       "sectionTitle": "Gruppe löschen",
       "sectionDescription": "Die Gruppe wird sieben Tage lang schreibgeschützt, bevor sie dauerhaft gelöscht wird. Jeder Administrator kann die Löschung in dieser Zeit abbrechen.",
@@ -703,17 +707,26 @@
         "cancel": "Abbrechen",
         "confirm": "Löschung planen",
         "deleting": "Wird gelöscht …",
-        "outstandingDebts": "Das Löschen dieser Gruppe gleicht offene Schulden nicht aus.",
+        "outstandingDebts": "Das Löschen gleicht offene Schulden nicht aus.",
         "notificationInfo": "Mitglieder mit einer bestätigten E-Mail werden per E-Mail benachrichtigt.",
-        "exportInfo": "Mitglieder können die Daten der Gruppe bis dahin in den Einstellungen exportieren.",
+        "exportInfo": "Mitglieder können die Daten bis dahin in den Einstellungen exportieren.",
         "scheduling": "Wird geplant…"
       },
       "toast": {
         "deleted": "Gruppe gelöscht.",
-        "scheduled": "Die Löschung der Gruppe ist in sieben Tagen geplant."
+        "scheduled": "Die Löschung ist in sieben Tagen geplant."
       },
       "error": {
         "generic": "Die Löschung konnte nicht geplant werden. Versuch es erneut."
+      },
+      "friend": {
+        "sectionTitle": "Freundeskonto löschen",
+        "sectionDescription": "Dieses Freundeskonto wird sieben Tage lang schreibgeschützt, bevor es dauerhaft gelöscht wird. Beide können die Löschung in dieser Zeit abbrechen.",
+        "button": "Freundeskonto löschen",
+        "dialog": {
+          "title": "Löschung dieses Freundeskontos planen?",
+          "description": "Dein Freundeskonto mit {name} wird schreibgeschützt und in sieben Tagen dauerhaft gelöscht. Beide können die Löschung bis dahin abbrechen."
+        }
       }
     },
     "createGroupCard": {
@@ -738,7 +751,7 @@
       "title": "Ausgaben mit einer befreundeten Person erfassen"
     },
     "importGroup": "Gruppe importieren",
-    "exportDescription": "Lade die Gruppenausgaben als PDF-Bericht, CSV-Tabelle oder JSON-Sicherung herunter.",
+    "exportDescription": "Drucke die Ausgaben als PDF-Bericht oder lade sie als CSV- oder JSON-Datei herunter.",
     "allExpenses": "Alle Ausgaben",
     "viewOnlyBannerTitle": "Nur-Lese-Zugriff",
     "viewOnlyBannerDescription": "Du kannst diese Gruppe ansehen, aber keine Inhalte hinzufügen, bearbeiten oder löschen, kommentieren, Salden ausgleichen oder ihre Daten herunterladen.",
@@ -763,7 +776,7 @@
       "openSettings": "Gruppeneinstellungen öffnen",
       "notNow": "Nicht jetzt"
     },
-    "groupTabsHint": "Möchtest du die Gruppenreiter neu anordnen oder nicht genutzte Gruppenreiter ausblenden?",
+    "groupTabsHint": "Möchtest du die Reiter neu anordnen oder nicht genutzte Reiter ausblenden?",
     "groupTabsHintLink": "Reiter in den Kontoeinstellungen anpassen",
     "linkInvitationFullTitle": "Dieser Einladungslink ist voll",
     "linkInvitationFullDescription": "Alle Beitrittsplätze dieses Links sind vergeben. Bitte ein Gruppenmitglied, einen neuen Link zu teilen.",
@@ -776,13 +789,26 @@
       "unknownRequester": "Ein Administrator",
       "cancel": "Löschung abbrechen",
       "cancelling": "Wird abgebrochen…",
-      "cancelSuccess": "Die Löschung der Gruppe wurde abgebrochen.",
+      "cancelSuccess": "Die geplante Löschung wurde abgebrochen.",
       "scheduledBadge": "Löschung am {date}",
-      "readOnlyNotice": "Diese Gruppe ist schreibgeschützt, weil ihre Löschung geplant ist."
+      "readOnlyNotice": "Änderungen sind deaktiviert, weil die Löschung geplant ist.",
+      "friend": {
+        "bannerTitle": "Die Löschung dieses Freundeskontos ist geplant",
+        "bannerDescription": "{requester} hat die Löschung dieses Freundeskontos für {date} geplant. Bis dahin kannst du die Daten weiterhin ansehen und exportieren."
+      }
     },
     "sharedExpenseCard": {
       "title": "Mit Freunden aufteilen",
       "description": "Eine Ausgabe mit mehreren Freunden aufteilen."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} hat dich eingeladen, Ausgaben auf Spliit Cloud zu teilen.",
+      "linkInvitationAlreadyMemberTitle": "Du teilst bereits Ausgaben mit {name}",
+      "linkInvitationAlreadyMemberDescription": "Du hast bereits ein Freundeskonto mit {name}. Der Einladungslink wird nicht benötigt.",
+      "deletionCancelled": "Die geplante Löschung deines Freundeskontos mit {name} wurde abgebrochen.",
+      "deletionCancelledUnnamed": "Die geplante Löschung deines Freundeskontos wurde abgebrochen.",
+      "deletionCompleted": "Dein Freundeskonto mit {name} wurde dauerhaft gelöscht.",
+      "deletionCompletedUnnamed": "Dein Freundeskonto wurde dauerhaft gelöscht."
     }
   },
   "GroupForm": {
@@ -810,8 +836,8 @@
       "createDescription": "Salden, Gesamtbeträge und wer wem was schuldet werden in dieser Währung berechnet. Wähle die Währung, mit der Karten tatsächlich abrechnen, meist deine Heimatwährung.",
       "editDescription": "Salden, Gesamtbeträge und wer wem was schuldet werden in dieser Währung berechnet. Wenn du sie änderst, werden bereits eingegebene Ausgaben NICHT umgerechnet, es sei denn, die Währung hat andere \"kleinere Einheiten\" als die aktuelle (z. B. Wechsel von US-Dollar zu Japanischem Yen)",
       "customOption": "Benutzerdefiniert",
-      "lockedAfterExpenses": "Die Währung ist gesperrt, da diese Gruppe bereits Ausgaben hat.",
-      "lockedRedirectDescription": "Diese Gruppe enthält bereits Ausgaben, daher kann die Ausgleichswährung nicht direkt geändert werden. Wähle eine Währung, um das Tausch-Tool zu öffnen — jede Ausgabe wird mit einer Vorschau pro Zeile umgerechnet.",
+      "lockedAfterExpenses": "Die Währung ist gesperrt, da bereits Ausgaben vorhanden sind.",
+      "lockedRedirectDescription": "Da bereits Ausgaben vorhanden sind, kann die Ausgleichswährung nicht direkt geändert werden. Wähle eine Währung, um das Tausch-Tool zu öffnen — jede Ausgabe wird mit einer Vorschau pro Zeile umgerechnet.",
       "swapConfirmTitle": "Ungespeicherte Änderungen verwerfen?",
       "swapConfirmDescription": "Du hast ungespeicherte Änderungen an diesen Einstellungen. Wenn du zum Tausch-Tool fortfährst, werden sie verworfen und {code} als neue Währung vorausgewählt.",
       "swapConfirmContinue": "Weiter zum Tausch",
@@ -888,12 +914,18 @@
       "preview": "Belege in {entry} werden als {settlement} ausgeglichen.",
       "showOption": "Ausgaben in einer anderen Währung eingeben?"
     },
-    "pendingDeletionNotice": "Einstellungen sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist.",
+    "pendingDeletionNotice": "Einstellungen sind schreibgeschützt, weil die Löschung geplant ist.",
     "SettlementViewField": {
       "label": "Standard-Ausgleichsansicht",
       "description": "Lege fest, welche Saldenansicht standardmäßig geöffnet wird. Mitglieder können die Ansicht bei jedem Besuch weiterhin wechseln.",
       "simplified": "Vereinfacht",
       "direct": "Direkt"
+    },
+    "friend": {
+      "title": "Informationen zum Freundeskonto",
+      "informationLabel": "Informationen",
+      "informationPlaceholder": "Welche Informationen sind für dich und deine befreundete Person relevant?",
+      "readOnlyNote": "Akzeptiere die Einladung, um die Einstellungen des Freundeskontos zu ändern."
     }
   },
   "ExpenseForm": {
@@ -1051,7 +1083,7 @@
         "replaceItemsHint": "Aktuelle Posten ersetzen"
       }
     },
-    "conversionUnavailable": "Um für jede Ausgabe eine andere Währung festzulegen und Beträge umzurechnen, wähle eine nicht benutzerdefinierte Währung für die Gruppe aus.",
+    "conversionUnavailable": "Um für jede Ausgabe eine andere Währung festzulegen und Beträge umzurechnen, wähle eine nicht benutzerdefinierte Ausgleichswährung aus.",
     "conversionRateField": {
       "useApi": "Wechselkurs von Frankfurter verwenden",
       "useCustom": "Benutzerdefinierten Kurs verwenden",
@@ -1266,7 +1298,7 @@
       "stopTracking": "Nicht mehr verfolgen",
       "modified": "Geändert",
       "loading": "Split-Vorlagen werden geladen…",
-      "confirmSharedOverwrite": "Diese geteilte Aufteilungsvorlage überschreiben? Andere Gruppenmitglieder sehen die Änderung.",
+      "confirmSharedOverwrite": "Diese geteilte Aufteilungsvorlage überschreiben? Andere Mitglieder sehen die Änderung.",
       "loadedLabel": "Vorlage geladen",
       "actions": "Aktionen für die Vorlage",
       "payerDistribution": "Verteilung der Zahlenden",
@@ -1370,12 +1402,12 @@
     "removedBadge": "Entfernt",
     "currencyDisplay": {
       "label": "Währung",
-      "group": "Gruppenwährung ({currency})",
+      "group": "Ausgleichswährung ({currency})",
       "original": "Original",
       "title": "Wähle, wie Salden angezeigt werden",
       "groupDescription": "Wandle alle Ausgaben in {currency} um, um eine kombinierte Ansicht zu erhalten.",
       "originalDescription": "Behalte jede Ausgabe in der Währung, in der sie erfasst wurde.",
-      "originalNote": "Ausgleichszahlungen werden in der Regel in der Gruppenwährung erfasst. Diese Ansicht in Originalwährung ist ein separates Hauptbuch pro Währung, sodass Salden hier unausgeglichen wirken können, selbst wenn der Plan in der Gruppenwährung ausgeglichen ist. Beim Ausgleichen ist die Gruppenwährungsansicht zu bevorzugen."
+      "originalNote": "Ausgleichszahlungen werden in der Regel in der Ausgleichswährung erfasst. Diese Ansicht in Originalwährung ist ein separates Hauptbuch pro Währung, sodass Salden hier unausgeglichen wirken können, selbst wenn der Plan in der Ausgleichswährung ausgeglichen ist. Beim Ausgleichen ist die Ansicht in der Ausgleichswährung zu bevorzugen."
     },
     "direction": {
       "toReceive": "Zu erhalten",
@@ -1434,7 +1466,7 @@
     "Settlements": {
       "title": "Vorgeschlagene Ausgleichszahlungen",
       "description": "Mit diesen Zahlungen gleichst du die Salden mit möglichst wenigen Überweisungen aus.",
-      "noSettlements": "Alle in deiner Gruppe sind ausgeglichen 😁",
+      "noSettlements": "Alle sind ausgeglichen 😁",
       "owes": "<strong>{from}</strong> schuldet <strong>{to}</strong>",
       "markAsPaid": "Als gezahlt markieren",
       "markAsPaidAria": "Markiere {amount} von {from} an {to} als bezahlt"
@@ -1462,10 +1494,9 @@
       "yourShare": "Dein gesamter Anteil"
     },
     "Dashboard": {
-      "description": "Ein Überblick darüber, wie diese Gruppe gemeinsam Geld ausgibt.",
       "lifetime": "Ausgaben insgesamt",
       "selectedPeriod": "Ausgewählter Zeitraum",
-      "lifetimeDescription": "Über den gesamten Verlauf der Gruppe",
+      "lifetimeDescription": "Über den gesamten Verlauf",
       "expenseCount_zero": "{count} Ausgaben",
       "expenseCount_one": "{count} Ausgabe",
       "expenseCount_two": "{count} Ausgaben",
@@ -1481,13 +1512,13 @@
       "participants": "Ausgabenanteile der Teilnehmenden",
       "participantsDescription": "Wie die Ausgaben aufgeteilt wurden",
       "emptyTitle": "Noch keine Ausgaben zum Anzeigen",
-      "emptyDescription": "Füge eine Ausgabe hinzu, um die Ausgabengeschichte dieser Gruppe zu beginnen.",
-      "error": "Die Gruppenstatistiken konnten nicht geladen werden.",
+      "emptyDescription": "Füge eine Ausgabe hinzu, um die Ausgabengeschichte zu beginnen.",
       "granularity": {
         "DAY": "Tag",
         "WEEK": "Woche",
         "MONTH": "Monat"
       },
+      "description": "Ein Überblick darüber, wie sich Ausgaben summieren.",
       "title": "Ausgabenaktivität",
       "periods": {
         "LATEST_ACTIVITY": "Letzte Aktivität",
@@ -1497,6 +1528,7 @@
         "YEAR": "1J",
         "CUSTOM": "Benutzerdefiniert"
       },
+      "error": "Die Statistiken konnten nicht geladen werden.",
       "retry": "Erneut versuchen",
       "customRange": {
         "from": "Von",
@@ -1525,6 +1557,10 @@
       "earlierThisYear": "Dieses Jahr",
       "lastYear": "Letztes Jahr",
       "older": "Ältere Aktivitäten"
+    },
+    "friend": {
+      "description": "Überblick über alle Aktivitäten in diesem Freundeskonto.",
+      "noActivity": "In diesem Freundeskonto gibt es noch keine Aktivitäten."
     }
   },
   "Information": {
@@ -2435,18 +2471,18 @@
       },
       "save": "Vorlage speichern",
       "description": "Speichere Aufteilungen für Zahler und Teilnehmende, um sie beim Erstellen von Ausgaben wiederzuverwenden.",
-      "shared": "Mit der Gruppe geteilt",
+      "shared": "Mit allen geteilt",
       "personal": "Nur ich",
       "defaults": "Standards",
       "defaultsDescription": "Wähle die passende Aufteilung, die beim Start einer neuen Ausgabe verwendet wird.",
       "paidBy": "Bezahlt von",
       "paidFor": "Bezahlt für",
-      "groupPaidBy": "Zahler der Gruppe",
-      "groupPaidFor": "Aufteilung der Gruppe",
+      "groupPaidBy": "Geteilter Zahler",
+      "groupPaidFor": "Geteilte Aufteilung",
       "myPaidBy": "Mein Zahler",
       "myPaidFor": "Meine Aufteilung",
       "noPreset": "Keine Vorlage",
-      "useGroupDefault": "Gruppenstandard verwenden",
+      "useGroupDefault": "Geteilte Vorgabe verwenden",
       "noPresetPersonal": "Keine Vorlage",
       "participants": "Teilnehmer",
       "duplicate": "Voreinstellung duplizieren",
@@ -2456,12 +2492,12 @@
       "name": "Bezeichnung",
       "actions": "Aktionen für die Vorlage",
       "myDefault": "Meine Vorgabe",
-      "groupDefault": "Gruppenvorgabe",
+      "groupDefault": "Geteilte Vorgabe",
       "setMyDefault": "Als meine Vorgabe festlegen",
-      "setGroupDefault": "Als Gruppenvorgabe festlegen",
-      "clearGroupDefault": "Gruppenvorgabe löschen",
+      "setGroupDefault": "Als geteilte Vorgabe festlegen",
+      "clearGroupDefault": "Geteilte Vorgabe löschen",
       "mine": "Meine",
-      "group": "Gruppe",
+      "group": "Geteilt",
       "resetDistribution": "Verteilung zurücksetzen",
       "selectNone": "Nichts auswählen",
       "selectAll": "Alle auswählen",
@@ -2471,7 +2507,7 @@
       "noPresetForPaidBy": "Keine persönliche Vorlage für Bezahlt von",
       "noPresetForPaidFor": "Keine persönliche Vorlage für Bezahlt für",
       "removeMyDefault": "„{name}“ als meine Vorgabe entfernen",
-      "removeGroupDefault": "„{name}“ als Gruppenvorgabe entfernen",
+      "removeGroupDefault": "„{name}“ als geteilte Vorgabe entfernen",
       "namePlaceholderAuto": "Automatisch erstellt: {name}",
       "autoName": {
         "paidBySingle": "{name} zahlt",
@@ -2488,8 +2524,8 @@
         "paidByGroup": "{names} zahlen {value}",
         "paidForGroup": "{names} schulden {value}"
       },
-      "descriptionVisibility": "Mit der Gruppe geteilte Presets sind für alle sichtbar; persönliche Presets bleiben nur für dich sichtbar.",
-      "descriptionDefaults": "Lege separate Standards für „Bezahlt von“ und „Bezahlt für“ fest. Admins können Gruppenstandards auswählen, und deine persönlichen Standards haben Vorrang."
+      "descriptionVisibility": "Geteilte Presets sind für alle sichtbar; „Nur ich“-Presets bleiben nur für dich sichtbar.",
+      "descriptionDefaults": "Lege separate Standards für „Bezahlt von“ und „Bezahlt für“ fest. Admins können geteilte Standards auswählen, und deine persönlichen Standards haben Vorrang."
     }
   },
   "AccountSettings": {
@@ -3007,7 +3043,7 @@
       "notInvolved": "Du bist nicht involviert"
     },
     "group": {
-      "updated": "{participant} aktualisierte die Gruppeneinstellungen",
+      "updated": "{participant} aktualisierte die Einstellungen",
       "archived": "{participant} archivierte die Gruppe",
       "unarchived": "{participant} entarchivierte die Gruppe",
       "changedFields": {
@@ -3437,7 +3473,8 @@
         "deleteExpense": "Um die Ausgabe <target>{name}</target> dauerhaft zu löschen, gib ihren Titel genau wie unten angezeigt ein.",
         "deleteRecurringExpense": "Um das Löschen von <target>{name}</target> zu bestätigen, gib den Titel der Ausgabe genau wie unten angezeigt ein.",
         "removeParticipant": "Um <target>{name}</target> aus dieser Gruppe zu entfernen, gib den Namen genau wie unten angezeigt ein.",
-        "deleteAccount": "Um dein Konto dauerhaft zu löschen, gib <target>{name}</target> genau wie unten angezeigt ein."
+        "deleteAccount": "Um dein Konto dauerhaft zu löschen, gib <target>{name}</target> genau wie unten angezeigt ein.",
+        "deleteFriendLedger": "Um dein Freundeskonto mit <target>{name}</target> dauerhaft zu löschen, gib den Namen genau wie unten angezeigt ein."
       },
       "placeholder": "Gib „{name}“ hier ein",
       "mismatch": "Stimmt nicht überein. Gib {name} genau ein.",
@@ -3724,15 +3761,15 @@
     "history": "Periodenverlauf",
     "historyDescription": "Frühere Zeiträume werden mit dem aktuellen Limit und Bereich dieses Budgets neu berechnet.",
     "noHistory": "Noch keine abgeschlossenen Zeiträume.",
-    "deleteDescription": "Dieses Budget und seinen Warnungsverlauf dauerhaft löschen. Gruppenausgaben bleiben unberührt.",
     "empty": {
       "title": "Noch keine Budgets",
-      "description": "Erstelle ein gemeinsames Budget, um Ausgaben für die gesamte Gruppe oder ausgewählte Teilnehmende zu verfolgen."
+      "description": "Erstelle ein gemeinsames Budget, um Ausgaben für alle oder ausgewählte Teilnehmende zu verfolgen."
     },
+    "deleteDescription": "Dieses Budget und seinen Warnungsverlauf dauerhaft löschen. Ausgaben bleiben unberührt.",
     "validation": "Fülle alle erforderlichen Budgetfelder aus.",
     "form": {
       "description": "Lege Limit, Zeitraum, Kategorien und Teilnehmende für dieses Budget fest.",
-      "notAllowed": "Nur Gruppenadministratoren können Budgets verwalten.",
+      "notAllowed": "Nur Admins können Budgets verwalten.",
       "name": "Budgetname",
       "namePlaceholder": "Zum Beispiel: Haushaltseinkäufe",
       "amount": "Betrag",
@@ -3754,7 +3791,7 @@
       "overlapHint": "Eine Ausgabe kann bei überschneidenden Bereichen in mehrere Budgets einfließen.",
       "notificationRecipients": "Benachrichtigungen erhalten Kontomitglieder im Teilnehmerbereich, die Budgetbenachrichtigungen aktiviert haben.",
       "allSubcategories": "alle Unterkategorien",
-      "pendingDeletion": "Budgets sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist."
+      "pendingDeletion": "Budgets sind schreibgeschützt, weil die Löschung geplant ist."
     },
     "period": {
       "weekly": "Wöchentlich",
@@ -3861,7 +3898,8 @@
     "itemsTotalNote": "Der Ausgabenbetrag wird auf die Artikelsumme gesetzt.",
     "sourceOfTruth": "Welche Summe stimmt?",
     "useExpenseTotal": "Gesamtsumme auf dem Beleg {total}",
-    "useItemsTotal": "Artikelsumme {items}"
+    "useItemsTotal": "Artikelsumme {items}",
+    "friendLedgerLabel": "Freundeskonto"
   },
   "Feedback": {
     "navigationLabel": "Rückmeldung",
@@ -4181,7 +4219,6 @@
       "description": "Bringe mehrere Ausgaben aus einem Bank-, Kreditkarten- oder anderen CSV/TSV-Export in diese Gruppe. Nichts wird gespeichert, bis du den Import bestätigst.",
       "start": "Import starten",
       "archivedNotice": "Diese Gruppe ist archiviert.",
-      "readOnlyNotice": "Nur aktive Gruppenmitglieder können Ausgaben importieren.",
       "steps": {
         "choose": {
           "title": "Datei wählen",
@@ -4195,7 +4232,8 @@
           "title": "Prüfen und importieren",
           "detail": "Duplikate prüfen und Import bestätigen."
         }
-      }
+      },
+      "readOnlyNotice": "Nur aktive Mitglieder können Ausgaben importieren."
     },
     "categorize": {
       "title": "Ausgaben kategorisieren",
@@ -4208,7 +4246,7 @@
         },
         "calibrate": {
           "title": "Kleine Stichproben überprüfen",
-          "detail": "Korrigiere Vorschläge, damit die nächste Runde die Kategorien deiner Gruppe lernt."
+          "detail": "Korrigiere Vorschläge, damit die nächste Runde deine Kategorien lernt."
         },
         "review": {
           "title": "Jede Ausgabe überprüfen",
@@ -4221,7 +4259,7 @@
       }
     },
     "swap": {
-      "title": "Gruppenwährung tauschen",
+      "title": "Ausgleichswährung tauschen",
       "description": "Ändere die Ausgleichswährung, auch wenn schon Ausgaben existieren. Jede Ausgabe wird umgerechnet und vorab pro Zeile gezeigt, bevor sich etwas ändert.",
       "start": "Währung tauschen",
       "steps": {
@@ -4242,6 +4280,10 @@
           "detail": "Wähle die neue Ausgleichswährung."
         }
       }
+    },
+    "friend": {
+      "description": "Sammelaktionen und Hilfsprogramme für dieses Freundeskonto.",
+      "importDescription": "Bringe mehrere Ausgaben aus einem Bank-, Kreditkarten- oder anderen CSV/TSV-Export in dieses Freundeskonto. Nichts wird gespeichert, bis du den Import bestätigst."
     }
   },
   "ExpenseImport": {
@@ -4250,11 +4292,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Wechselkurs für {base}→{target} am {date} nach Wiederholungen nicht verfügbar ({upstream}). Es wurde nichts importiert; versuche es in einer Minute erneut.",
       "IMPORT_GROUP_ARCHIVED": "Diese Gruppe ist archiviert",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Diese Gruppe ist archiviert und kann keine Importe annehmen",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Die Gruppenwährung hat sich während der Vorbereitung dieses Imports geändert. Bitte versuche es erneut.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Die Ausgleichswährung hat sich während der Vorbereitung dieses Imports geändert. Bitte versuche es erneut.",
       "IMPORT_GROUP_NOT_FOUND": "Gruppe nicht gefunden",
       "IMPORT_INVALID_PARTICIPANT": "Ungültige Teilnehmer-ID: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Zeile {rowNumber}: Die Artikelbeträge übersteigen die Ausgabensumme",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Für Dateiimporte von Ausgaben ist ein ISO-Währungscode für die Gruppe erforderlich",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Für Dateiimporte von Ausgaben ist ein ISO-Währungscode erforderlich",
       "IMPORT_NO_ROWS_SELECTED": "Wähle mindestens eine Ausgabenzeile aus",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Die Gesamtzahl der Aufteilungseinträge über alle Zeilen überschreitet das Limit von 200_000"
     },
@@ -4263,7 +4305,7 @@
       "distributionPaidFor": "Bezahlt für",
       "equalShare": "Gleicher Anteil",
       "paidByDescription": "Wähle eine zahlende Person oder eine prozentuale Verteilung, die auf jede Zeile übernommen werden kann.",
-      "paidByFootnote": "Gruppenwährung: {currencyCode}. Diese prozentualen Standardwerte werden für jede erstellte Ausgabe übernommen.",
+      "paidByFootnote": "Ausgleichswährung: {currencyCode}. Diese prozentualen Standardwerte werden für jede erstellte Ausgabe übernommen.",
       "paidByTitle": "Bezahlt von",
       "paidForDescription": "Wähle die Teilnehmer und eine prozentuale Aufteilung. Feste Beträge und Artikelaufschlüsselung sind beim Bearbeiten einer einzelnen Ausgabe verfügbar.",
       "paidForTitle": "Bezahlt für",
@@ -4691,7 +4733,7 @@
       "chooseAnotherFile": "Andere Datei wählen",
       "chooseMatchingExpenses": "Passende Ausgaben wählen",
       "continueToMapping": "Weiter zur Zuordnung",
-      "currencyRequiredDescription": "Wähle eine ISO-Währung für diese Gruppe, bevor du Ausgaben importierst.",
+      "currencyRequiredDescription": "Wähle eine ISO-Währung, bevor du Ausgaben importierst.",
       "currencyRequiredTitle": "Währung erforderlich",
       "delimiterDetectedAs": "(erkannt als {name})",
       "delimiterLabel": "Trennzeichen",
@@ -4703,7 +4745,7 @@
       "desktopRecommendedTitle": "Desktop empfohlen",
       "detectedSuffix": " (erkannt)",
       "dismissDesktopRecommendation": "Desktop-Empfehlung schließen",
-      "doneCardDescription": "Der Stapel steht im Gruppenverlauf und jede Ausgabe kann normal bearbeitet werden.",
+      "doneCardDescription": "Der Stapel steht im Aktivitätsverlauf und jede Ausgabe kann normal bearbeitet werden.",
       "draftUnavailableDescription": "Bearbeitete importierte Zeilen werden nur im Speicher behalten. Wähle die Quelldatei erneut, um fortzufahren.",
       "draftUnavailableTitle": "Dieser Entwurf ist nicht mehr verfügbar",
       "dropFile": "Lege deinen Export hier ab oder klicke, um eine Datei zu wählen",
@@ -4730,8 +4772,8 @@
       "filterErrors": "Fehler ({count})",
       "filterReady": "Bereit ({count})",
       "filterWarnings": "Warnungen ({count})",
-      "groupUnavailableFallback": "Die Gruppe konnte nicht geladen werden.",
-      "groupUnavailableTitle": "Gruppe nicht verfügbar",
+      "groupUnavailableFallback": "Das Hauptbuch konnte nicht geladen werden.",
+      "groupUnavailableTitle": "Hauptbuch nicht verfügbar",
       "headerRowLabel": "Kopfzeile",
       "importAnotherFile": "Weitere Datei importieren",
       "importAnyway": "Trotzdem importieren",
@@ -4748,14 +4790,14 @@
       "leaveAndDiscard": "Verlassen und verwerfen",
       "leaveImportDescription": "Datei und alle zugeordneten Ausgabenentwürfe bleiben nur im Speicher und gehen verloren.",
       "leaveImportTitle": "Diesen Import verlassen?",
-      "loadingGroup": "Gruppe wird geladen …",
+      "loadingGroup": "Hauptbuch wird geladen …",
       "mappingFailed": "Die Zuordnung konnte nicht ausgewertet werden.",
       "mappingPreviewFailed": "Die Zuordnungsvorschau konnte nicht ausgewertet werden.",
       "mappingPreviewRetryHint": "Kehre zum Dateischritt zurück und bereite die Zuordnungen erneut vor.",
       "matchingExpensesNotice_one": "{count} Ausgabe hat passende oder ähnliche Titel.",
       "matchingExpensesNotice_other": "{count} Ausgaben haben passende oder ähnliche Titel.",
       "noValidExpenses": "Es wurden keine gültigen Ausgaben erstellt. Prüfe die Feldzuordnungen.",
-      "notMemberMessage": "Nur aktive Gruppenmitglieder können Ausgaben importieren.",
+      "notMemberMessage": "Nur aktive Mitglieder können Ausgaben importieren.",
       "optionalMappingsDescription": "Kategoriequelle, Notizen, Transaktions-ID und Konto",
       "optionalMappingsTitle": "Optionale Feldzuordnungen",
       "parsingFile": "Datei wird gelesen …",
@@ -4771,7 +4813,7 @@
       "selectExpense": "Wähle mindestens eine gültige Ausgabe.",
       "similarTitle": "Ähnlicher Titel",
       "stayHere": "Hierbleiben",
-      "stepDoneDescription": "Deine gewählten Ausgaben wurden zur Gruppe hinzugefügt.",
+      "stepDoneDescription": "Deine gewählten Ausgaben wurden importiert.",
       "stepDoneTitle": "Import abgeschlossen",
       "stepFileDescription": "Wähle einen Bankexport und bestätige, dass seine Spalten richtig gelesen werden.",
       "stepFileTitle": "Datei wählen",
@@ -4946,7 +4988,7 @@
     "attachmentsNeedConnection": "Verbinde dich, um Anhänge zu sehen",
     "needsConnection": "Diese Funktion braucht eine Verbindung",
     "expenseMissing": "Diese Ausgabe ist gerade nicht verfügbar. Verbinde dich erneut, um sie zu laden.",
-    "groupMissing": "Diese Gruppe ist gerade nicht verfügbar. Verbinde dich erneut, um sie zu laden.",
+    "groupMissing": "Dieses Hauptbuch ist gerade nicht verfügbar. Verbinde dich erneut, um es zu laden.",
     "balancesStale": "Salden sind möglicherweise veraltet.",
     "dataUnavailable": "Einige Daten sind nicht verfügbar. Verbinde dich erneut, um sie zu laden.",
     "dataStale": "Einige Daten sind möglicherweise nicht aktuell."
@@ -5111,14 +5153,13 @@
     "title": "App-Update verfügbar"
   },
   "Swap": {
-    "title": "Gruppenwährung tauschen",
-    "description": "Rechne jede Ausgabe in eine neue Ausgleichswährung um und stelle dann das Gruppenkonto um. Bis du die Vorschau bestätigst, ändert sich nichts.",
-    "groupUnavailable": "Die Gruppe konnte nicht geladen werden.",
+    "title": "Ausgleichswährung tauschen",
+    "description": "Rechne jede Ausgabe in eine neue Ausgleichswährung um und stelle dann auf sie um. Bis du die Vorschau bestätigst, ändert sich nichts.",
+    "groupUnavailable": "Das Hauptbuch konnte nicht geladen werden.",
     "backToTools": "Zurück zu den Werkzeugen",
     "backToGroup": "Zurück zur Gruppe",
     "continue": "Weiter",
     "retry": "Wiederholen",
-    "offlineNotice": "Verbinde dich erneut, um die Gruppenwährung zu tauschen.",
     "confirmCta": "Weiter zur Bestätigung",
     "confirm": {
       "title": "Währungstausch bestätigen",
@@ -5159,7 +5200,7 @@
       "filterLabel": "Vorschau nach Ergebnis filtern",
       "showingXofY": "Zeige {filtered} von {count}",
       "noRows": "Keine Ausgaben entsprechen den aktuellen Filtern.",
-      "truncated": "Große Gruppe: Die Vorschau zeigt die ersten {shown} von {count} Ausgaben. Nur Gruppen mit bis zu 5000 Ausgaben können getauscht werden.",
+      "truncated": "Große Vorschau: Angezeigt werden die ersten {shown} von {count} Ausgaben. Nur Hauptbücher mit bis zu 5000 Ausgaben können getauscht werden.",
       "loadingWithCount": "Kurse werden abgerufen und {count} Ausgaben geplant …",
       "loadingMore": "Weitere Ausgaben werden geladen … {loaded} von {count}",
       "becomesLabel": "Wird",
@@ -5188,15 +5229,16 @@
       "exact-to-custom": "Diese Ausgabe nutzte einen exakten Betrag und wird daher zu einem eigenen Kurs umgerechnet.",
       "fixed-fallback": "Mit der festen Umrechnung umgerechnet – es war kein Marktkurs verfügbar."
     },
+    "offlineNotice": "Verbinde dich erneut, um die Ausgleichswährung zu tauschen.",
     "archivedNotice": "Diese Gruppe ist archiviert. Stelle sie wieder her, um die Währung zu tauschen.",
-    "customLedgerNotice": "Diese Gruppe nutzt einen eigenen Währungscode, daher sind keine automatischen Kurse verfügbar.",
+    "customLedgerNotice": "Dieses Hauptbuch nutzt einen eigenen Währungscode, daher sind keine automatischen Kurse verfügbar.",
     "target": {
       "title": "Neue Währung",
-      "description": "Wähle die Währung, in der die Gruppe von nun an ausgleicht.",
+      "description": "Wähle die Währung, in der von nun an ausgeglichen wird.",
       "label": "Neue Ausgleichswährung",
       "sameAsCurrent": "Wähle eine andere Währung als die aktuelle.",
-      "intro": "Der Tausch rechnet jede Ausgabe in die neue Währung um und stellt dann das Gruppenkonto um. Salden, Summen und Wer-wem-was-schuldet werden ab dann in der neuen Währung berechnet. Das kann nicht rückgängig gemacht werden.",
-      "currentLabel": "Aktuelle Gruppenwährung",
+      "intro": "Der Tausch rechnet jede Ausgabe in die neue Währung um und wechselt die Ausgleichswährung. Salden, Summen und Wer-wem-was-schuldet werden ab dann in der neuen Währung berechnet. Das kann nicht rückgängig gemacht werden.",
+      "currentLabel": "Aktuelle Ausgleichswährung",
       "currentHint": "Salden, Summen und Wer-wem-was-schuldet werden heute in {current} berechnet.",
       "targetHint": "Jeder {from}-Betrag wird zu {name} ({to}) – mit den Kursen, die du im nächsten Schritt wählst. Neue Ausgaben nutzen standardmäßig {to}.",
       "placeholder": "Wähle eine Währung"
@@ -5218,10 +5260,14 @@
     },
     "progressAriaLabel": "Tauschfortschritt",
     "entryNotice": {
-      "title": "Fortsetzung aus den Gruppeneinstellungen",
-      "body": "Du hast {to} ({name}) als neue Ausgleichswährung gewählt. Ein direkter Wechsel ist nicht möglich, weil diese Gruppe bereits Ausgaben enthält — arbeite die Schritte unten durch, dann wird jede Ausgabe mit einer Vorschau pro Zeile umgerechnet, bevor etwas gespeichert wird."
+      "title": "Fortsetzung aus den Einstellungen",
+      "body": "Du hast {to} ({name}) als neue Ausgleichswährung gewählt. Ein direkter Wechsel ist nicht möglich, weil bereits Ausgaben vorhanden sind — arbeite die Schritte unten durch, dann wird jede Ausgabe mit einer Vorschau pro Zeile umgerechnet, bevor etwas gespeichert wird."
     },
-    "adminOnlyNotice": "Nur Administratoren können die Gruppenwährung tauschen — bitte einen Administrator, dies über Werkzeuge zu tun."
+    "adminOnlyNotice": "Nur Admins können die Ausgleichswährung tauschen — bitte einen Admin, dies über Werkzeuge zu erledigen.",
+    "friend": {
+      "backToGroup": "Zurück zum Freundeskonto",
+      "doneBackToGroup": "Zurück zum Freundeskonto"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Wähle, wie die ausgewählte Datei in eine Ausgabe umgewandelt werden soll.",

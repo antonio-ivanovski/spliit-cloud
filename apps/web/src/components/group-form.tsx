@@ -85,6 +85,12 @@ export type Props = {
    */
   hideActions?: boolean
   /**
+   * When `true`, the form is for a FRIEND-typed ledger and uses friend-ledger
+   * copy (card title, information field, and read-only note). The name and
+   * appearance fields are hidden separately by the caller.
+   */
+  isFriendLedger?: boolean
+  /**
    * When `true`, the name input is hidden entirely. Used for FRIEND-typed
    * ledgers, where the name is fixed by the system and should not be shown in
    * the settings form.
@@ -155,6 +161,7 @@ export function GroupForm({
   initialValues,
   formId,
   hideActions = false,
+  isFriendLedger = false,
   hideNameField = false,
   hideAppearance = false,
   nameReadOnly = false,
@@ -470,13 +477,21 @@ export function GroupForm({
         )}
         {readOnly && !isArchived && (
           <p className="mb-4 text-sm text-muted-foreground">
-            {t(isPendingDeletion ? 'pendingDeletionNotice' : 'readOnlyNote')}
+            {t(
+              isPendingDeletion
+                ? 'pendingDeletionNotice'
+                : isFriendLedger
+                  ? 'friend.readOnlyNote'
+                  : 'readOnlyNote',
+            )}
           </p>
         )}
 
         <Card className="mb-2">
           <CardHeader className="hidden sm:flex">
-            <CardTitle>{t('title')}</CardTitle>
+            <CardTitle>
+              {t(isFriendLedger ? 'friend.title' : 'title')}
+            </CardTitle>
           </CardHeader>
           <CardContent className="grid min-w-0 grid-cols-1 gap-4 pt-4 sm:grid-cols-2 sm:p-6 sm:pt-0">
             {!hideNameField && (
@@ -871,14 +886,24 @@ export function GroupForm({
                 name="information"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('InformationField.label')}</FormLabel>
+                    <FormLabel>
+                      {t(
+                        isFriendLedger
+                          ? 'friend.informationLabel'
+                          : 'InformationField.label',
+                      )}
+                    </FormLabel>
                     <FormControl>
                       <Textarea
                         rows={2}
                         className="text-base"
                         disabled={readOnly || isArchived}
                         {...field}
-                        placeholder={t('InformationField.placeholder')}
+                        placeholder={t(
+                          isFriendLedger
+                            ? 'friend.informationPlaceholder'
+                            : 'InformationField.placeholder',
+                        )}
                       />
                     </FormControl>
                     <FormMessage />

@@ -203,7 +203,7 @@
     "exportPdfSuccess": "PDF raporu indirildi.",
     "exportPdfRetryBounds": "Yeniden dene",
     "exportBundleTitle": "Spliit Cloud yedekleme paketi",
-    "exportBundlePurpose": "Harcamaları, ayarları ve ekli belgeleri içeren taşınabilir grup verileri.",
+    "exportBundlePurpose": "Harcamaları, ayarları ve ekli belgeleri içeren taşınabilir veriler.",
     "exportBundleAction": "Paketi indir",
     "globalArchived": "arşivlendi",
     "globalHidden": "gizli",
@@ -211,7 +211,11 @@
     "globalIncludeArchivedScopeNote": "Yalnızca grup seçilmediğinde geçerlidir.",
     "hiddenExpensesShowLess": "Daha az göster",
     "hiddenExpenses_one": "{count} dahil olmadığınız gizli masraf",
-    "hiddenExpenses_other": "{count} dahil olmadığınız gizli masraf"
+    "hiddenExpenses_other": "{count} dahil olmadığınız gizli masraf",
+    "friend": {
+      "description": "Bu arkadaş defterindeki masraflar burada.",
+      "noExpenses": "Bu arkadaş defterinde henüz hiç masraf yok."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "<strong>{paidBy}</strong> aldı · <paidFor></paidFor> için paylaştırıldı",
@@ -240,7 +244,7 @@
     "loadingRecent": "Son gruplar yükleniyor…",
     "starred": "Yıldızlı",
     "archived": "Arşivlenmiş gruplar",
-    "backToGroups": "Gruplara dön",
+    "backToGroups": "Ana sayfaya dön",
     "removeRecent": "Son gruplardan kaldır",
     "RecentRemovedToast": {
       "title": "Grup kaldırıldı",
@@ -285,7 +289,7 @@
     "bannerArchived": "Bu grup arşivlendi. Yeni gider eklenemez.",
     "bannerUnarchive": "Arşivden çıkar",
     "bannerUnarchiveSuccess": "Grup arşivden çıkarıldı.",
-    "invitationBannerTitle": "Bu gruba davet edildiniz",
+    "invitationBannerTitle": "Davet edildiniz",
     "invitationBannerDescription": "Üye olarak katılmak için kabul edin veya daveti reddedin.",
     "invitationAccept": "Kabul et",
     "invitationDecline": "Reddet",
@@ -296,7 +300,7 @@
     "pendingInviteeSettingsTitle": "Grup ayarları kilitli",
     "pendingInviteeSettingsDescription": "Grup ayarlarını değiştirmeden veya üye davet etmeden önce daveti kabul etmelisiniz.",
     "pendingInviteeExpenseTitle": "Giderler salt okunur",
-    "pendingInviteeExpenseDescription": "Gider eklemeye veya düzenlemeye başlamak için yukarıdaki daveti kabul edin. O zamana kadar grubun mevcut verileri görünür ancak değiştirilemez.",
+    "pendingInviteeExpenseDescription": "Gider eklemeye veya düzenlemeye başlamak için yukarıdaki daveti kabul edin. O zamana kadar mevcut veriler görünür ancak değiştirilemez.",
     "archivedReadOnly": "Bu grup arşivlendi. Giderler artık eklenemez veya değiştirilemez.",
     "backToExpenses": "Giderlere dön",
     "Unauthorized": {
@@ -687,9 +691,9 @@
           "invitations": "Bekleyen davetler",
           "receipts": "Yüklenen fiş dosyaları"
         },
-        "outstandingDebts": "Bu grubu silmek, bekleyen borçları kapatmaz.",
+        "outstandingDebts": "Silme, bekleyen borçları kapatmaz.",
         "notificationInfo": "E-postası doğrulanmış üyelere e-posta ile bildirim gönderilecek.",
-        "exportInfo": "Üyeler o zamana kadar Ayarlar’dan grubun verilerini dışa aktarabilir.",
+        "exportInfo": "Üyeler o zamana kadar Ayarlar’dan verileri dışa aktarabilir.",
         "scheduling": "Planlanıyor…"
       },
       "error": {
@@ -697,7 +701,16 @@
       },
       "toast": {
         "deleted": "Grup silindi.",
-        "scheduled": "Grup yedi gün sonra silinmek üzere planlandı."
+        "scheduled": "Silme yedi gün sonra yapılmak üzere planlandı."
+      },
+      "friend": {
+        "sectionTitle": "Arkadaş defterini sil",
+        "sectionDescription": "Bu arkadaş defteri kalıcı olarak silinmeden önce yedi gün boyunca salt okunur olur. İkinizden biri bu süre içinde iptal edebilir.",
+        "button": "Arkadaş defterini sil",
+        "dialog": {
+          "title": "Bu arkadaş defteri silinmek üzere planlansın mı?",
+          "description": "{name} ile olan arkadaş defteriniz salt okunur olacak ve yedi gün içinde kalıcı olarak silinecek. İkinizden biri o zamana kadar silmeyi iptal edebilir."
+        }
       }
     },
     "createGroupCard": {
@@ -718,7 +731,7 @@
       "title": "Arkadaşla ortak harcamaları takip et"
     },
     "importGroup": "Grubu içe aktar",
-    "exportDescription": "Grup masraflarını PDF raporu, CSV elektronik tablosu veya JSON yedeği olarak indirin.",
+    "exportDescription": "Masrafları PDF raporu olarak yazdırın veya CSV ya da JSON olarak indirin.",
     "allExpenses": "Tüm harcamalar",
     "viewOnlyBannerTitle": "Salt görüntüleme erişimi",
     "viewOnlyBannerDescription": "Bu grubu inceleyebilirsiniz ancak ekleme, düzenleme, silme, yorum yapma, borç kapatma veya verileri indirme işlemlerini yapamazsınız.",
@@ -743,7 +756,7 @@
       "openSettings": "Grup ayarlarını aç",
       "notNow": "Şimdi değil"
     },
-    "groupTabsHint": "Grup sekmelerini yeniden sıralamak veya kullanmadıklarınızı gizlemek ister misiniz?",
+    "groupTabsHint": "Sekmeleri yeniden sıralamak veya kullanmadıklarınızı gizlemek ister misiniz?",
     "groupTabsHintLink": "Hesap ayarlarınızda sekmeleri özelleştirin",
     "linkInvitationFullTitle": "Bu davet bağlantısı dolu",
     "linkInvitationFullDescription": "Bu bağlantıdaki tüm yerler doldu. Grup üyesinden yeni bir bağlantı paylaşmasını isteyin.",
@@ -756,13 +769,26 @@
       "unknownRequester": "Bir yönetici",
       "cancel": "Silmeyi iptal et",
       "cancelling": "İptal ediliyor…",
-      "cancelSuccess": "Grup silme işlemi iptal edildi.",
+      "cancelSuccess": "Planlanan silme işlemi iptal edildi.",
       "scheduledBadge": "{date} tarihinde silinecek",
-      "readOnlyNotice": "Bu grup silinmek üzere planlandığı için salt okunurdur."
+      "readOnlyNotice": "Silme planlandığı için değişiklikler devre dışı.",
+      "friend": {
+        "bannerTitle": "Bu arkadaş defteri silinmek üzere planlandı",
+        "bannerDescription": "{requester}, bu arkadaş defterini {date} tarihinde silinmek üzere planladı. O zamana kadar verilerini görüntüleyebilir ve dışa aktarabilirsiniz."
+      }
     },
     "sharedExpenseCard": {
       "title": "Arkadaşlarla bölüş",
       "description": "Tek bir masrafı birkaç arkadaşla bölüşün."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} sizi Spliit Cloud'da masrafları paylaşmaya davet etti.",
+      "linkInvitationAlreadyMemberTitle": "{name} ile zaten masrafları paylaşıyorsunuz",
+      "linkInvitationAlreadyMemberDescription": "{name} ile zaten bir arkadaş defteriniz var. Davet bağlantısına gerek yok.",
+      "deletionCancelled": "{name} ile olan arkadaş defterinizin planlanan silme işlemi iptal edildi.",
+      "deletionCancelledUnnamed": "Arkadaş defterinizin planlanan silme işlemi iptal edildi.",
+      "deletionCompleted": "{name} ile olan arkadaş defteriniz kalıcı olarak silindi.",
+      "deletionCompletedUnnamed": "Arkadaş defteriniz kalıcı olarak silindi."
     }
   },
   "GroupForm": {
@@ -816,8 +842,8 @@
       "createDescription": "Bakiyeler, toplamlar ve kimin kime borçlu olduğu bu para biriminde hesaplanır. Kartların gerçekten tahsil ettiği, genellikle kendi ülkenin para birimini seç.",
       "editDescription": "Bakiyeler, toplamlar ve kimin kime borçlu olduğu bu para biriminde hesaplanır. Bunu değiştirmek, önceden girilen giderleri DÖNÜŞTÜRMEZ, ancak para biriminin mevcut olandan farklı \"alt birimleri\" varsa dönüştürür (ör. ABD Doları'ndan Japon Yeni'ne değiştirme).",
       "customOption": "Özel",
-      "lockedAfterExpenses": "Para birimi kilitli çünkü bu grupta zaten harcamalar var.",
-      "lockedRedirectDescription": "Bu grupta zaten giderler olduğu için borç kapatma para birimi doğrudan değiştirilemez. Değişim aracını açmak için bir para birimi seç — her gider satır satır önizlemeyle dönüştürülür.",
+      "lockedAfterExpenses": "Para birimi kilitli çünkü zaten giderler var.",
+      "lockedRedirectDescription": "Zaten giderler olduğu için borç kapatma para birimi doğrudan değiştirilemez. Değişim aracını açmak için bir para birimi seç — her gider satır satır önizlemeyle dönüştürülür.",
       "swapConfirmTitle": "Kaydedilmemiş değişiklikler atılsın mı?",
       "swapConfirmDescription": "Bu ayarlarda kaydedilmemiş değişiklikler var. Değişim aracına devam edilirse bunlar atılır ve {code} yeni para birimi olarak önceden seçilir.",
       "swapConfirmContinue": "Değişime devam et",
@@ -868,12 +894,18 @@
       "preview": "{entry} cinsinden fişler {settlement} olarak kapatılır.",
       "showOption": "Giderleri başka para biriminde mi giriyorsun?"
     },
-    "pendingDeletionNotice": "Bu grup silinmek üzere planlandığı için ayarlar salt okunurdur.",
+    "pendingDeletionNotice": "Silme planlandığı için ayarlar salt okunurdur.",
     "SettlementViewField": {
       "label": "Varsayılan borç kapatma görünümü",
       "description": "Varsayılan olarak hangi bakiye görünümünün açılacağını seçin. Üyeler her ziyarette görünümü değiştirebilir.",
       "simplified": "Basitleştirilmiş",
       "direct": "Doğrudan"
+    },
+    "friend": {
+      "title": "Arkadaş defteri bilgileri",
+      "informationLabel": "Bilgi",
+      "informationPlaceholder": "Sizin ve arkadaşınız için hangi bilgiler önemli?",
+      "readOnlyNote": "Arkadaş defteri ayarlarını değiştirmek için daveti kabul edin."
     }
   },
   "ExpenseForm": {
@@ -1062,7 +1094,7 @@
     "save": "Kaydet",
     "saving": "Kaydediliyor…",
     "cancel": "İptal",
-    "conversionUnavailable": "Gider başına farklı bir para birimi ayarlamak ve tutarları dönüştürmek için grup için özel olmayan bir para birimi seçin.",
+    "conversionUnavailable": "Gider başına farklı bir para birimi ayarlamak ve tutarları dönüştürmek için özel olmayan bir borç kapatma para birimi seçin.",
     "conversionRateField": {
       "useApi": "Frankfurter'dan kurları kullan",
       "useCustom": "Özel kur kullan",
@@ -1242,7 +1274,7 @@
       "stopTracking": "Takibi durdur",
       "modified": "Değiştirildi",
       "loading": "Bölme hazır ayarları yükleniyor…",
-      "confirmSharedOverwrite": "Bu paylaşılan bölme ön ayarının üzerine yazılsın mı? Diğer grup üyeleri değişikliği görecek.",
+      "confirmSharedOverwrite": "Bu paylaşılan bölme ön ayarının üzerine yazılsın mı? Diğer üyeler değişikliği görecek.",
       "loadedLabel": "Ön ayar yüklendi",
       "actions": "Ön ayar işlemleri",
       "payerDistribution": "Ödeyenlerin dağılımı",
@@ -1346,12 +1378,12 @@
     "removedBadge": "Kaldırıldı",
     "currencyDisplay": {
       "label": "Para birimi",
-      "group": "Grup para birimi ({currency})",
+      "group": "Borç kapatma para birimi ({currency})",
       "original": "Orijinal",
       "title": "Bakiye görüntüleme şeklini seçin",
       "groupDescription": "Tek bir birleşik görünüm için tüm harcamaları {currency} para birimine çevirin.",
       "originalDescription": "Her harcamayı girildiği para biriminde tutun.",
-      "originalNote": "Borç kapatma ödemeleri genellikle grup para biriminde kaydedilir. Bu orijinal para birimi görünümü, para birimi başına ayrı bir defterdir; grup para birimindeki plan kapatılmış olsa bile burada bakiyeler kapatılmamış görünebilir. Borç kapatma için grup para birimi görünümünü tercih edin."
+      "originalNote": "Borç kapatma ödemeleri genellikle borç kapatma para biriminde kaydedilir. Bu orijinal para birimi görünümü, para birimi başına ayrı bir defterdir; borç kapatma para birimindeki plan kapatılmış olsa bile burada bakiyeler kapatılmamış görünebilir. Borç kapatma için borç kapatma para birimi görünümünü tercih edin."
     },
     "direction": {
       "toReceive": "Alınacak",
@@ -1410,7 +1442,7 @@
     "Settlements": {
       "title": "Önerilen borç kapatmalar",
       "description": "Bakiyeleri mümkün olan en az transferle kapatmak için bu ödemeleri kullanın.",
-      "noSettlements": "Gruptaki herkesin hesabı kapandı 😁",
+      "noSettlements": "Herkesin hesabı kapandı 😁",
       "owes": "<strong>{from}</strong>, <strong>{to}</strong>'ya borçlu",
       "markAsPaid": "Ödendi olarak işaretle",
       "markAsPaidAria": "{from} tarafından {to} için {amount} ödemesini yapıldı olarak işaretle"
@@ -1438,10 +1470,9 @@
       "yourShare": "Sizin toplam payınız"
     },
     "Dashboard": {
-      "description": "Bu grubun birlikte nasıl harcama yaptığının özeti.",
       "lifetime": "Tüm zamanlardaki harcamalar",
       "selectedPeriod": "Seçili dönem",
-      "lifetimeDescription": "Grubun tüm geçmişi boyunca",
+      "lifetimeDescription": "Tüm geçmiş boyunca",
       "expenseCount_one": "{count} gider",
       "expenseCount_other": "{count} gider",
       "spendingOverTime": "Zaman içindeki harcamalar",
@@ -1453,13 +1484,13 @@
       "participants": "Katılımcı payları",
       "participantsDescription": "Harcamaların nasıl paylaşıldığı",
       "emptyTitle": "Henüz gösterilecek harcama yok",
-      "emptyDescription": "Bu grubun harcama geçmişini oluşturmaya başlamak için bir gider ekleyin.",
-      "error": "Grup istatistikleri yüklenemedi.",
+      "emptyDescription": "Harcama geçmişi oluşturmaya başlamak için bir gider ekleyin.",
       "granularity": {
         "DAY": "gün",
         "WEEK": "hafta",
         "MONTH": "ay"
       },
+      "description": "Harcamaların nasıl toplandığına dair bir özet.",
       "title": "Harcama etkinliği",
       "periods": {
         "LATEST_ACTIVITY": "Son etkinlik",
@@ -1469,6 +1500,7 @@
         "YEAR": "1Y",
         "CUSTOM": "Özel"
       },
+      "error": "İstatistikler yüklenemedi.",
       "retry": "Tekrar deneyin",
       "customRange": {
         "from": "Başlangıç",
@@ -1497,6 +1529,10 @@
       "earlierThisYear": "Bu yılın başlarında",
       "lastYear": "Geçen yıl",
       "older": "Daha eski etkinlikler"
+    },
+    "friend": {
+      "description": "Bu arkadaş defterindeki tüm etkinliğe genel bakış.",
+      "noActivity": "Bu arkadaş defterinde henüz etkinlik yok."
     }
   },
   "Information": {
@@ -2403,18 +2439,18 @@
       },
       "save": "Ön ayarı kaydet",
       "description": "Ödeyen ve katılımcı dağılımlarını kaydedin, gider oluştururken yeniden kullanın.",
-      "shared": "Grupla paylaşılan",
+      "shared": "Herkesle paylaşılan",
       "personal": "Yalnızca ben",
       "defaults": "Varsayılanlar",
       "defaultsDescription": "Yeni bir harcama başlarken kullanılacak uyumlu bölmeyi seçin.",
       "paidBy": "Ödeyen",
       "paidFor": "Ödeme amacı",
-      "groupPaidBy": "Grup ödeyeni",
-      "groupPaidFor": "Grup bölmesi",
+      "groupPaidBy": "Paylaşılan ödeyen",
+      "groupPaidFor": "Paylaşılan bölme",
       "myPaidBy": "Benim ödeyenim",
       "myPaidFor": "Benim bölmem",
       "noPreset": "Hazır ayar yok",
-      "useGroupDefault": "Grup varsayılanını kullan",
+      "useGroupDefault": "Paylaşılan varsayılanı kullan",
       "noPresetPersonal": "Hazır ayar yok",
       "participants": "Katılımcılar",
       "duplicate": "Ön ayarı çoğalt",
@@ -2424,12 +2460,12 @@
       "name": "Ad",
       "actions": "Ön ayar işlemleri",
       "myDefault": "Benim varsayılanım",
-      "groupDefault": "Grup varsayılanı",
+      "groupDefault": "Paylaşılan varsayılan",
       "setMyDefault": "Benim varsayılanım yap",
-      "setGroupDefault": "Grup varsayılanı yap",
-      "clearGroupDefault": "Grup varsayılanını kaldır",
+      "setGroupDefault": "Paylaşılan varsayılan yap",
+      "clearGroupDefault": "Paylaşılan varsayılanı kaldır",
       "mine": "Benim",
-      "group": "Grup",
+      "group": "Paylaşılan",
       "resetDistribution": "Dağılımı sıfırla",
       "selectNone": "Hiçbirini seçme",
       "selectAll": "Tümünü seç",
@@ -2439,7 +2475,7 @@
       "noPresetForPaidBy": "Ödeyen için kişisel ön ayar yok",
       "noPresetForPaidFor": "Ödeme amacı için kişisel ön ayar yok",
       "removeMyDefault": "{name} benim varsayılanımdan kaldırılsın",
-      "removeGroupDefault": "{name} grubun varsayılanından kaldırılsın",
+      "removeGroupDefault": "{name} paylaşılan varsayılandan kaldırılsın",
       "namePlaceholderAuto": "Otomatik oluşturulur: {name}",
       "autoName": {
         "paidBySingle": "{name} öder",
@@ -2456,8 +2492,8 @@
         "paidByGroup": "{names} {value} öder",
         "paidForGroup": "{names} {value} borçlanır"
       },
-      "descriptionVisibility": "Grupla paylaşılan ön ayarlar herkes tarafından görülebilir; yalnızca size ait ön ayarlar hesabınıza özel kalır.",
-      "descriptionDefaults": "Ödeyen ve ödeme amacı için ayrı varsayılanlar belirleyin. Yöneticiler grup varsayılanlarını seçebilir; kişisel varsayılanlarınız bunların yerini alır."
+      "descriptionVisibility": "Paylaşılan ön ayarlar herkes tarafından görülebilir; yalnızca size ait ön ayarlar hesabınıza özel kalır.",
+      "descriptionDefaults": "Ödeyen ve ödeme amacı için ayrı varsayılanlar belirleyin. Yöneticiler paylaşılan varsayılanları seçebilir; kişisel varsayılanlarınız bunların yerini alır."
     }
   },
   "AccountSettings": {
@@ -2979,7 +3015,7 @@
       "notInvolved": "Dahil değilsiniz"
     },
     "group": {
-      "updated": "{participant} grup ayarlarını güncelledi",
+      "updated": "{participant} ayarları güncelledi",
       "archived": "{participant} grubu arşivledi",
       "unarchived": "{participant} grubu arşivden çıkardı",
       "changedFields": {
@@ -3373,7 +3409,8 @@
         "deleteExpense": "<target>{name}</target> adlı masrafı kalıcı olarak silmek için aşağıda gösterilen başlığı birebir yazın.",
         "deleteRecurringExpense": "<target>{name}</target> adlı masrafın silinmesini onaylamak için aşağıda gösterilen masraf başlığını birebir yazın.",
         "removeParticipant": "<target>{name}</target> adlı katılımcıyı bu gruptan çıkarmak için aşağıda gösterilen adı birebir yazın.",
-        "deleteAccount": "Hesabınızı kalıcı olarak silmek için <target>{name}</target> ifadesini aşağıda gösterildiği gibi birebir yazın."
+        "deleteAccount": "Hesabınızı kalıcı olarak silmek için <target>{name}</target> ifadesini aşağıda gösterildiği gibi birebir yazın.",
+        "deleteFriendLedger": "<target>{name}</target> ile olan arkadaş defterinizi kalıcı olarak silmek için aşağıda gösterilen adı birebir yazın."
       },
       "placeholder": "Buraya şunu yazın: “{name}”",
       "mismatch": "Eşleşmiyor. Tam olarak şunu yazın: {name}.",
@@ -3660,19 +3697,19 @@
     "history": "Dönem geçmişi",
     "historyDescription": "Önceki dönemler bu bütçenin mevcut limiti ve kapsamıyla yeniden hesaplanır.",
     "noHistory": "Henüz tamamlanmış dönem yok.",
-    "deleteDescription": "Bu bütçe ve uyarı geçmişi kalıcı olarak silinecek. Grup harcamaları etkilenmeyecek.",
     "daysRemaining_zero": "{count} gün kaldı",
     "daysRemaining_two": "{count} gün kaldı",
     "daysRemaining_few": "{count} gün kaldı",
     "daysRemaining_many": "{count} gün kaldı",
     "empty": {
       "title": "Henüz bütçe yok",
-      "description": "Grubun tamamının veya seçili katılımcıların harcamalarını takip etmek için ortak bir bütçe oluşturun."
+      "description": "Herkesin veya seçili katılımcıların harcamalarını takip etmek için ortak bir bütçe oluşturun."
     },
+    "deleteDescription": "Bu bütçe ve uyarı geçmişi kalıcı olarak silinecek. Giderler etkilenmeyecek.",
     "validation": "Gerekli tüm bütçe alanlarını doldurun.",
     "form": {
       "description": "Bu bütçenin takip edeceği limiti, dönemi, kategorileri ve katılımcıları belirleyin.",
-      "notAllowed": "Bütçeleri yalnızca grup yöneticileri yönetebilir.",
+      "notAllowed": "Bütçeleri yalnızca yöneticiler yönetebilir.",
       "name": "Bütçe adı",
       "namePlaceholder": "Örneğin, evin market alışverişi",
       "amount": "Tutar",
@@ -3694,7 +3731,7 @@
       "overlapHint": "Kapsamlar çakıştığında bir harcama birden fazla bütçeye dahil olabilir.",
       "notificationRecipients": "Uyarılar, katılımcı kapsamına dahil olan ve bütçe bildirimlerini etkinleştiren hesap üyelerine gönderilir.",
       "allSubcategories": "tüm alt kategoriler",
-      "pendingDeletion": "Bu grup silinmek üzere planlandığı için bütçeler salt okunurdur."
+      "pendingDeletion": "Silme planlandığı için bütçeler salt okunurdur."
     },
     "period": {
       "weekly": "Haftalık",
@@ -3797,7 +3834,8 @@
     "itemsTotalNote": "Gider tutarı kalemler toplamı olarak ayarlanır.",
     "sourceOfTruth": "Hangi toplam doğru?",
     "useExpenseTotal": "Fiş toplamı {total}",
-    "useItemsTotal": "Kalemler toplamı {items}"
+    "useItemsTotal": "Kalemler toplamı {items}",
+    "friendLedgerLabel": "Arkadaş defteri"
   },
   "Feedback": {
     "navigationLabel": "Geri bildirim",
@@ -4117,7 +4155,6 @@
       "description": "Banka, kredi kartı veya başka bir CSV/TSV dışa aktarımından bu gruba birden çok masraf getir. İçe aktarmayı onaylanana kadar hiçbir şey kaydedilmez.",
       "start": "İçe aktarmayı başlat",
       "archivedNotice": "Bu grup arşivlendi.",
-      "readOnlyNotice": "Yalnızca etkin grup üyeleri masraf içe aktarabilir.",
       "steps": {
         "choose": {
           "title": "Bir dosya seç",
@@ -4131,7 +4168,8 @@
           "title": "İncele ve içe aktar",
           "detail": "Yinelenenleri denetle ve içe aktarmayı onayla."
         }
-      }
+      },
+      "readOnlyNotice": "Yalnızca etkin üyeler masraf içe aktarabilir."
     },
     "categorize": {
       "title": "Masrafları kategorilendir",
@@ -4144,7 +4182,7 @@
         },
         "calibrate": {
           "title": "Küçük örnekleri inceleyin",
-          "detail": "Önerileri düzeltin, sonraki tur grubunuzun kategorilerini öğrensin."
+          "detail": "Önerileri düzeltin, sonraki tur kategorilerinizi öğrensin."
         },
         "review": {
           "title": "Her masrafı inceleyin",
@@ -4157,7 +4195,7 @@
       }
     },
     "swap": {
-      "title": "Grup para birimini değiştir",
+      "title": "Borç kapatma para birimini değiştir",
       "description": "Giderler oluştuktan sonra borç kapatma para birimini değiştir. Hiçbir şey değişmeden önce her gider dönüştürülür ve satır satır önizlenir.",
       "start": "Para birimini değiştir",
       "steps": {
@@ -4178,6 +4216,10 @@
           "detail": "Yeni borç kapatma para birimini seç."
         }
       }
+    },
+    "friend": {
+      "description": "Bu arkadaş defteri için toplu işlemler ve yardımcı araçlar.",
+      "importDescription": "Banka, kredi kartı veya başka bir CSV/TSV dışa aktarımından birden fazla masrafı bu arkadaş defterine getirin. İçe aktarmayı onaylayana kadar hiçbir şey kaydedilmez."
     }
   },
   "ExpenseImport": {
@@ -4186,11 +4228,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Yeniden denemelere rağmen {date} tarihli {base}→{target} kuru alınamadı ({upstream}). Hiçbir şey içe aktarılmadı; bir dakika sonra yeniden dene.",
       "IMPORT_GROUP_ARCHIVED": "Bu grup arşivlendi",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Bu grup arşivlendi ve içe aktarma kabul edemez",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Bu içe aktarma hazırlanırken grup para birimi değişti. Yeniden dene.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Bu içe aktarma hazırlanırken borç kapatma para birimi değişti. Yeniden dene.",
       "IMPORT_GROUP_NOT_FOUND": "Grup bulunamadı",
       "IMPORT_INVALID_PARTICIPANT": "Geçersiz katılımcı kimliği: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "{rowNumber}. satır: kalem tutarları masraf toplamını aşıyor",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Dosyadan masraf içe aktarma için grupta ISO para birimi kodu gerekli",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Dosyadan masraf içe aktarma için ISO para birimi kodu gerekli",
       "IMPORT_NO_ROWS_SELECTED": "En az bir masraf satırı seç",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Satırlardaki toplam bölüşüm kaydı 200_000 sınırını aşıyor"
     },
@@ -4199,7 +4241,7 @@
       "distributionPaidFor": "Arasında bölüştürülen",
       "equalShare": "Eşit pay",
       "paidByDescription": "Her satıra kopyalanabilecek tek bir ödeyen ya da orantılı bir dağılım seç.",
-      "paidByFootnote": "Grup para birimi: {currencyCode}. Bu orantılı varsayılanlar oluşturulan her masraf için yeniden kullanılır.",
+      "paidByFootnote": "Borç kapatma para birimi: {currencyCode}. Bu orantılı varsayılanlar oluşturulan her masraf için yeniden kullanılır.",
       "paidByTitle": "Ödeyen",
       "paidForDescription": "Katılımcıları ve orantılı bir bölüşümü seç. Sabit tutarlar ve kalem bazında bölüşüm, tek bir masraf düzenlenirken kullanılabilir.",
       "paidForTitle": "Arasında bölüştürülen",
@@ -4627,7 +4669,7 @@
       "chooseAnotherFile": "Başka bir dosya seç",
       "chooseMatchingExpenses": "Eşleşen masrafları seç",
       "continueToMapping": "Eşlemeye devam et",
-      "currencyRequiredDescription": "Masrafları içe aktarmadan önce bu grup için bir ISO para birimi seç.",
+      "currencyRequiredDescription": "Masrafları içe aktarmadan önce bir ISO para birimi seç.",
       "currencyRequiredTitle": "Para birimi gerekli",
       "delimiterDetectedAs": "({name} olarak algılandı)",
       "delimiterLabel": "Ayırıcı",
@@ -4639,7 +4681,7 @@
       "desktopRecommendedTitle": "Masaüstü önerilir",
       "detectedSuffix": " (algılandı)",
       "dismissDesktopRecommendation": "Masaüstü önerisini kapat",
-      "doneCardDescription": "Grup, etkinlik akışında ve her masraf normal şekilde düzenlenebilir.",
+      "doneCardDescription": "Toplu iş etkinlik akışında ve her masraf normal şekilde düzenlenebilir.",
       "draftUnavailableDescription": "İçe aktarılan satır düzenlemeleri yalnızca bellekte tutulur. Devam etmek için kaynak dosyayı yeniden seç.",
       "draftUnavailableTitle": "Bu taslak artık yok",
       "dropFile": "Dışa aktarılan dosyayı buraya bırak ya da seçmek için tıkla",
@@ -4666,8 +4708,8 @@
       "filterErrors": "Hatalar ({count})",
       "filterReady": "Hazır ({count})",
       "filterWarnings": "Uyarılar ({count})",
-      "groupUnavailableFallback": "Grup yüklenemedi.",
-      "groupUnavailableTitle": "Grup yok",
+      "groupUnavailableFallback": "Defter yüklenemedi.",
+      "groupUnavailableTitle": "Defter kullanılamıyor",
       "headerRowLabel": "Başlık satırı",
       "importAnotherFile": "Başka bir dosya içe aktar",
       "importAnyway": "Yine de içe aktar",
@@ -4684,14 +4726,14 @@
       "leaveAndDiscard": "Ayrıl ve at",
       "leaveImportDescription": "Dosya ve eşlenen tüm masraf taslakları yalnızca bellekte tutulur ve kaybolur.",
       "leaveImportTitle": "Bu içe aktarmadan ayrılınsın mı?",
-      "loadingGroup": "Grup yükleniyor…",
+      "loadingGroup": "Defter yükleniyor…",
       "mappingFailed": "Eşleme değerlendirilemedi.",
       "mappingPreviewFailed": "Eşleme önizlemesi değerlendirilemedi.",
       "mappingPreviewRetryHint": "Dosya adımına dön ve eşlemeleri yeniden hazırlamayı dene.",
       "matchingExpensesNotice_one": "{count} masrafın eşleşen veya benzer başlığı var.",
       "matchingExpensesNotice_other": "{count} masrafın eşleşen veya benzer başlığı var.",
       "noValidExpenses": "Geçerli masraf üretilmedi. Alan eşlemelerini kontrol et.",
-      "notMemberMessage": "Yalnızca etkin grup üyeleri masraf içe aktarabilir.",
+      "notMemberMessage": "Yalnızca etkin üyeler masraf içe aktarabilir.",
       "optionalMappingsDescription": "Kategori kaynağı, notlar, işlem kimliği ve hesap",
       "optionalMappingsTitle": "İsteğe bağlı alan eşlemeleri",
       "parsingFile": "Dosya ayrıştırılıyor…",
@@ -4707,7 +4749,7 @@
       "selectExpense": "En az bir geçerli masraf seç.",
       "similarTitle": "Benzer başlık",
       "stayHere": "Burada kal",
-      "stepDoneDescription": "Seçili masraflar gruba eklendi.",
+      "stepDoneDescription": "Seçili masraflar içe aktarıldı.",
       "stepDoneTitle": "İçe aktarma tamamlandı",
       "stepFileDescription": "Bir banka dışa aktarımı seç ve sütunların doğru ayrıştırıldığını onayla.",
       "stepFileTitle": "Dosya seç",
@@ -4882,7 +4924,7 @@
     "attachmentsNeedConnection": "Ekleri görmek için bağlan",
     "needsConnection": "Bu özellik bağlantı gerektirir",
     "expenseMissing": "Bu gider şu anda kullanılamıyor. Yüklemek için yeniden bağlan.",
-    "groupMissing": "Bu grup şu anda kullanılamıyor. Yüklemek için yeniden bağlan.",
+    "groupMissing": "Bu defter şu anda kullanılamıyor. Yüklemek için yeniden bağlan.",
     "balancesStale": "Bakiyeler güncel olmayabilir.",
     "dataUnavailable": "Bazı veriler kullanılamıyor. Yüklemek için yeniden bağlan.",
     "dataStale": "Bazı veriler güncel olmayabilir."
@@ -5047,14 +5089,13 @@
     "title": "Uygulama güncellemesi mevcut"
   },
   "Swap": {
-    "title": "Grup para birimini değiştir",
-    "description": "Her gideri yeni bir borç kapatma para birimine dönüştür, ardından grup defterini yeni para birimine geçir. Önizlemeyi onaylayana kadar hiçbir şey değişmez.",
-    "groupUnavailable": "Grup yüklenemedi.",
+    "title": "Borç kapatma para birimini değiştir",
+    "description": "Her gideri yeni bir borç kapatma para birimine dönüştür, ardından bu para birimine geç. Önizlemeyi onaylayana kadar hiçbir şey değişmez.",
+    "groupUnavailable": "Defter yüklenemedi.",
     "backToTools": "Araçlar'a dön",
     "backToGroup": "Gruba dön",
     "continue": "Devam et",
     "retry": "Yeniden dene",
-    "offlineNotice": "Grup para birimini değiştirmek için yeniden bağlan.",
     "confirmCta": "Onaylamak için devam et",
     "confirm": {
       "title": "Para birimi değişimini onayla",
@@ -5095,7 +5136,7 @@
       "filterLabel": "Önizlemeyi sonuca göre filtrele",
       "showingXofY": "{count} giderden {filtered} tanesi gösteriliyor",
       "noRows": "Mevcut filtrelerle eşleşen gider yok.",
-      "truncated": "Büyük grup: önizleme {count} giderden ilk {shown} tanesini gösteriyor. Yalnızca en fazla 5000 gider içeren grupların para birimi değiştirilebilir.",
+      "truncated": "Büyük önizleme: {count} giderden ilk {shown} tanesi gösteriliyor. Yalnızca en fazla 5000 gider içeren defterlerin para birimi değiştirilebilir.",
       "loadingWithCount": "Kurlar alınıyor ve {count} gider planlanıyor…",
       "loadingMore": "Daha fazla gider yükleniyor… {count} giderden {loaded} tanesi",
       "becomesLabel": "Yeni",
@@ -5124,15 +5165,16 @@
       "exact-to-custom": "Bu giderde kesin tutar kullanıldı, bu yüzden özel kurla dönüştürülür.",
       "fixed-fallback": "Sabit dönüşümle dönüştürüldü — piyasa kuru mevcut değildi."
     },
+    "offlineNotice": "Borç kapatma para birimini değiştirmek için yeniden bağlan.",
     "archivedNotice": "Bu grup arşivlendi. Para birimlerini değiştirmek için grubu arşivden çıkar.",
-    "customLedgerNotice": "Bu grup özel bir para birimi kodu kullanıyor, bu yüzden otomatik kurlar kullanılamıyor.",
+    "customLedgerNotice": "Bu defter özel bir para birimi kodu kullanıyor, bu yüzden otomatik kurlar kullanılamıyor.",
     "target": {
       "title": "Yeni para birimi",
-      "description": "Grubun bundan sonra borç kapatacağı para birimini seç.",
+      "description": "Bundan sonra borç kapatacağınız para birimini seç.",
       "label": "Yeni borç kapatma para birimi",
       "sameAsCurrent": "Mevcut olandan farklı bir para birimi seç.",
-      "intro": "Değiştirme, her gideri yeni para birimine dönüştürür ve ardından grup defterini yeni para birimine geçirir. O noktadan sonra bakiyeler, toplamlar ve kimin kime borçlu olduğu yeni para birimiyle hesaplanır. Bu işlem geri alınamaz.",
-      "currentLabel": "Mevcut grup para birimi",
+      "intro": "Değiştirme, her gideri yeni para birimine dönüştürür ve borç kapatma para birimini değiştirir. O noktadan sonra bakiyeler, toplamlar ve kimin kime borçlu olduğu yeni para birimiyle hesaplanır. Bu işlem geri alınamaz.",
+      "currentLabel": "Mevcut borç kapatma para birimi",
       "currentHint": "Bakiyeler, toplamlar ve kimin kime borçlu olduğu bugün {current} ile hesaplanıyor.",
       "targetHint": "Her {from} tutarı, sonraki adımda seçilen kurlarla {name} ({to}) olur. Yeni giderler varsayılan olarak {to} kullanır.",
       "placeholder": "Bir para birimi seçin"
@@ -5154,10 +5196,14 @@
     },
     "progressAriaLabel": "Değiştirme ilerlemesi",
     "entryNotice": {
-      "title": "Grup ayarlarından devam ediliyor",
-      "body": "Yeni borç kapatma para birimi olarak {to} ({name}) seçildi. Bu grupta zaten giderler olduğu için doğrudan değişiklik yapılamaz — aşağıdaki adımları izle; hiçbir şey kaydedilmeden önce her gider satır satır önizlemeyle dönüştürülür."
+      "title": "Ayarlardan devam ediliyor",
+      "body": "Yeni borç kapatma para birimi olarak {to} ({name}) seçildi. Zaten giderler olduğu için doğrudan değişiklik yapılamaz — aşağıdaki adımları izle; hiçbir şey kaydedilmeden önce her gider satır satır önizlemeyle dönüştürülür."
     },
-    "adminOnlyNotice": "Grup para birimini yalnızca yöneticiler değiştirebilir — bir yöneticiden bunu Araçlar'dan yapmasını iste."
+    "adminOnlyNotice": "Borç kapatma para birimini yalnızca yöneticiler değiştirebilir — bir yöneticiden bunu Araçlar'dan yapmasını iste.",
+    "friend": {
+      "backToGroup": "Arkadaş defterine dön",
+      "doneBackToGroup": "Arkadaş defterine dön"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Seçili dosyayı masrafa dönüştürme yöntemini seçin.",

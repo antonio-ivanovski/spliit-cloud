@@ -66,6 +66,49 @@ describe('DeleteGroupDialog', () => {
     expect(onConfirm).toHaveBeenCalledTimes(1)
   })
 
+  it('uses friend-ledger copy and typed confirmation for a friend ledger', async () => {
+    mockDesktopMediaQuery()
+    const onConfirm = vi.fn()
+    const { user } = render(
+      <DeleteGroupDialog
+        open
+        groupName="Alice & Bob"
+        isFriendLedger
+        scheduling={false}
+        showDebtWarning
+        onOpenChange={vi.fn()}
+        onConfirm={onConfirm}
+      />,
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: /schedule this friend ledger for deletion/i,
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Your friend ledger with Alice & Bob will become read-only and be permanently deleted in seven days. Either of you can cancel the deletion before then.',
+      ),
+    ).toBeVisible()
+    expect(screen.getByText(/outstanding debts/i)).toBeVisible()
+    expect(
+      screen.getByText(/to permanently delete your friend ledger with/i),
+    ).toHaveTextContent(
+      'To permanently delete your friend ledger with Alice & Bob, type the name exactly as shown below.',
+    )
+
+    const confirmButton = screen.getByRole('button', {
+      name: /schedule deletion/i,
+    })
+    expect(confirmButton).toBeDisabled()
+    const input = screen.getByRole('textbox', { name: /enter the name/i })
+    await user.type(input, 'Alice & Bob')
+    expect(confirmButton).toBeEnabled()
+    await user.click(confirmButton)
+    expect(onConfirm).toHaveBeenCalledTimes(1)
+  })
+
   it('hides the outstanding-debt warning when group balances are settled', () => {
     mockDesktopMediaQuery()
     render(

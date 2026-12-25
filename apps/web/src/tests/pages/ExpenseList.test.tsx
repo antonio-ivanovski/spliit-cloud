@@ -107,7 +107,7 @@ function makeExpense(overrides: Record<string, unknown> = {}) {
   }
 }
 
-function setDefaultGroup() {
+function setDefaultGroup(groupType: 'GROUP' | 'FRIEND' = 'GROUP') {
   mocks.mockUseCurrentGroup.mockReturnValue({
     isLoading: false,
     groupId: 'group-1',
@@ -117,6 +117,7 @@ function setDefaultGroup() {
       archived: false,
       currency: 'EUR',
       currencyCode: 'EUR',
+      groupType,
       participants: [
         {
           id: 'lp1',
@@ -213,6 +214,19 @@ describe('ExpenseList', () => {
     // The translation uses Unicode right single quote (') in the en-US
     // file; match on a stable substring to avoid locale encoding issues.
     expect(screen.getByText(/any expense/i)).toBeInTheDocument()
+    expect(screen.getByText(/create the first one/i)).toBeInTheDocument()
+  })
+
+  it('uses friend-ledger copy for the empty state', () => {
+    setDefaultGroup('FRIEND')
+    render(<ExpenseList />)
+
+    expect(
+      screen.getByText(/This friend ledger doesn.t contain any expense/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/Your group doesn.t contain any expense/i),
+    ).not.toBeInTheDocument()
     expect(screen.getByText(/create the first one/i)).toBeInTheDocument()
   })
 

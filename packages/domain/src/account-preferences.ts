@@ -15,8 +15,8 @@ export type AccountMascot = z.infer<typeof accountMascotSchema>
 /**
  * Delete-confirmation strictness. `strict` preserves the historical behaviour:
  * every destructive dialog requires typing the target name. `standard` keeps
- * typing only for critical, hard-to-recover deletes (group, participant) while
- * expense deletes become a simple confirm.
+ * typing only for critical, hard-to-recover deletes (group, friend ledger,
+ * participant) while expense deletes become a simple confirm.
  */
 export const destructiveConfirmationLevelValues = [
   'standard',
@@ -34,6 +34,7 @@ export const DEFAULT_DESTRUCTIVE_CONFIRMATION_LEVEL: DestructiveConfirmationLeve
 
 export const destructiveConfirmationKindValues = [
   'deleteGroup',
+  'deleteFriendLedger',
   'deleteExpense',
   'deleteRecurringExpense',
   'removeParticipant',
@@ -57,15 +58,20 @@ export function resolveDestructiveConfirmationLevel(
 }
 
 /**
- * Whether `kind` requires typing the target name at `level`. Group and
- * participant deletes are always typed; expense deletes are typed only in
- * `strict` mode.
+ * Whether `kind` requires typing the target name at `level`. Group,
+ * friend-ledger, and participant deletes are always typed; expense deletes are
+ * typed only in `strict` mode.
  */
 export function requiresTypedConfirmation(
   level: DestructiveConfirmationLevel | null | undefined,
   kind: DestructiveConfirmationKind,
 ): boolean {
-  if (kind === 'deleteGroup' || kind === 'removeParticipant') return true
+  if (
+    kind === 'deleteGroup' ||
+    kind === 'deleteFriendLedger' ||
+    kind === 'removeParticipant'
+  )
+    return true
   return (level ?? DEFAULT_DESTRUCTIVE_CONFIRMATION_LEVEL) === 'strict'
 }
 

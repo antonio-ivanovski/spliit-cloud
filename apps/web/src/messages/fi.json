@@ -203,7 +203,7 @@
     "exportPdfSuccess": "PDF-raportti ladattu.",
     "exportPdfRetryBounds": "Yritä uudelleen",
     "exportBundleTitle": "Spliit Cloud -varmuuskopio",
-    "exportBundlePurpose": "Siirrettävät ryhmätiedot, kulut, asetukset ja liitetyt asiakirjat.",
+    "exportBundlePurpose": "Siirrettävät tiedot, joihin sisältyvät kulut, asetukset ja liitetyt asiakirjat.",
     "exportBundleAction": "Lataa paketti",
     "globalArchived": "arkistoitu",
     "globalHidden": "piilotettu",
@@ -211,7 +211,11 @@
     "globalIncludeArchivedScopeNote": "Koskee vain tilannetta, jossa ryhmiä ei ole valittu.",
     "hiddenExpensesShowLess": "Näytä vähemmän",
     "hiddenExpenses_one": "{count} piilotettu sinuun liittymätön kulu",
-    "hiddenExpenses_other": "{count} piilotettua sinuun liittymätöntä kulua"
+    "hiddenExpenses_other": "{count} piilotettua sinuun liittymätöntä kulua",
+    "friend": {
+      "description": "Tässä ovat tämän ystävälaskun kulut.",
+      "noExpenses": "Tässä ystävälaskussa ei ole vielä yhtään kulua."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Vastaanottaja <strong>{paidBy}</strong> · kohdistettu osallistujille <paidFor></paidFor>",
@@ -272,7 +276,7 @@
     "bannerArchived": "Tämä ryhmä on arkistoitu. Uusia kuluja ei voida lisätä.",
     "bannerUnarchive": "Palauta arkistosta",
     "bannerUnarchiveSuccess": "Ryhmä palautettu arkistosta.",
-    "invitationBannerTitle": "Sinut on kutsuttu tähän ryhmään",
+    "invitationBannerTitle": "Sinut on kutsuttu",
     "invitationBannerDescription": "Hyväksy liittyäksesi jäseneksi tai hylkää hylätäksesi kutsun.",
     "invitationAccept": "Hyväksy",
     "invitationDecline": "Hylkää",
@@ -283,10 +287,10 @@
     "pendingInviteeSettingsTitle": "Ryhmän asetukset on lukittu",
     "pendingInviteeSettingsDescription": "Sinun täytyy hyväksyä kutsu ennen kuin voit muuttaa ryhmän asetuksia tai kutsua jäseniä.",
     "pendingInviteeExpenseTitle": "Kulut ovat vain luku -tilassa",
-    "pendingInviteeExpenseDescription": "Hyväksy yllä oleva kutsu aloittaaksesi kulujen lisäämisen tai muokkaamisen. Siihen asti ryhmän olemassa olevat tiedot ovat näkyvillä mutta niitä ei voi muokata.",
+    "pendingInviteeExpenseDescription": "Hyväksy yllä oleva kutsu aloittaaksesi kulujen lisäämisen tai muokkaamisen. Siihen asti olemassa olevat tiedot ovat näkyvillä, mutta niitä ei voi muokata.",
     "archivedReadOnly": "Tämä ryhmä on arkistoitu. Kuluja ei voida enää lisätä tai muokata.",
     "backToExpenses": "Takaisin kuluihin",
-    "backToGroups": "Takaisin ryhmiin",
+    "backToGroups": "Takaisin etusivulle",
     "removeRecent": "Poista äskettäisistä",
     "RecentRemovedToast": {
       "title": "Ryhmä poistettu",
@@ -687,17 +691,26 @@
         "cancel": "Peruuta",
         "confirm": "Ajasta poisto",
         "deleting": "Poistetaan …",
-        "outstandingDebts": "Tämän ryhmän poistaminen ei tasaa avoimia velkoja.",
+        "outstandingDebts": "Poistaminen ei tasaa avoimia velkoja.",
         "notificationInfo": "Jäsenille, joilla on vahvistettu sähköposti, ilmoitetaan sähköpostitse.",
-        "exportInfo": "Jäsenet voivat viedä ryhmän tiedot Asetuksista siihen asti.",
+        "exportInfo": "Jäsenet voivat viedä tiedot Asetuksista siihen asti.",
         "scheduling": "Ajastetaan…"
       },
       "toast": {
         "deleted": "Ryhmä poistettu.",
-        "scheduled": "Ryhmän poisto on ajastettu seitsemän päivän kuluttua."
+        "scheduled": "Poisto on ajastettu seitsemän päivän kuluttua."
       },
       "error": {
         "generic": "Ryhmän poistamista ei voitu ajastaa. Yritä uudelleen."
+      },
+      "friend": {
+        "sectionTitle": "Poista ystävälasku",
+        "sectionDescription": "Tämä ystävälasku muuttuu vain luku -tilaan seitsemäksi päiväksi ennen pysyvää poistamista. Kumpi tahansa teistä voi peruuttaa poistamisen sinä aikana.",
+        "button": "Poista ystävälasku",
+        "dialog": {
+          "title": "Ajastetaanko tämä ystävälasku poistettavaksi?",
+          "description": "Ystävälaskusi {name}n kanssa muuttuu vain luku -tilaan ja poistetaan pysyvästi seitsemän päivän kuluttua. Kumpi tahansa teistä voi peruuttaa poistamisen sitä ennen."
+        }
       }
     },
     "createGroupCard": {
@@ -718,7 +731,7 @@
       "title": "Seuraa yhteisiä kuluja ystävän kanssa"
     },
     "importGroup": "Tuo ryhmä",
-    "exportDescription": "Lataa ryhmän kulut PDF-raporttina, CSV-taulukkona tai JSON-varmuuskopiona.",
+    "exportDescription": "Tulosta kulut PDF-raporttina tai lataa ne CSV- tai JSON-muodossa.",
     "allExpenses": "Kaikki kulut",
     "viewOnlyBannerTitle": "Vain katselu",
     "viewOnlyBannerDescription": "Voit tarkastella tätä ryhmää, mutta et voi lisätä, muokata tai poistaa sisältöä, kommentoida, tasata saldoja tai ladata sen tietoja.",
@@ -743,7 +756,7 @@
       "openSettings": "Avaa ryhmän asetukset",
       "notNow": "Ei nyt"
     },
-    "groupTabsHint": "Haluatko järjestää ryhmän välilehdet uudelleen tai piilottaa ne, joita et käytä?",
+    "groupTabsHint": "Haluatko järjestää välilehdet uudelleen tai piilottaa ne, joita et käytä?",
     "groupTabsHintLink": "Mukauta välilehtiä tilisi asetuksissa",
     "linkInvitationFullTitle": "Tämä kutsulinkki on täynnä",
     "linkInvitationFullDescription": "Tämän linkin kaikki paikat on käytetty. Pyydä ryhmän jäsentä jakamaan uusi linkki.",
@@ -756,13 +769,26 @@
       "unknownRequester": "Ylläpitäjä",
       "cancel": "Peru poisto",
       "cancelling": "Perutaan…",
-      "cancelSuccess": "Ryhmän poisto peruttiin.",
+      "cancelSuccess": "Ajastettu poisto peruttiin.",
       "scheduledBadge": "Poistetaan {date}",
-      "readOnlyNotice": "Tämä ryhmä on vain luku -tilassa, koska se on ajastettu poistettavaksi."
+      "readOnlyNotice": "Muutokset on estetty, koska poistaminen on ajastettu.",
+      "friend": {
+        "bannerTitle": "Tämä ystävälasku on ajastettu poistettavaksi",
+        "bannerDescription": "{requester} ajasti tämän ystävälaskun poistettavaksi ajankohtaan {date}. Siihen asti voit yhä tarkastella sen tietoja ja viedä ne."
+      }
     },
     "sharedExpenseCard": {
       "title": "Jaa ystävien kanssa",
       "description": "Jaa yksi kulu useiden ystävien kesken."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} kutsui sinut jakamaan kuluja Spliit Cloudissa.",
+      "linkInvitationAlreadyMemberTitle": "Jaat jo yhteisiä kuluja {name}n kanssa",
+      "linkInvitationAlreadyMemberDescription": "Sinulla on jo ystävälasku {name}n kanssa. Kutsulinkkiä ei tarvita.",
+      "deletionCancelled": "Ystävälaskusi {name}n kanssa ajastettu poisto peruttiin.",
+      "deletionCancelledUnnamed": "Ystävälaskusi ajastettu poisto peruttiin.",
+      "deletionCompleted": "Ystävälaskusi {name}n kanssa poistettiin pysyvästi.",
+      "deletionCompletedUnnamed": "Ystävälaskusi poistettiin pysyvästi."
     }
   },
   "GroupForm": {
@@ -790,8 +816,8 @@
       "createDescription": "Saldot, summat ja velat lasketaan tässä valuutassa. Valitse se valuutta, jota kortit oikeasti veloittavat, yleensä kotivaluuttasi.",
       "editDescription": "Saldot, summat ja velat lasketaan tässä valuutassa. Tämän muuttaminen EI muunna jo syötettyjä kuluja, paitsi jos valuutalla on eri \"pienemmät yksiköt\" kuin nykyisellä (esim. vaihdettaessa Yhdysvaltain dollarista Japanin jeniin)",
       "customOption": "Mukautettu",
-      "lockedAfterExpenses": "Valuutta on lukittu, koska tällä ryhmällä on jo kuluja.",
-      "lockedRedirectDescription": "Tässä ryhmässä on jo kuluja, joten tasausvaluuttaa ei voi vaihtaa suoraan. Valitse valuutta avataksesi vaihtotyökalun — jokainen kulu muunnetaan rivikohtaisella esikatselulla.",
+      "lockedAfterExpenses": "Valuutta on lukittu, koska kuluja on jo lisätty.",
+      "lockedRedirectDescription": "Kuluja on jo lisätty, joten tasausvaluuttaa ei voi vaihtaa suoraan. Valitse valuutta avataksesi vaihtotyökalun — jokainen kulu muunnetaan rivikohtaisella esikatselulla.",
       "swapConfirmTitle": "Hylätäänkö tallentamattomat muutokset?",
       "swapConfirmDescription": "Sinulla on tallentamattomia muutoksia näissä asetuksissa. Jos jatkat vaihtotyökaluun, ne hylätään ja {code} esivalitaan uudeksi valuutaksi.",
       "swapConfirmContinue": "Jatka vaihtoon",
@@ -868,12 +894,18 @@
       "preview": "Kuitit valuutassa {entry} tasataan valuuttana {settlement}.",
       "showOption": "Kirjaatko kuluja toisessa valuutassa?"
     },
-    "pendingDeletionNotice": "Asetukset ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu.",
+    "pendingDeletionNotice": "Asetukset ovat vain luku -tilassa, koska poistaminen on ajastettu.",
     "SettlementViewField": {
       "label": "Oletustasausnäkymä",
       "description": "Valitse, mikä saldonäkymä avautuu oletuksena. Jäsenet voivat yhä vaihtaa näkymää jokaisella käynnillä.",
       "simplified": "Yksinkertaistettu",
       "direct": "Suora"
+    },
+    "friend": {
+      "title": "Ystävälaskun tiedot",
+      "informationLabel": "Tiedot",
+      "informationPlaceholder": "Mitkä tiedot ovat merkityksellisiä sinulle ja ystävällesi?",
+      "readOnlyNote": "Hyväksy kutsu muuttaaksesi ystävälaskun asetuksia."
     }
   },
   "ExpenseForm": {
@@ -1031,7 +1063,7 @@
         "replaceItemsHint": "Korvaa nykyiset rivit"
       }
     },
-    "conversionUnavailable": "Asettaaksesi eri valuutan kullekin kululle ja muuntaaksesi summia, valitse ei-mukautettu valuutta ryhmälle.",
+    "conversionUnavailable": "Asettaaksesi eri valuutan kullekin kululle ja muuntaaksesi summia, valitse ei-mukautettu tasausvaluutta.",
     "conversionRateField": {
       "useApi": "Käytä kursseja Frankfurterista",
       "useCustom": "Käytä mukautettua kurssia",
@@ -1242,7 +1274,7 @@
       "stopTracking": "Lopeta seuranta",
       "modified": "Muokattu",
       "loading": "Jaon esiasetuksia ladataan…",
-      "confirmSharedOverwrite": "Korvataanko tämä jaettu jakamisen esiasetus? Muut ryhmän jäsenet näkevät muutoksen.",
+      "confirmSharedOverwrite": "Korvataanko tämä jaettu jakamisen esiasetus? Muut jäsenet näkevät muutoksen.",
       "loadedLabel": "Esiasetus ladattu",
       "actions": "Esiasetuksen toiminnot",
       "payerDistribution": "Maksajien jako",
@@ -1346,12 +1378,12 @@
     "removedBadge": "Poistettu",
     "currencyDisplay": {
       "label": "Valuutta",
-      "group": "Ryhmän valuutta ({currency})",
+      "group": "Tasausvaluutta ({currency})",
       "original": "Alkuperäinen",
       "title": "Valitse, miten saldot näytetään",
       "groupDescription": "Muunna kaikki kulut valuutaksi {currency} yhtenäistä näkymää varten.",
       "originalDescription": "Pidä jokainen kulu siinä valuutassa, johon se on syötetty.",
-      "originalNote": "Tasausmaksut kirjataan yleensä ryhmän valuutassa. Tämä alkuperäisen valuutan näkymä on erillinen valuuttakohtainen kirjanpito, joten saldot voivat näyttää tasaamattomilta vaikka ryhmän valuutan suunnitelma olisi tasattu. Käytä tasaukseen ryhmän valuutan näkymää."
+      "originalNote": "Tasausmaksut kirjataan yleensä tasausvaluutassa. Tämä alkuperäisen valuutan näkymä on erillinen valuuttakohtainen kirjanpito, joten saldot voivat näyttää tasaamattomilta, vaikka tasausvaluutan suunnitelma olisi tasattu. Käytä tasaukseen tasausvaluutan näkymää."
     },
     "direction": {
       "toReceive": "Saatavaa",
@@ -1410,7 +1442,7 @@
     "Settlements": {
       "title": "Ehdotetut tasaukset",
       "description": "Näillä maksuilla voit tasata saldot mahdollisimman vähillä tilisiirroilla.",
-      "noSettlements": "Kaikkien ryhmän jäsenten saldot on tasattu 😁",
+      "noSettlements": "Kaikki saldot on tasattu 😁",
       "owes": "<strong>{from}</strong> maksaa henkilölle <strong>{to}</strong>",
       "markAsPaid": "Merkitse maksetuksi",
       "markAsPaidAria": "Merkitse {from}–{to}, {amount}, maksetuksi"
@@ -1438,10 +1470,9 @@
       "yourShare": "Osuutesi"
     },
     "Dashboard": {
-      "description": "Yleiskatsaus siihen, miten tämä ryhmä käyttää rahaa yhdessä.",
       "lifetime": "Kulutus koko ajalta",
       "selectedPeriod": "Valittu ajanjakso",
-      "lifetimeDescription": "Ryhmän koko historian ajalta",
+      "lifetimeDescription": "Koko historian ajalta",
       "expenseCount_one": "{count} kulu",
       "expenseCount_other": "{count} kulua",
       "spendingOverTime": "Kulutus ajan mittaan",
@@ -1453,13 +1484,13 @@
       "participants": "Osallistujien osuudet",
       "participantsDescription": "Miten kulut jaettiin",
       "emptyTitle": "Ei vielä näytettäviä kuluja",
-      "emptyDescription": "Lisää kulu, niin ryhmän kulutustarina alkaa muodostua.",
-      "error": "Ryhmän tilastoja ei voitu ladata.",
+      "emptyDescription": "Lisää kulu, niin kulutushistoria alkaa muodostua.",
       "granularity": {
         "DAY": "päivä",
         "WEEK": "viikko",
         "MONTH": "kuukausi"
       },
+      "description": "Katsaus siihen, miten kulutus kertyy.",
       "title": "Kulutustoiminta",
       "periods": {
         "LATEST_ACTIVITY": "Viimeisin toiminta",
@@ -1469,6 +1500,7 @@
         "YEAR": "1 v",
         "CUSTOM": "Mukautettu"
       },
+      "error": "Tilastoja ei voitu ladata.",
       "retry": "Yritä uudelleen",
       "customRange": {
         "from": "Alkaen",
@@ -1497,6 +1529,10 @@
       "earlierThisYear": "Tänä vuonna",
       "lastYear": "Viime vuonna",
       "older": "Vanhempi toiminta"
+    },
+    "friend": {
+      "description": "Yleisnäkymä tämän ystävälaskun kaikista tapahtumista.",
+      "noActivity": "Tässä ystävälaskussa ei ole vielä tapahtumia."
     }
   },
   "Information": {
@@ -2403,18 +2439,18 @@
       },
       "save": "Tallenna malli",
       "description": "Tallenna maksaja- ja osallistujaosuudet käytettäväksi uudelleen kuluja luodessa.",
-      "shared": "Jaettu ryhmän kanssa",
+      "shared": "Jaettu kaikkien kanssa",
       "personal": "Vain minä",
       "defaults": "Oletukset",
       "defaultsDescription": "Valitse uusiin kuluihin käytettävä yhteensopiva jako.",
       "paidBy": "Maksaja",
       "paidFor": "Maksetaan kohteelle",
-      "groupPaidBy": "Ryhmän maksaja",
-      "groupPaidFor": "Ryhmän jako",
+      "groupPaidBy": "Jaettu maksaja",
+      "groupPaidFor": "Jaettu jako",
       "myPaidBy": "Oma maksajani",
       "myPaidFor": "Oma jakoni",
       "noPreset": "Ei jakopohjaa",
-      "useGroupDefault": "Käytä ryhmän oletusta",
+      "useGroupDefault": "Käytä jaettua oletusta",
       "noPresetPersonal": "Ei jakopohjaa",
       "participants": "Osallistujat",
       "duplicate": "Monista esiasetus",
@@ -2424,12 +2460,12 @@
       "name": "Nimi",
       "actions": "Esiasetuksen toiminnot",
       "myDefault": "Oma oletus",
-      "groupDefault": "Ryhmän oletus",
+      "groupDefault": "Jaettu oletus",
       "setMyDefault": "Aseta omaksi oletukseksi",
-      "setGroupDefault": "Aseta ryhmän oletukseksi",
-      "clearGroupDefault": "Poista ryhmän oletus",
+      "setGroupDefault": "Aseta jaetuksi oletukseksi",
+      "clearGroupDefault": "Poista jaettu oletus",
       "mine": "Oma",
-      "group": "Ryhmä",
+      "group": "Jaettu",
       "resetDistribution": "Palauta jako",
       "selectNone": "Poista kaikki valinnat",
       "selectAll": "Valitse kaikki",
@@ -2439,7 +2475,7 @@
       "noPresetForPaidBy": "Ei henkilökohtaista Maksaja-esiasetusta",
       "noPresetForPaidFor": "Ei henkilökohtaista Maksetaan kohteelle -esiasetusta",
       "removeMyDefault": "Poista {name} omasta oletuksesta",
-      "removeGroupDefault": "Poista {name} ryhmän oletuksesta",
+      "removeGroupDefault": "Poista {name} jaetusta oletuksesta",
       "namePlaceholderAuto": "Luotu automaattisesti: {name}",
       "autoName": {
         "paidBySingle": "{name} maksaa",
@@ -2456,8 +2492,8 @@
         "paidByGroup": "{names} maksavat {value}",
         "paidForGroup": "{names} ovat velkaa {value}"
       },
-      "descriptionVisibility": "Ryhmälle jaetut esiasetukset näkyvät kaikille, mutta vain sinulle tarkoitetut esiasetukset pysyvät tilisi yksityisinä.",
-      "descriptionDefaults": "Aseta erilliset oletukset maksajalle ja osallistujille. Ylläpitäjät voivat valita ryhmän oletukset, ja omat oletuksesi ohittavat ne."
+      "descriptionVisibility": "Jaetut esiasetukset näkyvät kaikille, mutta vain minulle tarkoitetut esiasetukset pysyvät tilisi yksityisinä.",
+      "descriptionDefaults": "Aseta erilliset oletukset maksajalle ja osallistujille. Ylläpitäjät voivat valita jaetut oletukset, ja omat oletuksesi ohittavat ne."
     }
   },
   "AccountSettings": {
@@ -2975,7 +3011,7 @@
       "notInvolved": "Et ole osallisena"
     },
     "group": {
-      "updated": "{participant} päivitti ryhmän asetuksia",
+      "updated": "{participant} päivitti asetuksia",
       "archived": "{participant} arkistoi ryhmän",
       "unarchived": "{participant} palautti ryhmän arkistosta",
       "changedFields": {
@@ -3365,7 +3401,8 @@
         "deleteExpense": "Poista kulu <target>{name}</target> pysyvästi kirjoittamalla sen otsikko täsmälleen alla näytetyssä muodossa.",
         "deleteRecurringExpense": "Vahvista kohteen <target>{name}</target> poistaminen kirjoittamalla kulun otsikko täsmälleen alla näytetyssä muodossa.",
         "removeParticipant": "Poista <target>{name}</target> tästä ryhmästä kirjoittamalla nimi täsmälleen alla näytetyssä muodossa.",
-        "deleteAccount": "Poista tilisi pysyvästi kirjoittamalla <target>{name}</target> täsmälleen alla näytetyssä muodossa."
+        "deleteAccount": "Poista tilisi pysyvästi kirjoittamalla <target>{name}</target> täsmälleen alla näytetyssä muodossa.",
+        "deleteFriendLedger": "Poista ystävälaskusi käyttäjän <target>{name}</target> kanssa pysyvästi kirjoittamalla nimi täsmälleen alla näytetyssä muodossa."
       },
       "placeholder": "Kirjoita ”{name}” tähän",
       "mismatch": "Ei täsmää. Kirjoita {name} täsmälleen.",
@@ -3652,15 +3689,15 @@
     "history": "Ajanjaksohistoria",
     "historyDescription": "Aiemmat jaksot lasketaan uudelleen tämän budjetin nykyisellä rajalla ja rajauksella.",
     "noHistory": "Valmiita ajanjaksoja ei vielä ole.",
-    "deleteDescription": "Poista tämä budjetti ja sen hälytyshistoria pysyvästi. Ryhmän kulut säilyvät.",
     "empty": {
       "title": "Ei vielä budjetteja",
-      "description": "Luo yhteinen budjetti seurataksesi koko ryhmän tai valittujen osallistujien kulutusta."
+      "description": "Luo yhteinen budjetti seurataksesi kaikkien tai valittujen osallistujien kulutusta."
     },
+    "deleteDescription": "Poista tämä budjetti ja sen hälytyshistoria pysyvästi. Kuluihin tämä ei vaikuta.",
     "validation": "Täytä kaikki budjetin pakolliset kentät.",
     "form": {
       "description": "Aseta raja, ajanjakso, kategoriat ja osallistujat, joita tämä budjetti seuraa.",
-      "notAllowed": "Vain ryhmän ylläpitäjät voivat hallinnoida budjetteja.",
+      "notAllowed": "Vain ylläpitäjät voivat hallinnoida budjetteja.",
       "name": "Budjetin nimi",
       "namePlaceholder": "Esimerkiksi kotitalouden ruokaostokset",
       "amount": "Summa",
@@ -3682,7 +3719,7 @@
       "overlapHint": "Kulu voi kuulua useaan budjettiin, jos niiden rajaukset ovat päällekkäisiä.",
       "notificationRecipients": "Ilmoitukset lähetetään osallistujien piiriin kuuluville tilijäsenille, jotka ovat ottaneet budjetti-ilmoitukset käyttöön.",
       "allSubcategories": "kaikki alakategoriat",
-      "pendingDeletion": "Budjetit ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu."
+      "pendingDeletion": "Budjetit ovat vain luku -tilassa, koska poistaminen on ajastettu."
     },
     "period": {
       "weekly": "Viikoittain",
@@ -3789,7 +3826,8 @@
     "itemsTotalNote": "Kulun summaksi asetetaan tuotteiden summa.",
     "sourceOfTruth": "Mikä summa on oikein?",
     "useExpenseTotal": "Kuitin loppusumma {total}",
-    "useItemsTotal": "Tuotteiden summa {items}"
+    "useItemsTotal": "Tuotteiden summa {items}",
+    "friendLedgerLabel": "Ystävälasku"
   },
   "Feedback": {
     "navigationLabel": "Palaute",
@@ -4109,7 +4147,6 @@
       "description": "Tuo useita kuluja pankki-, luottokortti- tai muusta CSV/TSV-viennistä tähän ryhmään. Mitään ei tallenneta ennen kuin vahvistat tuonnin.",
       "start": "Aloita tuonti",
       "archivedNotice": "Tämä ryhmä on arkistoitu.",
-      "readOnlyNotice": "Vain aktiiviset ryhmän jäsenet voivat tuoda kuluja.",
       "steps": {
         "choose": {
           "title": "Valitse tiedosto",
@@ -4123,7 +4160,8 @@
           "title": "Tarkista ja tuo",
           "detail": "Tarkista kaksoiskappaleet ja vahvista tuonti."
         }
-      }
+      },
+      "readOnlyNotice": "Vain aktiiviset jäsenet voivat tuoda kuluja."
     },
     "categorize": {
       "title": "Luokittele kulut",
@@ -4136,7 +4174,7 @@
         },
         "calibrate": {
           "title": "Tarkista pieniä otoksia",
-          "detail": "Korjaa ehdotuksia, jotta seuraava kierros oppii ryhmäsi kategoriat."
+          "detail": "Korjaa ehdotuksia, jotta seuraava kierros oppii kategoriasi."
         },
         "review": {
           "title": "Tarkista jokainen kulu",
@@ -4149,7 +4187,7 @@
       }
     },
     "swap": {
-      "title": "Vaihda ryhmän valuutta",
+      "title": "Vaihda tasausvaluutta",
       "description": "Vaihda tasausvaluutta kulujen kirjaamisen jälkeen. Jokainen kulu muunnetaan ja esikatsellaan riveittäin ennen kuin mikään muuttuu.",
       "start": "Vaihda valuutta",
       "steps": {
@@ -4170,6 +4208,10 @@
           "detail": "Valitse uusi tasausvaluutta."
         }
       }
+    },
+    "friend": {
+      "description": "Tämän ystävälaskun joukkotoiminnot ja apuohjelmat.",
+      "importDescription": "Tuo useita kuluja pankin, luottokortin tai muun CSV/TSV-viennin tiedostosta tähän ystävälaskuun. Mitään ei tallenneta ennen kuin vahvistat tuonnin."
     }
   },
   "ExpenseImport": {
@@ -4178,11 +4220,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Vaihtokurssi puuttuu välille {base}→{target} päivälle {date} yrityksistä huolimatta ({upstream}). Mitään ei tuotu; yritä minuutin kuluttua uudelleen.",
       "IMPORT_GROUP_ARCHIVED": "Tämä ryhmä on arkistoitu",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Tämä ryhmä on arkistoitu eikä voi vastaanottaa tuonteja",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Ryhmän valuutta vaihtui tuonnin valmistelun aikana. Yritä uudelleen.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Tasausvaluutta vaihtui tuonnin valmistelun aikana. Yritä uudelleen.",
       "IMPORT_GROUP_NOT_FOUND": "Ryhmää ei löytynyt",
       "IMPORT_INVALID_PARTICIPANT": "Virheellinen osallistujan tunniste: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Rivi {rowNumber}: nimikkeiden summat ylittävät kulun kokonaissumman",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Kulujen tiedostotuonti edellyttää ryhmälle ISO-valuuttakoodia",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Kulujen tiedostotuonti edellyttää ISO-valuuttakoodia",
       "IMPORT_NO_ROWS_SELECTED": "Valitse vähintään yksi kulurivi",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Jakorivien kokonaismäärä kaikilla riveillä ylittää 200_000 rajan"
     },
@@ -4191,7 +4233,7 @@
       "distributionPaidFor": "Maksettu puolesta",
       "equalShare": "Yhtä suuri osuus",
       "paidByDescription": "Valitse yksi maksaja tai suhteellinen jakauma, joka voidaan kopioida joka riville.",
-      "paidByFootnote": "Ryhmän valuutta: {currencyCode}. Näitä suhteellisia oletuksia käytetään jokaiseen luotavaan kuluun.",
+      "paidByFootnote": "Tasausvaluutta: {currencyCode}. Näitä suhteellisia oletuksia käytetään jokaiseen luotavaan kuluun.",
       "paidByTitle": "Maksanut",
       "paidForDescription": "Valitse osallistujat ja suhteellinen jako. Kiinteät summat ja nimikkeittäinen erittely ovat käytettävissä yksittäistä kulua muokatessa.",
       "paidForTitle": "Maksettu puolesta",
@@ -4619,7 +4661,7 @@
       "chooseAnotherFile": "Valitse toinen tiedosto",
       "chooseMatchingExpenses": "Valitse vastaavat kulut",
       "continueToMapping": "Jatka yhdistämiseen",
-      "currencyRequiredDescription": "Valitse tälle ryhmälle ISO-valuutta ennen kulujen tuontia.",
+      "currencyRequiredDescription": "Valitse ISO-valuutta ennen kulujen tuontia.",
       "currencyRequiredTitle": "Valuutta vaaditaan",
       "delimiterDetectedAs": "(tunnistettiin: {name})",
       "delimiterLabel": "Erotin",
@@ -4631,7 +4673,7 @@
       "desktopRecommendedTitle": "Työpöytä suositeltu",
       "detectedSuffix": " (tunnistettu)",
       "dismissDesktopRecommendation": "Ohita työpöytäsuositus",
-      "doneCardDescription": "Erä on ryhmän tapahtumavirrassa ja jokaista kulua voi muokata normaalisti.",
+      "doneCardDescription": "Erä on tapahtumavirrassa ja jokaista kulua voi muokata normaalisti.",
       "draftUnavailableDescription": "Tuotujen rivien muokkaukset säilyvät vain muistissa. Jatka valitsemalla lähdetiedosto uudelleen.",
       "draftUnavailableTitle": "Luonnos ei ole enää saatavilla",
       "dropFile": "Pudota vientitiedosto tähän tai napsauta valitaksesi tiedoston",
@@ -4658,8 +4700,8 @@
       "filterErrors": "Virheet ({count})",
       "filterReady": "Valmiit ({count})",
       "filterWarnings": "Varoitukset ({count})",
-      "groupUnavailableFallback": "Ryhmää ei voitu ladata.",
-      "groupUnavailableTitle": "Ryhmä ei saatavilla",
+      "groupUnavailableFallback": "Tilikirjaa ei voitu ladata.",
+      "groupUnavailableTitle": "Tilikirja ei ole saatavilla",
       "headerRowLabel": "Otsikkorivi",
       "importAnotherFile": "Tuo toinen tiedosto",
       "importAnyway": "Tuo silti",
@@ -4676,14 +4718,14 @@
       "leaveAndDiscard": "Poistu ja hylkää",
       "leaveImportDescription": "Tiedosto ja kaikki yhdistetyt kululuonnokset säilyvät vain muistissa ja menetetään.",
       "leaveImportTitle": "Poistutaanko tästä tuonnista?",
-      "loadingGroup": "Ladataan ryhmää …",
+      "loadingGroup": "Ladataan tilikirjaa…",
       "mappingFailed": "Yhdistämistä ei voitu arvioida.",
       "mappingPreviewFailed": "Yhdistämisen esikatselua ei voitu arvioida.",
       "mappingPreviewRetryHint": "Palaa tiedostovaiheeseen ja valmistele yhdistämiset uudelleen.",
       "matchingExpensesNotice_one": "{count} kululla on vastaavia tai samankaltaisia otsikoita.",
       "matchingExpensesNotice_other": "{count} kululla on vastaavia tai samankaltaisia otsikoita.",
       "noValidExpenses": "Kelvollisia kuluja ei syntynyt. Tarkista kenttien yhdistämiset.",
-      "notMemberMessage": "Vain aktiiviset ryhmän jäsenet voivat tuoda kuluja.",
+      "notMemberMessage": "Vain aktiiviset jäsenet voivat tuoda kuluja.",
       "optionalMappingsDescription": "Kategorian lähde, muistiinpanot, tapahtumatunniste ja tili",
       "optionalMappingsTitle": "Valinnaiset kenttäyhdistämiset",
       "parsingFile": "Jäsennetään tiedostoa …",
@@ -4699,7 +4741,7 @@
       "selectExpense": "Valitse vähintään yksi kelvollinen kulu.",
       "similarTitle": "Samankaltainen otsikko",
       "stayHere": "Pysy tässä",
-      "stepDoneDescription": "Valitut kulut lisättiin ryhmään.",
+      "stepDoneDescription": "Valitut kulut tuotiin.",
       "stepDoneTitle": "Tuonti valmis",
       "stepFileDescription": "Valitse pankkivienti ja vahvista, että sen sarakkeet jäsennetään oikein.",
       "stepFileTitle": "Valitse tiedosto",
@@ -4874,7 +4916,7 @@
     "attachmentsNeedConnection": "Yhdistä nähdäksesi liitteet",
     "needsConnection": "Tämä toiminto tarvitsee yhteyden",
     "expenseMissing": "Tämä kulu ei ole juuri nyt saatavilla. Yhdistä uudelleen ladataksesi sen.",
-    "groupMissing": "Tämä ryhmä ei ole juuri nyt saatavilla. Yhdistä uudelleen ladataksesi sen.",
+    "groupMissing": "Tämä tilikirja ei ole juuri nyt saatavilla. Yhdistä uudelleen ladataksesi sen.",
     "balancesStale": "Saldot voivat olla vanhentuneita.",
     "dataUnavailable": "Osa tiedoista ei ole saatavilla. Yhdistä uudelleen ladataksesi ne.",
     "dataStale": "Osa tiedoista voi olla vanhentuneita."
@@ -5039,14 +5081,13 @@
     "title": "Sovelluspäivitys saatavilla"
   },
   "Swap": {
-    "title": "Vaihda ryhmän valuutta",
-    "description": "Muunna jokainen kulu uuteen tasausvaluuttaan ja käännä sitten ryhmän tilikirja. Mikään ei muutu ennen kuin vahvistat esikatselun.",
-    "groupUnavailable": "Ryhmää ei voitu ladata.",
+    "title": "Vaihda tasausvaluutta",
+    "description": "Muunna jokainen kulu uuteen tasausvaluuttaan ja vaihda sitten siihen. Mikään ei muutu ennen kuin vahvistat esikatselun.",
+    "groupUnavailable": "Tilikirjaa ei voitu ladata.",
     "backToTools": "Takaisin Työkaluihin",
     "backToGroup": "Takaisin ryhmään",
     "continue": "Jatka",
     "retry": "Yritä uudelleen",
-    "offlineNotice": "Yhdistä uudelleen vaihtaaksesi ryhmän valuutan.",
     "confirmCta": "Jatka vahvistukseen",
     "confirm": {
       "title": "Vahvista valuutanvaihto",
@@ -5087,7 +5128,7 @@
       "filterLabel": "Suodata esikatselua tuloksen mukaan",
       "showingXofY": "Näytetään {filtered} / {count}",
       "noRows": "Yksikään kulu ei vastaa nykyisiä suodattimia.",
-      "truncated": "Suuri ryhmä: esikatselu näyttää ensimmäiset {shown} {count} kulusta. Vain ryhmät, joissa on enintään 5000 kulua, voidaan vaihtaa.",
+      "truncated": "Suuri esikatselu: näytetään ensimmäiset {shown} {count} kulusta. Vain tilikirjat, joissa on enintään 5000 kulua, voidaan vaihtaa.",
       "loadingWithCount": "Haetaan kursseja ja valmistellaan {count} kulua …",
       "loadingMore": "Ladataan lisää kuluja … {loaded} / {count}",
       "becomesLabel": "Muuttuu",
@@ -5116,15 +5157,16 @@
       "exact-to-custom": "Tämä kulu käytti tarkkaa summaa, joten se muunnetaan mukautetulla kurssilla.",
       "fixed-fallback": "Muunnettu kiinteällä muunnolla – markkinakurssia ei ollut saatavilla."
     },
+    "offlineNotice": "Yhdistä uudelleen vaihtaaksesi tasausvaluutan.",
     "archivedNotice": "Tämä ryhmä on arkistoitu. Palauta se arkistosta vaihtaaksesi valuuttaa.",
-    "customLedgerNotice": "Tämä ryhmä käyttää mukautettua valuuttakoodia, joten automaattiset kurssit eivät ole käytettävissä.",
+    "customLedgerNotice": "Tämä tilikirja käyttää mukautettua valuuttakoodia, joten automaattiset kurssit eivät ole käytettävissä.",
     "target": {
       "title": "Uusi valuutta",
-      "description": "Valitse valuutta, jossa ryhmä jatkossa tasataan.",
+      "description": "Valitse valuutta, jossa jatkossa tasataan.",
       "label": "Uusi tasausvaluutta",
       "sameAsCurrent": "Valitse valuutta, joka eroaa nykyisestä.",
-      "intro": "Vaihto muuntaa jokaisen kulun uuteen valuuttaan ja kääntää sitten ryhmän tilikirjan. Saldot, summat ja velat lasketaan siitä lähtien uudessa valuutassa. Tätä ei voi peruuttaa.",
-      "currentLabel": "Nykyinen ryhmän valuutta",
+      "intro": "Vaihto muuntaa jokaisen kulun uuteen valuuttaan ja vaihtaa tasausvaluutan. Saldot, summat ja se, kuka on velkaa kenelle, lasketaan siitä lähtien uudessa valuutassa. Tätä ei voi peruuttaa.",
+      "currentLabel": "Nykyinen tasausvaluutta",
       "currentHint": "Saldot, summat ja velat lasketaan tänään valuutassa {current}.",
       "targetHint": "Jokainen {from}-summa muuttuu muotoon {name} ({to}) seuraavassa vaiheessa valitsemillasi kursseilla. Uudet kulut käyttävät oletuksena valuuttaa {to}.",
       "placeholder": "Valitse valuutta"
@@ -5146,10 +5188,14 @@
     },
     "progressAriaLabel": "Vaihdon edistyminen",
     "entryNotice": {
-      "title": "Jatkoa ryhmän asetuksista",
-      "body": "Valitsit uudeksi tasausvaluutaksi valuutan {to} ({name}). Suora vaihto ei ole mahdollinen, koska tässä ryhmässä on jo kuluja — etene alla olevien vaiheiden läpi, niin jokainen kulu muunnetaan rivikohtaisella esikatselulla ennen kuin mitään tallennetaan."
+      "title": "Jatkoa asetuksista",
+      "body": "Valitsit uudeksi tasausvaluutaksi valuutan {to} ({name}). Suora vaihto ei ole mahdollinen, koska kuluja on jo lisätty — etene alla olevien vaiheiden läpi, niin jokainen kulu muunnetaan rivikohtaisella esikatselulla ennen kuin mitään tallennetaan."
     },
-    "adminOnlyNotice": "Vain ylläpitäjät voivat vaihtaa ryhmän valuuttaa — pyydä ylläpitäjää tekemään se Työkaluissa."
+    "adminOnlyNotice": "Vain ylläpitäjät voivat vaihtaa tasausvaluuttaa — pyydä ylläpitäjää tekemään se Työkaluissa.",
+    "friend": {
+      "backToGroup": "Takaisin ystävälaskuun",
+      "doneBackToGroup": "Takaisin ystävälaskuun"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Valitse, miten valittu tiedosto muutetaan kuluksi.",

@@ -92,6 +92,7 @@ export function CurrencySwapPage() {
   const groupContext = useCurrentGroupOrNull()
   const { group, groupId, displayName, currentMember } = groupContext ?? {}
   const resolvedGroupId = groupId ?? ''
+  const isFriendLedger = group?.groupType === 'FRIEND'
   const isOnline = useOnlineStatus()
   const oldCode = group?.currencyCode ?? null
   const { target: entryTarget } = swapRouteApi.useSearch()
@@ -466,13 +467,15 @@ export function CurrencySwapPage() {
             nativeButton={false}
             render={
               <Link
-                to="/groups/$groupId/tools"
+                to={
+                  isFriendLedger ? '/groups/$groupId' : '/groups/$groupId/tools'
+                }
                 params={{ groupId: resolvedGroupId }}
               />
             }
           >
             <ArrowLeft className="me-2 size-4 rtl:rotate-180" />
-            {t('backToTools')}
+            {t(isFriendLedger ? 'friend.backToGroup' : 'backToTools')}
           </Button>
         </div>
         <Card>
@@ -501,13 +504,15 @@ export function CurrencySwapPage() {
           nativeButton={false}
           render={
             <Link
-              to="/groups/$groupId/tools"
+              to={
+                isFriendLedger ? '/groups/$groupId' : '/groups/$groupId/tools'
+              }
               params={{ groupId: resolvedGroupId }}
             />
           }
         >
           <ArrowLeft className="me-2 size-4 rtl:rotate-180" />
-          {t('backToTools')}
+          {t(isFriendLedger ? 'friend.backToGroup' : 'backToTools')}
         </Button>
         <div className="mt-2">
           <WizardStepHeader
@@ -1152,7 +1157,11 @@ export function CurrencySwapPage() {
                   />
                 }
               >
-                {t('done.backToGroup')}
+                {t(
+                  isFriendLedger
+                    ? 'friend.doneBackToGroup'
+                    : 'done.backToGroup',
+                )}
               </Button>
               <Button
                 variant="ghost"

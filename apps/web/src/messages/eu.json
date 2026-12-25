@@ -204,7 +204,7 @@
     "exportPdfSuccess": "PDF txostena deskargatu da.",
     "exportPdfRetryBounds": "Saiatu berriro",
     "exportBundleTitle": "Spliit Cloud babes-paketea",
-    "exportBundlePurpose": "Taldearen datu eramangarriak gastu, ezarpen eta erantsitako dokumentuekin.",
+    "exportBundlePurpose": "Datu eramangarriak gastu, ezarpen eta erantsitako dokumentuekin.",
     "exportBundleAction": "Sorta deskargatu",
     "globalArchived": "artxibatua",
     "globalHidden": "ezkutukoa",
@@ -212,7 +212,11 @@
     "globalIncludeArchivedScopeNote": "Talde bakar bat ere hautatuta ez dagoenean bakarrik aplikatzen da.",
     "hiddenExpensesShowLess": "Erakutsi gutxiago",
     "hiddenExpenses_one": "Parte hartzen ez duzun {count} gastu ezkutu",
-    "hiddenExpenses_other": "Parte hartzen ez dituzun {count} gastu ezkutu"
+    "hiddenExpenses_other": "Parte hartzen ez dituzun {count} gastu ezkutu",
+    "friend": {
+      "description": "Hemen lagun-liburu honetako gastuak aurkituko dituzu.",
+      "noExpenses": "Lagun-liburu honek oraindik ez du gasturik."
+    }
   },
   "ExpenseCard": {
     "paidBy": "<strong>{paidBy}</strong>(e)k ordaindua · <paidFor></paidFor> hauen artean banatuta",
@@ -242,7 +246,7 @@
     "loadingRecent": "Azken taldeak kargatzen…",
     "starred": "Gogoko",
     "archived": "Gordetako taldeak",
-    "backToGroups": "Itzuli taldeetara",
+    "backToGroups": "Itzuli hasierara",
     "removeRecent": "Kendu azken taldeetatik",
     "RecentRemovedToast": {
       "title": "Taldea ezabatu da",
@@ -287,7 +291,7 @@
     "bannerArchived": "Talde hau artxibatuta dago. Ezin da gastu berririk gehitu.",
     "bannerUnarchive": "Desartxibatu",
     "bannerUnarchiveSuccess": "Taldea desartxibatu da.",
-    "invitationBannerTitle": "Talde honetara gonbidatu zaituzte",
+    "invitationBannerTitle": "Gonbidatu zaituzte",
     "invitationBannerDescription": "Onartu kide gisa sartzeko, edo ukatu gonbidapena baztertzeko.",
     "invitationAccept": "Onartu",
     "invitationDecline": "Ukatu",
@@ -298,7 +302,7 @@
     "pendingInviteeSettingsTitle": "Taldearen ezarpenak blokeatuta daude",
     "pendingInviteeSettingsDescription": "Gonbidapena onartu behar duzu taldearen ezarpenak aldatu edo kideak gonbidatu aurretik.",
     "pendingInviteeExpenseTitle": "Gastuak irakurtzeko soilik dira",
-    "pendingInviteeExpenseDescription": "Onartu goiko gonbidapena gastuak gehitzen edo editatzen hasteko. Bitartean, taldearen existitzen diren datuak ikusgai daude baina ezin dira aldatu.",
+    "pendingInviteeExpenseDescription": "Onartu goiko gonbidapena gastuak gehitzen edo editatzen hasteko. Bitartean, dauden datuak ikusgai daude baina ezin dira aldatu.",
     "archivedReadOnly": "Talde hau artxibatuta dago. Ezin da gastu berririk gehitu edo aldatu.",
     "backToExpenses": "Itzuli gastuetara",
     "Unauthorized": {
@@ -691,9 +695,9 @@
           "invitations": "Zain dauden gonbidapenak",
           "receipts": "Igotako ordainagiri-fitxategiak"
         },
-        "outstandingDebts": "Talde hau ezabatzeak ez ditu zor pendienteak kitatzen.",
+        "outstandingDebts": "Ezabatzeak ez ditu zor pendienteak kitatzen.",
         "notificationInfo": "Egiaztatutako helbide elektronikoa duten kideei helbide elektronikoz jakinaraziko zaie.",
-        "exportInfo": "Bitartean, kideek taldearen datuak esportatu ditzakete Ezarpenetatik.",
+        "exportInfo": "Bitartean, kideek datuak esportatu ditzakete Ezarpenetatik.",
         "scheduling": "Programatzen…"
       },
       "error": {
@@ -701,7 +705,16 @@
       },
       "toast": {
         "deleted": "Taldea ezabatu da.",
-        "scheduled": "Taldea zazpi egun barru ezabatzeko programatu da."
+        "scheduled": "Zazpi egun barru ezabatzeko programatu da."
+      },
+      "friend": {
+        "sectionTitle": "Ezabatu lagun-liburua",
+        "sectionDescription": "Lagun-liburu hau irakurtzeko soilik izango da zazpi egunez, behin betiko ezabatu aurretik. Zuetako edozeinek bertan behera utzi dezake bitarte horretan.",
+        "button": "Ezabatu lagun-liburua",
+        "dialog": {
+          "title": "Lagun-liburu hau ezabatzeko programatu?",
+          "description": "{name}-(r)ekin duzun lagun-liburua irakurtzeko soilik izango da, eta zazpi egun barru behin betiko ezabatuko da. Zuetako edozeinek ezabaketa bertan behera utzi dezake hori gertatu aurretik."
+        }
       }
     },
     "createGroupCard": {
@@ -723,7 +736,7 @@
       "title": "Jarraitu lagun batekin izandako gastuak"
     },
     "importGroup": "Inportatu taldea",
-    "exportDescription": "Deskargatu taldeko gastuak PDF txosten, CSV kalkulu-orri edo JSON babeskopia gisa.",
+    "exportDescription": "Inprimatu gastuak PDF txosten gisa edo deskargatu CSV edo JSON gisa.",
     "allExpenses": "Gastu guztiak",
     "viewOnlyBannerTitle": "Ikusteko soilik sarbidea",
     "viewOnlyBannerDescription": "Talde hau arakatu dezakezu, baina ezin duzu ezer gehitu, editatu, ezabatu edo iruzkinik egin, ezta saldoak kitatu edo datuak deskargatu ere.",
@@ -748,7 +761,7 @@
       "openSettings": "Ireki taldearen ezarpenak",
       "notNow": "Orain ez"
     },
-    "groupTabsHint": "Taldeko fitxak berrantolatu edo erabiltzen ez dituzunak ezkutatu nahi dituzu?",
+    "groupTabsHint": "Fitxak berrantolatu edo erabiltzen ez dituzunak ezkutatu nahi dituzu?",
     "groupTabsHintLink": "Pertsonalizatu fitxak kontuaren ezarpenetan",
     "linkInvitationFullTitle": "Gonbidapen-esteka hau beteta dago",
     "linkInvitationFullDescription": "Esteka honetako leku guztiak erabili dira. Eskatu taldeko kide bati berri bat partekatzeko.",
@@ -761,13 +774,26 @@
       "unknownRequester": "Administratzaile bat",
       "cancel": "Utzi bertan behera ezabaketa",
       "cancelling": "Bertan behera uzten…",
-      "cancelSuccess": "Taldearen ezabaketa bertan behera utzi da.",
+      "cancelSuccess": "Programatutako ezabaketa bertan behera utzi da.",
       "scheduledBadge": "Ezabaketa: {date}",
-      "readOnlyNotice": "Talde hau irakurtzeko soilik dago ezabatzeko programatuta dagoelako."
+      "readOnlyNotice": "Aldaketak desaktibatuta daude ezabaketa programatuta dagoelako.",
+      "friend": {
+        "bannerTitle": "Lagun-liburu hau ezabatzeko programatuta dago",
+        "bannerDescription": "Lagun-liburu hau {date} ezabatzeko programatuta dago. Eskatzailea: {requester}. Bitartean, oraindik haren datuak ikusi eta esportatu ditzakezu."
+      }
     },
     "sharedExpenseCard": {
       "title": "Zatitu gastuak lagunekin",
       "description": "Zatitu gastu bat hainbat lagunen artean."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter}-k Spliit Cloud-en gastuak partekatzera gonbidatu zaitu.",
+      "linkInvitationAlreadyMemberTitle": "Dagoeneko {name}-(r)ekin gastuak partekatzen dituzu.",
+      "linkInvitationAlreadyMemberDescription": "Dagoeneko baduzu lagun-liburu bat {name}-(r)ekin. Ez da gonbidapen-estekarik behar.",
+      "deletionCancelled": "{name}-(r)ekin duzun lagun-liburuaren ezabaketa programatua bertan behera utzi da.",
+      "deletionCancelledUnnamed": "Zure lagun-liburuaren ezabaketa programatua bertan behera utzi da.",
+      "deletionCompleted": "{name}-(r)ekin duzun lagun-liburua behin betiko ezabatu da.",
+      "deletionCompletedUnnamed": "Zure lagun-liburua behin betiko ezabatu da."
     }
   },
   "GroupForm": {
@@ -791,8 +817,8 @@
       "createDescription": "Saldoak, totalak eta nork nori zor dion moneta honetan kalkulatzen dira. Aukeratu txartelek benetan kobratzen duten moneta, normalean zure ohiko moneta.",
       "editDescription": "Saldoak, totalak eta nork nori zor dion moneta honetan kalkulatzen dira. Hori aldatuz gero, EZ dira bihurtuko lehendik sartutako gastuak, dibisak egungoaren \"unitate txiki\" desberdinak dituenean izan ezik (adib. AEBko dolarretik Japoniako yenera aldatuz)",
       "customOption": "Pertsonalizatua",
-      "lockedAfterExpenses": "Moneta blokeatuta dago talde honek jada gastuak dituelako.",
-      "lockedRedirectDescription": "Talde honek jada gastuak ditu, beraz zor-kitapenaren moneta ezin da zuzenean aldatu. Aukeratu moneta bat trukatzeko tresna irekitzeko — gastu bakoitza gastuz gastuko aurrebista batekin bihurtuko da.",
+      "lockedAfterExpenses": "Moneta blokeatuta dago jada gastuak daudelako.",
+      "lockedRedirectDescription": "Jada gastuak daude, beraz zor-kitapeneko moneta ezin da zuzenean aldatu. Aukeratu moneta bat trukatzeko tresna irekitzeko — gastu bakoitza gastuz gastuko aurrebista batekin bihurtuko da.",
       "swapConfirmTitle": "Baztertu gorde gabeko aldaketak?",
       "swapConfirmDescription": "Ezarpen hauetan gorde gabeko aldaketak dituzu. Trukatzeko tresnara jarraitzen baduzu, baztertu egingo dira eta {code} aldez aurretik hautatuko da moneta berri gisa.",
       "swapConfirmContinue": "Jarraitu truketzera",
@@ -873,12 +899,18 @@
       "preview": "Ordainagiriak {entry} monetan sartzen dira eta {settlement} monetan kitatzen dira.",
       "showOption": "Gastuak beste moneta batean sartzen?"
     },
-    "pendingDeletionNotice": "Ezarpenak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako.",
+    "pendingDeletionNotice": "Ezarpenak irakurtzeko soilik dira, ezabaketa programatuta dagoelako.",
     "SettlementViewField": {
       "label": "Zor-kitapenaren ikuspegi lehenetsia",
       "description": "Aukeratu zein saldo-ikuspegi irekiko den lehenespenez. Kideek ikuspegia aldatu dezakete bisita bakoitzean.",
       "simplified": "Sinplifikatua",
       "direct": "Zuzena"
+    },
+    "friend": {
+      "title": "Lagun-liburuaren informazioa",
+      "informationLabel": "Informazioa",
+      "informationPlaceholder": "Zer informazio da garrantzitsua zuretzat eta zure lagunarentzat?",
+      "readOnlyNote": "Onartu gonbidapena lagun-liburuaren ezarpenak aldatzeko."
     }
   },
   "ExpenseForm": {
@@ -1036,7 +1068,7 @@
         "replaceItemsHint": "Ordezkatu uneko elementuak"
       }
     },
-    "conversionUnavailable": "Gastu bakoitzeko moneta bat ezartzeko eta zenbatekoak bihurtzeko, hautatu taldearentzako moneta ez-pertsonalizatu bat.",
+    "conversionUnavailable": "Gastu bakoitzeko moneta bat ezartzeko eta zenbatekoak bihurtzeko, hautatu zor-kitapeneko moneta ez-pertsonalizatu bat.",
     "conversionRateField": {
       "useApi": "Erabili Frankfurter-en tasak",
       "useCustom": "Erabili tasa pertsonalizatua",
@@ -1248,7 +1280,7 @@
       "stopTracking": "Utzi jarraitzeari",
       "modified": "Aldatuta",
       "loading": "Banaketa-aurrezarpenak kargatzen…",
-      "confirmSharedOverwrite": "Partekatutako zatiketa-aurrezarpen hau gainidatzi? Taldeko gainerako kideek aldaketa ikusiko dute.",
+      "confirmSharedOverwrite": "Partekatutako zatiketa-aurrezarpen hau gainidatzi? Gainerako kideek aldaketa ikusiko dute.",
       "loadedLabel": "Aurrezarpena kargatuta",
       "actions": "Aurrezarpenaren ekintzak",
       "payerDistribution": "Ordaintzaileen banaketa",
@@ -1352,12 +1384,12 @@
     "removedBadge": "Kenduta",
     "currencyDisplay": {
       "label": "Moneta",
-      "group": "Taldearen moneta ({currency})",
+      "group": "Zor-kitapeneko moneta ({currency})",
       "original": "Jatorrizkoa",
       "title": "Aukeratu nola ikusi saldoak",
       "groupDescription": "Bihurtu gastu guztiak {currency} monetan ikuspegi bakarra lortzeko.",
       "originalDescription": "Mantendu gastu bakoitza sartu zen monetan.",
-      "originalNote": "Zor-kitapeneko ordainketak normalean taldearen monetan erregistratzen dira. Jatorrizko monetako ikuspegi hau moneta bakoitzeko liburu bereizia da, beraz saldoak kitatu gabe ager daitezke hemen taldearen monetako plana kitatuta egon arren. Kitatzerakoan, hobe da taldearen monetako ikuspegia erabiltzea."
+      "originalNote": "Zor-kitapeneko ordainketak normalean zor-kitapeneko monetan erregistratzen dira. Jatorrizko monetako ikuspegi hau moneta bakoitzeko liburu bereizia da, beraz saldoak kitatu gabe ager daitezke hemen zor-kitapeneko monetako plana kitatuta egon arren. Kitatzerakoan, hobe da zor-kitapeneko monetako ikuspegia erabiltzea."
     },
     "direction": {
       "toReceive": "Jasotzeko",
@@ -1416,7 +1448,7 @@
     "Settlements": {
       "title": "Iradokitako zor-kitapenak",
       "description": "Erabili ordainketa hauek saldoak ahalik eta transferentzia gutxienekin kitatzeko.",
-      "noSettlements": "Taldeko kide guztien saldoak kitatuta daude 😁",
+      "noSettlements": "Guztien saldoak kitatuta daude 😁",
       "owes": "<strong>{from}</strong>(e)k <strong>{to}</strong>(r)i zor dio",
       "markAsPaid": "Markatu ordainduta gisa",
       "markAsPaidAria": "Markatu {amount}-ko ordainketa ({from} → {to}) ordainduta gisa"
@@ -1444,10 +1476,9 @@
       "yourShare": "Zure parte osoa"
     },
     "Dashboard": {
-      "description": "Talde honek elkarrekin nola gastatzen duenaren laburpena.",
       "lifetime": "Bizitza osoko gastua",
       "selectedPeriod": "Hautatutako aldia",
-      "lifetimeDescription": "Taldearen historia osoan zehar",
+      "lifetimeDescription": "Historia osoan zehar",
       "expenseCount_one": "{count} gastu",
       "expenseCount_many": "{count} gastu",
       "expenseCount_other": "{count} gastu",
@@ -1460,13 +1491,13 @@
       "participants": "Parte-hartzaileen zatiak",
       "participantsDescription": "Gastua nola banatu den",
       "emptyTitle": "Oraindik ez dago erakusteko gasturik",
-      "emptyDescription": "Gehitu gastu bat talde honen gastuen historia eraikitzen hasteko.",
-      "error": "Ezin izan dira taldearen estatistikak kargatu.",
+      "emptyDescription": "Gehitu gastu bat gastuen historia eraikitzen hasteko.",
       "granularity": {
         "DAY": "egun",
         "WEEK": "aste",
         "MONTH": "hilabete"
       },
+      "description": "Gastuak nola batzen diren ikusteko laburpena.",
       "title": "Gastuen jarduera",
       "periods": {
         "LATEST_ACTIVITY": "Azken jarduera",
@@ -1476,6 +1507,7 @@
         "YEAR": "1U",
         "CUSTOM": "Pertsonalizatua"
       },
+      "error": "Ezin izan dira estatistikak kargatu.",
       "retry": "Saiatu berriro",
       "customRange": {
         "from": "Noiztik",
@@ -1504,6 +1536,10 @@
       "earlierThisYear": "Urte honen hasieran",
       "lastYear": "Iaz",
       "older": "Zaharragoak"
+    },
+    "friend": {
+      "description": "Lagun-liburu honetako jarduera guztien ikuspegi orokorra.",
+      "noActivity": "Oraindik ez dago jarduerarik lagun-liburu honetan."
     }
   },
   "Information": {
@@ -2411,18 +2447,18 @@
       },
       "save": "Gorde aurrezarpena",
       "description": "Gorde ohiko ordaintzaile eta parte-hartzaileen banaketak, eta kargatu gastu bat sortzean.",
-      "shared": "Taldearekin partekatua",
+      "shared": "Guztiekin partekatua",
       "personal": "Ni bakarrik",
       "defaults": "Lehenetsiak",
       "defaultsDescription": "Aukeratu gastu berri bat hastean erabiliko den banaketa bateragarria.",
       "paidBy": "Nork ordaindua",
       "paidFor": "Zertarako ordaindua",
-      "groupPaidBy": "Taldearen ordaintzailea",
-      "groupPaidFor": "Taldearen banaketa",
+      "groupPaidBy": "Ordaintzaile partekatua",
+      "groupPaidFor": "Banaketa partekatua",
       "myPaidBy": "Nire ordaintzailea",
       "myPaidFor": "Nire banaketa",
       "noPreset": "Aurrezarpenik ez",
-      "useGroupDefault": "Erabili taldearen lehenetsia",
+      "useGroupDefault": "Erabili lehenetsi partekatua",
       "noPresetPersonal": "Aurrezarpenik ez",
       "participants": "Parte-hartzaileak",
       "duplicate": "Aurrezarritakoa bikoiztu",
@@ -2432,12 +2468,12 @@
       "name": "Izena",
       "actions": "Aurrezarpenaren ekintzak",
       "myDefault": "Nire lehenetsia",
-      "groupDefault": "Taldearen lehenetsia",
+      "groupDefault": "Lehenetsi partekatua",
       "setMyDefault": "Ezarri nire lehenetsi gisa",
-      "setGroupDefault": "Ezarri taldearen lehenetsi gisa",
-      "clearGroupDefault": "Kendu taldearen lehenetsia",
+      "setGroupDefault": "Ezarri lehenetsi partekatu gisa",
+      "clearGroupDefault": "Kendu lehenetsi partekatua",
       "mine": "Nirea",
-      "group": "Taldea",
+      "group": "Partekatua",
       "resetDistribution": "Berrezarri banaketa",
       "selectNone": "Ez hautatu ezer",
       "selectAll": "Hautatu denak",
@@ -2447,7 +2483,7 @@
       "noPresetForPaidBy": "Ez dago aurrezarpen pertsonalik Nork ordaindua-rako",
       "noPresetForPaidFor": "Ez dago aurrezarpen pertsonalik Zertarako ordaindua-rako",
       "removeMyDefault": "Kendu {name} nire lehenetsitik",
-      "removeGroupDefault": "Kendu {name} taldearen lehenetsitik",
+      "removeGroupDefault": "Kendu {name} lehenetsi partekatutik",
       "namePlaceholderAuto": "Automatikoki sortua: {name}",
       "autoName": {
         "paidBySingle": "{name}ek ordaintzen du",
@@ -2464,8 +2500,8 @@
         "paidByGroup": "{names}k {value} ordaintzen dute",
         "paidForGroup": "{names}k {value} zor dute"
       },
-      "descriptionVisibility": "Taldearekin partekatutako presetak guztientzat ikusgai daude; «Ni bakarrik» presetak zure kontuan soilik daude ikusgai.",
-      "descriptionDefaults": "Ezarri bereizita nork ordaintzen duen eta gastua noren artean banatzen den lehenesteko aukerak. Administratzaileek taldearen lehenetsiak aukera ditzakete, eta zure lehenetsi pertsonalek haiek ordezkatzen dituzte."
+      "descriptionVisibility": "Partekatutako presetak guztientzat ikusgai daude; «Ni bakarrik» presetak zure kontuan soilik daude ikusgai.",
+      "descriptionDefaults": "Ezarri bereizita nork ordaintzen duen eta gastua noren artean banatzen den lehenesteko aukerak. Administratzaileek partekatutako lehenetsiak aukera ditzakete, eta zure lehenetsi pertsonalek haiek ordezkatzen dituzte."
     }
   },
   "AccountSettings": {
@@ -2987,7 +3023,7 @@
       "notInvolved": "Ez duzu parte hartzen"
     },
     "group": {
-      "updated": "{participant}(e)k taldearen ezarpenak eguneratu ditu",
+      "updated": "{participant}(e)k ezarpenak eguneratu ditu",
       "archived": "{participant}(e)k taldea artxibatu du",
       "unarchived": "{participant}(e)k taldea desartxibatu du",
       "changedFields": {
@@ -3388,7 +3424,8 @@
         "deleteExpense": "<target>{name}</target> gastua behin betiko ezabatzeko, idatzi haren izenburua behean agertzen den bezala, zehatz-mehatz.",
         "deleteRecurringExpense": "<target>{name}</target> ezabatzea berresteko, idatzi gastuaren izenburua behean agertzen den bezala, zehatz-mehatz.",
         "removeParticipant": "<target>{name}</target> talde honetatik kentzeko, idatzi haren izena behean agertzen den bezala, zehatz-mehatz.",
-        "deleteAccount": "Zure kontua behin betiko ezabatzeko, idatzi <target>{name}</target> behean agertzen den bezala, zehatz-mehatz."
+        "deleteAccount": "Zure kontua behin betiko ezabatzeko, idatzi <target>{name}</target> behean agertzen den bezala, zehatz-mehatz.",
+        "deleteFriendLedger": "<target>{name}</target>-(r)ekin duzun lagun-liburua behin betiko ezabatzeko, idatzi haren izena behean agertzen den bezala, zehatz-mehatz."
       },
       "placeholder": "Idatzi «{name}» hemen",
       "mismatch": "Ez dator bat. Idatzi {name} zehatz-mehatz.",
@@ -3675,15 +3712,15 @@
     "history": "Aldien historia",
     "historyDescription": "Aurreko aldiak aurrekontu honen egungo mugarekin eta esparruarekin kalkulatzen dira berriro.",
     "noHistory": "Oraindik ez dago amaitutako aldirik.",
-    "deleteDescription": "Ezabatu betiko aurrekontu hau eta haren alerta-historia. Taldeko gastuei ez die eragingo.",
     "empty": {
       "title": "Oraindik ez dago aurrekonturik",
-      "description": "Sortu partekatutako aurrekontu bat talde osoaren edo hautatutako parte-hartzaileen gastua jarraitzeko."
+      "description": "Sortu partekatutako aurrekontu bat guztien edo hautatutako parte-hartzaileen gastua jarraitzeko."
     },
+    "deleteDescription": "Ezabatu betiko aurrekontu hau eta haren alerta-historia. Gastuei ez die eragingo.",
     "validation": "Bete aurrekontuaren nahitaezko eremu guztiak.",
     "form": {
       "description": "Ezarri aurrekontu honek jarraituko dituen muga, aldia, kategoriak eta parte-hartzaileak.",
-      "notAllowed": "Taldeko administratzaileek bakarrik kudeatu ditzakete aurrekontuak.",
+      "notAllowed": "Administratzaileek bakarrik kudeatu ditzakete aurrekontuak.",
       "name": "Aurrekontuaren izena",
       "namePlaceholder": "Adibidez, etxeko erosketak",
       "amount": "Zenbatekoa",
@@ -3705,7 +3742,7 @@
       "overlapHint": "Gastu bat aurrekontu batean baino gehiagotan sar daiteke esparruak gainjartzen badira.",
       "notificationRecipients": "Alertak parte-hartzaileen esparruan dauden eta aurrekontu-jakinarazpenak gaituta dituzten kontuko kideei iristen zaizkie.",
       "allSubcategories": "azpikategoria guztiak",
-      "pendingDeletion": "Aurrekontuak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako."
+      "pendingDeletion": "Aurrekontuak irakurtzeko soilik dira, ezabaketa programatuta dagoelako."
     },
     "period": {
       "weekly": "Astero",
@@ -3812,7 +3849,8 @@
     "itemsTotalNote": "Gastuaren zenbatekoa atalen guztizkoa izango da.",
     "sourceOfTruth": "Zein guztizko da zuzena?",
     "useExpenseTotal": "Ordainagiriaren guztizkoa {total}",
-    "useItemsTotal": "Atalen guztizkoa {items}"
+    "useItemsTotal": "Atalen guztizkoa {items}",
+    "friendLedgerLabel": "Lagun-liburua"
   },
   "Feedback": {
     "navigationLabel": "Iritzia",
@@ -4132,7 +4170,6 @@
       "description": "Ekarri hainbat gastu banku, kreditu txartel edo beste CSV/TSV esportazio batetik talde honetara. Ez da ezer gordetzen inportazioa berretsi arte.",
       "start": "Hasi inportazioa",
       "archivedNotice": "Talde hau artxibatuta dago.",
-      "readOnlyNotice": "Taldeko kide aktiboek bakarrik inporta ditzakete gastuak.",
       "steps": {
         "choose": {
           "title": "Aukeratu fitxategi bat",
@@ -4146,7 +4183,8 @@
           "title": "Berrikusi eta inportatu",
           "detail": "Egiaztatu bikoiztuak eta berretsi inportazioa."
         }
-      }
+      },
+      "readOnlyNotice": "Kide aktiboek bakarrik inporta ditzakete gastuak."
     },
     "categorize": {
       "title": "Kategorizatu gastuak",
@@ -4159,7 +4197,7 @@
         },
         "calibrate": {
           "title": "Berrikusi lagin txikiak",
-          "detail": "Zuzendu iradokizunak hurrengo txandak zure taldearen kategoriak ikas ditzan."
+          "detail": "Zuzendu iradokizunak hurrengo txandak zure kategoriak ikas ditzan."
         },
         "review": {
           "title": "Berrikusi gastu guztiak",
@@ -4172,7 +4210,7 @@
       }
     },
     "swap": {
-      "title": "Trukatu taldearen moneta",
+      "title": "Trukatu zor-kitapeneko moneta",
       "description": "Aldatu zor-kitapenaren moneta gastuak daudenean. Gastu bakoitza bihurtzen da eta errenkadaz errenkada aurreikusten da ezer aldatu aurretik.",
       "start": "Trukatu moneta",
       "steps": {
@@ -4193,6 +4231,10 @@
           "detail": "Aukeratu zor-kitapeneko moneta berria."
         }
       }
+    },
+    "friend": {
+      "description": "Lagun-liburu honentzako ekintza masiboak eta utilitateak.",
+      "importDescription": "Ekarri hainbat gastu banku, kreditu txartel edo beste CSV/TSV esportazio batetik lagun-liburu honetara. Ez da ezer gordetzen inportazioa berretsi arte."
     }
   },
   "ExpenseImport": {
@@ -4201,11 +4243,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Truke-tasa ez dago eskuragarri {base}→{target} bikotearentzat {date} datan saiakera batzuen ondoren ({upstream}). Ez da ezer inportatu; saiatu berriro minutu batean.",
       "IMPORT_GROUP_ARCHIVED": "Talde hau artxibatuta dago",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Talde hau artxibatuta dago eta ezin du inportaziorik onartu",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Taldearen moneta aldatu da inportazioa prestatzen ari zela. Saiatu berriro.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Zor-kitapeneko moneta aldatu da inportazioa prestatzen ari zela. Saiatu berriro.",
       "IMPORT_GROUP_NOT_FOUND": "Ez da taldea aurkitu",
       "IMPORT_INVALID_PARTICIPANT": "Parte-hartzaile ID baliogabea: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "{rowNumber}. errenkada: elementuen zenbatekoek gastuaren guztizkoa gainditzen dute",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Gastu fitxategien inportazioek taldearentzako ISO moneta kode bat behar dute",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Gastu fitxategien inportazioek ISO moneta kode bat behar dute",
       "IMPORT_NO_ROWS_SELECTED": "Hautatu gutxienez gastu errenkada bat",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Errenkaden arteko banaketa sarreren guztizkoak 200_000ko muga gainditzen du"
     },
@@ -4214,7 +4256,7 @@
       "distributionPaidFor": "Norentzat ordaindua",
       "equalShare": "Zati berdina",
       "paidByDescription": "Aukeratu ordainzaile bat edo banaketa proportzional bat errenkada guztietan kopiatzeko.",
-      "paidByFootnote": "Taldearen moneta: {currencyCode}. Balio proportzional hauek sortutako gastu guztietan berrerabiltzen dira.",
+      "paidByFootnote": "Zor-kitapeneko moneta: {currencyCode}. Balio proportzional hauek sortutako gastu guztietan berrerabiltzen dira.",
       "paidByTitle": "Nork ordaindua",
       "paidForDescription": "Aukeratu parte-hartzaileak eta banaketa proportzional bat. Zenbateko finkoak eta elementukako xehetasuna banakako gastua editatzean daude eskuragarri.",
       "paidForTitle": "Norentzat ordaindua",
@@ -4644,7 +4686,7 @@
       "chooseAnotherFile": "Aukeratu beste fitxategi bat",
       "chooseMatchingExpenses": "Aukeratu bat datozen gastuak",
       "continueToMapping": "Jarraitu mapaketara",
-      "currencyRequiredDescription": "Aukeratu ISO moneta bat talde honetarako gastuak inportatu aurretik.",
+      "currencyRequiredDescription": "Aukeratu ISO moneta bat gastuak inportatu aurretik.",
       "currencyRequiredTitle": "Moneta beharrezkoa",
       "delimiterDetectedAs": "({name} gisa detektatuta)",
       "delimiterLabel": "Bereizlea",
@@ -4656,7 +4698,7 @@
       "desktopRecommendedTitle": "Mahaigaina gomendatua",
       "detectedSuffix": " (detektatuta)",
       "dismissDesktopRecommendation": "Baztertu mahaigain gomendioa",
-      "doneCardDescription": "Multzoa taldearen jarduera jarioan dago eta gastu bakoitza normal editatu daiteke.",
+      "doneCardDescription": "Multzoa jarduera jarioan dago eta gastu bakoitza normal editatu daiteke.",
       "draftUnavailableDescription": "Inportatutako errenkaden edizioak memorian bakarrik gordetzen dira. Aukeratu iturburu fitxategia berriro jarraitzeko.",
       "draftUnavailableTitle": "Zirriborro hori ez dago jada eskuragarri",
       "dropFile": "Jaregin esportazioa hemen edo egin klik fitxategi bat aukeratzeko",
@@ -4683,8 +4725,8 @@
       "filterErrors": "Erroreak ({count})",
       "filterReady": "Prest ({count})",
       "filterWarnings": "Abisuak ({count})",
-      "groupUnavailableFallback": "Ezin izan da taldea kargatu.",
-      "groupUnavailableTitle": "Taldea ez dago eskuragarri",
+      "groupUnavailableFallback": "Ezin izan da liburua kargatu.",
+      "groupUnavailableTitle": "Liburua ez dago eskuragarri",
       "headerRowLabel": "Goiburu errenkada",
       "importAnotherFile": "Inportatu beste fitxategi bat",
       "importAnyway": "Inportatu hala ere",
@@ -4703,7 +4745,7 @@
       "leaveAndDiscard": "Irten eta baztertu",
       "leaveImportDescription": "Fitxategia eta mapatutako gastu zirriborro guztiak memorian bakarrik gordetzen dira eta galduko dira.",
       "leaveImportTitle": "Inportazio hau utzi?",
-      "loadingGroup": "Taldea kargatzen…",
+      "loadingGroup": "Liburua kargatzen…",
       "mappingFailed": "Ezin izan da mapaketa ebaluatu.",
       "mappingPreviewFailed": "Ezin izan da mapaketaren aurrebista ebaluatu.",
       "mappingPreviewRetryHint": "Itzuli fitxategi urratsera eta saiatu mapaketak berriro prestatzen.",
@@ -4711,7 +4753,7 @@
       "matchingExpensesNotice_one": "Gastu {count}k bat datozen edo antzeko izenburuak ditu.",
       "matchingExpensesNotice_other": "{count} gastuk bat datozen edo antzeko izenburuak dituzte.",
       "noValidExpenses": "Ez da gastu baliozkorik sortu. Egiaztatu eremu mapaketak.",
-      "notMemberMessage": "Taldeko kide aktiboek bakarrik inporta ditzakete gastuak.",
+      "notMemberMessage": "Kide aktiboek bakarrik inporta ditzakete gastuak.",
       "optionalMappingsDescription": "Kategoria iturburua, oharrak, transakzio IDa eta kontua",
       "optionalMappingsTitle": "Aukerako eremu mapaketak",
       "parsingFile": "Fitxategia interpretatzen…",
@@ -4727,7 +4769,7 @@
       "selectExpense": "Hautatu gutxienez baliozko gastu bat.",
       "similarTitle": "Antzeko izenburua",
       "stayHere": "Gelditu hemen",
-      "stepDoneDescription": "Hautatutako gastuak taldera gehitu dira.",
+      "stepDoneDescription": "Hautatutako gastuak inportatu dira.",
       "stepDoneTitle": "Inportazioa osatuta",
       "stepFileDescription": "Hautatu banku esportazio bat eta berretsi zutabeak ondo interpretatzen direla.",
       "stepFileTitle": "Aukeratu fitxategia",
@@ -4902,7 +4944,7 @@
     "attachmentsNeedConnection": "Konektatu eranskinak ikusteko",
     "needsConnection": "Eginbide honek konexioa behar du",
     "expenseMissing": "Gastu hau ez dago erabilgarri une honetan. Konektatu berriro kargatzeko.",
-    "groupMissing": "Talde hau ez dago erabilgarri une honetan. Konektatu berriro kargatzeko.",
+    "groupMissing": "Liburu hau ez dago erabilgarri une honetan. Konektatu berriro kargatzeko.",
     "balancesStale": "Saldoak zaharkituta egon daitezke.",
     "dataUnavailable": "Datu batzuk ez daude erabilgarri. Konektatu berriro kargatzeko.",
     "dataStale": "Baliteke datu batzuk eguneratuta ez egotea."
@@ -5067,14 +5109,13 @@
     "title": "Aplikazioaren eguneraketa eskuragarri"
   },
   "Swap": {
-    "title": "Trukatu taldearen moneta",
-    "description": "Bihurtu gastu bakoitza zor-kitapeneko moneta berri batera, eta gero aldatu talde-liburua. Ez da ezer aldatzen aurrebista berresten duzun arte.",
-    "groupUnavailable": "Ezin izan da taldea kargatu.",
+    "title": "Trukatu zor-kitapeneko moneta",
+    "description": "Bihurtu gastu bakoitza zor-kitapeneko moneta berri batera, eta gero aldatu moneta horretara. Ez da ezer aldatzen aurrebista berresten duzun arte.",
+    "groupUnavailable": "Ezin izan da liburua kargatu.",
     "backToTools": "Itzuli Tresnetara",
     "backToGroup": "Itzuli taldera",
     "continue": "Jarraitu",
     "retry": "Saiatu berriro",
-    "offlineNotice": "Konektatu berriro taldearen moneta trukatzeko.",
     "confirmCta": "Jarraitu berrestera",
     "confirm": {
       "title": "Berretsi moneta-trukea",
@@ -5115,7 +5156,7 @@
       "filterLabel": "Iragazi aurrebista emaitzaren arabera",
       "showingXofY": "{count} gastutatik {filtered} erakusten",
       "noRows": "Ez dago uneko iragazkiekin bat datorren gasturik.",
-      "truncated": "Talde handia: aurrebistak {count} gastutatik {shown} lehenak erakusten ditu. Gehienez 5000 gastu dituzten taldeak bakarrik truka daitezke.",
+      "truncated": "Aurrebista handia: {count} gastutatik {shown} lehenak erakusten dira. Gehienez 5000 gastu dituzten liburuek bakarrik truka daitezke.",
       "loadingWithCount": "Tasak eskuratzen eta {count} gastu planifikatzen…",
       "loadingMore": "Gastu gehiago kargatzen… {count} gastutatik {loaded}",
       "becomesLabel": "Izango da",
@@ -5144,15 +5185,16 @@
       "exact-to-custom": "Gastu honek zenbateko zehatza erabili zuen, beraz tasa pertsonalizatuarekin bihurtzen da.",
       "fixed-fallback": "Bihurketa finkoarekin bihurtuta — ez zegoen merkatuko tasa erabilgarririk."
     },
+    "offlineNotice": "Konektatu berriro zor-kitapeneko moneta trukatzeko.",
     "archivedNotice": "Talde hau gordeta dago. Desartxibatu taldea moneta trukatzeko.",
-    "customLedgerNotice": "Talde honek moneta-kode pertsonalizatua erabiltzen du, beraz ez dago tasa automatikorik eskuragarri.",
+    "customLedgerNotice": "Liburu honek moneta-kode pertsonalizatua erabiltzen du, beraz ez dago tasa automatikorik eskuragarri.",
     "target": {
       "title": "Moneta berria",
-      "description": "Aukeratu taldeak aurrerantzean kitatuko duen moneta.",
+      "description": "Aukeratu aurrerantzean kitatzeko erabiliko den moneta.",
       "label": "Zor-kitapeneko moneta berria",
       "sameAsCurrent": "Aukeratu egungoaren desberdina den moneta bat.",
-      "intro": "Trukeak gastu bakoitza moneta berrira bihurtzen du eta gero talde-liburua aldatzen du. Une horretatik aurrera saldoak, totalak eta nork nori zor dion moneta berrian kalkulatzen dira. Honek ez du atzera bueltarik.",
-      "currentLabel": "Taldearen egungo moneta",
+      "intro": "Trukeak gastu bakoitza moneta berrira bihurtzen du eta gero zor-kitapeneko moneta aldatzen du. Une horretatik aurrera saldoak, totalak eta nork nori zor dion moneta berrian kalkulatzen dira. Honek ez du atzera bueltarik.",
+      "currentLabel": "Egungo zor-kitapeneko moneta",
       "currentHint": "Gaur egun saldoak, totalak eta nork nori zor dion {current} moneta erabilita kalkulatzen dira.",
       "targetHint": "{from}ko zenbateko bakoitza {name} ({to}) bihurtuko da hurrengo urratsean aukeratzen dituzun tasen arabera. Gastu berriak {to} monetan sortuko dira lehenetsita.",
       "placeholder": "Hautatu moneta bat"
@@ -5174,10 +5216,14 @@
     },
     "progressAriaLabel": "Trukearen aurrerapena",
     "entryNotice": {
-      "title": "Taldearen ezarpenetatik jarraitzen",
-      "body": "{to} ({name}) aukeratu duzu zor-kitapeneko moneta berri gisa. Ezin da zuzeneko aldaketarik egin talde honek jada gastuak dituelako — jarraitu beheko urratsei eta gastu bakoitza gastuz gastuko aurrebista batekin bihurtuko da ezer gorde aurretik."
+      "title": "Ezarpenetatik jarraitzen",
+      "body": "{to} ({name}) aukeratu duzu zor-kitapeneko moneta berri gisa. Ezin da zuzeneko aldaketarik egin jada gastuak daudelako — jarraitu beheko urratsei eta gastu bakoitza gastuz gastuko aurrebista batekin bihurtuko da ezer gorde aurretik."
     },
-    "adminOnlyNotice": "Taldeko administratzaileek bakarrik truka dezakete taldearen moneta — eskatu administratzaile bati Tresnetatik egiteko."
+    "adminOnlyNotice": "Administratzaileek bakarrik truka dezakete zor-kitapeneko moneta — eskatu administratzaile bati Tresnetatik egiteko.",
+    "friend": {
+      "backToGroup": "Itzuli lagun-liburura",
+      "doneBackToGroup": "Itzuli lagun-liburura"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Aukeratu hautatutako fitxategia gastu bihurtzeko modua.",

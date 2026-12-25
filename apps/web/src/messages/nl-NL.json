@@ -207,7 +207,7 @@
     "exportPdfSuccess": "PDF-rapport gedownload.",
     "exportPdfRetryBounds": "Opnieuw proberen",
     "exportBundleTitle": "Spliit Cloud-back-uppakket",
-    "exportBundlePurpose": "Draagbare groepsgegevens met uitgaven, instellingen en bijgevoegde documenten.",
+    "exportBundlePurpose": "Draagbare gegevens met uitgaven, instellingen en bijgevoegde documenten.",
     "exportBundleAction": "Pakket downloaden",
     "globalArchived": "gearchiveerd",
     "globalHidden": "verborgen",
@@ -215,7 +215,11 @@
     "globalIncludeArchivedScopeNote": "Alleen van toepassing als er geen groepen zijn geselecteerd.",
     "hiddenExpensesShowLess": "Minder tonen",
     "hiddenExpenses_one": "{count} verborgen uitgave waar je niet bij betrokken bent",
-    "hiddenExpenses_other": "{count} verborgen uitgaven waar je niet bij betrokken bent"
+    "hiddenExpenses_other": "{count} verborgen uitgaven waar je niet bij betrokken bent",
+    "friend": {
+      "description": "Dit zijn de uitgaven in dit vriendensaldo.",
+      "noExpenses": "Dit vriendensaldo bevat nog geen uitgaven."
+    }
   },
   "ExpenseCard": {
     "paidBy": "Betaald door <strong>{paidBy}</strong> · verdeeld over <paidFor></paidFor>",
@@ -280,7 +284,7 @@
     "bannerArchived": "Deze groep is gearchiveerd. Er kunnen geen nieuwe uitgaven worden toegevoegd.",
     "bannerUnarchive": "Uit archief halen",
     "bannerUnarchiveSuccess": "Groep uit archief gehaald.",
-    "invitationBannerTitle": "Je bent uitgenodigd voor deze groep",
+    "invitationBannerTitle": "Je bent uitgenodigd",
     "invitationBannerDescription": "Accepteer om lid te worden of wijs af om de uitnodiging te negeren.",
     "invitationAccept": "Accepteren",
     "invitationDecline": "Afwijzen",
@@ -294,7 +298,7 @@
     "pendingInviteeExpenseDescription": "Accepteer de bovenstaande uitnodiging om uitgaven toe te voegen of te bewerken. Tot die tijd zijn de bestaande gegevens zichtbaar maar kunnen niet worden gewijzigd.",
     "archivedReadOnly": "Deze groep is gearchiveerd. Er kunnen geen uitgaven meer worden toegevoegd of gewijzigd.",
     "backToExpenses": "Terug naar uitgaven",
-    "backToGroups": "Terug naar groepen",
+    "backToGroups": "Terug naar startpagina",
     "removeRecent": "Verwijder uit recente groepen",
     "RecentRemovedToast": {
       "title": "Groep verwijderd",
@@ -703,17 +707,26 @@
         "cancel": "Annuleren",
         "confirm": "Verwijdering plannen",
         "deleting": "Verwijderen …",
-        "outstandingDebts": "Het verwijderen van deze groep verrekent openstaande schulden niet.",
+        "outstandingDebts": "Het verwijderen verrekent openstaande schulden niet.",
         "notificationInfo": "Leden met een geverifieerd e-mailadres worden per e-mail op de hoogte gebracht.",
-        "exportInfo": "Leden kunnen de gegevens van de groep tot dan exporteren vanuit Instellingen.",
+        "exportInfo": "Leden kunnen de gegevens tot dan exporteren vanuit Instellingen.",
         "scheduling": "Plannen…"
       },
       "toast": {
         "deleted": "Groep verwijderd.",
-        "scheduled": "De groep staat over zeven dagen gepland voor verwijdering."
+        "scheduled": "Verwijdering gepland over zeven dagen."
       },
       "error": {
         "generic": "De verwijdering kon niet worden gepland. Probeer het opnieuw."
+      },
+      "friend": {
+        "sectionTitle": "Vriendensaldo verwijderen",
+        "sectionDescription": "Dit vriendensaldo wordt zeven dagen alleen-lezen voordat het permanent wordt verwijderd. Jullie kunnen de verwijdering in die tijd allebei annuleren.",
+        "button": "Vriendensaldo verwijderen",
+        "dialog": {
+          "title": "Verwijdering van dit vriendensaldo plannen?",
+          "description": "Je vriendensaldo met {name} wordt alleen-lezen en over zeven dagen permanent verwijderd. Jullie kunnen de verwijdering tot dan allebei annuleren."
+        }
       }
     },
     "createGroupCard": {
@@ -738,7 +751,7 @@
       "title": "Uitgaven met een vriend(in) bijhouden"
     },
     "importGroup": "Groep importeren",
-    "exportDescription": "Download de groepsuitgaven als PDF-rapport, CSV-spreadsheet of JSON-back-up.",
+    "exportDescription": "Print de uitgaven als PDF-rapport of download ze als CSV- of JSON-bestand.",
     "allExpenses": "Alle uitgaven",
     "viewOnlyBannerTitle": "Alleen-lezen toegang",
     "viewOnlyBannerDescription": "Je kunt deze groep bekijken, maar je kunt niets toevoegen, bewerken of verwijderen, geen opmerkingen plaatsen, saldi niet verrekenen en de gegevens niet downloaden.",
@@ -763,7 +776,7 @@
       "openSettings": "Groepsinstellingen openen",
       "notNow": "Niet nu"
     },
-    "groupTabsHint": "Wil je de groepstabbladen anders ordenen of de groepstabbladen verbergen die je niet gebruikt?",
+    "groupTabsHint": "Wil je de tabbladen anders ordenen of de tabbladen verbergen die je niet gebruikt?",
     "groupTabsHintLink": "Tabbladen aanpassen in je accountinstellingen",
     "linkInvitationFullTitle": "Deze uitnodigingslink is vol",
     "linkInvitationFullDescription": "Alle plekken van deze link zijn gebruikt. Vraag een groepslid om een nieuwe te delen.",
@@ -776,13 +789,26 @@
       "unknownRequester": "Een beheerder",
       "cancel": "Verwijdering annuleren",
       "cancelling": "Annuleren…",
-      "cancelSuccess": "Verwijdering van de groep geannuleerd.",
+      "cancelSuccess": "De geplande verwijdering is geannuleerd.",
       "scheduledBadge": "Verwijdering op {date}",
-      "readOnlyNotice": "Deze groep is alleen-lezen omdat deze gepland staat voor verwijdering."
+      "readOnlyNotice": "Wijzigingen zijn uitgeschakeld omdat de verwijdering gepland staat.",
+      "friend": {
+        "bannerTitle": "Dit vriendensaldo staat gepland voor verwijdering",
+        "bannerDescription": "{requester} heeft het verwijderen van dit vriendensaldo gepland voor {date}. Tot dan kun je de gegevens nog bekijken en exporteren."
+      }
     },
     "sharedExpenseCard": {
       "title": "Verdeel met vrienden",
       "description": "Verdeel één uitgave met meerdere vrienden."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} heeft je uitgenodigd om uitgaven op Spliit Cloud te delen.",
+      "linkInvitationAlreadyMemberTitle": "Je deelt al uitgaven met {name}",
+      "linkInvitationAlreadyMemberDescription": "Je hebt al een vriendensaldo met {name}. De uitnodigingslink is niet nodig.",
+      "deletionCancelled": "De geplande verwijdering van je vriendensaldo met {name} is geannuleerd.",
+      "deletionCancelledUnnamed": "De geplande verwijdering van je vriendensaldo is geannuleerd.",
+      "deletionCompleted": "Je vriendensaldo met {name} is permanent verwijderd.",
+      "deletionCompletedUnnamed": "Je vriendensaldo is permanent verwijderd."
     }
   },
   "GroupForm": {
@@ -810,8 +836,8 @@
       "createDescription": "Saldi, totalen en onderlinge schulden worden in deze valuta berekend. Kies waarmee kaarten echt afschrijven, meestal je eigen valuta.",
       "editDescription": "Saldi, totalen en onderlinge schulden worden in deze valuta berekend. Als je dit wijzigt, worden reeds ingevoerde uitgaven NIET omgerekend, behalve wanneer de valuta andere \"kleinste eenheden\" heeft dan de huidige (bijvoorbeeld bij een wijziging van Amerikaanse dollar naar Japanse yen)",
       "customOption": "Aangepast",
-      "lockedAfterExpenses": "De valuta is vergrendeld omdat deze groep al uitgaven heeft.",
-      "lockedRedirectDescription": "Deze groep heeft al uitgaven, dus de verrekenvaluta kan niet direct worden gewijzigd. Kies een valuta om de wisseltool te openen — elke uitgave wordt omgerekend met een voorbeeld per rij.",
+      "lockedAfterExpenses": "De valuta is vergrendeld omdat er al uitgaven zijn.",
+      "lockedRedirectDescription": "Er zijn al uitgaven, dus de verrekenvaluta kan niet direct worden gewijzigd. Kies een valuta om de wisseltool te openen — elke uitgave wordt omgerekend met een voorbeeld per rij.",
       "swapConfirmTitle": "Niet-opgeslagen wijzigingen weggooien?",
       "swapConfirmDescription": "Je hebt niet-opgeslagen wijzigingen in deze instellingen. Als je doorgaat naar de wisseltool, worden ze weggegooid en wordt {code} vooraf geselecteerd als de nieuwe valuta.",
       "swapConfirmContinue": "Doorgaan naar wisselen",
@@ -888,12 +914,18 @@
       "preview": "Bonnetjes in {entry} worden verrekend als {settlement}.",
       "showOption": "Uitgaven in een andere valuta invoeren?"
     },
-    "pendingDeletionNotice": "Instellingen zijn alleen-lezen omdat deze groep gepland staat voor verwijdering.",
+    "pendingDeletionNotice": "Instellingen zijn alleen-lezen omdat de verwijdering gepland staat.",
     "SettlementViewField": {
       "label": "Standaard verrekeningsweergave",
       "description": "Kies welke saldoweergave standaard wordt geopend. Leden kunnen de weergave bij elk bezoek nog steeds wisselen.",
       "simplified": "Vereenvoudigd",
       "direct": "Rechtstreeks"
+    },
+    "friend": {
+      "title": "Informatie over het vriendensaldo",
+      "informationLabel": "Informatie",
+      "informationPlaceholder": "Welke informatie is relevant voor jou en je vriend(in)?",
+      "readOnlyNote": "Accepteer de uitnodiging om de instellingen van het vriendensaldo te wijzigen."
     }
   },
   "ExpenseForm": {
@@ -1051,7 +1083,7 @@
         "replaceItemsHint": "Huidige posten vervangen"
       }
     },
-    "conversionUnavailable": "Om een andere munteenheid in te stellen voor een uitgave en bedragen om te rekenen, kies een standaard munteenheid voor de groep.",
+    "conversionUnavailable": "Om een andere munteenheid in te stellen voor een uitgave en bedragen om te rekenen, kies een niet-aangepaste verrekenvaluta.",
     "conversionRateField": {
       "useApi": "Gebruik koersen van Frankfurter",
       "useCustom": "Gebruik aangepaste koers",
@@ -1266,7 +1298,7 @@
       "stopTracking": "Volgen stoppen",
       "modified": "Aangepast",
       "loading": "Splitsjablonen laden…",
-      "confirmSharedOverwrite": "Deze gedeelde splitsingspreset overschrijven? Andere groepsleden zien de wijziging.",
+      "confirmSharedOverwrite": "Deze gedeelde splitsingspreset overschrijven? Andere leden zien de wijziging.",
       "loadedLabel": "Preset geladen",
       "actions": "Acties voor preset",
       "payerDistribution": "Verdeling van betalers",
@@ -1370,12 +1402,12 @@
     "removedBadge": "Verwijderd",
     "currencyDisplay": {
       "label": "Valuta",
-      "group": "Groepsvaluta ({currency})",
+      "group": "Verrekenvaluta ({currency})",
       "original": "Origineel",
       "title": "Kies hoe saldi worden weergegeven",
       "groupDescription": "Converteer alle uitgaven naar {currency} voor één gecombineerd overzicht.",
       "originalDescription": "Houd elke uitgave in de valuta waarin deze is ingevoerd.",
-      "originalNote": "Verrekeningsbetalingen worden meestal in de groepsvaluta geregistreerd. Deze weergave in originele valuta is een apart grootboek per valuta, waardoor saldi hier onverrekend kunnen lijken, zelfs als het plan in groepsvaluta is verrekend. Gebruik bij verrekenen de weergave in groepsvaluta."
+      "originalNote": "Verrekeningsbetalingen worden meestal in de verrekenvaluta geregistreerd. Deze weergave in originele valuta is een apart grootboek per valuta, waardoor saldi hier onverrekend kunnen lijken, zelfs als het plan in de verrekenvaluta is verrekend. Gebruik bij het verrekenen de weergave in verrekenvaluta."
     },
     "direction": {
       "toReceive": "Te ontvangen",
@@ -1434,7 +1466,7 @@
     "Settlements": {
       "title": "Voorgestelde verrekeningen",
       "description": "Gebruik deze betalingen om saldi met zo min mogelijk overschrijvingen te verrekenen.",
-      "noSettlements": "Iedereen in je groep heeft een verrekend saldo 😁",
+      "noSettlements": "Iedereen heeft een verrekend saldo 😁",
       "owes": "<strong>{from}</strong> betaalt aan <strong>{to}</strong>",
       "markAsPaid": "Markeer als betaald",
       "markAsPaidAria": "Markeer {amount} van {from} aan {to} als betaald"
@@ -1462,10 +1494,9 @@
       "yourShare": "Jouw totale aandeel"
     },
     "Dashboard": {
-      "description": "Een overzicht van hoe deze groep samen uitgeeft.",
       "lifetime": "Totale uitgaven",
       "selectedPeriod": "Geselecteerde periode",
-      "lifetimeDescription": "Over de volledige geschiedenis van de groep",
+      "lifetimeDescription": "Over de volledige geschiedenis",
       "expenseCount_zero": "{count} uitgaven",
       "expenseCount_one": "{count} uitgave",
       "expenseCount_two": "{count} uitgaven",
@@ -1481,13 +1512,13 @@
       "participants": "Aandelen per deelnemer",
       "participantsDescription": "Hoe de uitgaven zijn verdeeld",
       "emptyTitle": "Nog geen uitgaven om te tonen",
-      "emptyDescription": "Voeg een uitgave toe om het uitgavenverhaal van deze groep op te bouwen.",
-      "error": "We konden de groepsstatistieken niet laden.",
+      "emptyDescription": "Voeg een uitgave toe om de uitgavengeschiedenis op te bouwen.",
       "granularity": {
         "DAY": "dag",
         "WEEK": "week",
         "MONTH": "maand"
       },
+      "description": "Een overzicht van hoe de uitgaven bij elkaar opgeteld worden.",
       "title": "Uitgavenactiviteit",
       "periods": {
         "LATEST_ACTIVITY": "Meest recente activiteit",
@@ -1497,6 +1528,7 @@
         "YEAR": "1J",
         "CUSTOM": "Aangepast"
       },
+      "error": "We konden de statistieken niet laden.",
       "retry": "Opnieuw proberen",
       "customRange": {
         "from": "Van",
@@ -1525,6 +1557,10 @@
       "earlierThisYear": "Eerder dit jaar",
       "lastYear": "Vorig jaar",
       "older": "Oudere activiteit"
+    },
+    "friend": {
+      "description": "Overzicht van alle activiteit in dit vriendensaldo.",
+      "noActivity": "Er is nog geen activiteit in dit vriendensaldo."
     }
   },
   "Information": {
@@ -2435,18 +2471,18 @@
       },
       "save": "Voorinstelling opslaan",
       "description": "Sla payer- en deelnemersverdelingen op om ze opnieuw te gebruiken bij het maken van uitgaven.",
-      "shared": "Gedeeld met de groep",
+      "shared": "Gedeeld met iedereen",
       "personal": "Alleen ik",
       "defaults": "Standaardwaarden",
       "defaultsDescription": "Kies de compatibele verdeling die wordt gebruikt wanneer een nieuwe uitgave start.",
       "paidBy": "Betaald door",
       "paidFor": "Betaald voor",
-      "groupPaidBy": "Betaler van de groep",
-      "groupPaidFor": "Verdeling van de groep",
+      "groupPaidBy": "Gedeelde betaler",
+      "groupPaidFor": "Gedeelde verdeling",
       "myPaidBy": "Mijn betaler",
       "myPaidFor": "Mijn verdeling",
       "noPreset": "Geen sjabloon",
-      "useGroupDefault": "Groepsstandaard gebruiken",
+      "useGroupDefault": "Gedeelde standaard gebruiken",
       "noPresetPersonal": "Geen sjabloon",
       "participants": "Deelnemers",
       "duplicate": "Preset dupliceren",
@@ -2456,12 +2492,12 @@
       "name": "Naam",
       "actions": "Acties voor preset",
       "myDefault": "Mijn standaard",
-      "groupDefault": "Groepsstandaard",
+      "groupDefault": "Gedeelde standaard",
       "setMyDefault": "Instellen als mijn standaard",
-      "setGroupDefault": "Instellen als groepsstandaard",
-      "clearGroupDefault": "Groepsstandaard wissen",
+      "setGroupDefault": "Instellen als gedeelde standaard",
+      "clearGroupDefault": "Gedeelde standaard wissen",
       "mine": "Mijn",
-      "group": "Groep",
+      "group": "Gedeeld",
       "resetDistribution": "Verdeling resetten",
       "selectNone": "Niets selecteren",
       "selectAll": "Alles selecteren",
@@ -2471,7 +2507,7 @@
       "noPresetForPaidBy": "Geen persoonlijk sjabloon voor Betaald door",
       "noPresetForPaidFor": "Geen persoonlijk sjabloon voor Betaald voor",
       "removeMyDefault": "Verwijder {name} als mijn standaard",
-      "removeGroupDefault": "Verwijder {name} als groepsstandaard",
+      "removeGroupDefault": "Verwijder {name} als gedeelde standaard",
       "namePlaceholderAuto": "Automatisch gegenereerd: {name}",
       "autoName": {
         "paidBySingle": "{name} betaalt",
@@ -2488,8 +2524,8 @@
         "paidByGroup": "{names} betalen {value}",
         "paidForGroup": "{names} zijn {value} verschuldigd"
       },
-      "descriptionVisibility": "Gedeelde presets zijn zichtbaar voor iedereen; persoonlijke presets blijven privé voor jouw account.",
-      "descriptionDefaults": "Stel aparte standaardinstellingen in voor betaald door en betaald voor. Beheerders kunnen groepsstandaarden kiezen; je persoonlijke standaarden hebben voorrang."
+      "descriptionVisibility": "Gedeelde presets zijn zichtbaar voor iedereen; “Alleen ik”-presets blijven privé voor jouw account.",
+      "descriptionDefaults": "Stel aparte standaardinstellingen in voor betaald door en betaald voor. Beheerders kunnen gedeelde standaarden kiezen; je persoonlijke standaarden hebben voorrang."
     }
   },
   "AccountSettings": {
@@ -3007,7 +3043,7 @@
       "notInvolved": "Je bent hier niet bij betrokken"
     },
     "group": {
-      "updated": "{participant} werkte de groepsinstellingen bij",
+      "updated": "{participant} werkte de instellingen bij",
       "archived": "{participant} archiveerde de groep",
       "unarchived": "{participant} dearchiveerde de groep",
       "changedFields": {
@@ -3437,7 +3473,8 @@
         "deleteExpense": "Typ de titel precies zoals hieronder weergegeven om de uitgave <target>{name}</target> permanent te verwijderen.",
         "deleteRecurringExpense": "Typ de titel van de uitgave precies zoals hieronder weergegeven om het verwijderen van <target>{name}</target> te bevestigen.",
         "removeParticipant": "Typ de naam precies zoals hieronder weergegeven om <target>{name}</target> uit deze groep te verwijderen.",
-        "deleteAccount": "Typ <target>{name}</target> precies zoals hieronder weergegeven om je account permanent te verwijderen."
+        "deleteAccount": "Typ <target>{name}</target> precies zoals hieronder weergegeven om je account permanent te verwijderen.",
+        "deleteFriendLedger": "Typ de naam precies zoals hieronder weergegeven om je vriendensaldo met <target>{name}</target> permanent te verwijderen."
       },
       "placeholder": "Typ ‘{name}’ hier",
       "mismatch": "Komt niet overeen. Typ {name} exact.",
@@ -3724,15 +3761,15 @@
     "history": "Periodegeschiedenis",
     "historyDescription": "Eerdere perioden worden opnieuw berekend met de huidige limiet en reikwijdte.",
     "noHistory": "Nog geen voltooide perioden.",
-    "deleteDescription": "Verwijder dit budget en de meldingsgeschiedenis permanent. Groepsuitgaven worden niet beïnvloed.",
     "empty": {
       "title": "Nog geen budgetten",
-      "description": "Maak een gedeeld budget om uitgaven voor de hele groep of geselecteerde deelnemers bij te houden."
+      "description": "Maak een gedeeld budget om uitgaven voor iedereen of geselecteerde deelnemers bij te houden."
     },
+    "deleteDescription": "Verwijder dit budget en de meldingsgeschiedenis permanent. Uitgaven worden niet beïnvloed.",
     "validation": "Vul alle verplichte budgetvelden in.",
     "form": {
       "description": "Stel de limiet, periode, categorieën en deelnemers in die dit budget bijhoudt.",
-      "notAllowed": "Alleen groepsbeheerders kunnen budgetten beheren.",
+      "notAllowed": "Alleen beheerders kunnen budgetten beheren.",
       "name": "Budgetnaam",
       "namePlaceholder": "Bijvoorbeeld boodschappen voor het huishouden",
       "amount": "Bedrag",
@@ -3754,7 +3791,7 @@
       "overlapHint": "Een uitgave kan meetellen voor meerdere budgetten als de bereiken overlappen.",
       "notificationRecipients": "Meldingen gaan naar accountleden binnen de deelnemersselectie die budgetmeldingen hebben ingeschakeld.",
       "allSubcategories": "alle subcategorieën",
-      "pendingDeletion": "Budgetten zijn alleen-lezen omdat deze groep gepland staat voor verwijdering."
+      "pendingDeletion": "Budgetten zijn alleen-lezen omdat de verwijdering gepland staat."
     },
     "period": {
       "weekly": "Wekelijks",
@@ -3861,7 +3898,8 @@
     "itemsTotalNote": "Het uitgavebedrag wordt ingesteld op het artikeltotaal.",
     "sourceOfTruth": "Welk totaal klopt?",
     "useExpenseTotal": "Totaal op de bon {total}",
-    "useItemsTotal": "Artikeltotaal {items}"
+    "useItemsTotal": "Artikeltotaal {items}",
+    "friendLedgerLabel": "Vriendensaldo"
   },
   "Feedback": {
     "navigationLabel": "Terugkoppeling",
@@ -4181,7 +4219,6 @@
       "description": "Haal meerdere uitgaven uit een bank-, creditcard- of andere CSV/TSV-export naar deze groep. Er wordt niets opgeslagen tot je de import bevestigt.",
       "start": "Import starten",
       "archivedNotice": "Deze groep is gearchiveerd.",
-      "readOnlyNotice": "Alleen actieve groepsleden kunnen uitgaven importeren.",
       "steps": {
         "choose": {
           "title": "Bestand kiezen",
@@ -4195,7 +4232,8 @@
           "title": "Controleren en importeren",
           "detail": "Controleer duplicaten en bevestig de import."
         }
-      }
+      },
+      "readOnlyNotice": "Alleen actieve leden kunnen uitgaven importeren."
     },
     "categorize": {
       "title": "Uitgaven categoriseren",
@@ -4208,7 +4246,7 @@
         },
         "calibrate": {
           "title": "Kleine steekproeven controleren",
-          "detail": "Corrigeer suggesties, zodat de volgende ronde de categorieën van je groep leert."
+          "detail": "Corrigeer suggesties, zodat de volgende ronde je categorieën leert."
         },
         "review": {
           "title": "Controleer elke uitgave",
@@ -4221,7 +4259,7 @@
       }
     },
     "swap": {
-      "title": "Groepsvaluta wisselen",
+      "title": "Verrekenvaluta wisselen",
       "description": "Wijzig de verrekenvaluta nadat er al uitgaven zijn. Elke uitgave wordt omgerekend en per rij getoond voordat er iets verandert.",
       "start": "Valuta wisselen",
       "steps": {
@@ -4242,6 +4280,10 @@
           "detail": "Kies de nieuwe verrekenvaluta."
         }
       }
+    },
+    "friend": {
+      "description": "Bulkacties en hulpprogramma’s voor dit vriendensaldo.",
+      "importDescription": "Haal meerdere uitgaven uit een bank-, creditcard- of andere CSV/TSV-export naar dit vriendensaldo. Er wordt niets opgeslagen tot je de import bevestigt."
     }
   },
   "ExpenseImport": {
@@ -4250,11 +4292,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Wisselkoers voor {base}→{target} op {date} niet beschikbaar na nieuwe pogingen ({upstream}). Er is niets geïmporteerd; probeer het over een minuut opnieuw.",
       "IMPORT_GROUP_ARCHIVED": "Deze groep is gearchiveerd",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Deze groep is gearchiveerd en kan geen imports accepteren",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "De groepsvaluta is gewijzigd terwijl deze import werd voorbereid. Probeer het opnieuw.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "De verrekenvaluta is gewijzigd terwijl deze import werd voorbereid. Probeer het opnieuw.",
       "IMPORT_GROUP_NOT_FOUND": "Groep niet gevonden",
       "IMPORT_INVALID_PARTICIPANT": "Ongeldige deelnemer-ID: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Rij {rowNumber}: artikelbedragen overschrijden het uitgaventotaal",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Voor bestandsimports van uitgaven is een ISO-valutacode voor de groep vereist",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Voor bestandsimports van uitgaven is een ISO-valutacode vereist",
       "IMPORT_NO_ROWS_SELECTED": "Selecteer minstens één uitgavenrij",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Het totale aantal verdeelregels over alle rijen overschrijdt de limiet van 200_000"
     },
@@ -4263,7 +4305,7 @@
       "distributionPaidFor": "Betaald voor",
       "equalShare": "Gelijk deel",
       "paidByDescription": "Kies één betaler of een procentuele verdeling die naar elke rij kan worden gekopieerd.",
-      "paidByFootnote": "Groepsvaluta: {currencyCode}. Deze procentuele standaarden worden voor elke gemaakte uitgave hergebruikt.",
+      "paidByFootnote": "Verrekenvaluta: {currencyCode}. Deze procentuele standaarden worden voor elke gemaakte uitgave hergebruikt.",
       "paidByTitle": "Betaald door",
       "paidForDescription": "Kies de deelnemers en een procentuele verdeling. Vaste bedragen en uitsplitsing per artikel zijn beschikbaar bij het bewerken van een losse uitgave.",
       "paidForTitle": "Betaald voor",
@@ -4691,7 +4733,7 @@
       "chooseAnotherFile": "Ander bestand kiezen",
       "chooseMatchingExpenses": "Overeenkomende uitgaven kiezen",
       "continueToMapping": "Doorgaan naar koppeling",
-      "currencyRequiredDescription": "Kies een ISO-valuta voor deze groep voordat je uitgaven importeert.",
+      "currencyRequiredDescription": "Kies een ISO-valuta voordat je uitgaven importeert.",
       "currencyRequiredTitle": "Valuta vereist",
       "delimiterDetectedAs": "(herkend als {name})",
       "delimiterLabel": "Scheidingsteken",
@@ -4703,7 +4745,7 @@
       "desktopRecommendedTitle": "Desktop aanbevolen",
       "detectedSuffix": " (herkend)",
       "dismissDesktopRecommendation": "Desktopaanbeveling sluiten",
-      "doneCardDescription": "De batch staat in de groepsactiviteit en elke uitgave kan normaal worden bewerkt.",
+      "doneCardDescription": "De batch staat in de activiteit en elke uitgave kan normaal worden bewerkt.",
       "draftUnavailableDescription": "Bewerkte geïmporteerde rijen blijven alleen in het geheugen. Kies het bronbestand opnieuw om door te gaan.",
       "draftUnavailableTitle": "Dat concept is niet meer beschikbaar",
       "dropFile": "Sleep je export hierheen of klik om een bestand te kiezen",
@@ -4730,8 +4772,8 @@
       "filterErrors": "Fouten ({count})",
       "filterReady": "Klaar ({count})",
       "filterWarnings": "Waarschuwingen ({count})",
-      "groupUnavailableFallback": "De groep kon niet worden geladen.",
-      "groupUnavailableTitle": "Groep niet beschikbaar",
+      "groupUnavailableFallback": "Het grootboek kon niet worden geladen.",
+      "groupUnavailableTitle": "Grootboek niet beschikbaar",
       "headerRowLabel": "Koprij",
       "importAnotherFile": "Ander bestand importeren",
       "importAnyway": "Toch importeren",
@@ -4748,14 +4790,14 @@
       "leaveAndDiscard": "Verlaten en weggooien",
       "leaveImportDescription": "Het bestand en alle gekoppelde uitgavenconcepten blijven alleen in het geheugen en gaan verloren.",
       "leaveImportTitle": "Deze import verlaten?",
-      "loadingGroup": "Groep wordt geladen …",
+      "loadingGroup": "Grootboek wordt geladen …",
       "mappingFailed": "De koppeling kon niet worden geëvalueerd.",
       "mappingPreviewFailed": "Het koppelingsvoorbeeld kon niet worden geëvalueerd.",
       "mappingPreviewRetryHint": "Ga terug naar de bestandsstap en bereid de koppelingen opnieuw voor.",
       "matchingExpensesNotice_one": "{count} uitgave heeft overeenkomende of vergelijkbare titels.",
       "matchingExpensesNotice_other": "{count} uitgaven hebben overeenkomende of vergelijkbare titels.",
       "noValidExpenses": "Er zijn geen geldige uitgaven gemaakt. Controleer de veldkoppelingen.",
-      "notMemberMessage": "Alleen actieve groepsleden kunnen uitgaven importeren.",
+      "notMemberMessage": "Alleen actieve leden kunnen uitgaven importeren.",
       "optionalMappingsDescription": "Categoriebron, notities, transactie-ID en rekening",
       "optionalMappingsTitle": "Optionele veldkoppelingen",
       "parsingFile": "Bestand wordt gelezen …",
@@ -4771,7 +4813,7 @@
       "selectExpense": "Selecteer minstens één geldige uitgave.",
       "similarTitle": "Vergelijkbare titel",
       "stayHere": "Hier blijven",
-      "stepDoneDescription": "Je gekozen uitgaven zijn aan de groep toegevoegd.",
+      "stepDoneDescription": "Je gekozen uitgaven zijn geïmporteerd.",
       "stepDoneTitle": "Import voltooid",
       "stepFileDescription": "Kies een bankexport en bevestig dat de kolommen goed worden gelezen.",
       "stepFileTitle": "Bestand kiezen",
@@ -4946,7 +4988,7 @@
     "attachmentsNeedConnection": "Maak verbinding om bijlagen te bekijken",
     "needsConnection": "Deze functie heeft een verbinding nodig",
     "expenseMissing": "Deze uitgave is nu niet beschikbaar. Maak opnieuw verbinding om deze te laden.",
-    "groupMissing": "Deze groep is nu niet beschikbaar. Maak opnieuw verbinding om deze te laden.",
+    "groupMissing": "Dit grootboek is nu niet beschikbaar. Maak opnieuw verbinding om het te laden.",
     "balancesStale": "Saldo's zijn mogelijk verouderd.",
     "dataUnavailable": "Sommige gegevens zijn niet beschikbaar. Maak opnieuw verbinding om ze te laden.",
     "dataStale": "Sommige gegevens zijn mogelijk verouderd."
@@ -5111,14 +5153,13 @@
     "title": "App-update beschikbaar"
   },
   "Swap": {
-    "title": "Groepsvaluta wisselen",
-    "description": "Reken elke uitgave om naar een nieuwe verrekenvaluta en zet daarna het groepsgrootboek om. Er verandert niets tot je het voorbeeld bevestigt.",
-    "groupUnavailable": "De groep kon niet worden geladen.",
+    "title": "Verrekenvaluta wisselen",
+    "description": "Reken elke uitgave om naar een nieuwe verrekenvaluta en schakel daar dan op over. Er verandert niets tot je het voorbeeld bevestigt.",
+    "groupUnavailable": "Het grootboek kon niet worden geladen.",
     "backToTools": "Terug naar Hulpmiddelen",
     "backToGroup": "Terug naar groep",
     "continue": "Doorgaan",
     "retry": "Opnieuw proberen",
-    "offlineNotice": "Maak opnieuw verbinding om de groepsvaluta te wisselen.",
     "confirmCta": "Doorgaan naar bevestiging",
     "confirm": {
       "title": "Valutawissel bevestigen",
@@ -5159,7 +5200,7 @@
       "filterLabel": "Voorbeeld filteren op resultaat",
       "showingXofY": "{filtered} van {count} weergegeven",
       "noRows": "Geen uitgaven komen overeen met de huidige filters.",
-      "truncated": "Grote groep: het voorbeeld toont de eerste {shown} van {count} uitgaven. Alleen groepen met maximaal 5000 uitgaven kunnen worden gewisseld.",
+      "truncated": "Groot voorbeeld: de eerste {shown} van {count} uitgaven worden getoond. Alleen grootboeken met maximaal 5000 uitgaven kunnen worden gewisseld.",
       "loadingWithCount": "Koersen ophalen en {count} uitgaven plannen …",
       "loadingMore": "Meer uitgaven laden … {loaded} van {count}",
       "becomesLabel": "Wordt",
@@ -5188,15 +5229,16 @@
       "exact-to-custom": "Deze uitgave gebruikte een exact bedrag en wordt daarom omgerekend tegen een eigen koers.",
       "fixed-fallback": "Omgezet met de vaste omrekening – er was geen marktkoers beschikbaar."
     },
+    "offlineNotice": "Maak opnieuw verbinding om de verrekenvaluta te wisselen.",
     "archivedNotice": "Deze groep is gearchiveerd. Haal de groep uit het archief om de valuta te wisselen.",
-    "customLedgerNotice": "Deze groep gebruikt een aangepaste valutacode, dus automatische koersen zijn niet beschikbaar.",
+    "customLedgerNotice": "Dit grootboek gebruikt een aangepaste valutacode, dus automatische koersen zijn niet beschikbaar.",
     "target": {
       "title": "Nieuwe valuta",
-      "description": "Kies de valuta waarin de groep vanaf nu verrekent.",
+      "description": "Kies de valuta waarin vanaf nu wordt verrekend.",
       "label": "Nieuwe verrekenvaluta",
       "sameAsCurrent": "Kies een andere valuta dan de huidige.",
-      "intro": "Wisselen rekent elke uitgave om naar de nieuwe valuta en zet daarna het groepsgrootboek om. Saldi, totalen en wie-aan-wie-schuldig-is worden vanaf dat moment in de nieuwe valuta berekend. Dit kan niet ongedaan worden gemaakt.",
-      "currentLabel": "Huidige groepsvaluta",
+      "intro": "Wisselen rekent elke uitgave om naar de nieuwe valuta en schakelt de verrekenvaluta om. Saldi, totalen en wie-aan-wie-schuldig-is worden vanaf dat moment in de nieuwe valuta berekend. Dit kan niet ongedaan worden gemaakt.",
+      "currentLabel": "Huidige verrekenvaluta",
       "currentHint": "Saldi, totalen en wie-aan-wie-schuldig-is worden vandaag berekend in {current}.",
       "targetHint": "Elk {from}-bedrag wordt {name} ({to}) tegen de koersen die je in de volgende stap kiest. Nieuwe uitgaven krijgen standaard {to}.",
       "placeholder": "Selecteer een valuta"
@@ -5218,10 +5260,14 @@
     },
     "progressAriaLabel": "Wisselvoortgang",
     "entryNotice": {
-      "title": "Verder vanaf groepsinstellingen",
-      "body": "Je hebt {to} ({name}) gekozen als de nieuwe verrekenvaluta. Direct wijzigen is niet mogelijk omdat deze groep al uitgaven heeft — doorloop de stappen hieronder en elke uitgave wordt omgerekend met een voorbeeld per rij voordat er iets wordt opgeslagen."
+      "title": "Verder vanaf instellingen",
+      "body": "Je hebt {to} ({name}) gekozen als de nieuwe verrekenvaluta. Direct wijzigen is niet mogelijk omdat er al uitgaven zijn — doorloop de stappen hieronder en elke uitgave wordt omgerekend met een voorbeeld per rij voordat er iets wordt opgeslagen."
     },
-    "adminOnlyNotice": "Alleen beheerders kunnen de groepsvaluta wisselen — vraag een beheerder om dit via Hulpmiddelen te doen."
+    "adminOnlyNotice": "Alleen beheerders kunnen de verrekenvaluta wisselen — vraag een beheerder om dit via Hulpmiddelen te doen.",
+    "friend": {
+      "backToGroup": "Terug naar vriendensaldo",
+      "doneBackToGroup": "Terug naar het vriendensaldo"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Kies hoe je van het geselecteerde bestand een uitgave maakt.",

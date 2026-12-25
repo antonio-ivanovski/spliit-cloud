@@ -244,6 +244,67 @@ describe('GroupForm', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('uses friend-ledger copy when isFriendLedger is true', () => {
+    const onSubmit = vi.fn()
+    render(
+      <GroupForm
+        group={mockGroup as Props['group']}
+        currentMemberRole="MEMBER"
+        isFriendLedger
+        hideNameField
+        onSubmit={onSubmit}
+      />,
+    )
+
+    expect(screen.getByText('Friend ledger information')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Accept the invitation to change friend ledger settings.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(/only owners and admins/i),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('textbox', { name: /group name/i }),
+    ).not.toBeInTheDocument()
+
+    const information = screen.getByRole('textbox', { name: 'Information' })
+    expect(information).toBeDisabled()
+    expect(information).toHaveAttribute(
+      'placeholder',
+      'What information is relevant to you and your friend?',
+    )
+    expect(screen.queryByText('Group information')).not.toBeInTheDocument()
+  })
+
+  it('keeps the pending deletion notice for a read-only friend ledger', () => {
+    const onSubmit = vi.fn()
+    render(
+      <GroupForm
+        group={
+          {
+            ...mockGroup,
+            scheduledDeletionAt: new Date('2099-01-01T00:00:00.000Z'),
+          } as Props['group']
+        }
+        currentMemberRole="MEMBER"
+        isFriendLedger
+        hideNameField
+        onSubmit={onSubmit}
+      />,
+    )
+
+    expect(
+      screen.getByText('Settings are read-only because deletion is scheduled.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText(
+        'Accept the invitation to change friend ledger settings.',
+      ),
+    ).not.toBeInTheDocument()
+  })
+
   it('renders archived state with all inputs disabled', () => {
     const onSubmit = vi.fn()
     render(

@@ -207,7 +207,7 @@
     "exportPdfSuccess": "Informe PDF descargado.",
     "exportPdfRetryBounds": "Reintentar",
     "exportBundleTitle": "Paquete de copia de seguridad de Spliit Cloud",
-    "exportBundlePurpose": "Datos portables del grupo con gastos, configuración y documentos adjuntos.",
+    "exportBundlePurpose": "Datos portables con gastos, configuración y documentos adjuntos.",
     "exportBundleAction": "Descargar paquete",
     "globalArchived": "archivado",
     "globalHidden": "oculto",
@@ -216,7 +216,11 @@
     "hiddenExpensesShowLess": "Mostrar menos",
     "hiddenExpenses_one": "{count} gasto oculto en el que no participas",
     "hiddenExpenses_many": "{count} gastos ocultos en los que no participas",
-    "hiddenExpenses_other": "{count} gastos ocultos en los que no participas"
+    "hiddenExpenses_other": "{count} gastos ocultos en los que no participas",
+    "friend": {
+      "description": "Aquí encontrarás los gastos de este registro con un amigo.",
+      "noExpenses": "Este registro con un amigo aún no tiene gastos."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Recibido por <strong>{paidBy}</strong> · asignado a <paidFor></paidFor>",
@@ -249,7 +253,7 @@
     "loadingRecent": "Cargando grupos recientes…",
     "starred": "Favoritos",
     "archived": "Grupos archivados",
-    "backToGroups": "Volver a grupos",
+    "backToGroups": "Volver al inicio",
     "removeRecent": "Eliminar de grupos recientes",
     "RecentRemovedToast": {
       "title": "El grupo ha sido eliminado",
@@ -294,7 +298,7 @@
     "bannerArchived": "Este grupo está archivado. No se pueden añadir gastos nuevos.",
     "bannerUnarchive": "Desarchivar",
     "bannerUnarchiveSuccess": "Grupo desarchivado.",
-    "invitationBannerTitle": "Has sido invitado a este grupo",
+    "invitationBannerTitle": "Te han invitado",
     "invitationBannerDescription": "Acepta para unirte como miembro, o rechaza para descartar la invitación.",
     "invitationAccept": "Aceptar",
     "invitationDecline": "Rechazar",
@@ -305,7 +309,7 @@
     "pendingInviteeSettingsTitle": "La configuración del grupo está bloqueada",
     "pendingInviteeSettingsDescription": "Debes aceptar la invitación antes de poder cambiar la configuración del grupo o invitar miembros.",
     "pendingInviteeExpenseTitle": "Los gastos son de solo lectura",
-    "pendingInviteeExpenseDescription": "Acepta la invitación superior para empezar a añadir o editar gastos. Hasta entonces, los datos existentes del grupo son visibles pero no se pueden modificar.",
+    "pendingInviteeExpenseDescription": "Acepta la invitación superior para empezar a añadir o editar gastos. Hasta entonces, los datos existentes son visibles pero no se pueden modificar.",
     "archivedReadOnly": "Este grupo está archivado. Ya no se pueden añadir ni modificar gastos.",
     "backToExpenses": "Volver a gastos",
     "Unauthorized": {
@@ -704,9 +708,9 @@
           "invitations": "Invitaciones pendientes",
           "receipts": "Archivos de recibos subidos"
         },
-        "outstandingDebts": "Eliminar este grupo no liquida las deudas pendientes.",
+        "outstandingDebts": "La eliminación no liquida las deudas pendientes.",
         "notificationInfo": "Los miembros con un correo verificado recibirán una notificación por correo electrónico.",
-        "exportInfo": "Hasta entonces, los miembros pueden exportar los datos del grupo desde Ajustes.",
+        "exportInfo": "Hasta entonces, los miembros pueden exportar los datos desde Ajustes.",
         "scheduling": "Programando…"
       },
       "error": {
@@ -714,7 +718,16 @@
       },
       "toast": {
         "deleted": "Grupo eliminado.",
-        "scheduled": "Se ha programado la eliminación del grupo en siete días."
+        "scheduled": "Se ha programado la eliminación en siete días."
+      },
+      "friend": {
+        "sectionTitle": "Eliminar el registro con un amigo",
+        "sectionDescription": "Este registro con un amigo pasa a ser de solo lectura durante siete días antes de su eliminación permanente. Cualquiera de los dos puede cancelar durante ese tiempo.",
+        "button": "Eliminar el registro con un amigo",
+        "dialog": {
+          "title": "¿Programar la eliminación de este registro con un amigo?",
+          "description": "Tu registro con {name} pasará a ser de solo lectura y se eliminará definitivamente en siete días. Cualquiera de los dos puede cancelar la eliminación antes de ese plazo."
+        }
       }
     },
     "createGroupCard": {
@@ -739,7 +752,7 @@
       "title": "Registrar gastos con un amigo"
     },
     "importGroup": "Importar grupo",
-    "exportDescription": "Descarga los gastos del grupo como informe PDF, hoja de cálculo CSV o copia de seguridad JSON.",
+    "exportDescription": "Imprime los gastos como informe PDF o descárgalos como CSV o JSON.",
     "allExpenses": "Todos los gastos",
     "viewOnlyBannerTitle": "Acceso de solo lectura",
     "viewOnlyBannerDescription": "Puedes explorar este grupo, pero no puedes añadir, editar, eliminar ni comentar elementos, liquidar saldos ni descargar sus datos.",
@@ -764,7 +777,7 @@
       "openSettings": "Abrir los ajustes del grupo",
       "notNow": "Ahora no"
     },
-    "groupTabsHint": "¿Quieres reordenar las pestañas del grupo u ocultar las que no usas?",
+    "groupTabsHint": "¿Quieres reordenar las pestañas u ocultar las que no usas?",
     "groupTabsHintLink": "Personalizar las pestañas en la configuración de tu cuenta",
     "linkInvitationFullTitle": "Este enlace de invitación está completo",
     "linkInvitationFullDescription": "Ya se usaron todos los lugares de este enlace. Pídele a un miembro del grupo que comparta uno nuevo.",
@@ -777,13 +790,26 @@
       "unknownRequester": "Un administrador",
       "cancel": "Cancelar eliminación",
       "cancelling": "Cancelando…",
-      "cancelSuccess": "Se canceló la eliminación del grupo.",
+      "cancelSuccess": "Se canceló la eliminación programada.",
       "scheduledBadge": "Se elimina el {date}",
-      "readOnlyNotice": "Este grupo es de solo lectura porque está programado para su eliminación."
+      "readOnlyNotice": "Los cambios están deshabilitados porque la eliminación está programada.",
+      "friend": {
+        "bannerTitle": "Este registro con un amigo está programado para su eliminación",
+        "bannerDescription": "{requester} programó la eliminación de este registro con un amigo para el {date}. Hasta entonces, puedes seguir viendo y exportando sus datos."
+      }
     },
     "sharedExpenseCard": {
       "title": "Dividir gastos con amigos",
       "description": "Divide un gasto con varios amigos."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} te invitó a compartir gastos en Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Ya compartes gastos con {name}",
+      "linkInvitationAlreadyMemberDescription": "Ya tienes un registro con {name}. No necesitas el enlace de invitación.",
+      "deletionCancelled": "Se canceló la eliminación programada de tu registro con {name}.",
+      "deletionCancelledUnnamed": "Se canceló la eliminación programada de tu registro con un amigo.",
+      "deletionCompleted": "Tu registro con {name} se eliminó definitivamente.",
+      "deletionCompletedUnnamed": "Tu registro con un amigo se eliminó definitivamente."
     }
   },
   "GroupForm": {
@@ -833,8 +859,8 @@
       "createDescription": "Los saldos, los totales y quién debe a quién se calculan en esta moneda. Elige la moneda que realmente cobran las tarjetas, normalmente tu moneda habitual.",
       "editDescription": "Los saldos, los totales y quién debe a quién se calculan en esta moneda. Al cambiarla, NO se convertirán los gastos ya ingresados, excepto cuando la moneda tenga «unidades menores» diferentes a las actuales (por ejemplo, al cambiar de dólares estadounidenses a yenes japoneses)",
       "customOption": "Personalizado",
-      "lockedAfterExpenses": "La moneda está bloqueada porque este grupo ya tiene gastos.",
-      "lockedRedirectDescription": "Este grupo ya tiene gastos, así que la moneda de liquidación no se puede cambiar directamente. Elige una moneda para abrir la herramienta de intercambio — cada gasto se convierte con una vista previa por gasto.",
+      "lockedAfterExpenses": "La moneda está bloqueada porque ya existen gastos.",
+      "lockedRedirectDescription": "Ya existen gastos, así que la moneda de liquidación no se puede cambiar directamente. Elige una moneda para abrir la herramienta de intercambio — cada gasto se convierte con una vista previa por gasto.",
       "swapConfirmTitle": "¿Descartar los cambios sin guardar?",
       "swapConfirmDescription": "Tienes cambios sin guardar en estos ajustes. Si continúas a la herramienta de intercambio, se descartarán y {code} quedará preseleccionado como moneda nueva.",
       "swapConfirmContinue": "Continuar al intercambio",
@@ -889,12 +915,18 @@
       "preview": "Los recibos en {entry} se liquidan como {settlement}.",
       "showOption": "¿Introduces gastos en otra moneda?"
     },
-    "pendingDeletionNotice": "Los ajustes son de solo lectura porque este grupo está programado para su eliminación.",
+    "pendingDeletionNotice": "Los ajustes son de solo lectura porque la eliminación está programada.",
     "SettlementViewField": {
       "label": "Vista de liquidación predeterminada",
       "description": "Elige qué vista de saldos se abre de forma predeterminada. Los miembros pueden seguir cambiando de vista en cada visita.",
       "simplified": "Simplificada",
       "direct": "Directa"
+    },
+    "friend": {
+      "title": "Información del registro con un amigo",
+      "informationLabel": "Información",
+      "informationPlaceholder": "¿Qué información es relevante para ti y tu amigo?",
+      "readOnlyNote": "Acepta la invitación para cambiar la configuración del registro con un amigo."
     }
   },
   "ExpenseForm": {
@@ -1083,7 +1115,7 @@
     "save": "Guardar",
     "saving": "Guardando…",
     "cancel": "Cancelar",
-    "conversionUnavailable": "Para establecer una moneda diferente por gasto y convertir los importes, seleccione una moneda no personalizada para el grupo.",
+    "conversionUnavailable": "Para establecer una moneda diferente por gasto y convertir los importes, selecciona una moneda de liquidación no personalizada.",
     "conversionRateField": {
       "useApi": "Utilizar las tasas del Frankfurter",
       "useCustom": "Utilizar tasa personalizada",
@@ -1267,7 +1299,7 @@
       "stopTracking": "Dejar de seguir",
       "modified": "Modificado",
       "loading": "Cargando preajustes de división…",
-      "confirmSharedOverwrite": "¿Sobrescribir este preajuste de división compartido? Los demás miembros del grupo verán el cambio.",
+      "confirmSharedOverwrite": "¿Sobrescribir este preajuste de división compartido? Los demás miembros verán el cambio.",
       "loadedLabel": "Preajuste cargado",
       "actions": "Acciones del preajuste",
       "payerDistribution": "Distribución de pagadores",
@@ -1371,12 +1403,12 @@
     "removedBadge": "Eliminado",
     "currencyDisplay": {
       "label": "Moneda",
-      "group": "Moneda del grupo ({currency})",
+      "group": "Moneda de liquidación ({currency})",
       "original": "Original",
       "title": "Elige cómo ver los saldos",
       "groupDescription": "Convierte todos los gastos a {currency} para una vista combinada.",
       "originalDescription": "Mantén cada gasto en la moneda en la que se introdujo.",
-      "originalNote": "Los pagos de liquidación suelen registrarse en la moneda del grupo. Esta vista en moneda original es un libro contable independiente por moneda, por lo que los saldos pueden parecer pendientes aquí incluso cuando el plan en moneda del grupo esté liquidado. Prefiera la vista en moneda del grupo para liquidar."
+      "originalNote": "Los pagos de liquidación suelen registrarse en la moneda de liquidación. Esta vista en moneda original es un libro contable independiente por moneda, por lo que los saldos pueden parecer pendientes aquí incluso cuando el plan en moneda de liquidación esté liquidado. Prefiere la vista en moneda de liquidación al liquidar."
     },
     "direction": {
       "toReceive": "Por recibir",
@@ -1435,7 +1467,7 @@
     "Settlements": {
       "title": "Liquidaciones sugeridas",
       "description": "Usa estos pagos para liquidar los saldos con el menor número posible de transferencias.",
-      "noSettlements": "Todos los saldos del grupo están liquidados 😁",
+      "noSettlements": "Todos los saldos están liquidados 😁",
       "owes": "<strong>{from}</strong> debe a <strong>{to}</strong>",
       "markAsPaid": "Marcar como pagado",
       "markAsPaidAria": "Marca {amount} de {from} a {to} como pagado"
@@ -1463,10 +1495,9 @@
       "yourShare": "Tu parte final"
     },
     "Dashboard": {
-      "description": "Una instantánea de cómo gasta este grupo en conjunto.",
       "lifetime": "Gasto acumulado",
       "selectedPeriod": "Periodo seleccionado",
-      "lifetimeDescription": "A lo largo de todo el historial del grupo",
+      "lifetimeDescription": "A lo largo de todo el historial",
       "expenseCount_zero": "{count} gastos",
       "expenseCount_one": "{count} gasto",
       "expenseCount_two": "{count} gastos",
@@ -1482,13 +1513,13 @@
       "participants": "Partes de los participantes",
       "participantsDescription": "Cómo se repartió el gasto",
       "emptyTitle": "Aún no hay gastos que mostrar",
-      "emptyDescription": "Añade un gasto para empezar a construir la historia de gastos de este grupo.",
-      "error": "No se han podido cargar las estadísticas del grupo.",
+      "emptyDescription": "Añade un gasto para empezar a crear el historial de gastos.",
       "granularity": {
         "DAY": "día",
         "WEEK": "semana",
         "MONTH": "mes"
       },
+      "description": "Una instantánea de cómo se acumulan los gastos.",
       "title": "Actividad de gastos",
       "periods": {
         "LATEST_ACTIVITY": "Actividad más reciente",
@@ -1498,6 +1529,7 @@
         "YEAR": "1A",
         "CUSTOM": "Personalizado"
       },
+      "error": "No se han podido cargar las estadísticas.",
       "retry": "Intentar de nuevo",
       "customRange": {
         "from": "Desde",
@@ -1526,6 +1558,10 @@
       "earlierThisYear": "A principios de este año",
       "lastYear": "El último año",
       "older": "Actividad anterior"
+    },
+    "friend": {
+      "description": "Resumen de toda la actividad de este registro con un amigo.",
+      "noActivity": "Todavía no hay actividad en este registro con un amigo."
     }
   },
   "Information": {
@@ -2437,18 +2473,18 @@
       },
       "save": "Guardar preajuste",
       "description": "Guarda repartos habituales de pagadores y participantes y cárgalos al crear un gasto.",
-      "shared": "Compartido con el grupo",
+      "shared": "Compartido con todos",
       "personal": "Solo yo",
       "defaults": "Valores predeterminados",
       "defaultsDescription": "Elige el reparto compatible que se usará al iniciar un gasto nuevo.",
       "paidBy": "Pagado por",
       "paidFor": "Pagado para",
-      "groupPaidBy": "Pagador del grupo",
-      "groupPaidFor": "Reparto del grupo",
+      "groupPaidBy": "Pagador compartido",
+      "groupPaidFor": "Reparto compartido",
       "myPaidBy": "Mi pagador",
       "myPaidFor": "Mi reparto",
       "noPreset": "Sin preajuste",
-      "useGroupDefault": "Usar el valor del grupo",
+      "useGroupDefault": "Usar el valor predeterminado compartido",
       "noPresetPersonal": "Sin preajuste",
       "participants": "Participantes",
       "duplicate": "Duplicar el ajuste preestablecido",
@@ -2458,12 +2494,12 @@
       "name": "Nombre",
       "actions": "Acciones del preajuste",
       "myDefault": "Mi valor predeterminado",
-      "groupDefault": "Valor predeterminado del grupo",
+      "groupDefault": "Valor predeterminado compartido",
       "setMyDefault": "Establecer como mi valor predeterminado",
-      "setGroupDefault": "Establecer como valor predeterminado del grupo",
-      "clearGroupDefault": "Quitar el valor predeterminado del grupo",
+      "setGroupDefault": "Establecer como valor predeterminado compartido",
+      "clearGroupDefault": "Quitar el valor predeterminado compartido",
       "mine": "Mío",
-      "group": "Grupo",
+      "group": "Compartido",
       "resetDistribution": "Restablecer distribución",
       "selectNone": "No seleccionar ninguno",
       "selectAll": "Seleccionar todos",
@@ -2473,7 +2509,7 @@
       "noPresetForPaidBy": "Sin preajuste personal para Pagado por",
       "noPresetForPaidFor": "Sin preajuste personal para Pagado para",
       "removeMyDefault": "Quitar {name} como mi valor predeterminado",
-      "removeGroupDefault": "Quitar {name} como valor predeterminado del grupo",
+      "removeGroupDefault": "Quitar {name} como valor predeterminado compartido",
       "namePlaceholderAuto": "Generado automáticamente: {name}",
       "autoName": {
         "paidBySingle": "{name} paga",
@@ -2490,8 +2526,8 @@
         "paidByGroup": "{names} pagan {value}",
         "paidForGroup": "{names} deben {value}"
       },
-      "descriptionVisibility": "Los presets compartidos con el grupo son visibles para todos; los presets «Solo yo» permanecen privados en tu cuenta.",
-      "descriptionDefaults": "Establece opciones predeterminadas independientes para quién paga y para quién se divide el gasto. Los administradores pueden elegir las opciones predeterminadas del grupo y tus opciones personales las sustituyen."
+      "descriptionVisibility": "Los preajustes compartidos son visibles para todos; los preajustes «Solo yo» permanecen privados en tu cuenta.",
+      "descriptionDefaults": "Establece opciones predeterminadas independientes para quién paga y para quién se divide el gasto. Los administradores pueden elegir las opciones predeterminadas compartidas y tus opciones personales las sustituyen."
     }
   },
   "AccountSettings": {
@@ -3013,7 +3049,7 @@
       "notInvolved": "No estás incluido"
     },
     "group": {
-      "updated": "{participant} actualizó la configuración del grupo",
+      "updated": "{participant} actualizó la configuración",
       "archived": "{participant} archivó el grupo",
       "unarchived": "{participant} desarchivó el grupo",
       "changedFields": {
@@ -3441,7 +3477,8 @@
         "deleteExpense": "Para eliminar permanentemente el gasto <target>{name}</target>, escribe su título exactamente como se muestra a continuación.",
         "deleteRecurringExpense": "Para confirmar la eliminación de <target>{name}</target>, escribe el título del gasto exactamente como se muestra a continuación.",
         "removeParticipant": "Para eliminar a <target>{name}</target> de este grupo, escribe su nombre exactamente como se muestra a continuación.",
-        "deleteAccount": "Para eliminar permanentemente tu cuenta, escribe <target>{name}</target> exactamente como se muestra a continuación."
+        "deleteAccount": "Para eliminar permanentemente tu cuenta, escribe <target>{name}</target> exactamente como se muestra a continuación.",
+        "deleteFriendLedger": "Para eliminar permanentemente tu registro con <target>{name}</target>, escribe el nombre exactamente como se muestra a continuación."
       },
       "placeholder": "Escribe «{name}» aquí",
       "mismatch": "No coincide. Escribe exactamente {name}.",
@@ -3728,15 +3765,15 @@
     "history": "Historial de periodos",
     "historyDescription": "Los periodos anteriores se recalculan con el límite y el ámbito actuales de este presupuesto.",
     "noHistory": "Todavía no hay periodos completados.",
-    "deleteDescription": "Elimina permanentemente este presupuesto y su historial de alertas. Los gastos del grupo no se verán afectados.",
     "empty": {
       "title": "Aún no hay presupuestos",
-      "description": "Crea un presupuesto compartido para controlar el gasto de todo el grupo o de participantes seleccionados."
+      "description": "Crea un presupuesto compartido para controlar el gasto de todos o de participantes seleccionados."
     },
+    "deleteDescription": "Elimina permanentemente este presupuesto y su historial de alertas. Los gastos no se verán afectados.",
     "validation": "Completa todos los campos obligatorios del presupuesto.",
     "form": {
       "description": "Define el límite, el periodo, las categorías y los participantes que controla este presupuesto.",
-      "notAllowed": "Solo los administradores del grupo pueden gestionar presupuestos.",
+      "notAllowed": "Solo los administradores pueden gestionar presupuestos.",
       "name": "Nombre del presupuesto",
       "namePlaceholder": "Por ejemplo, compras del hogar",
       "amount": "Importe",
@@ -3758,7 +3795,7 @@
       "overlapHint": "Un gasto puede contar para varios presupuestos si sus ámbitos se solapan.",
       "notificationRecipients": "Las alertas llegan a los miembros con cuenta incluidos en el ámbito de participantes que tengan activadas las notificaciones de presupuesto.",
       "allSubcategories": "todas las subcategorías",
-      "pendingDeletion": "Los presupuestos son de solo lectura porque este grupo está programado para su eliminación."
+      "pendingDeletion": "Los presupuestos son de solo lectura porque la eliminación está programada."
     },
     "period": {
       "weekly": "Semanal",
@@ -3865,7 +3902,8 @@
     "itemsTotalNote": "El importe del gasto será el total de los artículos.",
     "sourceOfTruth": "¿Qué total es correcto?",
     "useExpenseTotal": "Total del recibo {total}",
-    "useItemsTotal": "Total de los artículos {items}"
+    "useItemsTotal": "Total de los artículos {items}",
+    "friendLedgerLabel": "Registro con un amigo"
   },
   "Feedback": {
     "navigationLabel": "Comentarios",
@@ -4185,7 +4223,6 @@
       "description": "Trae varios gastos desde una exportación bancaria, de tarjeta de crédito u otro CSV/TSV a este grupo. No se guarda nada hasta que confirmes la importación.",
       "start": "Iniciar importación",
       "archivedNotice": "Este grupo está archivado.",
-      "readOnlyNotice": "Solo los miembros activos del grupo pueden importar gastos.",
       "steps": {
         "choose": {
           "title": "Elige un archivo",
@@ -4199,7 +4236,8 @@
           "title": "Revisar e importar",
           "detail": "Revisa duplicados y confirma la importación."
         }
-      }
+      },
+      "readOnlyNotice": "Solo los miembros activos pueden importar gastos."
     },
     "categorize": {
       "title": "Categorizar los gastos",
@@ -4212,7 +4250,7 @@
         },
         "calibrate": {
           "title": "Revisa muestras pequeñas",
-          "detail": "Corrige las sugerencias para que la siguiente ronda aprenda las categorías de tu grupo."
+          "detail": "Corrige las sugerencias para que la siguiente ronda aprenda tus categorías."
         },
         "review": {
           "title": "Revisa todos los gastos",
@@ -4225,7 +4263,7 @@
       }
     },
     "swap": {
-      "title": "Intercambiar la moneda del grupo",
+      "title": "Intercambiar la moneda de liquidación",
       "description": "Cambia la moneda de liquidación cuando ya existen gastos. Cada gasto se convierte y se muestra por fila antes de que cambie nada.",
       "start": "Intercambiar moneda",
       "steps": {
@@ -4246,6 +4284,10 @@
           "detail": "Elige la nueva moneda de liquidación."
         }
       }
+    },
+    "friend": {
+      "description": "Acciones masivas y utilidades para este registro con un amigo.",
+      "importDescription": "Trae varios gastos desde una exportación bancaria, de tarjeta de crédito u otro CSV/TSV a este registro con un amigo. No se guarda nada hasta que confirmes la importación."
     }
   },
   "ExpenseImport": {
@@ -4254,11 +4296,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Tipo de cambio no disponible para {base}→{target} el {date} tras varios intentos ({upstream}). No se importó nada; inténtalo de nuevo en un minuto.",
       "IMPORT_GROUP_ARCHIVED": "Este grupo está archivado",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Este grupo está archivado y no admite importaciones",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "La moneda del grupo cambió mientras se preparaba la importación. Inténtalo de nuevo.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "La moneda de liquidación cambió mientras se preparaba la importación. Inténtalo de nuevo.",
       "IMPORT_GROUP_NOT_FOUND": "Grupo no encontrado",
       "IMPORT_INVALID_PARTICIPANT": "ID de participante no válido: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Fila {rowNumber}: los artículos superan el total del gasto",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Las importaciones de archivos de gastos requieren un código de moneda ISO para el grupo",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Las importaciones de archivos de gastos requieren un código de moneda ISO",
       "IMPORT_NO_ROWS_SELECTED": "Selecciona al menos una fila de gastos",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "El total de repartos entre filas supera el límite de 200_000"
     },
@@ -4267,7 +4309,7 @@
       "distributionPaidFor": "Pagado para",
       "equalShare": "Parte igual",
       "paidByDescription": "Elige un pagador o una distribución proporcional que se pueda copiar a cada fila.",
-      "paidByFootnote": "Moneda del grupo: {currencyCode}. Estos valores proporcionales se reutilizan en cada gasto generado.",
+      "paidByFootnote": "Moneda de liquidación: {currencyCode}. Estos valores proporcionales se reutilizan en cada gasto generado.",
       "paidByTitle": "Pagado por",
       "paidForDescription": "Elige los participantes y un reparto proporcional. Los importes fijos y el desglose por artículos están disponibles al editar un gasto individual.",
       "paidForTitle": "Pagado para",
@@ -4697,7 +4739,7 @@
       "chooseAnotherFile": "Elegir otro archivo",
       "chooseMatchingExpenses": "Elegir gastos coincidentes",
       "continueToMapping": "Continuar al mapeo",
-      "currencyRequiredDescription": "Elige una moneda ISO para este grupo antes de importar gastos.",
+      "currencyRequiredDescription": "Elige una moneda ISO antes de importar gastos.",
       "currencyRequiredTitle": "Moneda requerida",
       "delimiterDetectedAs": "(detectado como {name})",
       "delimiterLabel": "Delimitador",
@@ -4709,7 +4751,7 @@
       "desktopRecommendedTitle": "Se recomienda escritorio",
       "detectedSuffix": " (detectado)",
       "dismissDesktopRecommendation": "Descartar recomendación de escritorio",
-      "doneCardDescription": "El lote está en la actividad del grupo y cada gasto se puede editar normalmente.",
+      "doneCardDescription": "El lote está en el registro de actividad y cada gasto se puede editar normalmente.",
       "draftUnavailableDescription": "Las ediciones de filas importadas se guardan solo en memoria. Elige de nuevo el archivo de origen para continuar.",
       "draftUnavailableTitle": "Ese borrador ya no está disponible",
       "dropFile": "Suelta tu exportación aquí o haz clic para elegir un archivo",
@@ -4736,8 +4778,8 @@
       "filterErrors": "Errores ({count})",
       "filterReady": "Listos ({count})",
       "filterWarnings": "Avisos ({count})",
-      "groupUnavailableFallback": "No se pudo cargar el grupo.",
-      "groupUnavailableTitle": "Grupo no disponible",
+      "groupUnavailableFallback": "No se pudo cargar el registro.",
+      "groupUnavailableTitle": "Registro no disponible",
       "headerRowLabel": "Fila de encabezado",
       "importAnotherFile": "Importar otro archivo",
       "importAnyway": "Importar de todos modos",
@@ -4756,7 +4798,7 @@
       "leaveAndDiscard": "Salir y descartar",
       "leaveImportDescription": "El archivo y todos los borradores de gastos asignados se guardan solo en memoria y se perderán.",
       "leaveImportTitle": "¿Salir de esta importación?",
-      "loadingGroup": "Cargando grupo…",
+      "loadingGroup": "Cargando registro…",
       "mappingFailed": "No se pudo evaluar el mapeo.",
       "mappingPreviewFailed": "No se pudo evaluar la vista previa del mapeo.",
       "mappingPreviewRetryHint": "Vuelve al paso de archivo e intenta preparar los mapeos de nuevo.",
@@ -4764,7 +4806,7 @@
       "matchingExpensesNotice_one": "{count} gasto tiene títulos coincidentes o similares.",
       "matchingExpensesNotice_other": "{count} gastos tienen títulos coincidentes o similares.",
       "noValidExpenses": "No se generaron gastos válidos. Revisa los mapeos de campos.",
-      "notMemberMessage": "Solo los miembros activos del grupo pueden importar gastos.",
+      "notMemberMessage": "Solo los miembros activos pueden importar gastos.",
       "optionalMappingsDescription": "Origen de categoría, notas, ID de transacción y cuenta",
       "optionalMappingsTitle": "Mapeos de campos opcionales",
       "parsingFile": "Interpretando archivo…",
@@ -4780,7 +4822,7 @@
       "selectExpense": "Selecciona al menos un gasto válido.",
       "similarTitle": "Título similar",
       "stayHere": "Quedarse aquí",
-      "stepDoneDescription": "Tus gastos seleccionados se añadieron al grupo.",
+      "stepDoneDescription": "Tus gastos seleccionados se importaron.",
       "stepDoneTitle": "Importación completa",
       "stepFileDescription": "Selecciona una exportación bancaria y confirma que sus columnas se interpretan bien.",
       "stepFileTitle": "Elige archivo",
@@ -4955,7 +4997,7 @@
     "attachmentsNeedConnection": "Conéctate para ver adjuntos",
     "needsConnection": "Esta función necesita conexión",
     "expenseMissing": "Este gasto no está disponible ahora mismo. Vuelve a conectarte para cargarlo.",
-    "groupMissing": "Este grupo no está disponible ahora mismo. Vuelve a conectarte para cargarlo.",
+    "groupMissing": "Este registro no está disponible ahora mismo. Vuelve a conectarte para cargarlo.",
     "balancesStale": "Los saldos pueden estar desactualizados.",
     "dataUnavailable": "Algunos datos no están disponibles. Vuelve a conectarte para cargarlos.",
     "dataStale": "Algunos datos pueden estar desactualizados."
@@ -5120,14 +5162,13 @@
     "title": "Actualización de la app disponible"
   },
   "Swap": {
-    "title": "Intercambiar la moneda del grupo",
-    "description": "Convierte cada gasto a una nueva moneda de liquidación y después cambia el registro del grupo. Nada cambia hasta que confirmes la vista previa.",
-    "groupUnavailable": "No se pudo cargar el grupo.",
+    "title": "Intercambiar la moneda de liquidación",
+    "description": "Convierte cada gasto a una nueva moneda de liquidación y después cambia a esa moneda. Nada cambia hasta que confirmes la vista previa.",
+    "groupUnavailable": "No se pudo cargar el registro.",
     "backToTools": "Volver a Herramientas",
     "backToGroup": "Volver al grupo",
     "continue": "Continuar",
     "retry": "Reintentar",
-    "offlineNotice": "Reconecta para intercambiar la moneda del grupo.",
     "confirmCta": "Continuar para confirmar",
     "confirm": {
       "title": "Confirmar el intercambio de moneda",
@@ -5168,7 +5209,7 @@
       "filterLabel": "Filtrar la vista previa por resultado",
       "showingXofY": "Mostrando {filtered} de {count}",
       "noRows": "Ningún gasto coincide con los filtros actuales.",
-      "truncated": "Grupo grande: la vista previa muestra los primeros {shown} de {count} gastos. Solo se pueden intercambiar los grupos con un máximo de 5000 gastos.",
+      "truncated": "Vista previa parcial: se muestran los primeros {shown} de {count} gastos. Solo se pueden intercambiar los registros con un máximo de 5000 gastos.",
       "loadingWithCount": "Obteniendo tasas y planificando {count} gastos…",
       "loadingMore": "Cargando más gastos… {loaded} de {count}",
       "becomesLabel": "Queda",
@@ -5197,15 +5238,16 @@
       "exact-to-custom": "Este gasto usó un importe exacto, así que se convierte con una tasa personalizada.",
       "fixed-fallback": "Convertido con la conversión fija — no había ningún tipo de mercado disponible."
     },
+    "offlineNotice": "Reconecta para intercambiar la moneda de liquidación.",
     "archivedNotice": "Este grupo está archivado. Desarchívalo para intercambiar la moneda.",
-    "customLedgerNotice": "Este grupo usa un código de moneda personalizado, así que las tasas automáticas no están disponibles.",
+    "customLedgerNotice": "Este registro usa un código de moneda personalizado, así que las tasas automáticas no están disponibles.",
     "target": {
       "title": "Moneda nueva",
-      "description": "Elige la moneda en la que el grupo liquidará a partir de ahora.",
+      "description": "Elige la moneda en la que se liquidará a partir de ahora.",
       "label": "Nueva moneda de liquidación",
       "sameAsCurrent": "Elige una moneda diferente de la actual.",
-      "intro": "El intercambio convierte cada gasto a la moneda nueva y después cambia el registro del grupo. Los saldos, los totales y quién debe a quién se calculan en la moneda nueva a partir de ese momento. Esto no se puede deshacer.",
-      "currentLabel": "Moneda actual del grupo",
+      "intro": "El intercambio convierte cada gasto a la moneda nueva y cambia la moneda de liquidación. Los saldos, los totales y quién debe a quién se calculan en la moneda nueva a partir de ese momento. Esto no se puede deshacer.",
+      "currentLabel": "Moneda de liquidación actual",
       "currentHint": "Los saldos, los totales y quién debe a quién se calculan en {current} hoy.",
       "targetHint": "Cada importe en {from} se convertirá en {name} ({to}) con los tipos que elijas en el siguiente paso. Los gastos nuevos serán en {to} por defecto.",
       "placeholder": "Selecciona una moneda"
@@ -5227,10 +5269,14 @@
     },
     "progressAriaLabel": "Progreso del intercambio",
     "entryNotice": {
-      "title": "Continuación desde los ajustes del grupo",
-      "body": "Elegiste {to} ({name}) como nueva moneda de liquidación. No es posible un cambio directo porque este grupo ya tiene gastos — sigue los pasos siguientes y cada gasto se convertirá con una vista previa por gasto antes de guardar nada."
+      "title": "Continuación desde los ajustes",
+      "body": "Elegiste {to} ({name}) como nueva moneda de liquidación. No es posible un cambio directo porque ya existen gastos — sigue los pasos siguientes y cada gasto se convertirá con una vista previa por gasto antes de guardar nada."
     },
-    "adminOnlyNotice": "Solo los administradores pueden intercambiar la moneda del grupo — pide a un administrador que lo haga desde Herramientas."
+    "adminOnlyNotice": "Solo los administradores pueden intercambiar la moneda de liquidación — pide a un administrador que lo haga desde Herramientas.",
+    "friend": {
+      "backToGroup": "Volver al registro con un amigo",
+      "doneBackToGroup": "Volver al registro con un amigo"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Elige cómo convertir el archivo seleccionado en un gasto.",

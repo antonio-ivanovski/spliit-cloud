@@ -143,7 +143,7 @@ describe('SettlementList', () => {
 
     expect(screen.getByTestId('no-settlements')).toBeInTheDocument()
     expect(
-      screen.getByText('Everyone in your group is settled up \uD83D\uDE01'),
+      screen.getByText('Everyone is settled up \uD83D\uDE01'),
     ).toBeInTheDocument()
     expect(screen.queryByTestId('settlements-list')).not.toBeInTheDocument()
   })

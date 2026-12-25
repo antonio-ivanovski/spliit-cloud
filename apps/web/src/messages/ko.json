@@ -113,14 +113,18 @@
     "exportPdfSuccess": "PDF 보고서가 다운로드되었습니다.",
     "exportPdfRetryBounds": "다시 시도",
     "exportBundleTitle": "Spliit Cloud 백업 번들",
-    "exportBundlePurpose": "지출, 설정 및 첨부 문서가 포함된 휴대용 그룹 데이터입니다.",
+    "exportBundlePurpose": "지출, 설정 및 첨부 문서가 포함된 휴대용 데이터입니다.",
     "exportBundleAction": "번들 다운로드",
     "globalArchived": "보관됨",
     "globalHidden": "숨김",
     "globalIncludeArchived": "보관된 그룹 포함",
     "globalIncludeArchivedScopeNote": "선택된 그룹이 없을 때만 적용됩니다.",
     "hiddenExpensesShowLess": "간략히 보기",
-    "hiddenExpenses_other": "나와 관련 없는 숨겨진 지출 {count}개"
+    "hiddenExpenses_other": "나와 관련 없는 숨겨진 지출 {count}개",
+    "friend": {
+      "description": "이 친구 장부의 지출 항목들을 보여드려요.",
+      "noExpenses": "이 친구 장부에는 아직 지출이 없어요."
+    }
   },
   "Groups": {
     "myGroups": "내 그룹",
@@ -139,7 +143,7 @@
       "link": "홈으로 가기",
       "lookingUp": "그룹을 찾는 중…"
     },
-    "backToGroups": "그룹으로 돌아가기",
+    "backToGroups": "홈으로 돌아가기",
     "removeRecent": "최근 그룹 목록에서 삭제하기",
     "createdInviteHint": "그룹이 생성되었습니다. 멤버를 초대해 시작하세요.",
     "hidden": "숨김",
@@ -173,7 +177,7 @@
     "bannerArchived": "이 그룹은 보관되었습니다. 새 지출을 추가할 수 없습니다.",
     "bannerUnarchive": "보관 해제",
     "bannerUnarchiveSuccess": "그룹 보관이 해제되었습니다.",
-    "invitationBannerTitle": "이 그룹에 초대되었습니다",
+    "invitationBannerTitle": "초대되었습니다",
     "invitationBannerDescription": "멤버로 참여하려면 수락하고, 초대를 거부하려면 거절하세요.",
     "invitationAccept": "수락",
     "invitationDecline": "거절",
@@ -184,7 +188,7 @@
     "pendingInviteeSettingsTitle": "그룹 설정이 잠겨 있습니다",
     "pendingInviteeSettingsDescription": "그룹 설정을 변경하거나 멤버를 초대하려면 먼저 초대를 수락해야 합니다.",
     "pendingInviteeExpenseTitle": "지출이 읽기 전용입니다",
-    "pendingInviteeExpenseDescription": "위 초대를 수락하면 지출을 추가하거나 편집할 수 있습니다. 그 전까지 그룹의 기존 데이터는 볼 수 있지만 수정할 수 없습니다.",
+    "pendingInviteeExpenseDescription": "위 초대를 수락하면 지출을 추가하거나 편집할 수 있습니다. 그 전까지는 기존 데이터를 볼 수 있지만 수정할 수 없습니다.",
     "archivedReadOnly": "이 그룹은 보관되었습니다. 더 이상 지출을 추가하거나 수정할 수 없습니다.",
     "backToExpenses": "지출로 돌아가기",
     "Unauthorized": {
@@ -583,9 +587,9 @@
           "invitations": "대기 중인 초대",
           "receipts": "업로드된 영수증 파일"
         },
-        "outstandingDebts": "이 그룹을 삭제해도 미정산 잔액은 정산되지 않습니다.",
+        "outstandingDebts": "삭제해도 미정산 잔액은 정산되지 않습니다.",
         "notificationInfo": "인증된 이메일이 있는 멤버에게는 이메일로 알림이 전송됩니다.",
-        "exportInfo": "그때까지 멤버는 설정에서 그룹 데이터를 내보낼 수 있습니다.",
+        "exportInfo": "그때까지 멤버는 설정에서 데이터를 내보낼 수 있습니다.",
         "scheduling": "예약 중…"
       },
       "error": {
@@ -593,7 +597,16 @@
       },
       "toast": {
         "deleted": "그룹이 삭제되었습니다.",
-        "scheduled": "그룹 삭제가 7일 후로 예약되었습니다."
+        "scheduled": "삭제가 7일 후로 예약되었습니다."
+      },
+      "friend": {
+        "sectionTitle": "친구 장부 삭제",
+        "sectionDescription": "이 친구 장부는 영구 삭제 전까지 7일 동안 읽기 전용이 됩니다. 그동안 둘 중 누구나 삭제를 취소할 수 있습니다.",
+        "button": "친구 장부 삭제",
+        "dialog": {
+          "title": "이 친구 장부 삭제를 예약할까요?",
+          "description": "{name}와(과)의 친구 장부가 읽기 전용이 되고 7일 후에 영구적으로 삭제됩니다. 그 전까지는 둘 중 누구나 삭제를 취소할 수 있습니다."
+        }
       }
     },
     "createGroupCard": {
@@ -618,7 +631,7 @@
       "title": "친구와의 지출 기록"
     },
     "importGroup": "그룹 가져오기",
-    "exportDescription": "그룹 지출을 PDF 보고서, CSV 스프레드시트, JSON 백업으로 다운로드합니다.",
+    "exportDescription": "지출을 PDF 보고서로 인쇄하거나 CSV 또는 JSON으로 다운로드하세요.",
     "allExpenses": "모든 지출",
     "viewOnlyBannerTitle": "보기 전용 액세스",
     "viewOnlyBannerDescription": "이 그룹을 둘러볼 수 있지만 추가, 수정, 삭제, 댓글 작성, 잔액 정산 또는 데이터 다운로드는 할 수 없습니다.",
@@ -643,7 +656,7 @@
       "openSettings": "그룹 설정 열기",
       "notNow": "나중에"
     },
-    "groupTabsHint": "그룹 탭을 다시 정렬하거나 사용하지 않는 탭을 숨기고 싶으신가요?",
+    "groupTabsHint": "탭을 다시 정렬하거나 사용하지 않는 탭을 숨기고 싶으신가요?",
     "groupTabsHintLink": "계정 설정에서 탭 맞춤 설정",
     "linkInvitationFullTitle": "이 초대 링크가 가득 찼습니다",
     "linkInvitationFullDescription": "이 링크의 자리가 모두 찼습니다. 그룹 멤버에게 새 링크를 공유해 달라고 요청하세요.",
@@ -656,13 +669,26 @@
       "unknownRequester": "관리자",
       "cancel": "삭제 취소",
       "cancelling": "취소 중…",
-      "cancelSuccess": "그룹 삭제가 취소되었습니다.",
+      "cancelSuccess": "예약된 삭제가 취소되었습니다.",
       "scheduledBadge": "{date} 삭제 예정",
-      "readOnlyNotice": "이 그룹은 삭제 예정이므로 읽기 전용입니다."
+      "readOnlyNotice": "삭제 예정이므로 변경할 수 없습니다.",
+      "friend": {
+        "bannerTitle": "이 친구 장부는 삭제 예정입니다",
+        "bannerDescription": "{requester} 님이 {date}에 이 친구 장부 삭제를 예약했습니다. 그때까지 데이터를 계속 보고 내보낼 수 있습니다."
+      }
     },
     "sharedExpenseCard": {
       "title": "친구와 지출 나누기",
       "description": "지출 한 건을 여러 친구와 함께 나눠요."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} 님이 Spliit Cloud에서 지출을 공유하도록 초대했습니다.",
+      "linkInvitationAlreadyMemberTitle": "{name}와(과) 이미 지출을 공유하고 있습니다",
+      "linkInvitationAlreadyMemberDescription": "이미 {name}와(과)의 친구 장부가 있습니다. 이 초대 링크는 필요 없습니다.",
+      "deletionCancelled": "{name}와(과)의 친구 장부 삭제 예약이 취소되었습니다.",
+      "deletionCancelledUnnamed": "친구 장부 삭제 예약이 취소되었습니다.",
+      "deletionCompleted": "{name}와(과)의 친구 장부가 영구 삭제되었습니다.",
+      "deletionCompletedUnnamed": "친구 장부가 영구 삭제되었습니다."
     }
   },
   "GroupForm": {
@@ -686,8 +712,8 @@
       "createDescription": "잔액, 합계, 누가 누구에게 갚아야 하는지는 이 통화로 계산돼요. 카드에서 실제로 결제되는 통화를 고르세요. 보통은 자국 통화예요.",
       "editDescription": "잔액, 합계, 누가 누구에게 갚아야 하는지는 이 통화로 계산돼요. 통화를 바꿔도 이미 입력한 지출은 바뀌지 않아요. 단, 현재 통화와 소수점 단위가 다른 통화(예: 미국 달러에서 일본 엔으로 변경)로 바꿀 때는 예외예요.",
       "customOption": "사용자 지정",
-      "lockedAfterExpenses": "이 그룹에 이미 지출이 있으므로 통화가 잠겨 있습니다.",
-      "lockedRedirectDescription": "이 그룹에 이미 지출이 있어서 정산 통화를 직접 바꿀 수 없어요. 통화를 고르면 스왑 도구가 열려요. 모든 지출은 지출별 미리보기로 변환돼요.",
+      "lockedAfterExpenses": "이미 지출이 있으므로 통화가 잠겨 있습니다.",
+      "lockedRedirectDescription": "이미 지출이 있어서 정산 통화를 직접 바꿀 수 없어요. 통화를 고르면 스왑 도구가 열려요. 모든 지출은 지출별 미리보기로 변환돼요.",
       "swapConfirmTitle": "저장하지 않은 변경사항을 버릴까요?",
       "swapConfirmDescription": "이 설정에 저장하지 않은 변경사항이 있어요. 스왑 도구로 계속하면 변경사항이 버려지고 {code}이(가) 새 통화로 미리 선택돼요.",
       "swapConfirmContinue": "스왑으로 계속하기",
@@ -768,12 +794,18 @@
       "preview": "{entry} 영수증은 {settlement}로 정산돼요.",
       "showOption": "다른 통화로 지출을 입력하세요?"
     },
-    "pendingDeletionNotice": "이 그룹은 삭제 예정이므로 설정은 읽기 전용입니다.",
+    "pendingDeletionNotice": "삭제 예정이므로 설정은 읽기 전용입니다.",
     "SettlementViewField": {
       "label": "기본 정산 보기",
       "description": "기본으로 열릴 잔액 보기를 선택하세요. 구성원은 방문할 때마다 보기를 바꿀 수 있습니다.",
       "simplified": "간소화",
       "direct": "직접"
+    },
+    "friend": {
+      "title": "친구 장부 정보",
+      "informationLabel": "정보",
+      "informationPlaceholder": "나와 친구에게 관련된 정보를 입력하세요",
+      "readOnlyNote": "친구 장부 설정을 변경하려면 초대를 수락하세요."
     }
   },
   "ExpenseForm": {
@@ -901,6 +933,7 @@
         "replaceItemsHint": "현재 행 교체"
       }
     },
+    "conversionUnavailable": "지출별로 다른 통화를 설정하고 금액을 변환하려면 사용자 지정이 아닌 정산 통화를 선택하세요.",
     "conversionRateField": {
       "useApi": "Frankfurter의 환율을 사용해요",
       "useCustom": "직접 설정한 환율 사용하기",
@@ -973,7 +1006,6 @@
       }
     },
     "cancel": "취소",
-    "conversionUnavailable": "지출별로 다른 통화를 설정하고 금액을 변환하려면 그룹에 사용자 지정이 아닌 통화를 선택하세요.",
     "selectNone": "선택 안 함",
     "selectAll": "모두 선택",
     "shares": "몫",
@@ -1146,7 +1178,7 @@
       "stopTracking": "추적 중지",
       "modified": "수정됨",
       "loading": "분할 프리셋을 불러오는 중…",
-      "confirmSharedOverwrite": "이 공유 분할 프리셋을 덮어쓸까요? 다른 그룹 구성원에게도 변경 사항이 표시됩니다.",
+      "confirmSharedOverwrite": "이 공유 분할 프리셋을 덮어쓸까요? 다른 구성원에게도 변경 사항이 표시됩니다.",
       "loadedLabel": "프리셋을 불러옴",
       "actions": "프리셋 작업",
       "payerDistribution": "결제자 분배",
@@ -1174,12 +1206,12 @@
     "removedBadge": "제거됨",
     "currencyDisplay": {
       "label": "통화",
-      "group": "그룹 통화 ({currency})",
+      "group": "정산 통화 ({currency})",
       "original": "원본",
       "title": "잔액 보기 방식 선택",
       "groupDescription": "모든 지출을 {currency}로 변환하여 하나의 통합 보기로 표시합니다.",
       "originalDescription": "각 지출을 입력된 통화 그대로 유지합니다.",
-      "originalNote": "정산 결제는 보통 그룹 통화로 기록됩니다. 이 원래 통화 보기는 통화별로 별도의 장부이므로, 그룹 통화 정산이 완료되어도 여기서는 미정산으로 보일 수 있습니다. 정산할 때는 그룹 통화 보기를 사용하는 것이 좋습니다."
+      "originalNote": "정산 결제는 보통 정산 통화로 기록됩니다. 이 원래 통화 보기는 통화별로 별도의 장부이므로, 정산 통화 기준 정산이 완료되어도 여기서는 미정산으로 보일 수 있습니다. 정산할 때는 정산 통화 보기를 사용하는 것이 좋습니다."
     },
     "direction": {
       "toReceive": "받을 금액",
@@ -1238,7 +1270,7 @@
     "Settlements": {
       "title": "제안된 정산",
       "description": "가능한 한 적은 송금으로 잔액을 정산할 수 있어요.",
-      "noSettlements": "그룹의 모든 정산이 끝났어요 😁",
+      "noSettlements": "모두 정산이 끝났어요 😁",
       "owes": "<strong>{from}</strong>가 <strong>{to}</strong>에게 돈을 내야 해요",
       "markAsPaid": "지불 완료로 표시하기",
       "markAsPaidAria": "{from}에서 {to}로 {amount}을(를) 결제 완료로 표시"
@@ -1266,7 +1298,7 @@
       "yourEarnings": "내 총 수입"
     },
     "Dashboard": {
-      "description": "이 그룹의 지출 현황을 한눈에 확인하세요.",
+      "description": "지출이 어떻게 합산되는지 한눈에 확인하세요.",
       "title": "지출 활동",
       "periods": {
         "LATEST_ACTIVITY": "최근 활동",
@@ -1278,7 +1310,7 @@
       },
       "lifetime": "전체 기간 지출",
       "selectedPeriod": "선택한 기간",
-      "lifetimeDescription": "그룹 전체 기록 기준",
+      "lifetimeDescription": "전체 기록 기준",
       "expenseCount_zero": "{count}건의 지출",
       "expenseCount_one": "{count}건의 지출",
       "expenseCount_two": "{count}건의 지출",
@@ -1299,8 +1331,8 @@
       "participants": "참여자별 분담",
       "participantsDescription": "지출 분담 내역",
       "emptyTitle": "아직 표시할 지출이 없습니다",
-      "emptyDescription": "지출을 추가하여 이 그룹의 지출 기록을 시작하세요.",
-      "error": "그룹 통계를 불러올 수 없습니다.",
+      "emptyDescription": "지출을 추가하여 지출 기록을 시작하세요.",
+      "error": "통계를 불러올 수 없습니다.",
       "retry": "다시 시도",
       "customRange": {
         "from": "시작",
@@ -1329,7 +1361,11 @@
     "expenseCreated": "<strong>{participant}</strong>가 <em>{expense}</em> 지출 내역을 추가했어요.",
     "expenseUpdated": "<strong>{participant}</strong>가 <em>{expense}</em> 지출을 수정했어요.",
     "expenseDeleted": "<strong>{participant}</strong>가 <em>{expense}</em> 지출을 삭제했어요.",
-    "someone": "누군가"
+    "someone": "누군가",
+    "friend": {
+      "description": "이 친구 장부의 모든 활동을 한눈에 확인하세요.",
+      "noActivity": "이 친구 장부에는 아직 활동이 없어요."
+    }
   },
   "SchemaErrors": {
     "duplicateParticipantName": "이미 같은 이름을 가진 참가자가 있어요.",
@@ -2434,18 +2470,18 @@
       },
       "save": "프리셋 저장",
       "description": "결제자와 참여자 분담을 저장해 지출을 만들 때 다시 사용하세요.",
-      "shared": "그룹과 공유",
+      "shared": "모든 사람과 공유",
       "personal": "나만 보기",
       "defaults": "기본값",
       "defaultsDescription": "새 지출을 시작할 때 사용할 호환 분할을 선택하세요.",
       "paidBy": "결제자",
       "paidFor": "결제 대상",
-      "groupPaidBy": "그룹 결제자",
-      "groupPaidFor": "그룹 분할",
+      "groupPaidBy": "공유 결제자",
+      "groupPaidFor": "공유 분할",
       "myPaidBy": "내 결제자",
       "myPaidFor": "내 분할",
       "noPreset": "프리셋 없음",
-      "useGroupDefault": "그룹 기본값 사용",
+      "useGroupDefault": "공유 기본값 사용",
       "noPresetPersonal": "프리셋 없음",
       "participants": "참여자",
       "duplicate": "프리셋 복제",
@@ -2455,12 +2491,12 @@
       "name": "이름",
       "actions": "프리셋 작업",
       "myDefault": "내 기본값",
-      "groupDefault": "그룹 기본값",
+      "groupDefault": "공유 기본값",
       "setMyDefault": "내 기본값으로 설정",
-      "setGroupDefault": "그룹 기본값으로 설정",
-      "clearGroupDefault": "그룹 기본값 해제",
+      "setGroupDefault": "공유 기본값으로 설정",
+      "clearGroupDefault": "공유 기본값 해제",
       "mine": "내 것",
-      "group": "그룹",
+      "group": "공유",
       "resetDistribution": "분배 초기화",
       "selectNone": "선택 안 함",
       "selectAll": "모두 선택",
@@ -2470,7 +2506,7 @@
       "noPresetForPaidBy": "결제자 개인 프리셋 없음",
       "noPresetForPaidFor": "결제 대상 개인 프리셋 없음",
       "removeMyDefault": "내 기본값에서 {name} 제거",
-      "removeGroupDefault": "그룹 기본값에서 {name} 제거",
+      "removeGroupDefault": "공유 기본값에서 {name} 제거",
       "namePlaceholderAuto": "자동 생성: {name}",
       "autoName": {
         "paidBySingle": "{name}이 결제",
@@ -2487,8 +2523,8 @@
         "paidByGroup": "{names}님이 {value}을 지불해요",
         "paidForGroup": "{names}님이 {value}을 부담해요"
       },
-      "descriptionVisibility": "그룹 공유 프리셋은 모든 사람에게 표시되고, '나만' 프리셋은 내 계정에서만 비공개로 유지됩니다.",
-      "descriptionDefaults": "결제자와 분담자의 기본값을 각각 설정할 수 있습니다. 관리자는 그룹 기본값을 선택할 수 있으며, 개인 기본값이 그룹 기본값을 덮어씁니다."
+      "descriptionVisibility": "공유 프리셋은 모든 사람에게 표시되고, '나만' 프리셋은 내 계정에서만 비공개로 유지됩니다.",
+      "descriptionDefaults": "결제자와 분담자의 기본값을 각각 설정할 수 있습니다. 관리자는 공유 기본값을 선택할 수 있으며, 개인 기본값이 이를 덮어씁니다."
     }
   },
   "AccountSettings": {
@@ -3010,7 +3046,7 @@
       "notInvolved": "당신은 관련이 없어요"
     },
     "group": {
-      "updated": "{participant}님이 그룹 설정을 업데이트했습니다",
+      "updated": "{participant}님이 설정을 업데이트했습니다",
       "archived": "{participant}님이 그룹을 보관했습니다",
       "unarchived": "{participant}님이 그룹 보관을 해제했습니다",
       "changedFields": {
@@ -3435,7 +3471,8 @@
         "deleteExpense": "<target>{name}</target> 지출을 영구적으로 삭제하려면 아래에 표시된 제목을 정확히 입력하세요.",
         "deleteRecurringExpense": "<target>{name}</target> 삭제를 확인하려면 아래에 표시된 지출 제목을 정확히 입력하세요.",
         "removeParticipant": "이 그룹에서 <target>{name}</target> 참여자를 삭제하려면 아래에 표시된 이름을 정확히 입력하세요.",
-        "deleteAccount": "계정을 영구적으로 삭제하려면 아래에 표시된 대로 <target>{name}</target>을(를) 정확히 입력하세요."
+        "deleteAccount": "계정을 영구적으로 삭제하려면 아래에 표시된 대로 <target>{name}</target>을(를) 정확히 입력하세요.",
+        "deleteFriendLedger": "<target>{name}</target>와(과)의 친구 장부를 영구적으로 삭제하려면 아래에 표시된 이름을 정확히 입력하세요."
       },
       "placeholder": "여기에 “{name}”을(를) 입력하세요",
       "mismatch": "일치하지 않습니다. {name}을(를) 정확히 입력하세요.",
@@ -3722,15 +3759,15 @@
     "history": "기간별 내역",
     "historyDescription": "이전 기간은 이 예산의 현재 한도와 범위로 다시 계산됩니다.",
     "noHistory": "아직 완료된 기간이 없습니다.",
-    "deleteDescription": "이 예산과 알림 내역을 영구적으로 삭제합니다. 그룹 지출에는 영향을 주지 않습니다.",
     "empty": {
       "title": "아직 예산이 없습니다",
-      "description": "그룹 전체 또는 선택한 참여자의 지출을 추적할 공유 예산을 만들어 보세요."
+      "description": "모든 사람 또는 선택한 참여자의 지출을 추적할 공유 예산을 만들어 보세요."
     },
+    "deleteDescription": "이 예산과 알림 내역을 영구적으로 삭제합니다. 지출에는 영향을 주지 않습니다.",
     "validation": "예산의 필수 항목을 모두 입력해 주세요.",
     "form": {
       "description": "이 예산에서 추적할 한도, 기간, 카테고리, 참여자를 설정합니다.",
-      "notAllowed": "그룹 관리자만 예산을 관리할 수 있습니다.",
+      "notAllowed": "관리자만 예산을 관리할 수 있습니다.",
       "name": "예산 이름",
       "namePlaceholder": "예: 가정용 식료품",
       "amount": "금액",
@@ -3752,7 +3789,7 @@
       "overlapHint": "범위가 겹치면 지출이 여러 예산에 계산될 수 있습니다.",
       "notificationRecipients": "참여자 범위에 포함되고 예산 알림을 켠 계정 회원에게 알림이 전송됩니다.",
       "allSubcategories": "모든 하위 카테고리",
-      "pendingDeletion": "이 그룹은 삭제 예정이므로 예산은 읽기 전용입니다."
+      "pendingDeletion": "삭제 예정이므로 예산은 읽기 전용입니다."
     },
     "period": {
       "weekly": "주간",
@@ -3859,7 +3896,8 @@
     "itemsTotalNote": "지출 금액이 항목 합계로 설정됩니다.",
     "sourceOfTruth": "어느 합계가 맞습니까?",
     "useExpenseTotal": "영수증 합계 {total}",
-    "useItemsTotal": "항목 합계 {items}"
+    "useItemsTotal": "항목 합계 {items}",
+    "friendLedgerLabel": "친구 장부"
   },
   "Feedback": {
     "navigationLabel": "피드백",
@@ -4179,7 +4217,6 @@
       "description": "은행, 신용카드 등의 CSV/TSV 내보내기에서 여러 지출을 이 그룹으로 가져옵니다. 가져오기를 확정하기 전에는 아무것도 저장되지 않습니다.",
       "start": "가져오기 시작",
       "archivedNotice": "이 그룹은 보관되었습니다.",
-      "readOnlyNotice": "활성 그룹 구성원만 지출을 가져올 수 있습니다.",
       "steps": {
         "choose": {
           "title": "파일 선택",
@@ -4193,7 +4230,8 @@
           "title": "검토하고 가져오기",
           "detail": "중복을 확인하고 가져오기를 확정하세요."
         }
-      }
+      },
+      "readOnlyNotice": "활성 구성원만 지출을 가져올 수 있습니다."
     },
     "categorize": {
       "title": "지출 분류하기",
@@ -4206,7 +4244,7 @@
         },
         "calibrate": {
           "title": "작은 샘플 검토하기",
-          "detail": "제안을 수정하면 다음 라운드에서 그룹의 카테고리를 학습합니다."
+          "detail": "제안을 수정하면 다음 라운드에서 내 카테고리를 학습합니다."
         },
         "review": {
           "title": "모든 지출 검토하기",
@@ -4219,7 +4257,7 @@
       }
     },
     "swap": {
-      "title": "그룹 통화 스왑",
+      "title": "정산 통화 스왑",
       "description": "지출을 입력한 뒤에 정산 통화를 바꿔요. 바뀌기 전에 모든 지출이 행별로 변환·미리보기돼요.",
       "start": "통화 스왑",
       "steps": {
@@ -4240,6 +4278,10 @@
           "detail": "새 정산 통화를 고르세요."
         }
       }
+    },
+    "friend": {
+      "description": "이 친구 장부의 대량 작업 및 유틸리티.",
+      "importDescription": "은행, 신용카드 또는 기타 CSV/TSV 내보내기에서 여러 지출을 이 친구 장부로 가져옵니다. 가져오기를 확정하기 전에는 아무것도 저장되지 않습니다."
     }
   },
   "ExpenseImport": {
@@ -4248,11 +4290,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "{date} 기준 {base}→{target} 환율을 가져올 수 없습니다(재시도 후, {upstream}). 아무것도 가져오지 못했습니다. 잠시 후 다시 시도하세요.",
       "IMPORT_GROUP_ARCHIVED": "이 그룹은 보관되었습니다",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "이 그룹은 보관되어 가져오기를 받을 수 없습니다",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "가져오기를 준비하는 동안 그룹 통화가 변경되었습니다. 다시 시도하세요.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "가져오기를 준비하는 동안 정산 통화가 변경되었습니다. 다시 시도하세요.",
       "IMPORT_GROUP_NOT_FOUND": "그룹을 찾을 수 없습니다",
       "IMPORT_INVALID_PARTICIPANT": "잘못된 참여자 ID입니다: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "행 {rowNumber}: 항목 금액이 지출 합계를 초과합니다",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "파일 지출 가져오기에는 그룹의 ISO 통화 코드가 필요합니다",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "파일 지출 가져오기에는 ISO 통화 코드가 필요합니다",
       "IMPORT_NO_ROWS_SELECTED": "지출 행을 하나 이상 선택하세요",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "행 전체의 분할 항목 합계가 200_000 한도를 초과합니다"
     },
@@ -4261,7 +4303,7 @@
       "distributionPaidFor": "분할 대상",
       "equalShare": "균등 분할",
       "paidByDescription": "한 명의 결제자 또는 모든 행에 복사할 수 있는 비율 분배를 선택하세요.",
-      "paidByFootnote": "그룹 통화: {currencyCode}. 이 비율 기본값은 생성되는 모든 지출에 재사용됩니다.",
+      "paidByFootnote": "정산 통화: {currencyCode}. 이 비율 기본값은 생성되는 모든 지출에 재사용됩니다.",
       "paidByTitle": "결제자",
       "paidForDescription": "참여자와 비율 분할을 선택하세요. 고정 금액과 항목별 분할은 개별 지출을 편집할 때 사용할 수 있습니다.",
       "paidForTitle": "분할 대상",
@@ -4687,7 +4729,7 @@
       "chooseAnotherFile": "다른 파일 선택",
       "chooseMatchingExpenses": "일치하는 지출 선택",
       "continueToMapping": "매핑으로 계속",
-      "currencyRequiredDescription": "지출을 가져오기 전에 이 그룹의 ISO 통화를 선택하세요.",
+      "currencyRequiredDescription": "지출을 가져오기 전에 ISO 통화를 선택하세요.",
       "currencyRequiredTitle": "통화 필요",
       "delimiterDetectedAs": "({name}(으)로 감지됨)",
       "delimiterLabel": "구분자",
@@ -4699,7 +4741,7 @@
       "desktopRecommendedTitle": "데스크톱 권장",
       "detectedSuffix": " (감지됨)",
       "dismissDesktopRecommendation": "데스크톱 권장 닫기",
-      "doneCardDescription": "묶음은 그룹 활동 피드에 있으며 각 지출은 평소처럼 편집할 수 있습니다.",
+      "doneCardDescription": "묶음은 활동 피드에 있으며 각 지출은 평소처럼 편집할 수 있습니다.",
       "draftUnavailableDescription": "가져온 행 편집은 메모리에만 유지됩니다. 계속하려면 소스 파일을 다시 선택하세요.",
       "draftUnavailableTitle": "해당 초안을 쓸 수 없음",
       "dropFile": "내보낸 파일을 여기에 놓거나 클릭하여 파일 선택",
@@ -4726,8 +4768,8 @@
       "filterErrors": "오류({count})",
       "filterReady": "준비됨({count})",
       "filterWarnings": "경고({count})",
-      "groupUnavailableFallback": "그룹을 불러오지 못했습니다.",
-      "groupUnavailableTitle": "그룹을 쓸 수 없음",
+      "groupUnavailableFallback": "장부를 불러오지 못했습니다.",
+      "groupUnavailableTitle": "장부를 불러올 수 없음",
       "headerRowLabel": "머리글 행",
       "importAnotherFile": "다른 파일 가져오기",
       "importAnyway": "그래도 가져오기",
@@ -4742,13 +4784,13 @@
       "leaveAndDiscard": "나가서 버리기",
       "leaveImportDescription": "파일과 매핑된 지출 초안은 메모리에만 유지되며 사라집니다.",
       "leaveImportTitle": "이 가져오기를 나갈까요?",
-      "loadingGroup": "그룹을 불러오는 중…",
+      "loadingGroup": "장부를 불러오는 중…",
       "mappingFailed": "매핑을 평가할 수 없습니다.",
       "mappingPreviewFailed": "매핑 미리보기를 평가할 수 없습니다.",
       "mappingPreviewRetryHint": "파일 단계로 돌아가 매핑 준비를 다시 시도하세요.",
       "matchingExpensesNotice_other": "지출 {count}건에 일치하거나 비슷한 제목이 있습니다.",
       "noValidExpenses": "유효한 지출이 만들어지지 않았습니다. 항목 매핑을 확인하세요.",
-      "notMemberMessage": "활성 그룹 구성원만 지출을 가져올 수 있습니다.",
+      "notMemberMessage": "활성 구성원만 지출을 가져올 수 있습니다.",
       "optionalMappingsDescription": "카테고리 소스, 메모, 거래 ID, 계좌",
       "optionalMappingsTitle": "선택 항목 매핑",
       "parsingFile": "파일을 해석하는 중…",
@@ -4764,7 +4806,7 @@
       "selectExpense": "유효한 지출을 하나 이상 선택하세요.",
       "similarTitle": "비슷한 제목",
       "stayHere": "여기에 있기",
-      "stepDoneDescription": "선택한 지출이 그룹에 추가되었습니다.",
+      "stepDoneDescription": "선택한 지출을 가져왔습니다.",
       "stepDoneTitle": "가져오기 완료",
       "stepFileDescription": "은행 내보내기를 선택하고 열이 올바르게 해석되는지 확인하세요.",
       "stepFileTitle": "파일 선택",
@@ -4939,7 +4981,7 @@
     "attachmentsNeedConnection": "첨부를 보려면 연결하세요",
     "needsConnection": "이 기능은 연결이 필요해요",
     "expenseMissing": "이 지출은 지금 사용할 수 없어요. 불러오려면 다시 연결하세요.",
-    "groupMissing": "이 그룹은 지금 사용할 수 없어요. 불러오려면 다시 연결하세요.",
+    "groupMissing": "이 장부는 지금 사용할 수 없어요. 불러오려면 다시 연결하세요.",
     "balancesStale": "잔액이 최신이 아닐 수 있어요.",
     "dataUnavailable": "일부 데이터를 사용할 수 없어요. 불러오려면 다시 연결하세요.",
     "dataStale": "일부 데이터가 최신 정보가 아닐 수 있어요."
@@ -5104,14 +5146,14 @@
     "title": "앱 업데이트가 있습니다"
   },
   "Swap": {
-    "title": "그룹 통화 스왑",
-    "description": "모든 지출을 새 정산 통화로 변환한 뒤 그룹 장부를 바꿔요. 미리보기를 확인하기 전에는 아무것도 바뀌지 않아요.",
-    "groupUnavailable": "그룹을 불러오지 못했어요.",
+    "title": "정산 통화 스왑",
+    "description": "모든 지출을 새 정산 통화로 변환한 뒤 그 통화로 전환해요. 미리보기를 확인하기 전에는 아무것도 바뀌지 않아요.",
+    "groupUnavailable": "장부를 불러오지 못했어요.",
     "backToTools": "도구로 돌아가기",
     "backToGroup": "그룹으로 돌아가기",
     "continue": "계속",
     "retry": "다시 시도",
-    "offlineNotice": "그룹 통화를 스왑하려면 다시 연결하세요.",
+    "offlineNotice": "정산 통화를 스왑하려면 다시 연결하세요.",
     "archivedNotice": "이 그룹은 보관되었어요. 통화를 스왑하려면 그룹 보관을 해제하세요.",
     "confirmCta": "확인 계속하기",
     "confirm": {
@@ -5153,7 +5195,7 @@
       "filterLabel": "결과별로 미리보기 필터링",
       "showingXofY": "{count}건 중 {filtered}건 표시 중",
       "noRows": "현재 필터에 맞는 지출이 없어요.",
-      "truncated": "큰 그룹: 미리보기는 {count}건의 지출 중 처음 {shown}건만 보여줘요. 지출이 5000건 이하인 그룹만 스왑할 수 있어요.",
+      "truncated": "대규모 미리보기: {count}건의 지출 중 처음 {shown}건만 보여줘요. 지출이 5000건 이하인 장부만 스왑할 수 있어요.",
       "loadingWithCount": "환율을 가져오고 지출 {count}건을 준비하는 중…",
       "loadingMore": "지출을 더 불러오는 중… {count}건 중 {loaded}건",
       "becomesLabel": "변환 후",
@@ -5182,14 +5224,14 @@
       "exact-to-custom": "이 지출은 총 청구 금액을 사용해서 커스텀 환율로 변환돼요.",
       "fixed-fallback": "고정 환산으로 변환했어요. 시장 환율이 없었어요."
     },
-    "customLedgerNotice": "이 그룹은 사용자 지정 통화 코드를 사용해서 자동 환율을 쓸 수 없어요.",
+    "customLedgerNotice": "이 장부는 사용자 지정 통화 코드를 사용해서 자동 환율을 쓸 수 없어요.",
     "target": {
       "title": "새 통화",
-      "description": "앞으로 그룹에서 정산에 사용할 통화를 선택하세요.",
+      "description": "앞으로 정산에 사용할 통화를 선택하세요.",
       "label": "새 정산 통화",
       "sameAsCurrent": "현재 통화와 다른 통화를 고르세요.",
-      "intro": "스왑은 모든 지출을 새 통화로 변환한 뒤 그룹 장부를 바꿔요. 그때부터 잔액, 합계, 누가 누구에게 갚아야 하는지는 새 통화로 계산돼요. 이 작업은 되돌릴 수 없어요.",
-      "currentLabel": "현재 그룹 통화",
+      "intro": "스왑은 모든 지출을 새 통화로 변환한 뒤 정산 통화를 바꿔요. 그때부터 잔액, 합계, 누가 누구에게 갚아야 하는지는 새 통화로 계산돼요. 이 작업은 되돌릴 수 없어요.",
+      "currentLabel": "현재 정산 통화",
       "currentHint": "현재 잔액, 합계, 누가 누구에게 갚아야 하는지는 {current}(으)로 계산돼요.",
       "targetHint": "{from} 금액은 다음 단계에서 고른 환율로 {name} ({to})(으)로 바뀌어요. 새 지출은 기본적으로 {to}(으)로 입력돼요.",
       "placeholder": "통화 선택"
@@ -5211,10 +5253,14 @@
     },
     "progressAriaLabel": "스왑 진행률",
     "entryNotice": {
-      "title": "그룹 설정에서 계속하기",
-      "body": "새 정산 통화로 {to} ({name})을(를) 골랐어요. 이 그룹에 이미 지출이 있어서 직접 바꿀 수는 없어요. 아래 단계를 따라가면 저장하기 전에 모든 지출이 지출별 미리보기로 변환돼요."
+      "title": "설정에서 계속하기",
+      "body": "새 정산 통화로 {to} ({name})을(를) 골랐어요. 이미 지출이 있어서 직접 바꿀 수는 없어요. 아래 단계를 따라가면 저장하기 전에 모든 지출이 지출별 미리보기로 변환돼요."
     },
-    "adminOnlyNotice": "그룹 통화 스왑은 관리자만 할 수 있어요. 관리자에게 도구에서 실행해 달라고 요청하세요."
+    "adminOnlyNotice": "정산 통화 스왑은 관리자만 할 수 있어요. 관리자에게 도구에서 실행해 달라고 요청하세요.",
+    "friend": {
+      "backToGroup": "친구 장부로 돌아가기",
+      "doneBackToGroup": "친구 장부로 돌아가기"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "선택한 파일을 지출로 만드는 방법을 선택하세요.",

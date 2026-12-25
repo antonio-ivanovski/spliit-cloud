@@ -84,9 +84,10 @@ describe('destructive confirmation level', () => {
     expect(resolveDestructiveConfirmationLevel('relaxed')).toBe('strict')
   })
 
-  it('always requires typing for group and participant deletes', () => {
+  it('always requires typing for group, friend-ledger, and participant deletes', () => {
     for (const level of ['standard', 'strict'] as const) {
       expect(requiresTypedConfirmation(level, 'deleteGroup')).toBe(true)
+      expect(requiresTypedConfirmation(level, 'deleteFriendLedger')).toBe(true)
       expect(requiresTypedConfirmation(level, 'removeParticipant')).toBe(true)
     }
   })

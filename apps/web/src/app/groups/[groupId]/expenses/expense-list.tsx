@@ -263,7 +263,9 @@ const ExpenseListForSearch = ({
           </div>
         ) : (
           <p>
-            {t('noExpenses')}{' '}
+            {t(
+              group.groupType === 'FRIEND' ? 'friend.noExpenses' : 'noExpenses',
+            )}{' '}
             {group.archived || isReadOnlyGroupViewer ? null : (
               <Button
                 variant="link"

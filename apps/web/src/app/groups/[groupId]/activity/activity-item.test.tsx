@@ -216,7 +216,7 @@ describe('ActivityItem', () => {
         data: { kind: 'group' },
       }),
     )
-    expect(screen.getByText(/Alice updated group settings/)).toBeInTheDocument()
+    expect(screen.getByText(/Alice updated settings/)).toBeInTheDocument()
   })
 
   it('renders group updated with change rows', () => {
@@ -233,7 +233,7 @@ describe('ActivityItem', () => {
         },
       }),
     )
-    expect(screen.getByText(/Alice updated group settings/)).toBeInTheDocument()
+    expect(screen.getByText(/Alice updated settings/)).toBeInTheDocument()
     expect(screen.getByText('Name')).toBeInTheDocument()
     expect(screen.getByText('Currency')).toBeInTheDocument()
     const changeName = screen.getByTestId('activity-item-act-1-change-name')
@@ -261,7 +261,7 @@ describe('ActivityItem', () => {
         },
       }),
     )
-    expect(screen.getByText(/Alice updated group settings/)).toBeInTheDocument()
+    expect(screen.getByText(/Alice updated settings/)).toBeInTheDocument()
     expect(screen.getByText('Linked participant')).toBeInTheDocument()
     const change = screen.getByTestId(
       'activity-item-act-1-change-linkedParticipant',
@@ -354,7 +354,7 @@ describe('ActivityItem', () => {
         },
       }),
     )
-    expect(screen.getByText(/Alice updated group settings/)).toBeInTheDocument()
+    expect(screen.getByText(/Alice updated settings/)).toBeInTheDocument()
     expect(screen.getByText('Name')).toBeInTheDocument()
     const change = screen.getByTestId('activity-item-act-1-change-name')
     expect(change.textContent).toMatch(/Old.*→.*New/)

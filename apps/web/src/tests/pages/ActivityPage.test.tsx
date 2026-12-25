@@ -1,7 +1,15 @@
 import type * as TanStackReactRouter from '@tanstack/react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { render, screen } from '@/test/test-utils'
+
+const mocks = vi.hoisted(() => ({
+  useCurrentGroup: vi.fn(),
+}))
+
+vi.mock('@/app/groups/[groupId]/current-group-context', () => ({
+  useCurrentGroup: mocks.useCurrentGroup,
+}))
 
 vi.mock('@/app/groups/[groupId]/activity/activity-list', () => ({
   ActivityList: () => <div data-testid="activity-list" />,
@@ -25,7 +33,19 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
 
 import { ActivityPageClient } from '@/app/groups/[groupId]/activity/page.client'
 
+function setGroupType(groupType: 'GROUP' | 'FRIEND') {
+  mocks.useCurrentGroup.mockReturnValue({
+    isLoading: false,
+    groupId: 'group-1',
+    group: { id: 'group-1', groupType },
+  })
+}
+
 describe('ActivityPageClient', () => {
+  beforeEach(() => {
+    setGroupType('GROUP')
+  })
+
   it('uses a continuous mobile scan surface with desktop card restoration', () => {
     render(<ActivityPageClient />)
     const surface = screen
@@ -44,5 +64,22 @@ describe('ActivityPageClient', () => {
     )
     expect(surface?.querySelector('[class~="sm:p-0"]')).toBeInTheDocument()
     expect(screen.getByTestId('activity-list')).toBeInTheDocument()
+  })
+
+  it('uses regular group copy for GROUP ledgers', () => {
+    render(<ActivityPageClient />)
+
+    expect(
+      screen.getByText('Overview of all activity in this group.'),
+    ).toBeInTheDocument()
+  })
+
+  it('uses friend-ledger copy for FRIEND ledgers', () => {
+    setGroupType('FRIEND')
+    render(<ActivityPageClient />)
+
+    expect(
+      screen.getByText('Overview of all activity in this friend ledger.'),
+    ).toBeInTheDocument()
   })
 })

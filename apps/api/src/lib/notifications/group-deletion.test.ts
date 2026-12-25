@@ -391,20 +391,35 @@ describe('planGroupDeletionNotifications', () => {
       expect(row.pushSubscriptionId).toBeNull()
       expect(row.snapshot.event).toBe('cancelled')
       expect(row.snapshot.groupId).toBe('group-1')
+      expect(row.snapshot.groupType).toBe('FRIEND')
       expect(Object.keys(row.snapshot).sort()).toEqual([
         'event',
+        'friendName',
         'groupId',
         'groupName',
+        'groupType',
       ])
     }
-    expect(
-      inAppRows.find((row) => row.recipientAccountId === 'acct-bob')?.snapshot
-        .groupName,
-    ).toBe('your friend ledger with Alice')
-    expect(
-      inAppRows.find((row) => row.recipientAccountId === 'acct-alice')?.snapshot
-        .groupName,
-    ).toBe('your friend ledger with Bob')
+    const bobNotice = inAppRows.find(
+      (row) => row.recipientAccountId === 'acct-bob',
+    )?.snapshot
+    expect(bobNotice).toEqual(
+      expect.objectContaining({
+        groupName: 'your friend ledger with Alice',
+        groupType: 'FRIEND',
+        friendName: 'Alice',
+      }),
+    )
+    const aliceNotice = inAppRows.find(
+      (row) => row.recipientAccountId === 'acct-alice',
+    )?.snapshot
+    expect(aliceNotice).toEqual(
+      expect.objectContaining({
+        groupName: 'your friend ledger with Bob',
+        groupType: 'FRIEND',
+        friendName: 'Bob',
+      }),
+    )
 
     expect(prismaMock.expense.findMany).not.toHaveBeenCalled()
     expect(prismaMock.notificationDelivery.findMany).toHaveBeenCalledWith(
@@ -491,10 +506,113 @@ describe('planGroupDeletionNotifications', () => {
         event: 'deleted',
         groupId: 'group-1',
         groupName: expect.any(String),
+        groupType: 'FRIEND',
+        friendName: expect.any(String),
       })
       expect(row.status).toBe('SENT')
       expect(row.sentAt).toBeInstanceOf(Date)
     }
+    expect(
+      inAppRows.find((row) => row.recipientAccountId === 'acct-bob')?.snapshot
+        .friendName,
+    ).toBe('Alice')
+    expect(
+      inAppRows.find((row) => row.recipientAccountId === 'acct-alice')?.snapshot
+        .friendName,
+    ).toBe('Bob')
+  })
+
+  it('omits friendName when a friend ledger has no peer or pending name', async () => {
+    const group = buildGroup()
+    const members = group.members as Array<{ accountId: string }>
+    prismaMock.group.findUnique.mockResolvedValue({
+      ...group,
+      members: members.filter((member) => member.accountId === 'acct-alice'),
+      invitations: [],
+    } as never)
+
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'cancelled',
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const aliceNotice = deliveryRows().find(
+      (row) =>
+        row.channel === 'IN_APP' && row.recipientAccountId === 'acct-alice',
+    )
+    expect(aliceNotice?.snapshot).toEqual({
+      event: 'cancelled',
+      groupId: 'group-1',
+      groupName: 'your friend ledger',
+      groupType: 'FRIEND',
+    })
+    expect(aliceNotice?.snapshot).not.toHaveProperty('friendName')
+    expect(Object.keys(aliceNotice?.snapshot ?? {}).sort()).toEqual([
+      'event',
+      'groupId',
+      'groupName',
+      'groupType',
+    ])
+  })
+
+  it('falls back to the pending temporary name for friendName and includes GROUP type for regular groups', async () => {
+    const group = buildGroup({ name: 'Trip', groupType: 'GROUP' })
+    const members = group.members as Array<{ accountId: string }>
+    prismaMock.group.findUnique.mockResolvedValue({
+      ...group,
+      members: members.filter((member) => member.accountId === 'acct-alice'),
+      invitations: [{ temporaryName: 'Charlie' }],
+    } as never)
+
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'cancelled',
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const aliceNotice = deliveryRows().find(
+      (row) =>
+        row.channel === 'IN_APP' && row.recipientAccountId === 'acct-alice',
+    )
+    expect(aliceNotice?.snapshot).toEqual({
+      event: 'cancelled',
+      groupId: 'group-1',
+      groupName: 'Trip',
+      groupType: 'GROUP',
+    })
+    expect(aliceNotice?.snapshot).not.toHaveProperty('friendName')
+
+    const friendGroup = buildGroup()
+    const friendMembers = friendGroup.members as Array<{ accountId: string }>
+    prismaMock.group.findUnique.mockResolvedValue({
+      ...friendGroup,
+      members: friendMembers.filter(
+        (member) => member.accountId === 'acct-alice',
+      ),
+      invitations: [{ temporaryName: 'Charlie' }],
+    } as never)
+
+    await planGroupDeletionNotifications(tx, {
+      groupId: 'group-1',
+      actorAccountId: 'acct-alice',
+      event: 'cancelled',
+      scheduledDeletionAt: new Date('2026-07-09T12:00:00.000Z'),
+    })
+
+    const friendNotice = callRows(1).find(
+      (row) =>
+        row.channel === 'IN_APP' && row.recipientAccountId === 'acct-alice',
+    )
+    expect(friendNotice?.snapshot).toEqual({
+      event: 'cancelled',
+      groupId: 'group-1',
+      groupName: 'your friend ledger with Charlie',
+      groupType: 'FRIEND',
+      friendName: 'Charlie',
+    })
   })
 
   it('attaches non-zero original-currency buckets when converted balances cancel out', async () => {

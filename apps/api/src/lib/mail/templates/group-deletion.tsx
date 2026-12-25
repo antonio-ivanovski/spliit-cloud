@@ -15,6 +15,8 @@ export type GroupDeletionEmailInput = {
   event: 'scheduled' | 'cancelled' | 'deleted'
   brandBaseUrl: string
   groupDisplayName: string
+  /** Friend ledgers use peer-aware copy that avoids "group" wording. */
+  isFriendLedger?: boolean
   /** Null when the requesting account was deleted or is otherwise unknown. */
   actorName?: string | null
   scheduledDeletionAtLabel?: string | null
@@ -26,50 +28,109 @@ export type GroupDeletionEmailInput = {
   unsubscribeUrl?: string
 }
 
-function headingFor(event: GroupDeletionEmailInput['event']): string {
+function startSentence(value: string): string {
+  return value.length > 0
+    ? value.charAt(0).toUpperCase() + value.slice(1)
+    : value
+}
+
+/**
+ * Keep regular group copy byte-for-byte; only friend display names are
+ * lowercase.
+ */
+function sentenceDisplayNameFor(input: GroupDeletionEmailInput): string {
+  return input.isFriendLedger === true
+    ? startSentence(input.groupDisplayName)
+    : input.groupDisplayName
+}
+
+function headingFor(
+  event: GroupDeletionEmailInput['event'],
+  isFriendLedger: boolean,
+): string {
   switch (event) {
     case 'scheduled':
       return 'Deletion scheduled'
     case 'cancelled':
       return 'Deletion cancelled'
     case 'deleted':
-      return 'Group permanently deleted'
+      return isFriendLedger
+        ? 'Friend ledger permanently deleted'
+        : 'Group permanently deleted'
   }
 }
 
 function introFor(input: GroupDeletionEmailInput): string {
+  const sentenceDisplayName = sentenceDisplayNameFor(input)
+  const ledgerNoun = input.isFriendLedger ? 'friend ledger' : 'group'
   if (!input.actorName) {
     switch (input.event) {
       case 'scheduled':
-        return `${input.groupDisplayName} is scheduled for permanent deletion on or after ${input.scheduledDeletionAtLabel ?? 'the scheduled date'}.`
+        return `${sentenceDisplayName} is scheduled for permanent deletion on or after ${input.scheduledDeletionAtLabel ?? 'the scheduled date'}.`
       case 'cancelled':
-        return `The scheduled deletion of ${input.groupDisplayName} was cancelled. The group is active again and nothing was deleted.`
+        return `The scheduled deletion of ${input.groupDisplayName} was cancelled. The ${ledgerNoun} is active again and nothing was deleted.`
       case 'deleted':
-        return `${input.groupDisplayName} was permanently deleted on ${input.deletedAtLabel ?? 'the scheduled date'}.`
+        return `${sentenceDisplayName} was permanently deleted on ${input.deletedAtLabel ?? 'the scheduled date'}.`
     }
   }
   switch (input.event) {
     case 'scheduled':
       return `${input.actorName} scheduled ${input.groupDisplayName} for permanent deletion on or after ${input.scheduledDeletionAtLabel ?? 'the scheduled date'}.`
     case 'cancelled':
-      return `${input.actorName} cancelled the scheduled deletion of ${input.groupDisplayName}. The group is active again and nothing was deleted.`
+      return `${input.actorName} cancelled the scheduled deletion of ${input.groupDisplayName}. The ${ledgerNoun} is active again and nothing was deleted.`
     case 'deleted':
       return `${input.actorName} permanently deleted ${input.groupDisplayName} on ${input.deletedAtLabel ?? 'the scheduled date'}.`
   }
 }
 
 function balanceWarningFor(
-  event: GroupDeletionEmailInput['event'],
+  input: GroupDeletionEmailInput,
   hasUnsettledBalances: boolean,
 ): string | null {
   if (!hasUnsettledBalances) return null
-  if (event === 'scheduled') {
-    return 'Deleting the group does not settle these balances. The group is read-only while deletion is pending; an admin must cancel the deletion to record payments before it is permanently removed.'
+  if (input.event === 'scheduled') {
+    return input.isFriendLedger
+      ? 'Deleting the friend ledger does not settle these balances. The friend ledger is read-only while deletion is pending; either of you can cancel the deletion to record payments before it is permanently removed.'
+      : 'Deleting the group does not settle these balances. The group is read-only while deletion is pending; an admin must cancel the deletion to record payments before it is permanently removed.'
   }
-  if (event === 'deleted') {
-    return 'These balances were not settled automatically when the group was deleted. Settle any outstanding amounts directly with the other participants.'
+  if (input.event === 'deleted') {
+    return input.isFriendLedger
+      ? 'These balances were not settled automatically when the friend ledger was deleted. Settle any outstanding amounts directly with your friend.'
+      : 'These balances were not settled automatically when the group was deleted. Settle any outstanding amounts directly with the other participants.'
   }
   return null
+}
+
+function readOnlyNoticeFor(isFriendLedger: boolean): string {
+  return isFriendLedger
+    ? 'The friend ledger is read-only while deletion is pending. Either of you can cancel the deletion from Settings before it runs.'
+    : 'The group is read-only while deletion is pending. An admin can cancel the deletion from the group settings before it runs.'
+}
+
+function exportSentenceFor(isFriendLedger: boolean): string {
+  return isFriendLedger
+    ? "Before deletion, you can export the friend ledger's expenses and records from Settings:"
+    : "Before deletion, you can export the group's expenses and records from the group settings:"
+}
+
+function linkPromptFor(
+  event: GroupDeletionEmailInput['event'],
+  isFriendLedger: boolean,
+): string {
+  if (event === 'deleted') {
+    return isFriendLedger ? 'View your friends' : 'View your groups'
+  }
+  return isFriendLedger ? 'View friend ledger' : 'View the group'
+}
+
+function buttonLabelFor(
+  event: GroupDeletionEmailInput['event'],
+  isFriendLedger: boolean,
+): string {
+  if (event === 'deleted') {
+    return isFriendLedger ? 'View your friends' : 'View your groups'
+  }
+  return isFriendLedger ? 'View friend ledger' : 'View group'
 }
 
 function subjectFor(input: GroupDeletionEmailInput): string {
@@ -79,16 +140,14 @@ function subjectFor(input: GroupDeletionEmailInput): string {
     case 'cancelled':
       return `[Spliit Cloud] Deletion cancelled for ${input.groupDisplayName}`
     case 'deleted':
-      return `[Spliit Cloud] ${input.groupDisplayName} was permanently deleted`
+      return `[Spliit Cloud] ${sentenceDisplayNameFor(input)} was permanently deleted`
   }
 }
 
 function textFor(input: GroupDeletionEmailInput): string {
+  const isFriendLedger = input.isFriendLedger === true
   const intro = introFor(input)
-  const warning = balanceWarningFor(
-    input.event,
-    input.hasUnsettledBalances === true,
-  )
+  const warning = balanceWarningFor(input, input.hasUnsettledBalances === true)
   const balanceSections =
     input.event === 'cancelled'
       ? []
@@ -104,42 +163,39 @@ function textFor(input: GroupDeletionEmailInput): string {
   const warningBlock = warning ? `${warning}\n\n` : ''
   if (input.event === 'scheduled') {
     const exportBlock = input.exportUrl
-      ? `\n\nBefore deletion, you can export the group's expenses and records from the group settings:\n${input.exportUrl}`
+      ? `\n\n${exportSentenceFor(isFriendLedger)}\n${input.exportUrl}`
       : ''
     return (
       `${intro}\n\n` +
-      `The group is read-only while deletion is pending. An admin can cancel the deletion from the group settings before it runs.\n\n` +
+      `${readOnlyNoticeFor(isFriendLedger)}\n\n` +
       `${balances}${warningBlock}` +
-      `View the group:\n${input.groupUrl}${exportBlock}`
+      `${linkPromptFor(input.event, isFriendLedger)}:\n${input.groupUrl}${exportBlock}`
     )
   }
   if (input.event === 'deleted') {
     return (
       `${intro}\n\n` +
       `${balances}${warningBlock}` +
-      `View your groups:\n${input.groupUrl}`
+      `${linkPromptFor(input.event, isFriendLedger)}:\n${input.groupUrl}`
     )
   }
-  return `${intro}\n\nView the group:\n${input.groupUrl}`
+  return `${intro}\n\n${linkPromptFor(input.event, isFriendLedger)}:\n${input.groupUrl}`
 }
 
 export function GroupDeletionEmail(
   props: GroupDeletionEmailInput,
 ): ReactElement {
-  const heading = headingFor(props.event)
+  const isFriendLedger = props.isFriendLedger === true
+  const heading = headingFor(props.event, isFriendLedger)
   const intro = introFor(props)
-  const warning = balanceWarningFor(
-    props.event,
-    props.hasUnsettledBalances === true,
-  )
+  const warning = balanceWarningFor(props, props.hasUnsettledBalances === true)
   const balanceSections =
     props.event === 'cancelled'
       ? []
       : (props.balanceSections ?? []).filter(
           (section) => section.lines.length > 0,
         )
-  const buttonLabel =
-    props.event === 'deleted' ? 'View your groups' : 'View group'
+  const buttonLabel = buttonLabelFor(props.event, isFriendLedger)
 
   return (
     <EmailLayout
@@ -158,8 +214,7 @@ export function GroupDeletionEmail(
       </Text>
       {props.event === 'scheduled' ? (
         <Text className="m-0 mb-4 text-[15px] leading-[24px] text-[#0f172a]">
-          The group is read-only while deletion is pending. An admin can cancel
-          the deletion from the group settings before it runs.
+          {readOnlyNoticeFor(isFriendLedger)}
         </Text>
       ) : null}
       {balanceSections.map((section, sectionIndex) => (
@@ -201,8 +256,7 @@ export function GroupDeletionEmail(
       </Text>
       {props.event === 'scheduled' && props.exportUrl ? (
         <Text className="m-0 text-[14px] leading-[22px] text-[#0f172a]">
-          Before deletion, you can export the group&apos;s expenses and records
-          from the group settings:{' '}
+          {exportSentenceFor(isFriendLedger)}{' '}
           <Link href={props.exportUrl} className="text-[#0f172a] underline">
             {props.exportUrl}
           </Link>

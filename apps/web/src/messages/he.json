@@ -204,7 +204,7 @@
     "exportPdfSuccess": "דוח ה-PDF הורד.",
     "exportPdfRetryBounds": "נסה שוב",
     "exportBundleTitle": "חבילת גיבוי של Spliit Cloud",
-    "exportBundlePurpose": "נתוני קבוצה ניידים עם הוצאות, הגדרות ומסמכים מצורפים.",
+    "exportBundlePurpose": "נתונים ניידים עם הוצאות, הגדרות ומסמכים מצורפים.",
     "exportBundleAction": "הורדת חבילה",
     "globalArchived": "בארכיון",
     "globalHidden": "מוסתרת",
@@ -213,7 +213,11 @@
     "hiddenExpensesShowLess": "הצג פחות",
     "hiddenExpenses_one": "{count} הוצאה נסתרת שלא כוללת אותך",
     "hiddenExpenses_two": "{count} הוצאות נסתרות שלא כוללות אותך",
-    "hiddenExpenses_other": "{count} הוצאות נסתרות שלא כוללות אותך"
+    "hiddenExpenses_other": "{count} הוצאות נסתרות שלא כוללות אותך",
+    "friend": {
+      "description": "הנה ההוצאות בפנקס החבר.",
+      "noExpenses": "פנקס החבר הזה עדיין לא מכיל הוצאות."
+    }
   },
   "ExpenseCard": {
     "paidBy": "שולם על ידי <strong>{paidBy}</strong> · פוצל בין <paidFor></paidFor>",
@@ -243,7 +247,7 @@
     "loadingRecent": "טוען קבוצות אחרונות…",
     "starred": "מסומנות בכוכב",
     "archived": "קבוצות בארכיון",
-    "backToGroups": "חזרה לקבוצות",
+    "backToGroups": "חזרה לדף הבית",
     "removeRecent": "הסר מקבוצות אחרונות",
     "RecentRemovedToast": {
       "title": "הקבוצה הוסרה",
@@ -288,7 +292,7 @@
     "bannerArchived": "קבוצה זו בארכיון. לא ניתן להוסיף הוצאות חדשות.",
     "bannerUnarchive": "שחרר מארכוב",
     "bannerUnarchiveSuccess": "הקבוצה שוחררה מארכוב.",
-    "invitationBannerTitle": "הוזמנת לקבוצה זו",
+    "invitationBannerTitle": "הוזמנת",
     "invitationBannerDescription": "קבל כדי להצטרף כחבר, או דחה כדי לבטל את ההזמנה.",
     "invitationAccept": "קבל",
     "invitationDecline": "דחה",
@@ -299,7 +303,7 @@
     "pendingInviteeSettingsTitle": "הגדרות הקבוצה נעולות",
     "pendingInviteeSettingsDescription": "עליך לקבל את ההזמנה לפני שתוכל לשנות הגדרות קבוצה או להזמין חברים.",
     "pendingInviteeExpenseTitle": "הוצאות לקריאה בלבד",
-    "pendingInviteeExpenseDescription": "קבל את ההזמנה למעלה כדי להתחיל להוסיף או לערוך הוצאות. עד אז, הנתונים הקיימים גלויים אך לא ניתנים לשינוי.",
+    "pendingInviteeExpenseDescription": "קבלו את ההזמנה למעלה כדי להתחיל להוסיף או לערוך הוצאות. עד אז, הנתונים הקיימים גלויים אך לא ניתנים לשינוי.",
     "archivedReadOnly": "קבוצה זו בארכיון. לא ניתן עוד להוסיף או לשנות הוצאות.",
     "backToExpenses": "חזור להוצאות",
     "Unauthorized": {
@@ -692,9 +696,9 @@
           "invitations": "הזמנות ממתינות",
           "receipts": "קבצי קבלות שהועלו"
         },
-        "outstandingDebts": "מחיקת הקבוצה הזו לא מסדירה חובות פתוחים.",
+        "outstandingDebts": "המחיקה לא מסדירה חובות פתוחים.",
         "notificationInfo": "חברים עם אימייל מאומת יקבלו הודעה באימייל.",
-        "exportInfo": "עד אז, חברים יכולים לייצא את נתוני הקבוצה מההגדרות.",
+        "exportInfo": "עד אז, חברים יכולים לייצא את הנתונים מההגדרות.",
         "scheduling": "מתזמן…"
       },
       "error": {
@@ -702,7 +706,16 @@
       },
       "toast": {
         "deleted": "הקבוצה נמחקה.",
-        "scheduled": "הקבוצה תוזמנה למחיקה בעוד שבעה ימים."
+        "scheduled": "המחיקה תוזמנה בעוד שבעה ימים."
+      },
+      "friend": {
+        "sectionTitle": "מחק פנקס חבר",
+        "sectionDescription": "פנקס החבר הזה יהפוך לקריאה בלבד למשך שבעה ימים לפני מחיקה לצמיתות. כל אחד מכם יכול לבטל במהלך הזמן הזה.",
+        "button": "מחק פנקס חבר",
+        "dialog": {
+          "title": "לתזמן את מחיקת פנקס החבר הזה?",
+          "description": "פנקס החבר שלך עם {name} יהפוך לקריאה בלבד ויימחק לצמיתות בעוד שבעה ימים. כל אחד מכם יכול לבטל את המחיקה לפני כן."
+        }
       }
     },
     "createGroupCard": {
@@ -724,7 +737,7 @@
       "title": "מעקב אחר הוצאות עם חברים"
     },
     "importGroup": "ייבא קבוצה",
-    "exportDescription": "הורד את הוצאות הקבוצה כדוח PDF, גיליון אלקטרוני ב-CSV או גיבוי JSON.",
+    "exportDescription": "הדפיסו את ההוצאות כדוח PDF, או הורידו אותן כ־CSV או JSON.",
     "allExpenses": "כל ההוצאות",
     "viewOnlyBannerTitle": "גישה לצפייה בלבד",
     "viewOnlyBannerDescription": "אפשר לעיין בקבוצה הזו, אך אי אפשר להוסיף, לערוך, למחוק, להגיב, להסדיר יתרות או להוריד את הנתונים שלה.",
@@ -749,7 +762,7 @@
       "openSettings": "פתח הגדרות קבוצה",
       "notNow": "לא עכשיו"
     },
-    "groupTabsHint": "רוצה לסדר מחדש את לשוניות הקבוצה או להסתיר את אלו שאינך משתמש בהן?",
+    "groupTabsHint": "רוצה לסדר מחדש את הלשוניות או להסתיר את אלו שאינך משתמש בהן?",
     "groupTabsHintLink": "התאם אישית את הלשוניות בהגדרות החשבון",
     "linkInvitationFullTitle": "קישור ההזמנה הזה מלא",
     "linkInvitationFullDescription": "כל המקומות בקישור הזה נוצלו. בקשו מחבר קבוצה לשתף קישור חדש.",
@@ -762,13 +775,26 @@
       "unknownRequester": "מנהל",
       "cancel": "ביטול המחיקה",
       "cancelling": "מבטל…",
-      "cancelSuccess": "מחיקת הקבוצה בוטלה.",
+      "cancelSuccess": "המחיקה המתוזמנת בוטלה.",
       "scheduledBadge": "מחיקה ב-{date}",
-      "readOnlyNotice": "הקבוצה הזו לקריאה בלבד כי היא מתוזמנת למחיקה."
+      "readOnlyNotice": "שינויים מושבתים כי המחיקה מתוזמנת.",
+      "friend": {
+        "bannerTitle": "פנקס החבר הזה מתוזמן למחיקה",
+        "bannerDescription": "פנקס החבר הזה תוזמן למחיקה על ידי {requester} ב-{date}. עד אז, אפשר עדיין לצפות בנתונים שלו ולייצא אותם."
+      }
     },
     "sharedExpenseCard": {
       "title": "חלוקה עם חברים",
       "description": "לחלק הוצאה אחת עם כמה חברים."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} הזמין אותך לשתף הוצאות ב-Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "כבר אתם משתפים הוצאות עם {name}",
+      "linkInvitationAlreadyMemberDescription": "כבר יש לך פנקס חבר עם {name}. אין צורך בקישור ההזמנה.",
+      "deletionCancelled": "המחיקה המתוזמנת של פנקס החבר שלך עם {name} בוטלה.",
+      "deletionCancelledUnnamed": "המחיקה המתוזמנת של פנקס החבר שלך בוטלה.",
+      "deletionCompleted": "פנקס החבר שלך עם {name} נמחק לצמיתות.",
+      "deletionCompletedUnnamed": "פנקס החבר שלך נמחק לצמיתות."
     }
   },
   "GroupForm": {
@@ -792,8 +818,8 @@
       "createDescription": "היתרות, הסכומים ומי חייב למי מחושבים במטבע זה. בחרו את מה שהכרטיסים באמת מחייבים, בדרך כלל מטבע הבית שלכם.",
       "editDescription": "היתרות, הסכומים ומי חייב למי מחושבים במטבע זה. שינוי לא ימיר הוצאות שכבר הוזנו, אלא אם למטבע יש ״יחידות משנה״ שונות מהמטבע הנוכחי (למשל, מעבר מדולר אמריקאי לין יפני)",
       "customOption": "מותאם אישית",
-      "lockedAfterExpenses": "המטבע נעול מכיוון שלקבוצה זו כבר יש הוצאות.",
-      "lockedRedirectDescription": "לקבוצה זו כבר יש הוצאות, ולכן לא ניתן לשנות את מטבע ההסדר ישירות. בחרו מטבע כדי לפתוח את כלי ההחלפה — כל הוצאה תומר עם תצוגה מקדימה לכל שורה.",
+      "lockedAfterExpenses": "המטבע נעול מכיוון שכבר קיימות הוצאות.",
+      "lockedRedirectDescription": "כבר קיימות הוצאות, ולכן לא ניתן לשנות את מטבע ההסדר ישירות. בחרו מטבע כדי לפתוח את כלי ההחלפה — כל הוצאה תומר עם תצוגה מקדימה לכל שורה.",
       "swapConfirmTitle": "לבטל את השינויים שלא נשמרו?",
       "swapConfirmDescription": "יש לכם שינויים שלא נשמרו בהגדרות אלה. המשך לכלי ההחלפה יבטל אותם ויבחר מראש את {code} כמטבע החדש.",
       "swapConfirmContinue": "המשך להחלפה",
@@ -874,12 +900,18 @@
       "preview": "קבלות במטבע {entry} מוסדרות כמטבע {settlement}.",
       "showOption": "מזינים הוצאות במטבע אחר?"
     },
-    "pendingDeletionNotice": "ההגדרות לקריאה בלבד כי הקבוצה הזו מתוזמנת למחיקה.",
+    "pendingDeletionNotice": "ההגדרות לקריאה בלבד כי המחיקה מתוזמנת.",
     "SettlementViewField": {
       "label": "תצוגת הסדרה כברירת מחדל",
       "description": "בחרו איזו תצוגת יתרות תיפתח כברירת מחדל. חברים עדיין יכולים להחליף תצוגה בכל ביקור.",
       "simplified": "מפושטת",
       "direct": "ישירה"
+    },
+    "friend": {
+      "title": "מידע על פנקס החבר",
+      "informationLabel": "מידע",
+      "informationPlaceholder": "איזה מידע רלוונטי לך ולחבר שלך?",
+      "readOnlyNote": "קבלו את ההזמנה כדי לשנות את הגדרות פנקס החבר."
     }
   },
   "ExpenseForm": {
@@ -1037,7 +1069,7 @@
         "replaceItemsHint": "החלפת שורות קיימות"
       }
     },
-    "conversionUnavailable": "כדי להגדיר מטבע שונה לכל הוצאה ולהמיר סכומים, בחר מטבע לא מותאם אישית לקבוצה.",
+    "conversionUnavailable": "כדי להגדיר מטבע שונה לכל הוצאה ולהמיר סכומים, בחרו מטבע הסדר שאינו מותאם אישית.",
     "conversionRateField": {
       "useApi": "השתמש בשערים מ-Frankfurter",
       "useCustom": "השתמש בשער מותאם אישית",
@@ -1249,7 +1281,7 @@
       "stopTracking": "הפסקת מעקב",
       "modified": "שונה",
       "loading": "טוען תבניות חלוקה…",
-      "confirmSharedOverwrite": "להחליף את הגדרת הפיצול המשותפת? חברי קבוצה אחרים יראו את השינוי.",
+      "confirmSharedOverwrite": "להחליף את הגדרת הפיצול המשותפת? חברים אחרים יראו את השינוי.",
       "loadedLabel": "תבנית החלוקה נטענה",
       "actions": "פעולות תבנית החלוקה",
       "payerDistribution": "חלוקת המשלמים",
@@ -1353,12 +1385,12 @@
     "removedBadge": "הוסר",
     "currencyDisplay": {
       "label": "מטבע",
-      "group": "מטבע הקבוצה ({currency})",
+      "group": "מטבע הסדר ({currency})",
       "original": "מקורי",
       "title": "בחר כיצד להציג את היתרות",
       "groupDescription": "המר את כל ההוצאות ל-{currency} לתצוגה מאוחדת אחת.",
       "originalDescription": "השאר כל הוצאה במטבע שבו הוזנה.",
-      "originalNote": "תשלומי הסדר בדרך כלל נרשמים במטבע הקבוצה. תצוגת המטבע המקורי היא ספר חשבונות נפרד לכל מטבע, ולכן יתרות עשויות להיראות לא מוסדרות כאן גם כשהתוכנית במטבע הקבוצה מוסדרת. מומלץ להשתמש בתצוגת מטבע הקבוצה להסדרת יתרות."
+      "originalNote": "תשלומי הסדר בדרך כלל נרשמים במטבע ההסדר. תצוגת המטבע המקורי היא פנקס נפרד לכל מטבע, ולכן יתרות עשויות להיראות לא מוסדרות כאן גם כשהתוכנית במטבע ההסדר מוסדרת. מומלץ להשתמש בתצוגת מטבע ההסדר להסדרת יתרות."
     },
     "direction": {
       "toReceive": "לקבל",
@@ -1417,7 +1449,7 @@
     "Settlements": {
       "title": "הסדרים מוצעים",
       "description": "התשלומים האלה מאפשרים להסדיר את היתרות במספר ההעברות הקטן ביותר.",
-      "noSettlements": "היתרות של כל חברי הקבוצה הוסדרו 😁",
+      "noSettlements": "כולם מוסדרים 😁",
       "owes": "<strong>{from}</strong> חייב ל<strong>{to}</strong>",
       "markAsPaid": "סמן כשולם",
       "markAsPaidAria": "סמן {amount} מ־{from} ל־{to} כשולם"
@@ -1445,10 +1477,9 @@
       "yourShare": "סך החלק שלך"
     },
     "Dashboard": {
-      "description": "תמונת מצב של אופן ההוצאה המשותפת של הקבוצה.",
       "lifetime": "הוצאות מצטברות",
       "selectedPeriod": "התקופה שנבחרה",
-      "lifetimeDescription": "לאורך כל היסטוריית הקבוצה",
+      "lifetimeDescription": "לאורך כל ההיסטוריה",
       "expenseCount_one": "{count} הוצאה",
       "expenseCount_two": "{count} הוצאות",
       "expenseCount_other": "{count} הוצאות",
@@ -1461,13 +1492,13 @@
       "participants": "חלקי המשתתפים",
       "participantsDescription": "אופן חלוקת ההוצאות",
       "emptyTitle": "עדיין אין הוצאות להצגה",
-      "emptyDescription": "הוסיפו הוצאה כדי להתחיל לבנות את סיפור ההוצאות של הקבוצה.",
-      "error": "לא ניתן היה לטעון את סטטיסטיקות הקבוצה.",
+      "emptyDescription": "הוסיפו הוצאה כדי להתחיל לבנות את היסטוריית ההוצאות.",
       "granularity": {
         "DAY": "יום",
         "WEEK": "שבוע",
         "MONTH": "חודש"
       },
+      "description": "תמונת מצב של איך ההוצאות מסתכמות.",
       "title": "פעילות הוצאות",
       "periods": {
         "LATEST_ACTIVITY": "הפעילות האחרונה",
@@ -1477,6 +1508,7 @@
         "YEAR": "1 שנה",
         "CUSTOM": "מותאם אישית"
       },
+      "error": "לא ניתן היה לטעון את הסטטיסטיקות.",
       "retry": "נסו שוב",
       "customRange": {
         "from": "מ",
@@ -1505,6 +1537,10 @@
       "earlierThisYear": "מוקדם יותר השנה",
       "lastYear": "שנה שעברה",
       "older": "פעילות קודמת"
+    },
+    "friend": {
+      "description": "סקירה של כל הפעילות בפנקס החבר.",
+      "noActivity": "אין עדיין פעילות בפנקס החבר."
     }
   },
   "Information": {
@@ -2413,18 +2449,18 @@
       },
       "save": "שמירת תבנית",
       "description": "שמרו חלוקות של המשלם ושל המשתתפים כדי להשתמש בהן מחדש בעת יצירת הוצאה.",
-      "shared": "משותף עם הקבוצה",
+      "shared": "משותף עם כולם",
       "personal": "רק אני",
       "defaults": "ברירות מחדל",
       "defaultsDescription": "בחרו איזו חלוקה תואמת תשמש בתחילת הוצאה חדשה.",
       "paidBy": "שולם על ידי",
       "paidFor": "שולם עבור",
-      "groupPaidBy": "המשלם של הקבוצה",
-      "groupPaidFor": "חלוקת הקבוצה",
+      "groupPaidBy": "המשלם המשותף",
+      "groupPaidFor": "החלוקה המשותפת",
       "myPaidBy": "המשלם שלי",
       "myPaidFor": "החלוקה שלי",
       "noPreset": "ללא תבנית",
-      "useGroupDefault": "שימוש בברירת המחדל של הקבוצה",
+      "useGroupDefault": "שימוש בברירת המחדל המשותפת",
       "noPresetPersonal": "ללא תבנית",
       "participants": "משתתפים",
       "duplicate": "שכפול הגדרה מראש",
@@ -2434,12 +2470,12 @@
       "name": "שם",
       "actions": "פעולות תבנית החלוקה",
       "myDefault": "ברירת המחדל שלי",
-      "groupDefault": "ברירת המחדל של הקבוצה",
+      "groupDefault": "ברירת המחדל המשותפת",
       "setMyDefault": "הגדר כברירת המחדל שלי",
-      "setGroupDefault": "הגדר כברירת המחדל של הקבוצה",
-      "clearGroupDefault": "נקה את ברירת המחדל של הקבוצה",
+      "setGroupDefault": "הגדר כברירת המחדל המשותפת",
+      "clearGroupDefault": "נקה את ברירת המחדל המשותפת",
       "mine": "שלי",
-      "group": "קבוצה",
+      "group": "משותף",
       "resetDistribution": "איפוס החלוקה",
       "selectNone": "ביטול בחירת הכול",
       "selectAll": "בחירת הכול",
@@ -2449,7 +2485,7 @@
       "noPresetForPaidBy": "אין הגדרה אישית עבור שולם על ידי",
       "noPresetForPaidFor": "אין הגדרה אישית עבור שולם עבור",
       "removeMyDefault": "הסרת {name} מברירת המחדל שלי",
-      "removeGroupDefault": "הסרת {name} מברירת המחדל של הקבוצה",
+      "removeGroupDefault": "הסרת {name} מברירת המחדל המשותפת",
       "namePlaceholderAuto": "נוצר אוטומטית: {name}",
       "autoName": {
         "paidBySingle": "{name} משלם",
@@ -2466,8 +2502,8 @@
         "paidByGroup": "{names} משלמים {value}",
         "paidForGroup": "{names} חייבים {value}"
       },
-      "descriptionVisibility": "תבניות חלוקה שמשותפות עם הקבוצה גלויות לכולם; תבניות ״רק אני״ נשארות פרטיות בחשבון שלכם.",
-      "descriptionDefaults": "הגדירו ברירות מחדל נפרדות עבור המשלם ועבור חלוקת ההוצאה. מנהלי הקבוצה יכולים לבחור ברירות מחדל לקבוצה, וברירות המחדל האישיות שלכם גוברות עליהן."
+      "descriptionVisibility": "תבניות משותפות גלויות לכולם; תבניות ״רק אני״ נשארות פרטיות בחשבון שלכם.",
+      "descriptionDefaults": "הגדירו ברירות מחדל נפרדות עבור המשלם ועבור חלוקת ההוצאה. מנהלים יכולים לבחור ברירות מחדל משותפות, וברירות המחדל האישיות שלכם גוברות עליהן."
     }
   },
   "AccountSettings": {
@@ -2989,7 +3025,7 @@
       "notInvolved": "אתה לא מעורב"
     },
     "group": {
-      "updated": "{participant} עדכן את הגדרות הקבוצה",
+      "updated": "{participant} עדכן את ההגדרות",
       "archived": "{participant} ארכב את הקבוצה",
       "unarchived": "{participant} ביטל ארכוב של הקבוצה",
       "changedFields": {
@@ -3392,7 +3428,8 @@
         "deleteExpense": "כדי למחוק לצמיתות את ההוצאה <target>{name}</target>, יש להקליד את הכותרת שלה בדיוק כפי שמוצג למטה.",
         "deleteRecurringExpense": "כדי לאשר את המחיקה של <target>{name}</target>, יש להקליד את כותרת ההוצאה בדיוק כפי שמוצג למטה.",
         "removeParticipant": "כדי להסיר את <target>{name}</target> מהקבוצה הזו, יש להקליד את השם בדיוק כפי שמוצג למטה.",
-        "deleteAccount": "כדי למחוק לצמיתות את החשבון, יש להקליד <target>{name}</target> בדיוק כפי שמוצג למטה."
+        "deleteAccount": "כדי למחוק לצמיתות את החשבון, יש להקליד <target>{name}</target> בדיוק כפי שמוצג למטה.",
+        "deleteFriendLedger": "כדי למחוק לצמיתות את פנקס החבר שלך עם <target>{name}</target>, יש להקליד את השם בדיוק כפי שמוצג למטה."
       },
       "placeholder": "יש להקליד כאן את ״{name}״",
       "mismatch": "אין התאמה. יש להקליד את {name} בדיוק.",
@@ -3679,19 +3716,19 @@
     "history": "היסטוריית תקופות",
     "historyDescription": "התקופות הקודמות מחושבות מחדש לפי המגבלה והטווח הנוכחיים של התקציב.",
     "noHistory": "אין עדיין תקופות שהושלמו.",
-    "deleteDescription": "מחיקה לצמיתות של התקציב והיסטוריית ההתראות שלו. הוצאות הקבוצה לא יושפעו.",
     "daysRemaining_zero": "נותרו {count} ימים",
     "daysRemaining_two": "נותרו {count} ימים",
     "daysRemaining_few": "נותרו {count} ימים",
     "daysRemaining_many": "נותרו {count} ימים",
     "empty": {
       "title": "אין עדיין תקציבים",
-      "description": "צרו תקציב משותף כדי לעקוב אחר ההוצאות של כל הקבוצה או של משתתפים נבחרים."
+      "description": "צרו תקציב משותף כדי לעקוב אחר ההוצאות של כולם או של משתתפים נבחרים."
     },
+    "deleteDescription": "מחיקה לצמיתות של התקציב והיסטוריית ההתראות שלו. ההוצאות לא יושפעו.",
     "validation": "יש למלא את כל שדות החובה של התקציב.",
     "form": {
       "description": "הגדירו את המגבלה, התקופה, הקטגוריות והמשתתפים שהתקציב עוקב אחריהם.",
-      "notAllowed": "רק מנהלי קבוצה יכולים לנהל תקציבים.",
+      "notAllowed": "רק מנהלים יכולים לנהל תקציבים.",
       "name": "שם התקציב",
       "namePlaceholder": "לדוגמה, קניות לבית",
       "amount": "סכום",
@@ -3713,7 +3750,7 @@
       "overlapHint": "הוצאה יכולה להיכלל ביותר מתקציב אחד כאשר הטווחים חופפים.",
       "notificationRecipients": "התראות נשלחות לחברי חשבון הכלולים בטווח המשתתפים ושאפשרו התראות תקציב.",
       "allSubcategories": "כל קטגוריות המשנה",
-      "pendingDeletion": "התקציבים לקריאה בלבד כי הקבוצה הזו מתוזמנת למחיקה."
+      "pendingDeletion": "התקציבים לקריאה בלבד כי המחיקה מתוזמנת."
     },
     "period": {
       "weekly": "שבועי",
@@ -3816,7 +3853,8 @@
     "itemsTotalNote": "סכום ההוצאה ייקבע לפי סכום הפריטים.",
     "sourceOfTruth": "איזה סכום נכון?",
     "useExpenseTotal": "הסכום הכולל בקבלה {total}",
-    "useItemsTotal": "סכום הפריטים {items}"
+    "useItemsTotal": "סכום הפריטים {items}",
+    "friendLedgerLabel": "פנקס החבר"
   },
   "Feedback": {
     "navigationLabel": "משוב",
@@ -4136,7 +4174,6 @@
       "description": "הבאת הוצאות מרובות מבנק, מכרטיס אשראי או מייצוא CSV/TSV אחר לקבוצה זו. דבר אינו נשמר עד לאישור הייבוא.",
       "start": "התחלת ייבוא",
       "archivedNotice": "הקבוצה הזו בארכיון.",
-      "readOnlyNotice": "רק חברים פעילים בקבוצה יכולים לייבא הוצאות.",
       "steps": {
         "choose": {
           "title": "בחירת קובץ",
@@ -4150,7 +4187,8 @@
           "title": "סקירה וייבוא",
           "detail": "בדיקת כפילויות ואישור הייבוא."
         }
-      }
+      },
+      "readOnlyNotice": "רק חברים פעילים יכולים לייבא הוצאות."
     },
     "categorize": {
       "title": "סיווג הוצאות",
@@ -4163,7 +4201,7 @@
         },
         "calibrate": {
           "title": "סקור מדגמים קטנים",
-          "detail": "תקן הצעות כדי שהסבב הבא ילמד את הקטגוריות של הקבוצה שלך."
+          "detail": "תקן הצעות כדי שהסבב הבא ילמד את הקטגוריות שלך."
         },
         "review": {
           "title": "סקור כל הוצאה",
@@ -4176,7 +4214,7 @@
       }
     },
     "swap": {
-      "title": "החלפת מטבע הקבוצה",
+      "title": "החלפת מטבע ההסדר",
       "description": "שנו את מטבע ההסדר לאחר שכבר יש הוצאות. כל הוצאה מומרת ומוצגת מראש לכל שורה לפני שמשהו משתנה.",
       "start": "החלפת מטבע",
       "steps": {
@@ -4197,6 +4235,10 @@
           "detail": "בחרו את מטבע ההסדר החדש."
         }
       }
+    },
+    "friend": {
+      "description": "פעולות מרובות וכלי עזר לפנקס החבר הזה.",
+      "importDescription": "ייבוא הוצאות מרובות מדוח בנק, כרטיס אשראי או ייצוא CSV/TSV אחר אל פנקס החבר הזה. שום דבר לא נשמר עד לאישור הייבוא."
     }
   },
   "ExpenseImport": {
@@ -4205,11 +4247,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "שער החליפין מ־{base} ל־{target} בתאריך {date} אינו זמין לאחר ניסיונות חוזרים ({upstream}). דבר לא יובא; יש לנסות שוב בעוד דקה.",
       "IMPORT_GROUP_ARCHIVED": "הקבוצה הזו בארכיון",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "הקבוצה הזו בארכיון ואינה יכולה לקבל ייבוא",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "מטבע הקבוצה השתנה במהלך הכנת הייבוא. יש לנסות שוב.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "מטבע ההסדר השתנה במהלך הכנת הייבוא. יש לנסות שוב.",
       "IMPORT_GROUP_NOT_FOUND": "הקבוצה לא נמצאה",
       "IMPORT_INVALID_PARTICIPANT": "מזהה משתתף לא תקין: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "שורה {rowNumber}: סכומי הפריטים עולים על סך ההוצאה",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "ייבוא קבצי הוצאות דורש קוד מטבע ISO לקבוצה",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "ייבוא קבצי הוצאות דורש קוד מטבע ISO",
       "IMPORT_NO_ROWS_SELECTED": "יש לבחור לפחות שורת הוצאה אחת",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "סך רשומות החלוקה בכל השורות חורג מהמגבלה של 200_000"
     },
@@ -4218,7 +4260,7 @@
       "distributionPaidFor": "שולם עבור",
       "equalShare": "חלק שווה",
       "paidByDescription": "יש לבחור משלם אחד או חלוקה יחסית שניתן להעתיק לכל שורה.",
-      "paidByFootnote": "מטבע הקבוצה: {currencyCode}. ערכי ברירת המחדל היחסיים האלה ישמשו לכל הוצאה שתיווצר.",
+      "paidByFootnote": "מטבע הסדר: {currencyCode}. ערכי ברירת המחדל היחסיים האלה ישמשו לכל הוצאה שתיווצר.",
       "paidByTitle": "שולם על ידי",
       "paidForDescription": "יש לבחור את המשתתפים וחלוקה יחסית. סכומים קבועים ופירוט לפי פריטים זמינים בעריכת הוצאה בודדת.",
       "paidForTitle": "שולם עבור",
@@ -4649,7 +4691,7 @@
       "chooseAnotherFile": "בחירת קובץ אחר",
       "chooseMatchingExpenses": "בחירת הוצאות תואמות",
       "continueToMapping": "המשך למיפוי",
-      "currencyRequiredDescription": "יש לבחור מטבע ISO לקבוצה זו לפני ייבוא הוצאות.",
+      "currencyRequiredDescription": "יש לבחור מטבע ISO לפני ייבוא הוצאות.",
       "currencyRequiredTitle": "נדרש מטבע",
       "delimiterDetectedAs": "(זוהה כ־{name})",
       "delimiterLabel": "מפריד",
@@ -4661,7 +4703,7 @@
       "desktopRecommendedTitle": "מומלץ מחשב שולחני",
       "detectedSuffix": " (זוהה)",
       "dismissDesktopRecommendation": "סגירת ההמלצה למחשב שולחני",
-      "doneCardDescription": "האצווה נמצאת בפיד הפעילות של הקבוצה וכל הוצאה ניתנת לעריכה רגילה.",
+      "doneCardDescription": "האצווה נמצאת בפיד הפעילות וכל הוצאה ניתנת לעריכה רגילה.",
       "draftUnavailableDescription": "עריכות שורות מיובאות נשמרות בזיכרון בלבד. יש לבחור שוב את קובץ המקור כדי להמשיך.",
       "draftUnavailableTitle": "הטיוטה הזו כבר אינה זמינה",
       "dropFile": "יש לגרור לכאן את הייצוא או ללחוץ לבחירת קובץ",
@@ -4688,8 +4730,8 @@
       "filterErrors": "שגיאות ({count})",
       "filterReady": "מוכנות ({count})",
       "filterWarnings": "אזהרות ({count})",
-      "groupUnavailableFallback": "לא ניתן לטעון את הקבוצה.",
-      "groupUnavailableTitle": "הקבוצה אינה זמינה",
+      "groupUnavailableFallback": "לא ניתן לטעון את הפנקס.",
+      "groupUnavailableTitle": "הפנקס אינו זמין",
       "headerRowLabel": "שורת כותרת",
       "importAnotherFile": "ייבוא קובץ אחר",
       "importAnyway": "ייבוא בכל זאת",
@@ -4708,7 +4750,7 @@
       "leaveAndDiscard": "עזיבה וביטול",
       "leaveImportDescription": "הקובץ וכל טיוטות ההוצאות הממופות נשמרים בזיכרון בלבד ויאבדו.",
       "leaveImportTitle": "לעזוב את הייבוא הזה?",
-      "loadingGroup": "טוען קבוצה…",
+      "loadingGroup": "טוען פנקס…",
       "mappingFailed": "לא ניתן להעריך את המיפוי.",
       "mappingPreviewFailed": "לא ניתן להעריך את התצוגה המקדימה של המיפוי.",
       "mappingPreviewRetryHint": "יש לחזור לשלב הקובץ ולנסות להכין את המיפויים שוב.",
@@ -4716,7 +4758,7 @@
       "matchingExpensesNotice_one": "ל־{count} הוצאה יש כותרת תואמת או דומה.",
       "matchingExpensesNotice_other": "ל־{count} הוצאות יש כותרות תואמות או דומות.",
       "noValidExpenses": "לא נוצרו הוצאות תקינות. יש לבדוק את מיפויי השדות.",
-      "notMemberMessage": "רק חברים פעילים בקבוצה יכולים לייבא הוצאות.",
+      "notMemberMessage": "רק חברים פעילים יכולים לייבא הוצאות.",
       "optionalMappingsDescription": "מקור קטגוריה, הערות, מזהה עסקה וחשבון",
       "optionalMappingsTitle": "מיפויי שדות אופציונליים",
       "parsingFile": "מפענח קובץ…",
@@ -4732,7 +4774,7 @@
       "selectExpense": "יש לבחור לפחות הוצאה תקינה אחת.",
       "similarTitle": "כותרת דומה",
       "stayHere": "להישאר כאן",
-      "stepDoneDescription": "ההוצאות שנבחרו נוספו לקבוצה.",
+      "stepDoneDescription": "ההוצאות שנבחרו יובאו.",
       "stepDoneTitle": "הייבוא הושלם",
       "stepFileDescription": "יש לבחור ייצוא בנק ולאשר שהעמודות שלו מפוענחות נכון.",
       "stepFileTitle": "בחירת קובץ",
@@ -4911,7 +4953,7 @@
     "attachmentsNeedConnection": "התחבר כדי לראות קבצים מצורפים",
     "needsConnection": "תכונה זו צריכה חיבור",
     "expenseMissing": "ההוצאה הזו אינה זמינה כרגע. יש להתחבר מחדש כדי לטעון אותה.",
-    "groupMissing": "הקבוצה הזו אינה זמינה כרגע. יש להתחבר מחדש כדי לטעון אותה.",
+    "groupMissing": "הפנקס הזה אינו זמין כרגע. יש להתחבר מחדש כדי לטעון אותו.",
     "balancesStale": "היתרות עשויות להיות לא מעודכנות.",
     "dataUnavailable": "חלק מהנתונים אינם זמינים. יש להתחבר מחדש כדי לטעון אותם.",
     "dataStale": "ייתכן שחלק מהנתונים אינם מעודכנים."
@@ -5076,14 +5118,14 @@
     "title": "עדכון זמין לאפליקציה"
   },
   "Swap": {
-    "title": "החלפת מטבע הקבוצה",
-    "description": "המירו כל הוצאה למטבע הסדר חדש, ואז העבירו את ספרי הקבוצה. שום דבר לא משתנה עד לאישור התצוגה המקדימה.",
-    "groupUnavailable": "לא ניתן לטעון את הקבוצה.",
+    "title": "החלפת מטבע ההסדר",
+    "description": "המירו כל הוצאה למטבע הסדר חדש, ואז עברו אליו. שום דבר לא משתנה עד לאישור התצוגה המקדימה.",
+    "groupUnavailable": "לא ניתן לטעון את הפנקס.",
     "backToTools": "חזרה לכלים",
     "backToGroup": "חזרה לקבוצה",
     "continue": "המשך",
     "retry": "נסה שוב",
-    "offlineNotice": "התחברו מחדש כדי להחליף את מטבע הקבוצה.",
+    "offlineNotice": "התחברו מחדש כדי להחליף את מטבע ההסדר.",
     "archivedNotice": "הקבוצה הזו בארכיון. בטלו את הארכוב כדי להחליף מטבעות.",
     "confirmCta": "המשך לאישור",
     "confirm": {
@@ -5125,7 +5167,7 @@
       "filterLabel": "סינון התצוגה המקדימה לפי תוצאה",
       "showingXofY": "מציגה {filtered} מתוך {count}",
       "noRows": "אין הוצאות התואמות למסננים הנוכחיים.",
-      "truncated": "קבוצה גדולה: התצוגה המקדימה מציגה את {shown} הראשונות מתוך {count} ההוצאות. ניתן להחליף רק קבוצות עם עד 5000 הוצאות.",
+      "truncated": "תצוגה מקדימה גדולה: מוצגות {shown} מתוך {count} ההוצאות הראשונות. ניתן להחליף רק פנקסים עם עד 5000 הוצאות.",
       "loadingWithCount": "מביא שערים ומתכנן {count} הוצאות…",
       "loadingMore": "טוען הוצאות נוספות… {loaded} מתוך {count}",
       "becomesLabel": "יהיה",
@@ -5154,14 +5196,14 @@
       "exact-to-custom": "הוצאה זו השתמשה בסכום מדויק, ולכן היא מומרת בשער מותאם אישית.",
       "fixed-fallback": "הומר באמצעות ההמרה הקבועה — לא היה זמין שער שוק."
     },
-    "customLedgerNotice": "הקבוצה הזו משתמשת בקוד מטבע מותאם אישית, ולכן שערים אוטומטיים אינם זמינים.",
+    "customLedgerNotice": "הפנקס הזה משתמש בקוד מטבע מותאם אישית, ולכן שערים אוטומטיים אינם זמינים.",
     "target": {
       "title": "מטבע חדש",
-      "description": "בחרו את מטבע ההסדרה של הקבוצה מעתה והלאה.",
+      "description": "בחרו את מטבע ההסדר מעתה והלאה.",
       "label": "מטבע הסדר חדש",
       "sameAsCurrent": "בחרו מטבע שונה מהמטבע הנוכחי.",
-      "intro": "ההחלפה ממירה כל הוצאה למטבע החדש ואז מעבירה את ספרי הקבוצה. יתרות, סכומים ומי־חייב־למי יחושבו במטבע החדש מנקודה זו והלאה. לא ניתן לבטל זאת.",
-      "currentLabel": "מטבע הקבוצה הנוכחי",
+      "intro": "ההחלפה ממירה כל הוצאה למטבע החדש ומחליפה את מטבע ההסדר. יתרות, סכומים ומי־חייב־למי יחושבו במטבע החדש מנקודה זו והלאה. לא ניתן לבטל זאת.",
+      "currentLabel": "מטבע ההסדר הנוכחי",
       "currentHint": "יתרות, סכומים ומי־חייב־למי מחושבים היום ב־{current}.",
       "targetHint": "כל סכום ב־{from} הופך ל־{name} ({to}) לפי השערים שתבחרו בשלב הבא. הוצאות חדשות יוגדרו כברירת מחדל ל־{to}.",
       "placeholder": "בחר מטבע"
@@ -5183,10 +5225,14 @@
     },
     "progressAriaLabel": "התקדמות החלפת המטבע",
     "entryNotice": {
-      "title": "המשך מהגדרות הקבוצה",
-      "body": "בחרתם ב־{to} ({name}) כמטבע ההסדר החדש. לא ניתן לבצע שינוי ישיר מכיוון שלקבוצה זו כבר יש הוצאות — עברו על השלבים למטה וכל הוצאה תומר עם תצוגה מקדימה לכל שורה לפני שמשהו נשמר."
+      "title": "המשך מההגדרות",
+      "body": "בחרתם ב־{to} ({name}) כמטבע ההסדר החדש. לא ניתן לבצע שינוי ישיר מכיוון שכבר קיימות הוצאות — עברו על השלבים למטה וכל הוצאה תומר עם תצוגה מקדימה לכל שורה לפני שמשהו נשמר."
     },
-    "adminOnlyNotice": "רק מנהלים יכולים להחליף את מטבע הקבוצה — בקשו ממנהל לבצע זאת מהכלים."
+    "adminOnlyNotice": "רק מנהלים יכולים להחליף את מטבע ההסדר — בקשו ממנהל לבצע זאת מהכלים.",
+    "friend": {
+      "backToGroup": "חזרה לפנקס החבר",
+      "doneBackToGroup": "חזרה לפנקס החבר"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "בחר איך להפוך את הקובץ הנבחר להוצאה.",

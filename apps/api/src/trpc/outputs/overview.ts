@@ -30,6 +30,11 @@ export const deletionNoticeSchema = z.object({
   groupId: z.string(),
   groupName: z.string(),
   event: z.enum(['cancelled', 'deleted']),
+  // Friend-ledger notices need the group type and a localizable peer name so
+  // the homepage does not splice an English "your friend ledger with …" label
+  // into translated copy. Older notices omit both fields.
+  groupType: z.enum(['GROUP', 'FRIEND']).optional(),
+  friendName: z.string().optional(),
 })
 
 export const overviewOutputSchema = z.object({

@@ -204,7 +204,7 @@
     "exportPdfSuccess": "Rapport PDF téléchargé.",
     "exportPdfRetryBounds": "Réessayer",
     "exportBundleTitle": "Paquet de sauvegarde Spliit Cloud",
-    "exportBundlePurpose": "Données de groupe portables avec dépenses, paramètres et documents joints.",
+    "exportBundlePurpose": "Données portables avec dépenses, paramètres et documents joints.",
     "exportBundleAction": "Télécharger le paquet",
     "globalArchived": "archivé",
     "globalHidden": "masqué",
@@ -213,7 +213,11 @@
     "hiddenExpensesShowLess": "Afficher moins",
     "hiddenExpenses_one": "{count} dépense masquée ne vous concernant pas",
     "hiddenExpenses_many": "{count} dépenses masquées ne vous concernant pas",
-    "hiddenExpenses_other": "{count} dépenses masquées ne vous concernant pas"
+    "hiddenExpenses_other": "{count} dépenses masquées ne vous concernant pas",
+    "friend": {
+      "description": "Voici les dépenses de ce compte entre amis.",
+      "noExpenses": "Ce compte entre amis ne contient encore aucune dépense."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Reçu par <strong>{paidBy}</strong> pour <paidFor></paidFor>",
@@ -243,7 +247,7 @@
     "loadingRecent": "Chargement des groupes récents…",
     "starred": "Favoris",
     "archived": "Groupes archivés",
-    "backToGroups": "Retour aux groupes",
+    "backToGroups": "Retour à l'accueil",
     "removeRecent": "Supprimer des groupes récents",
     "RecentRemovedToast": {
       "title": "Le groupe a été supprimé",
@@ -288,7 +292,7 @@
     "bannerArchived": "Ce groupe est archivé. Aucune nouvelle dépense ne peut être ajoutée.",
     "bannerUnarchive": "Désarchiver",
     "bannerUnarchiveSuccess": "Groupe désarchivé.",
-    "invitationBannerTitle": "Vous avez été invité à rejoindre ce groupe",
+    "invitationBannerTitle": "Vous avez reçu une invitation",
     "invitationBannerDescription": "Acceptez pour rejoindre le groupe ou refusez pour ignorer l'invitation.",
     "invitationAccept": "Accepter",
     "invitationDecline": "Refuser",
@@ -299,7 +303,7 @@
     "pendingInviteeSettingsTitle": "Les paramètres du groupe sont verrouillés",
     "pendingInviteeSettingsDescription": "Vous devez accepter l'invitation avant de pouvoir modifier les paramètres du groupe ou inviter des membres.",
     "pendingInviteeExpenseTitle": "Les dépenses sont en lecture seule",
-    "pendingInviteeExpenseDescription": "Acceptez l'invitation ci-dessus pour commencer à ajouter ou modifier des dépenses. En attendant, les données existantes du groupe sont visibles mais ne peuvent pas être modifiées.",
+    "pendingInviteeExpenseDescription": "Acceptez l’invitation ci-dessus pour commencer à ajouter ou modifier des dépenses. En attendant, les données existantes sont visibles mais ne peuvent pas être modifiées.",
     "archivedReadOnly": "Ce groupe est archivé. Les dépenses ne peuvent plus être ajoutées ou modifiées.",
     "backToExpenses": "Retour aux dépenses",
     "Unauthorized": {
@@ -692,9 +696,9 @@
           "invitations": "Les invitations en attente",
           "receipts": "Les fichiers de justificatifs téléversés"
         },
-        "outstandingDebts": "Supprimer ce groupe ne règle pas les dettes restantes.",
+        "outstandingDebts": "La suppression ne règle pas les dettes restantes.",
         "notificationInfo": "Les membres ayant un e-mail vérifié seront notifiés par e-mail.",
-        "exportInfo": "D’ici là, les membres peuvent exporter les données du groupe depuis les Paramètres.",
+        "exportInfo": "D’ici là, les membres peuvent exporter les données depuis les Paramètres.",
         "scheduling": "Programmation…"
       },
       "error": {
@@ -702,7 +706,16 @@
       },
       "toast": {
         "deleted": "Groupe supprimé.",
-        "scheduled": "Suppression du groupe programmée dans sept jours."
+        "scheduled": "Suppression programmée dans sept jours."
+      },
+      "friend": {
+        "sectionTitle": "Supprimer le compte entre amis",
+        "sectionDescription": "Ce compte entre amis passe en lecture seule pendant sept jours avant sa suppression définitive. Vous ou votre ami pouvez annuler pendant cette période.",
+        "button": "Supprimer le compte entre amis",
+        "dialog": {
+          "title": "Programmer la suppression de ce compte entre amis ?",
+          "description": "Votre compte entre amis avec {name} passera en lecture seule et sera définitivement supprimé dans sept jours. Vous ou votre ami pouvez annuler la suppression avant cette échéance."
+        }
       }
     },
     "createGroupCard": {
@@ -724,7 +737,7 @@
       "title": "Suivre les dépenses avec un proche"
     },
     "importGroup": "Importer un groupe",
-    "exportDescription": "Téléchargez les dépenses du groupe sous forme de rapport PDF, de feuille de calcul CSV ou de sauvegarde JSON.",
+    "exportDescription": "Imprimez les dépenses sous forme de rapport PDF ou téléchargez-les en CSV ou JSON.",
     "allExpenses": "Toutes les dépenses",
     "viewOnlyBannerTitle": "Accès en lecture seule",
     "viewOnlyBannerDescription": "Vous pouvez explorer ce groupe, mais vous ne pouvez rien ajouter, modifier, supprimer ou commenter, ni régler les soldes ou télécharger ses données.",
@@ -749,7 +762,7 @@
       "openSettings": "Ouvrir les paramètres du groupe",
       "notNow": "Pas maintenant"
     },
-    "groupTabsHint": "Vous souhaitez réorganiser les onglets du groupe ou masquer ceux que vous n'utilisez pas ?",
+    "groupTabsHint": "Vous souhaitez réorganiser les onglets ou masquer ceux que vous n’utilisez pas ?",
     "groupTabsHintLink": "Personnaliser les onglets dans les paramètres de votre compte",
     "linkInvitationFullTitle": "Ce lien d'invitation est complet",
     "linkInvitationFullDescription": "Toutes les places de ce lien ont été utilisées. Demandez à un membre du groupe d'en partager un nouveau.",
@@ -762,13 +775,26 @@
       "unknownRequester": "Un administrateur",
       "cancel": "Annuler la suppression",
       "cancelling": "Annulation…",
-      "cancelSuccess": "Suppression du groupe annulée.",
+      "cancelSuccess": "Suppression programmée annulée.",
       "scheduledBadge": "Suppression le {date}",
-      "readOnlyNotice": "Ce groupe est en lecture seule car sa suppression est programmée."
+      "readOnlyNotice": "Les modifications sont désactivées car la suppression est programmée.",
+      "friend": {
+        "bannerTitle": "La suppression de ce compte entre amis est programmée",
+        "bannerDescription": "{requester} a programmé la suppression de ce compte entre amis pour le {date}. D’ici là, vous pouvez toujours consulter et exporter ses données."
+      }
     },
     "sharedExpenseCard": {
       "title": "Partager avec des amis",
       "description": "Partagez une dépense avec plusieurs amis."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} vous a invité à partager des dépenses sur Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Vous partagez déjà des dépenses avec {name}",
+      "linkInvitationAlreadyMemberDescription": "Vous avez déjà un compte entre amis avec {name}. Le lien d’invitation n’est pas nécessaire.",
+      "deletionCancelled": "La suppression programmée de votre compte entre amis avec {name} a été annulée.",
+      "deletionCancelledUnnamed": "La suppression programmée de votre compte entre amis a été annulée.",
+      "deletionCompleted": "Votre compte entre amis avec {name} a été définitivement supprimé.",
+      "deletionCompletedUnnamed": "Votre compte entre amis a été définitivement supprimé."
     }
   },
   "GroupForm": {
@@ -818,8 +844,8 @@
       "createDescription": "Les soldes, les totaux et qui doit à qui sont calculés dans cette devise. Choisissez la devise réellement débitée par les cartes, généralement votre devise habituelle.",
       "editDescription": "Les soldes, les totaux et qui doit à qui sont calculés dans cette devise. La modification de cette option n’entraînera PAS la conversion des dépenses déjà saisies, sauf si la devise a des « unités mineures » différentes de celles de la devise actuelle (par exemple, passage du dollar américain au yen japonais)",
       "customOption": "Personnalisée",
-      "lockedAfterExpenses": "La devise est verrouillée car ce groupe a déjà des dépenses.",
-      "lockedRedirectDescription": "Ce groupe a déjà des dépenses, la devise de règlement ne peut donc pas être modifiée directement. Choisissez une devise pour ouvrir l'outil d'échange — chaque dépense est convertie avec un aperçu par dépense.",
+      "lockedAfterExpenses": "La devise est verrouillée car des dépenses existent déjà.",
+      "lockedRedirectDescription": "Des dépenses existent déjà, la devise de règlement ne peut donc pas être modifiée directement. Choisissez une devise pour ouvrir l’outil d’échange — chaque dépense est convertie avec un aperçu par dépense.",
       "swapConfirmTitle": "Abandonner les modifications non enregistrées ?",
       "swapConfirmDescription": "Vous avez des modifications non enregistrées dans ces paramètres. Si vous continuez vers l'outil d'échange, elles seront abandonnées et {code} sera présélectionné comme nouvelle devise.",
       "swapConfirmContinue": "Continuer vers l'échange",
@@ -874,12 +900,18 @@
       "preview": "Les reçus en {entry} sont réglés en {settlement}.",
       "showOption": "Vous saisissez des dépenses dans une autre devise ?"
     },
-    "pendingDeletionNotice": "Les paramètres sont en lecture seule car la suppression de ce groupe est programmée.",
+    "pendingDeletionNotice": "Les paramètres sont en lecture seule car la suppression est programmée.",
     "SettlementViewField": {
       "label": "Vue de règlement par défaut",
       "description": "Choisissez la vue des soldes qui s'ouvre par défaut. Les membres peuvent toujours changer de vue à chaque visite.",
       "simplified": "Simplifiée",
       "direct": "Directe"
+    },
+    "friend": {
+      "title": "Informations sur le compte entre amis",
+      "informationLabel": "Informations",
+      "informationPlaceholder": "Quelles informations sont utiles pour vous et votre ami ?",
+      "readOnlyNote": "Acceptez l’invitation pour modifier les paramètres du compte entre amis."
     }
   },
   "ExpenseForm": {
@@ -1068,7 +1100,7 @@
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "cancel": "Annuler",
-    "conversionUnavailable": "Pour définir une devise différente pour chaque dépense et convertir les montants, sélectionnez une devise non personnalisée pour le groupe.",
+    "conversionUnavailable": "Pour définir une devise différente pour chaque dépense et convertir les montants, sélectionnez une devise de règlement non personnalisée.",
     "conversionRateField": {
       "useCustom": "Utiliser un taux personnalisé",
       "label": "Taux de change",
@@ -1249,7 +1281,7 @@
       "stopTracking": "Arrêter le suivi",
       "modified": "Modifié",
       "loading": "Chargement des préréglages de répartition…",
-      "confirmSharedOverwrite": "Remplacer ce préréglage de répartition partagé ? Les autres membres du groupe verront la modification.",
+      "confirmSharedOverwrite": "Remplacer ce préréglage de répartition partagé ? Les autres membres verront la modification.",
       "loadedLabel": "Préréglage chargé",
       "actions": "Actions du préréglage",
       "payerDistribution": "Répartition des payeurs",
@@ -1353,12 +1385,12 @@
     "removedBadge": "Supprimé",
     "currencyDisplay": {
       "label": "Devise",
-      "group": "Devise du groupe ({currency})",
+      "group": "Devise de règlement ({currency})",
       "original": "Original",
       "title": "Choisissez comment afficher les soldes",
       "groupDescription": "Convertissez toutes les dépenses en {currency} pour une vue combinée.",
       "originalDescription": "Conservez chaque dépense dans la devise dans laquelle elle a été saisie.",
-      "originalNote": "Les paiements de règlement sont généralement enregistrés dans la devise du groupe. Cette vue en devise originale est un grand livre distinct par devise : les soldes peuvent sembler impayés ici même lorsque le plan en devise du groupe est réglé. Privilégiez la vue en devise du groupe pour régler."
+      "originalNote": "Les paiements de règlement sont généralement enregistrés dans la devise de règlement. Cette vue en devise originale est un grand livre distinct par devise : les soldes peuvent sembler non réglés ici même lorsque le plan en devise de règlement est réglé. Privilégiez la vue en devise de règlement pour régler."
     },
     "direction": {
       "toReceive": "À recevoir",
@@ -1417,7 +1449,7 @@
     "Settlements": {
       "title": "Règlements suggérés",
       "description": "Utilisez ces paiements pour régler les soldes avec le moins de virements possible.",
-      "noSettlements": "Tous les soldes de votre groupe sont réglés 😁",
+      "noSettlements": "Tous les soldes sont réglés 😁",
       "owes": "<strong>{from}</strong> doit à <strong>{to}</strong>",
       "markAsPaid": "Marquer comme payé",
       "markAsPaidAria": "Marquer comme payé : {amount} de {from} à {to}"
@@ -1445,10 +1477,9 @@
       "yourShare": "Votre part totale"
     },
     "Dashboard": {
-      "description": "Un aperçu de la façon dont ce groupe dépense ensemble.",
       "lifetime": "Dépenses cumulées",
       "selectedPeriod": "Période sélectionnée",
-      "lifetimeDescription": "Sur l’ensemble de l’historique du groupe",
+      "lifetimeDescription": "Sur l’ensemble de l’historique",
       "expenseCount_one": "{count} dépense",
       "expenseCount_many": "{count} dépenses",
       "expenseCount_other": "{count} dépenses",
@@ -1461,13 +1492,13 @@
       "participants": "Parts des participants",
       "participantsDescription": "Répartition des dépenses",
       "emptyTitle": "Aucune dépense à afficher pour le moment",
-      "emptyDescription": "Ajoutez une dépense pour commencer à suivre les dépenses de ce groupe.",
-      "error": "Impossible de charger les statistiques du groupe.",
+      "emptyDescription": "Ajoutez une dépense pour commencer à créer l’historique des dépenses.",
       "granularity": {
         "DAY": "jour",
         "WEEK": "semaine",
         "MONTH": "mois"
       },
+      "description": "Un aperçu de la façon dont les dépenses s’additionnent.",
       "title": "Activité des dépenses",
       "periods": {
         "LATEST_ACTIVITY": "Activité récente",
@@ -1477,6 +1508,7 @@
         "YEAR": "1A",
         "CUSTOM": "Personnalisé"
       },
+      "error": "Impossible de charger les statistiques.",
       "retry": "Réessayer",
       "customRange": {
         "from": "Du",
@@ -1505,6 +1537,10 @@
       "earlierThisYear": "Plus tôt cette année",
       "lastYear": "L'année dernière",
       "older": "Plus ancien"
+    },
+    "friend": {
+      "description": "Vue d’ensemble de toute l’activité dans ce compte entre amis.",
+      "noActivity": "Il n’y a pas encore d’activité dans ce compte entre amis."
     }
   },
   "Information": {
@@ -2413,18 +2449,18 @@
       },
       "save": "Enregistrer le préréglage",
       "description": "Enregistrez les répartitions courantes des payeurs et participants, puis chargez-les lors de la création d'une dépense.",
-      "shared": "Partagé avec le groupe",
+      "shared": "Partagé avec tout le monde",
       "personal": "Moi uniquement",
       "defaults": "Valeurs par défaut",
       "defaultsDescription": "Choisissez la répartition compatible à utiliser au début d'une nouvelle dépense.",
       "paidBy": "Payé par",
       "paidFor": "Payé pour",
-      "groupPaidBy": "Payeur du groupe",
-      "groupPaidFor": "Répartition du groupe",
+      "groupPaidBy": "Payeur partagé",
+      "groupPaidFor": "Répartition partagée",
       "myPaidBy": "Mon payeur",
       "myPaidFor": "Ma répartition",
       "noPreset": "Aucun modèle",
-      "useGroupDefault": "Utiliser la valeur du groupe",
+      "useGroupDefault": "Utiliser le préréglage partagé",
       "noPresetPersonal": "Aucun modèle",
       "participants": "Participants à la dépense",
       "duplicate": "Dupliquer le préréglage",
@@ -2434,12 +2470,12 @@
       "name": "Nom",
       "actions": "Actions du préréglage",
       "myDefault": "Mon préréglage",
-      "groupDefault": "Préréglage du groupe",
+      "groupDefault": "Préréglage partagé",
       "setMyDefault": "Définir comme mon préréglage",
-      "setGroupDefault": "Définir comme préréglage du groupe",
-      "clearGroupDefault": "Supprimer le préréglage du groupe",
+      "setGroupDefault": "Définir comme préréglage partagé",
+      "clearGroupDefault": "Supprimer le préréglage partagé",
       "mine": "Moi",
-      "group": "Groupe",
+      "group": "Partagé",
       "resetDistribution": "Réinitialiser la répartition",
       "selectNone": "Ne rien sélectionner",
       "selectAll": "Tout sélectionner",
@@ -2449,7 +2485,7 @@
       "noPresetForPaidBy": "Aucun préréglage personnel pour Payé par",
       "noPresetForPaidFor": "Aucun préréglage personnel pour Payé pour",
       "removeMyDefault": "Retirer {name} de mes préréglages",
-      "removeGroupDefault": "Retirer {name} des préréglages du groupe",
+      "removeGroupDefault": "Retirer {name} comme préréglage partagé",
       "namePlaceholderAuto": "Généré automatiquement : {name}",
       "autoName": {
         "paidBySingle": "{name} paie",
@@ -2466,8 +2502,8 @@
         "paidByGroup": "{names} paient {value}",
         "paidForGroup": "{names} doivent {value}"
       },
-      "descriptionVisibility": "Les préréglages partagés avec le groupe sont visibles par tous ; les préréglages « Moi uniquement » restent privés sur votre compte.",
-      "descriptionDefaults": "Définissez séparément les options par défaut pour le payeur et la répartition. Les administrateurs peuvent choisir les options par défaut du groupe, et vos options personnelles les remplacent."
+      "descriptionVisibility": "Les préréglages partagés sont visibles par tous ; les préréglages « Moi uniquement » restent privés sur votre compte.",
+      "descriptionDefaults": "Définissez séparément les options par défaut pour le payeur et la répartition. Les administrateurs peuvent choisir les options par défaut partagées, et vos options personnelles les remplacent."
     }
   },
   "AccountSettings": {
@@ -2989,7 +3025,7 @@
       "notInvolved": "Vous n'êtes pas concerné"
     },
     "group": {
-      "updated": "{participant} a modifié les paramètres du groupe",
+      "updated": "{participant} a modifié les paramètres",
       "archived": "{participant} a archivé le groupe",
       "unarchived": "{participant} a désarchivé le groupe",
       "changedFields": {
@@ -3390,7 +3426,8 @@
         "deleteExpense": "Pour supprimer définitivement la dépense <target>{name}</target>, saisissez son titre exactement comme indiqué ci-dessous.",
         "deleteRecurringExpense": "Pour confirmer la suppression de <target>{name}</target>, saisissez le titre de la dépense exactement comme indiqué ci-dessous.",
         "removeParticipant": "Pour retirer <target>{name}</target> de ce groupe, saisissez son nom exactement comme indiqué ci-dessous.",
-        "deleteAccount": "Pour supprimer définitivement votre compte, saisissez <target>{name}</target> exactement comme indiqué ci-dessous."
+        "deleteAccount": "Pour supprimer définitivement votre compte, saisissez <target>{name}</target> exactement comme indiqué ci-dessous.",
+        "deleteFriendLedger": "Pour supprimer définitivement votre compte entre amis avec <target>{name}</target>, saisissez le nom exactement comme indiqué ci-dessous."
       },
       "placeholder": "Saisissez « {name} » ici",
       "mismatch": "Cela ne correspond pas. Saisissez exactement {name}.",
@@ -3681,11 +3718,11 @@
     "history": "Historique des périodes",
     "historyDescription": "Les périodes précédentes sont recalculées avec la limite et le périmètre actuels.",
     "noHistory": "Aucune période terminée pour le moment.",
-    "deleteDescription": "Supprime définitivement ce budget et son historique d’alertes. Les dépenses du groupe ne seront pas affectées.",
+    "deleteDescription": "Supprimez définitivement ce budget et son historique d’alertes. Les dépenses ne seront pas affectées.",
     "validation": "Complétez tous les champs obligatoires du budget.",
     "form": {
       "description": "Définissez la limite, la période, les catégories et les participants suivis par ce budget.",
-      "notAllowed": "Seuls les administrateurs du groupe peuvent gérer les budgets.",
+      "notAllowed": "Seuls les administrateurs peuvent gérer les budgets.",
       "name": "Nom du budget",
       "namePlaceholder": "Par exemple, courses du foyer",
       "amount": "Montant",
@@ -3707,11 +3744,11 @@
       "overlapHint": "Une dépense peut compter dans plusieurs budgets lorsque leurs périmètres se chevauchent.",
       "notificationRecipients": "Les alertes sont envoyées aux membres du compte inclus dans le périmètre des participants et ayant activé les notifications de budget.",
       "allSubcategories": "toutes les sous-catégories",
-      "pendingDeletion": "Les budgets sont en lecture seule car la suppression de ce groupe est programmée."
+      "pendingDeletion": "Les budgets sont en lecture seule car la suppression est programmée."
     },
     "empty": {
       "title": "Aucun budget pour le moment",
-      "description": "Créez un budget partagé pour suivre les dépenses de tout le groupe ou de participants sélectionnés."
+      "description": "Créez un budget partagé pour suivre les dépenses de tout le monde ou de participants sélectionnés."
     },
     "period": {
       "weekly": "Hebdomadaire",
@@ -3814,7 +3851,8 @@
     "itemsTotalNote": "Le montant de la dépense correspond au total des articles.",
     "sourceOfTruth": "Quel total est correct ?",
     "useExpenseTotal": "Total du reçu {total}",
-    "useItemsTotal": "Total des articles {items}"
+    "useItemsTotal": "Total des articles {items}",
+    "friendLedgerLabel": "Compte entre amis"
   },
   "Feedback": {
     "navigationLabel": "Commentaires",
@@ -4134,7 +4172,6 @@
       "description": "Importez plusieurs dépenses depuis un export bancaire, de carte de crédit ou un autre CSV/TSV dans ce groupe. Rien n’est enregistré avant confirmation de l’import.",
       "start": "Démarrer l’import",
       "archivedNotice": "Ce groupe est archivé.",
-      "readOnlyNotice": "Seuls les membres actifs du groupe peuvent importer des dépenses.",
       "steps": {
         "choose": {
           "title": "Choisir un fichier",
@@ -4148,7 +4185,8 @@
           "title": "Vérifier et importer",
           "detail": "Vérifiez les doublons et confirmez l’import."
         }
-      }
+      },
+      "readOnlyNotice": "Seuls les membres actifs peuvent importer des dépenses."
     },
     "categorize": {
       "title": "Catégoriser les dépenses",
@@ -4161,7 +4199,7 @@
         },
         "calibrate": {
           "title": "Vérifier de petits échantillons",
-          "detail": "Corrigez les suggestions pour que le prochain cycle apprenne les catégories de votre groupe."
+          "detail": "Corrigez les suggestions pour que le prochain cycle apprenne vos catégories."
         },
         "review": {
           "title": "Vérifier chaque dépense",
@@ -4174,7 +4212,7 @@
       }
     },
     "swap": {
-      "title": "Échanger la devise du groupe",
+      "title": "Échanger la devise de règlement",
       "description": "Changez la devise de règlement alors que des dépenses existent. Chaque dépense est convertie et affichée par ligne avant tout changement.",
       "start": "Échanger la devise",
       "steps": {
@@ -4195,6 +4233,10 @@
           "detail": "Choisissez la nouvelle devise de règlement."
         }
       }
+    },
+    "friend": {
+      "description": "Actions groupées et utilitaires pour ce compte entre amis.",
+      "importDescription": "Importez plusieurs dépenses depuis un export bancaire, de carte de crédit ou un autre CSV/TSV dans ce compte entre amis. Rien n’est enregistré avant confirmation de l’import."
     }
   },
   "ExpenseImport": {
@@ -4203,11 +4245,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Taux de change indisponible pour {base}→{target} le {date} après plusieurs tentatives ({upstream}). Rien n’a été importé ; veuillez réessayer dans une minute.",
       "IMPORT_GROUP_ARCHIVED": "Ce groupe est archivé",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Ce groupe est archivé et ne peut pas accepter d’importations",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "La devise du groupe a changé pendant la préparation de l’importation. Veuillez réessayer.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "La devise de règlement a changé pendant la préparation de l’importation. Veuillez réessayer.",
       "IMPORT_GROUP_NOT_FOUND": "Groupe introuvable",
       "IMPORT_INVALID_PARTICIPANT": "ID de participant invalide : {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Ligne {rowNumber} : les articles dépassent le total de la dépense",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Les importations de fichiers de dépenses exigent un code de devise ISO pour le groupe",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Les importations de fichiers de dépenses exigent un code de devise ISO",
       "IMPORT_NO_ROWS_SELECTED": "Sélectionnez au moins une ligne de dépenses",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Le total des répartitions sur les lignes dépasse la limite de 200_000"
     },
@@ -4216,7 +4258,7 @@
       "distributionPaidFor": "Payé pour",
       "equalShare": "Part égale",
       "paidByDescription": "Choisissez un payeur ou une distribution proportionnelle à recopier sur chaque ligne.",
-      "paidByFootnote": "Devise du groupe : {currencyCode}. Ces valeurs proportionnelles sont réutilisées pour chaque dépense générée.",
+      "paidByFootnote": "Devise de règlement : {currencyCode}. Ces valeurs proportionnelles sont réutilisées pour chaque dépense générée.",
       "paidByTitle": "Payé par",
       "paidForDescription": "Choisissez les participants et une répartition proportionnelle. Les montants fixes et la répartition par articles sont disponibles lors de la modification d’une dépense individuelle.",
       "paidForTitle": "Payé pour",
@@ -4646,7 +4688,7 @@
       "chooseAnotherFile": "Choisir un autre fichier",
       "chooseMatchingExpenses": "Choisir les dépenses correspondantes",
       "continueToMapping": "Continuer vers le mappage",
-      "currencyRequiredDescription": "Choisissez une devise ISO pour ce groupe avant d’importer des dépenses.",
+      "currencyRequiredDescription": "Choisissez une devise ISO avant d’importer des dépenses.",
       "currencyRequiredTitle": "Devise requise",
       "delimiterDetectedAs": "(détecté comme {name})",
       "delimiterLabel": "Délimiteur",
@@ -4658,7 +4700,7 @@
       "desktopRecommendedTitle": "Écran large recommandé",
       "detectedSuffix": " (détecté)",
       "dismissDesktopRecommendation": "Ignorer la recommandation d’écran large",
-      "doneCardDescription": "Le lot est dans le fil d’activité du groupe et chaque dépense peut être modifiée normalement.",
+      "doneCardDescription": "Le lot est dans le fil d’activité et chaque dépense peut être modifiée normalement.",
       "draftUnavailableDescription": "Les modifications des lignes importées ne sont conservées qu’en mémoire. Choisissez à nouveau le fichier source pour continuer.",
       "draftUnavailableTitle": "Ce brouillon n’est plus disponible",
       "dropFile": "Déposez votre export ici ou cliquez pour choisir un fichier",
@@ -4685,8 +4727,8 @@
       "filterErrors": "Erreurs ({count})",
       "filterReady": "Prêts ({count})",
       "filterWarnings": "Avertissements ({count})",
-      "groupUnavailableFallback": "Le groupe n’a pas pu être chargé.",
-      "groupUnavailableTitle": "Groupe indisponible",
+      "groupUnavailableFallback": "Le registre n’a pas pu être chargé.",
+      "groupUnavailableTitle": "Registre indisponible",
       "headerRowLabel": "Ligne d’en-tête",
       "importAnotherFile": "Importer un autre fichier",
       "importAnyway": "Importer quand même",
@@ -4705,7 +4747,7 @@
       "leaveAndDiscard": "Quitter et abandonner",
       "leaveImportDescription": "Le fichier et tous les brouillons de dépenses mappées ne sont conservés qu’en mémoire et seront perdus.",
       "leaveImportTitle": "Quitter cet import ?",
-      "loadingGroup": "Chargement du groupe…",
+      "loadingGroup": "Chargement du registre…",
       "mappingFailed": "Le mappage n’a pas pu être évalué.",
       "mappingPreviewFailed": "L’aperçu du mappage n’a pas pu être évalué.",
       "mappingPreviewRetryHint": "Revenez à l’étape de fichier et essayez de préparer à nouveau les mappages.",
@@ -4713,7 +4755,7 @@
       "matchingExpensesNotice_one": "{count} dépense a des titres correspondants ou similaires.",
       "matchingExpensesNotice_other": "{count} dépenses ont des titres correspondants ou similaires.",
       "noValidExpenses": "Aucune dépense valide n’a été produite. Vérifiez les mappages de champs.",
-      "notMemberMessage": "Seuls les membres actifs du groupe peuvent importer des dépenses.",
+      "notMemberMessage": "Seuls les membres actifs peuvent importer des dépenses.",
       "optionalMappingsDescription": "Source de catégorie, notes, ID de transaction et compte",
       "optionalMappingsTitle": "Mappages de champs facultatifs",
       "parsingFile": "Analyse du fichier…",
@@ -4729,7 +4771,7 @@
       "selectExpense": "Sélectionnez au moins une dépense valide.",
       "similarTitle": "Titre similaire",
       "stayHere": "Rester ici",
-      "stepDoneDescription": "Vos dépenses sélectionnées ont été ajoutées au groupe.",
+      "stepDoneDescription": "Vos dépenses sélectionnées ont été importées.",
       "stepDoneTitle": "Import terminé",
       "stepFileDescription": "Sélectionnez un export bancaire et confirmez que ses colonnes sont correctement analysées.",
       "stepFileTitle": "Choisir un fichier",
@@ -4904,7 +4946,7 @@
     "attachmentsNeedConnection": "Connectez-vous pour voir les pièces jointes",
     "needsConnection": "Cette fonction nécessite une connexion",
     "expenseMissing": "Cette dépense est indisponible pour le moment. Reconnectez-vous pour la charger.",
-    "groupMissing": "Ce groupe est indisponible pour le moment. Reconnectez-vous pour le charger.",
+    "groupMissing": "Ce registre est indisponible pour le moment. Reconnectez-vous pour le charger.",
     "balancesStale": "Les soldes sont peut-être obsolètes.",
     "dataUnavailable": "Certaines données sont indisponibles. Reconnectez-vous pour les charger.",
     "dataStale": "Certaines données peuvent ne pas être à jour."
@@ -5069,14 +5111,13 @@
     "title": "Mise à jour de l'application disponible"
   },
   "Swap": {
-    "title": "Échanger la devise du groupe",
-    "description": "Convertissez chaque dépense dans une nouvelle devise de règlement, puis basculez les comptes du groupe. Rien ne change tant que vous n’avez pas confirmé l’aperçu.",
-    "groupUnavailable": "Le groupe n’a pas pu être chargé.",
+    "title": "Échanger la devise de règlement",
+    "description": "Convertissez chaque dépense dans une nouvelle devise de règlement, puis basculez vers celle-ci. Rien ne change tant que vous n’avez pas confirmé l’aperçu.",
+    "groupUnavailable": "Le registre n’a pas pu être chargé.",
     "backToTools": "Retour aux Outils",
     "backToGroup": "Retour au groupe",
     "continue": "Continuer",
     "retry": "Réessayer",
-    "offlineNotice": "Reconnectez-vous pour échanger la devise du groupe.",
     "confirmCta": "Continuer pour confirmer",
     "confirm": {
       "title": "Confirmer l’échange de devise",
@@ -5117,7 +5158,7 @@
       "filterLabel": "Filtrer l’aperçu par résultat",
       "showingXofY": "Affichage de {filtered} sur {count}",
       "noRows": "Aucune dépense ne correspond aux filtres actuels.",
-      "truncated": "Groupe important : l’aperçu montre les {shown} premières dépenses sur {count}. Seuls les groupes de 5000 dépenses maximum peuvent être échangés.",
+      "truncated": "Aperçu partiel : affichage des {shown} premières dépenses sur {count}. Seuls les registres de 5000 dépenses maximum peuvent être échangés.",
       "loadingWithCount": "Récupération des taux et planification de {count} dépenses…",
       "loadingMore": "Chargement d’autres dépenses… {loaded} sur {count}",
       "becomesLabel": "Devient",
@@ -5146,15 +5187,16 @@
       "exact-to-custom": "Cette dépense utilisait un montant exact, elle est donc convertie à un taux personnalisé.",
       "fixed-fallback": "Converti avec la conversion fixe — aucun taux de marché n'était disponible."
     },
+    "offlineNotice": "Reconnectez-vous pour échanger la devise de règlement.",
     "archivedNotice": "Ce groupe est archivé. Désarchivez le groupe pour échanger la devise.",
-    "customLedgerNotice": "Ce groupe utilise un code de devise personnalisé, les taux automatiques ne sont donc pas disponibles.",
+    "customLedgerNotice": "Ce registre utilise un code de devise personnalisé, les taux automatiques ne sont donc pas disponibles.",
     "target": {
       "title": "Nouvelle devise",
-      "description": "Choisissez la devise dans laquelle le groupe réglera ses comptes à partir de maintenant.",
+      "description": "Choisissez la devise dans laquelle vous réglerez vos comptes à partir de maintenant.",
       "label": "Nouvelle devise de règlement",
       "sameAsCurrent": "Choisissez une devise différente de la devise actuelle.",
-      "intro": "L’échange convertit chaque dépense dans la nouvelle devise puis bascule les comptes du groupe. Les soldes, les totaux et qui doit à qui sont calculés dans la nouvelle devise à partir de ce moment. Cette action est irréversible.",
-      "currentLabel": "Devise actuelle du groupe",
+      "intro": "L’échange convertit chaque dépense dans la nouvelle devise puis change la devise de règlement. Les soldes, les totaux et qui doit à qui sont calculés dans la nouvelle devise à partir de ce moment. Cette action est irréversible.",
+      "currentLabel": "Devise de règlement actuelle",
       "currentHint": "Les soldes, les totaux et qui doit à qui sont calculés aujourd’hui en {current}.",
       "targetHint": "Chaque montant en {from} deviendra {name} ({to}) avec les taux que vous choisirez à l’étape suivante. Les nouvelles dépenses seront en {to} par défaut.",
       "placeholder": "Sélectionnez une devise"
@@ -5176,10 +5218,14 @@
     },
     "progressAriaLabel": "Progression de l’échange",
     "entryNotice": {
-      "title": "Suite des paramètres du groupe",
-      "body": "Vous avez choisi {to} ({name}) comme nouvelle devise de règlement. Une modification directe n'est pas possible car ce groupe a déjà des dépenses — suivez les étapes ci-dessous et chaque dépense sera convertie avec un aperçu par dépense avant tout enregistrement."
+      "title": "Suite des paramètres",
+      "body": "Vous avez choisi {to} ({name}) comme nouvelle devise de règlement. Une modification directe n’est pas possible car des dépenses existent déjà — suivez les étapes ci-dessous et chaque dépense sera convertie avec un aperçu par dépense avant tout enregistrement."
     },
-    "adminOnlyNotice": "Seuls les administrateurs peuvent échanger la devise du groupe — demandez à un administrateur de le faire depuis Outils."
+    "adminOnlyNotice": "Seuls les administrateurs peuvent échanger la devise de règlement — demandez à un administrateur de le faire depuis Outils.",
+    "friend": {
+      "backToGroup": "Retour au compte entre amis",
+      "doneBackToGroup": "Retour au compte entre amis"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Choisissez comment transformer le fichier sélectionné en dépense.",

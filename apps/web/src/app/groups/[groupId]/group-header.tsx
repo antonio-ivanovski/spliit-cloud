@@ -146,6 +146,7 @@ export const GroupHeader = ({
 
   const isLinkBanner = currentInvitation?.type === 'LINK'
   const isPendingDeletion = isGroupDeletionScheduled(group)
+  const isFriendLedger = group?.groupType === 'FRIEND'
   const hasMobileBanner = Boolean(
     currentInvitation ||
     showLinkAlreadyMember ||
@@ -204,10 +205,14 @@ export const GroupHeader = ({
             <div className="flex flex-col gap-1">
               <span>
                 {isLinkBanner
-                  ? tGroups('linkInvitationBannerDescription', {
-                      inviter: previewQuery.data?.preview?.inviter.name ?? '',
-                      groupName: group.name,
-                    })
+                  ? isFriendLedger
+                    ? tGroups('friend.linkInvitationBannerDescription', {
+                        inviter: previewQuery.data?.preview?.inviter.name ?? '',
+                      })
+                    : tGroups('linkInvitationBannerDescription', {
+                        inviter: previewQuery.data?.preview?.inviter.name ?? '',
+                        groupName: group.name,
+                      })
                   : tGroups('invitationBannerDescription')}
               </span>
               {isLinkBanner && (
@@ -367,15 +372,23 @@ export const GroupHeader = ({
       {showLinkAlreadyMember && (
         <Alert data-testid="invitation-already-member-banner">
           <AlertTitle>
-            {tGroups('linkInvitationAlreadyMemberTitle', {
-              groupName: group.name,
-            })}
+            {isFriendLedger
+              ? tGroups('friend.linkInvitationAlreadyMemberTitle', {
+                  name: displayName || '',
+                })
+              : tGroups('linkInvitationAlreadyMemberTitle', {
+                  groupName: group.name,
+                })}
           </AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-3">
             <span>
-              {tGroups('linkInvitationAlreadyMemberDescription', {
-                groupName: group.name,
-              })}
+              {isFriendLedger
+                ? tGroups('friend.linkInvitationAlreadyMemberDescription', {
+                    name: displayName || '',
+                  })
+                : tGroups('linkInvitationAlreadyMemberDescription', {
+                    groupName: group.name,
+                  })}
             </span>
             <Button
               size="sm"

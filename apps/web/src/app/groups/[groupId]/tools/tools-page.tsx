@@ -76,6 +76,7 @@ export default function GroupToolsPage() {
   const { group, groupId, viewer, currentInvitation, currentMember } =
     groupContext ?? {}
   const resolvedGroupId = groupId ?? ''
+  const isFriendLedger = group?.groupType === 'FRIEND'
   const isOnline = useOnlineStatus()
   const { hash } = useLocation()
   useHashTargetFocus(hash)
@@ -96,7 +97,7 @@ export default function GroupToolsPage() {
           {t('Tools.title')}
         </h1>
         <p className="text-sm text-muted-foreground">
-          {t('Tools.description')}
+          {t(isFriendLedger ? 'Tools.friend.description' : 'Tools.description')}
         </p>
       </div>
 
@@ -109,7 +110,13 @@ export default function GroupToolsPage() {
             />
             {t('Tools.import.title')}
           </CardTitle>
-          <CardDescription>{t('Tools.import.description')}</CardDescription>
+          <CardDescription>
+            {t(
+              isFriendLedger
+                ? 'Tools.friend.importDescription'
+                : 'Tools.import.description',
+            )}
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           <ol className="grid gap-3 text-sm">

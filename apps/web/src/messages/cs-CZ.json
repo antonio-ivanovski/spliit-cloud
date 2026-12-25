@@ -205,7 +205,7 @@
     "exportPdfSuccess": "Přehled v PDF byl stažen.",
     "exportPdfRetryBounds": "Zkusit znovu",
     "exportBundleTitle": "Záložní balíček Spliit Cloud",
-    "exportBundlePurpose": "Přenositelná data skupiny s výdaji, nastavením a přiloženými dokumenty.",
+    "exportBundlePurpose": "Přenositelná data s výdaji, nastavením a přiloženými dokumenty.",
     "exportBundleAction": "Stáhnout balíček",
     "globalArchived": "archivováno",
     "globalHidden": "skryté",
@@ -215,7 +215,11 @@
     "hiddenExpenses_one": "{count} skrytý výdaj, který se vás netýká",
     "hiddenExpenses_few": "{count} skryté výdaje, které se vás netýkají",
     "hiddenExpenses_many": "{count} skrytého výdaje, který se vás netýká",
-    "hiddenExpenses_other": "{count} skrytých výdajů, které se vás netýkají"
+    "hiddenExpenses_other": "{count} skrytých výdajů, které se vás netýkají",
+    "friend": {
+      "description": "Zde jsou výdaje, které sdílíte s přítelem.",
+      "noExpenses": "S přítelem jste zatím nesdíleli žádné výdaje."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Přijal(a) <strong>{paidBy}</strong> · přiděleno účastníkům <paidFor></paidFor>",
@@ -278,7 +282,7 @@
     "bannerArchived": "Tato skupina je archivována. Nelze přidávat nové výdaje.",
     "bannerUnarchive": "Obnovit",
     "bannerUnarchiveSuccess": "Skupina obnovena.",
-    "invitationBannerTitle": "Byli jste pozváni do této skupiny",
+    "invitationBannerTitle": "Byli jste pozváni",
     "invitationBannerDescription": "Přijměte a připojte se jako člen, nebo odmítnutím pozvání zrušte.",
     "invitationAccept": "Přijmout",
     "invitationDecline": "Odmítnout",
@@ -292,7 +296,7 @@
     "pendingInviteeExpenseDescription": "Přijměte pozvání výše a začněte přidávat nebo upravovat výdaje. Do té doby jsou stávající data viditelná, ale nelze je měnit.",
     "archivedReadOnly": "Tato skupina je archivována. Výdaje již nelze přidávat ani upravovat.",
     "backToExpenses": "Zpět na výdaje",
-    "backToGroups": "Zpět na skupiny",
+    "backToGroups": "Zpět na domovskou stránku",
     "removeRecent": "Odebrat z nedávných skupin",
     "RecentRemovedToast": {
       "title": "Skupina byla odebrána",
@@ -697,17 +701,26 @@
           "invitations": "Čekající pozvánky",
           "receipts": "Nahrané soubory účtenek"
         },
-        "outstandingDebts": "Smazání této skupiny nevyrovná nezaplacené dluhy.",
+        "outstandingDebts": "Smazání nevyrovná nezaplacené dluhy.",
         "notificationInfo": "Členové s ověřeným e-mailem dostanou oznámení e-mailem.",
-        "exportInfo": "Do té doby mohou členové exportovat data skupiny v Nastavení.",
+        "exportInfo": "Do té doby mohou členové exportovat data v Nastavení.",
         "scheduling": "Plánování…"
       },
       "toast": {
         "deleted": "Skupina byla smazána.",
-        "scheduled": "Smazání skupiny bylo naplánováno za sedm dní."
+        "scheduled": "Smazání bylo naplánováno za sedm dní."
       },
       "error": {
         "generic": "Smazání se nepodařilo naplánovat. Zkuste to prosím znovu."
+      },
+      "friend": {
+        "sectionTitle": "Smazat společné výdaje",
+        "sectionDescription": "Tyto společné výdaje budou po dobu sedmi dnů jen pro čtení, než budou trvale smazány. Během této doby může smazání zrušit kdokoli z vás.",
+        "button": "Smazat společné výdaje",
+        "dialog": {
+          "title": "Naplánovat smazání těchto společných výdajů?",
+          "description": "Vaše společné výdaje s {name} budou jen pro čtení a za sedm dní budou trvale smazány. Do té doby může smazání zrušit kdokoli z vás."
+        }
       }
     },
     "createGroupCard": {
@@ -730,7 +743,7 @@
       "title": "Sledovat výdaje s přítelem či přítelkyní"
     },
     "importGroup": "Importovat skupinu",
-    "exportDescription": "Stáhněte si výdaje skupiny jako přehled v PDF, tabulku CSV nebo zálohu JSON.",
+    "exportDescription": "Vytiskněte výdaje jako přehled v PDF nebo je stáhněte jako CSV či JSON.",
     "allExpenses": "Všechny výdaje",
     "viewOnlyBannerTitle": "Přístup pouze pro čtení",
     "viewOnlyBannerDescription": "Tuto skupinu si můžete prohlížet, ale nemůžete přidávat, upravovat, mazat, komentovat, vyrovnávat zůstatky ani stahovat její data.",
@@ -755,7 +768,7 @@
       "openSettings": "Otevřít nastavení skupiny",
       "notNow": "Teď ne"
     },
-    "groupTabsHint": "Chcete změnit pořadí karet skupiny nebo skrýt ty, které nepoužíváte?",
+    "groupTabsHint": "Chcete změnit pořadí karet nebo skrýt ty, které nepoužíváte?",
     "groupTabsHintLink": "Přizpůsobit karty v nastavení účtu",
     "linkInvitationFullTitle": "Tento odkaz pozvánky je plný",
     "linkInvitationFullDescription": "Všechna místa tohoto odkazu jsou obsazena. Požádejte člena skupiny o sdílení nového.",
@@ -768,13 +781,26 @@
       "unknownRequester": "Správce",
       "cancel": "Zrušit smazání",
       "cancelling": "Rušení…",
-      "cancelSuccess": "Smazání skupiny bylo zrušeno.",
+      "cancelSuccess": "Naplánované smazání bylo zrušeno.",
       "scheduledBadge": "Smazání {date}",
-      "readOnlyNotice": "Tato skupina je jen pro čtení, protože je naplánována ke smazání."
+      "readOnlyNotice": "Změny jsou zakázány, protože je naplánováno smazání.",
+      "friend": {
+        "bannerTitle": "Tyto společné výdaje jsou naplánovány ke smazání",
+        "bannerDescription": "Smazání těchto společných výdajů bylo naplánováno na {date} (žadatel: {requester}). Do té doby můžete stále zobrazovat a exportovat jejich data."
+      }
     },
     "sharedExpenseCard": {
       "title": "Rozdělit s přáteli",
       "description": "Rozdělte jeden výdaj s několika přáteli."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} vás pozval(a) ke sdílení výdajů na Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "S {name} už sdílíte výdaje",
+      "linkInvitationAlreadyMemberDescription": "Své společné výdaje s {name} už máte. Odkaz na pozvánku není potřeba.",
+      "deletionCancelled": "Naplánované smazání vašich společných výdajů s {name} bylo zrušeno.",
+      "deletionCancelledUnnamed": "Naplánované smazání vašich společných výdajů bylo zrušeno.",
+      "deletionCompleted": "Vaše společné výdaje s {name} byly trvale smazány.",
+      "deletionCompletedUnnamed": "Vaše společné výdaje byly trvale smazány."
     }
   },
   "GroupForm": {
@@ -802,8 +828,8 @@
       "createDescription": "Zůstatky, součty a to, kdo komu dluží, se počítají v této měně. Zvolte to, co karty skutečně strhávají, obvykle vaši domácí měnu.",
       "editDescription": "Zůstatky, součty a to, kdo komu dluží, se počítají v této měně. Změna NEPŘEPOČÍTÁ již zadané výdaje, s výjimkou případů, kdy má měna jiné „dílčí jednotky“ než stávající (např. změna z amerického dolaru na japonský jen).",
       "customOption": "Vlastní",
-      "lockedAfterExpenses": "Měna je uzamčena, protože tato skupina již má výdaje.",
-      "lockedRedirectDescription": "Tato skupina už má výdaje, takže měnu vyrovnání nelze změnit přímo. Vyberte měnu pro otevření nástroje pro výměnu — každý výdaj se převede s náhledem po jednotlivých řádcích.",
+      "lockedAfterExpenses": "Měna je uzamčena, protože již existují výdaje.",
+      "lockedRedirectDescription": "Výdaje už existují, takže měnu vyrovnání nelze změnit přímo. Vyberte měnu pro otevření nástroje pro výměnu — každý výdaj se převede s náhledem po jednotlivých řádcích.",
       "swapConfirmTitle": "Zahodit neuložené změny?",
       "swapConfirmDescription": "V tomto nastavení máte neuložené změny. Pokračováním k nástroji pro výměnu se zahodí a jako nová měna se předvybere {code}.",
       "swapConfirmContinue": "Pokračovat k výměně",
@@ -880,12 +906,18 @@
       "preview": "Účtenky v {entry} se vyrovnají jako {settlement}.",
       "showOption": "Zadáváte výdaje v jiné měně?"
     },
-    "pendingDeletionNotice": "Nastavení je jen pro čtení, protože tato skupina je naplánována ke smazání.",
+    "pendingDeletionNotice": "Nastavení je jen pro čtení, protože je naplánováno smazání.",
     "SettlementViewField": {
       "label": "Výchozí zobrazení vyrovnání",
       "description": "Vyberte, které zobrazení sald se ve výchozím nastavení otevře. Členové mohou zobrazení při každé návštěvě přepnout.",
       "simplified": "Zjednodušené",
       "direct": "Přímé"
+    },
+    "friend": {
+      "title": "Informace o společných výdajích",
+      "informationLabel": "Informace",
+      "informationPlaceholder": "Jaké informace jsou důležité pro vás a vašeho přítele?",
+      "readOnlyNote": "Chcete-li změnit nastavení společných výdajů, přijměte pozvání."
     }
   },
   "ExpenseForm": {
@@ -1043,7 +1075,7 @@
         "replaceItemsHint": "Nahradit aktuální řádky"
       }
     },
-    "conversionUnavailable": "Chcete-li nastavit jinou měnu pro jednotlivé výdaje a přepočítávat částky, vyberte pro skupinu standardní měnu.",
+    "conversionUnavailable": "Chcete-li nastavit jinou měnu pro jednotlivé výdaje a přepočítávat částky, vyberte standardní měnu vyrovnání.",
     "conversionRateField": {
       "useApi": "Použít kurzy z Frankfurter",
       "useCustom": "Použít vlastní kurz",
@@ -1256,7 +1288,7 @@
       "stopTracking": "Přestat sledovat",
       "modified": "Upraveno",
       "loading": "Načítání předvoleb rozdělení…",
-      "confirmSharedOverwrite": "Přepsat tento sdílený přednastavený rozpis? Ostatní členové skupiny změnu uvidí.",
+      "confirmSharedOverwrite": "Přepsat tento sdílený přednastavený rozpis? Ostatní členové změnu uvidí.",
       "loadedLabel": "Načtená předvolba",
       "actions": "Akce předvolby",
       "payerDistribution": "Rozdělení plátců",
@@ -1360,12 +1392,12 @@
     "removedBadge": "Odebrán",
     "currencyDisplay": {
       "label": "Měna",
-      "group": "Měna skupiny ({currency})",
+      "group": "Měna vyrovnání ({currency})",
       "original": "Původní",
       "title": "Zvolte, jak zobrazit zůstatky",
       "groupDescription": "Převeďte všechny výdaje na {currency} pro jednotný pohled.",
       "originalDescription": "Ponechte každý výdaj v měně, ve které byl zadán.",
-      "originalNote": "Vyrovnávací platby se obvykle zaznamenávají ve skupinové měně. Toto zobrazení v původní měně je samostatná účetní kniha pro každou měnu, takže zde mohou zůstat nevyrovnané zůstatky i tehdy, když je plán ve skupinové měně vyrovnán. Pro vyrovnání použijte zobrazení ve skupinové měně."
+      "originalNote": "Vyrovnávací platby se obvykle zaznamenávají v měně vyrovnání. Toto zobrazení v původní měně je samostatná účetní kniha pro každou měnu, takže zde mohou zůstat nevyrovnané zůstatky i tehdy, když je plán v měně vyrovnání vyrovnán. Pro vyrovnání použijte zobrazení v měně vyrovnání."
     },
     "direction": {
       "toReceive": "K obdržení",
@@ -1424,7 +1456,7 @@
     "Settlements": {
       "title": "Navržená vyrovnání",
       "description": "Těmito platbami vyrovnáte zůstatky s co nejmenším počtem převodů.",
-      "noSettlements": "Všichni ve skupině mají vyrovnáno 😁",
+      "noSettlements": "Všichni mají vyrovnáno 😁",
       "owes": "<strong>{from}</strong> dluží <strong>{to}</strong>",
       "markAsPaid": "Označit jako zaplaceno",
       "markAsPaidAria": "Označit {amount} od {from} pro {to} jako zaplacené"
@@ -1452,7 +1484,7 @@
       "yourShare": "Váš celkový podíl"
     },
     "Dashboard": {
-      "description": "Přehled, jak tato skupina společně utrácí.",
+      "description": "Přehled, jak se výdaje sčítají.",
       "title": "Aktivita výdajů",
       "periods": {
         "LATEST_ACTIVITY": "Poslední aktivita",
@@ -1464,7 +1496,7 @@
       },
       "lifetime": "Výdaje za celou dobu",
       "selectedPeriod": "Vybrané období",
-      "lifetimeDescription": "Za celou historii skupiny",
+      "lifetimeDescription": "Za celou historii",
       "expenseCount_one": "{count} výdaj",
       "expenseCount_few": "{count} výdaje",
       "expenseCount_many": "{count} výdajů",
@@ -1483,8 +1515,8 @@
       "participants": "Podíly účastníků",
       "participantsDescription": "Jak byly výdaje rozděleny",
       "emptyTitle": "Zatím nejsou k zobrazení žádné výdaje",
-      "emptyDescription": "Přidejte výdaj a začněte budovat příběh výdajů této skupiny.",
-      "error": "Nepodařilo se načíst statistiky skupiny.",
+      "emptyDescription": "Přidejte výdaj a začněte budovat historii výdajů.",
+      "error": "Nepodařilo se načíst statistiky.",
       "retry": "Zkusit znovu",
       "customRange": {
         "from": "Od",
@@ -1513,6 +1545,10 @@
       "earlierThisYear": "Dříve tento rok",
       "lastYear": "Minulý rok",
       "older": "Starší aktivita"
+    },
+    "friend": {
+      "description": "Přehled veškeré aktivity v těchto společných výdajích.",
+      "noActivity": "V těchto společných výdajích zatím není žádná aktivita."
     }
   },
   "Information": {
@@ -2423,18 +2459,18 @@
       },
       "save": "Uložit předvolbu",
       "description": "Uložte rozdělení plátců a účastníků pro opakované použití při vytváření výdajů.",
-      "shared": "Sdílené se skupinou",
+      "shared": "Sdílené se všemi",
       "personal": "Jen já",
       "defaults": "Výchozí nastavení",
       "defaultsDescription": "Vyberte kompatibilní rozdělení, které se použije při zahájení nového výdaje.",
       "paidBy": "Zaplatil",
       "paidFor": "Placeno za",
-      "groupPaidBy": "Plátce skupiny",
-      "groupPaidFor": "Rozdělení skupiny",
+      "groupPaidBy": "Sdílený plátce",
+      "groupPaidFor": "Sdílené rozdělení",
       "myPaidBy": "Můj plátce",
       "myPaidFor": "Moje rozdělení",
       "noPreset": "Bez předvolby",
-      "useGroupDefault": "Použít výchozí skupiny",
+      "useGroupDefault": "Použít sdílené výchozí",
       "noPresetPersonal": "Bez předvolby",
       "participants": "Účastníci",
       "duplicate": "Duplikovat předvolbu",
@@ -2444,12 +2480,12 @@
       "name": "Název",
       "actions": "Akce předvolby",
       "myDefault": "Moje výchozí",
-      "groupDefault": "Výchozí skupiny",
+      "groupDefault": "Sdílené výchozí",
       "setMyDefault": "Nastavit jako moje výchozí",
-      "setGroupDefault": "Nastavit jako výchozí skupiny",
-      "clearGroupDefault": "Zrušit výchozí skupiny",
+      "setGroupDefault": "Nastavit jako sdílené výchozí",
+      "clearGroupDefault": "Zrušit sdílené výchozí",
       "mine": "Moje",
-      "group": "Skupina",
+      "group": "Sdílené",
       "resetDistribution": "Obnovit rozdělení",
       "selectNone": "Zrušit výběr",
       "selectAll": "Vybrat vše",
@@ -2459,7 +2495,7 @@
       "noPresetForPaidBy": "Žádná osobní předvolba pro Zaplatil",
       "noPresetForPaidFor": "Žádná osobní předvolba pro Placeno za",
       "removeMyDefault": "Odebrat {name} jako moje výchozí",
-      "removeGroupDefault": "Odebrat {name} jako výchozí skupiny",
+      "removeGroupDefault": "Odebrat {name} jako sdílené výchozí",
       "namePlaceholderAuto": "Vygenerováno automaticky: {name}",
       "autoName": {
         "paidBySingle": "{name} platí",
@@ -2477,7 +2513,7 @@
         "paidForGroup": "{names} dluží {value}"
       },
       "descriptionVisibility": "Sdílené předvolby vidí všichni; osobní předvolby zůstávají soukromé pro váš účet.",
-      "descriptionDefaults": "Nastavte zvlášť výchozí rozdělení pro plátce a účastníky. Správci mohou zvolit skupinová výchozí nastavení a vaše osobní nastavení mají přednost."
+      "descriptionDefaults": "Nastavte zvlášť výchozí rozdělení pro plátce a účastníky. Správci mohou zvolit sdílená výchozí nastavení a vaše osobní nastavení mají přednost."
     }
   },
   "AccountSettings": {
@@ -2999,7 +3035,7 @@
       "notInvolved": "Nejste zapojeni"
     },
     "group": {
-      "updated": "{participant} aktualizoval nastavení skupiny",
+      "updated": "{participant} aktualizoval nastavení",
       "archived": "{participant} archivoval skupinu",
       "unarchived": "{participant} obnovil skupinu z archivu",
       "changedFields": {
@@ -3411,7 +3447,8 @@
         "deleteExpense": "Chcete-li výdaj <target>{name}</target> trvale smazat, zadejte jeho název přesně tak, jak je uveden níže.",
         "deleteRecurringExpense": "Chcete-li potvrdit smazání položky <target>{name}</target>, zadejte název výdaje přesně tak, jak je uveden níže.",
         "removeParticipant": "Chcete-li ze skupiny odebrat účastníka <target>{name}</target>, zadejte jeho jméno přesně tak, jak je uvedeno níže.",
-        "deleteAccount": "Chcete-li svůj účet trvale smazat, zadejte <target>{name}</target> přesně tak, jak je uvedeno níže."
+        "deleteAccount": "Chcete-li svůj účet trvale smazat, zadejte <target>{name}</target> přesně tak, jak je uvedeno níže.",
+        "deleteFriendLedger": "Chcete-li trvale smazat své společné výdaje s <target>{name}</target>, zadejte jméno přesně tak, jak je uvedeno níže."
       },
       "placeholder": "Sem zadejte „{name}“",
       "mismatch": "Neshoduje se. Zadejte přesně {name}.",
@@ -3698,15 +3735,15 @@
     "history": "Historie období",
     "historyDescription": "Předchozí období se přepočítávají podle aktuálního limitu a rozsahu rozpočtu.",
     "noHistory": "Zatím žádná dokončená období.",
-    "deleteDescription": "Trvale smaže tento rozpočet a jeho historii upozornění. Výdaje skupiny nebudou ovlivněny.",
     "empty": {
       "title": "Zatím žádné rozpočty",
-      "description": "Vytvořte sdílený rozpočet a sledujte výdaje celé skupiny nebo vybraných účastníků."
+      "description": "Vytvořte sdílený rozpočet a sledujte výdaje všech nebo vybraných účastníků."
     },
+    "deleteDescription": "Trvale smaže tento rozpočet a jeho historii upozornění. Výdaje nebudou ovlivněny.",
     "validation": "Vyplňte všechna povinná pole rozpočtu.",
     "form": {
       "description": "Nastavte limit, období, kategorie a účastníky, které tento rozpočet sleduje.",
-      "notAllowed": "Pouze správci skupiny mohou spravovat rozpočty.",
+      "notAllowed": "Pouze správci mohou spravovat rozpočty.",
       "name": "Název rozpočtu",
       "namePlaceholder": "Například potraviny do domácnosti",
       "amount": "Částka",
@@ -3728,7 +3765,7 @@
       "overlapHint": "Výdaj může být započítán do více rozpočtů s překrývajícím se rozsahem.",
       "notificationRecipients": "Upozornění dostanou členové účtu zahrnutí do rozsahu účastníků, kteří mají upozornění rozpočtu zapnutá.",
       "allSubcategories": "všechny podkategorie",
-      "pendingDeletion": "Rozpočty jsou jen pro čtení, protože tato skupina je naplánována ke smazání."
+      "pendingDeletion": "Rozpočty jsou jen pro čtení, protože je naplánováno smazání."
     },
     "period": {
       "weekly": "Týdně",
@@ -3833,7 +3870,8 @@
     "itemsTotalNote": "Částka výdaje se nastaví na součet položek.",
     "sourceOfTruth": "Která částka je správná?",
     "useExpenseTotal": "Celkem na účtence {total}",
-    "useItemsTotal": "Součet položek {items}"
+    "useItemsTotal": "Součet položek {items}",
+    "friendLedgerLabel": "Společné výdaje"
   },
   "Feedback": {
     "navigationLabel": "Zpětná vazba",
@@ -4153,7 +4191,6 @@
       "description": "Přiveďte do této skupiny více výdajů z bankovního exportu, z kreditní karty nebo jiného exportu CSV/TSV. Nic se neuloží, dokud import nepotvrdíte.",
       "start": "Zahájit import",
       "archivedNotice": "Tato skupina je archivovaná.",
-      "readOnlyNotice": "Výdaje mohou importovat jen aktivní členové skupiny.",
       "steps": {
         "choose": {
           "title": "Vyberte soubor",
@@ -4167,7 +4204,8 @@
           "title": "Zkontrolovat a importovat",
           "detail": "Zkontrolujte duplikáty a potvrďte import."
         }
-      }
+      },
+      "readOnlyNotice": "Výdaje mohou importovat jen aktivní členové."
     },
     "categorize": {
       "title": "Kategorizovat výdaje",
@@ -4180,7 +4218,7 @@
         },
         "calibrate": {
           "title": "Zkontrolujte malé vzorky",
-          "detail": "Opravte návrhy, aby se další kolo naučilo kategorie vaší skupiny."
+          "detail": "Opravte návrhy, aby se další kolo naučilo vaše kategorie."
         },
         "review": {
           "title": "Zkontrolujte každý výdaj",
@@ -4193,7 +4231,7 @@
       }
     },
     "swap": {
-      "title": "Vyměnit měnu skupiny",
+      "title": "Vyměnit měnu vyrovnání",
       "description": "Změňte měnu vyrovnání i po zadání výdajů. Každý výdaj se převede a před jakoukoli změnou se zobrazí náhled po řádcích.",
       "start": "Vyměnit měnu",
       "steps": {
@@ -4214,6 +4252,10 @@
           "detail": "Vyberte novou měnu vyrovnání."
         }
       }
+    },
+    "friend": {
+      "description": "Hromadné akce a nástroje pro tyto společné výdaje.",
+      "importDescription": "Přiveďte do těchto společných výdajů více výdajů z bankovního exportu, z kreditní karty nebo jiného exportu CSV/TSV. Nic se neuloží, dokud import nepotvrdíte."
     }
   },
   "ExpenseImport": {
@@ -4222,11 +4264,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Směnný kurz pro {base}→{target} k datu {date} není po opakovaných pokusech dostupný ({upstream}). Nic nebylo importováno; zkuste to prosím za chvíli znovu.",
       "IMPORT_GROUP_ARCHIVED": "Tato skupina je archivovaná",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Tato skupina je archivovaná a nemůže přijímat importy",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Měna skupiny se během přípravy importu změnila. Zkuste to prosím znovu.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Měna vyrovnání se během přípravy importu změnila. Zkuste to prosím znovu.",
       "IMPORT_GROUP_NOT_FOUND": "Skupina nebyla nalezena",
       "IMPORT_INVALID_PARTICIPANT": "Neplatné ID účastníka: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Řádek {rowNumber}: částky položek převyšují celkovou částku výdaje",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Importy souborů s výdaji vyžadují ISO kód měny skupiny",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Importy souborů s výdaji vyžadují ISO kód měny",
       "IMPORT_NO_ROWS_SELECTED": "Vyberte alespoň jeden řádek výdaje",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Celkový počet rozdělených záznamů ve všech řádcích překračuje limit 200_000"
     },
@@ -4235,7 +4277,7 @@
       "distributionPaidFor": "Placeno za",
       "equalShare": "Rovný podíl",
       "paidByDescription": "Vyberte jednoho plátce nebo poměrné rozdělení, které lze zkopírovat do každého řádku.",
-      "paidByFootnote": "Měna skupiny: {currencyCode}. Tato poměrná výchozí nastavení se znovu použijí pro každý vytvořený výdaj.",
+      "paidByFootnote": "Měna vyrovnání: {currencyCode}. Tato poměrná výchozí nastavení se znovu použijí pro každý vytvořený výdaj.",
       "paidByTitle": "Zaplatil",
       "paidForDescription": "Vyberte účastníky a poměrné rozdělení. Pevné částky a rozepsání po položkách jsou k dispozici při úpravě jednotlivého výdaje.",
       "paidForTitle": "Placeno za",
@@ -4666,7 +4708,7 @@
       "chooseAnotherFile": "Vybrat jiný soubor",
       "chooseMatchingExpenses": "Vybrat odpovídající výdaje",
       "continueToMapping": "Pokračovat na mapování",
-      "currencyRequiredDescription": "Před importem výdajů vyberte pro tuto skupinu ISO měnu.",
+      "currencyRequiredDescription": "Před importem výdajů vyberte ISO měnu.",
       "currencyRequiredTitle": "Je vyžadována měna",
       "delimiterDetectedAs": "(rozpoznáno jako {name})",
       "delimiterLabel": "Oddělovač",
@@ -4678,7 +4720,7 @@
       "desktopRecommendedTitle": "Doporučen počítač",
       "detectedSuffix": " (rozpoznáno)",
       "dismissDesktopRecommendation": "Zavřít doporučení počítače",
-      "doneCardDescription": "Dávka je v přehledu aktivity skupiny a každý výdaj lze běžně upravit.",
+      "doneCardDescription": "Dávka je v přehledu aktivity a každý výdaj lze běžně upravit.",
       "draftUnavailableDescription": "Úpravy importovaných řádků se uchovávají jen v paměti. Pokračujte opětovným výběrem zdrojového souboru.",
       "draftUnavailableTitle": "Tento koncept už není k dispozici",
       "dropFile": "Sem přetáhněte export, nebo kliknutím vyberte soubor",
@@ -4705,8 +4747,8 @@
       "filterErrors": "Chyby ({count})",
       "filterReady": "Připraveno ({count})",
       "filterWarnings": "Varování ({count})",
-      "groupUnavailableFallback": "Skupinu se nepodařilo načíst.",
-      "groupUnavailableTitle": "Skupina není k dispozici",
+      "groupUnavailableFallback": "Přehled se nepodařilo načíst.",
+      "groupUnavailableTitle": "Přehled není k dispozici",
       "headerRowLabel": "Řádek hlavičky",
       "importAnotherFile": "Importovat jiný soubor",
       "importAnyway": "Importovat přesto",
@@ -4725,7 +4767,7 @@
       "leaveAndDiscard": "Odejít a zahodit",
       "leaveImportDescription": "Soubor a všechny koncepty mapovaných výdajů se uchovávají jen v paměti a budou ztraceny.",
       "leaveImportTitle": "Opustit tento import?",
-      "loadingGroup": "Načítám skupinu…",
+      "loadingGroup": "Načítám přehled…",
       "mappingFailed": "Mapování nebylo možné vyhodnotit.",
       "mappingPreviewFailed": "Náhled mapování nebylo možné vyhodnotit.",
       "mappingPreviewRetryHint": "Vraťte se ke kroku souboru a zkuste mapování připravit znovu.",
@@ -4733,7 +4775,7 @@
       "matchingExpensesNotice_one": "{count} výdaj má odpovídající nebo podobný název.",
       "matchingExpensesNotice_other": "{count} výdajů má odpovídající nebo podobné názvy.",
       "noValidExpenses": "Nevznikly žádné platné výdaje. Zkontrolujte mapování polí.",
-      "notMemberMessage": "Výdaje mohou importovat jen aktivní členové skupiny.",
+      "notMemberMessage": "Výdaje mohou importovat jen aktivní členové.",
       "optionalMappingsDescription": "Zdroj kategorie, poznámky, ID transakce a účet",
       "optionalMappingsTitle": "Volitelná mapování polí",
       "parsingFile": "Parsuji soubor…",
@@ -4749,7 +4791,7 @@
       "selectExpense": "Vyberte alespoň jeden platný výdaj.",
       "similarTitle": "Podobný název",
       "stayHere": "Zůstat zde",
-      "stepDoneDescription": "Vybrané výdaje byly přidány do skupiny.",
+      "stepDoneDescription": "Vybrané výdaje byly importovány.",
       "stepDoneTitle": "Import dokončen",
       "stepFileDescription": "Vyberte bankovní export a potvrďte, že jsou jeho sloupce parsovány správně.",
       "stepFileTitle": "Vybrat soubor",
@@ -4928,7 +4970,7 @@
     "attachmentsNeedConnection": "Připoj se pro zobrazení příloh",
     "needsConnection": "Tato funkce potřebuje připojení",
     "expenseMissing": "Tento výdaj teď není dostupný. Připoj se znovu, aby se načetl.",
-    "groupMissing": "Tato skupina teď není dostupná. Připoj se znovu, aby se načetla.",
+    "groupMissing": "Tento přehled teď není dostupný. Připoj se znovu, aby se načetl.",
     "balancesStale": "Zůstatky nemusí být aktuální.",
     "dataUnavailable": "Některá data nejsou dostupná. Připoj se znovu, aby se načetla.",
     "dataStale": "Některá data mohou být zastaralá."
@@ -5093,14 +5135,14 @@
     "title": "Je dostupná aktualizace aplikace"
   },
   "Swap": {
-    "title": "Vyměnit měnu skupiny",
-    "description": "Převeďte každý výdaj do nové měny vyrovnání a přepněte účetní knihu skupiny. Dokud nepotvrdíte náhled, nic se nezmění.",
-    "groupUnavailable": "Skupinu se nepodařilo načíst.",
+    "title": "Vyměnit měnu vyrovnání",
+    "description": "Převeďte každý výdaj do nové měny vyrovnání a přepněte na ni. Dokud nepotvrdíte náhled, nic se nezmění.",
+    "groupUnavailable": "Přehled se nepodařilo načíst.",
     "backToTools": "Zpět do Nástrojů",
     "backToGroup": "Zpět do skupiny",
     "continue": "Pokračovat",
     "retry": "Zkusit znovu",
-    "offlineNotice": "Znovu se připojte, abyste mohli vyměnit měnu skupiny.",
+    "offlineNotice": "Znovu se připojte, abyste mohli vyměnit měnu vyrovnání.",
     "archivedNotice": "Tato skupina je archivovaná. Obnovte ji, abyste mohli vyměnit měny.",
     "confirmCta": "Pokračovat k potvrzení",
     "confirm": {
@@ -5142,7 +5184,7 @@
       "filterLabel": "Filtrovat náhled podle výsledku",
       "showingXofY": "Zobrazeno {filtered} z {count}",
       "noRows": "Žádné výdaje neodpovídají aktuálním filtrům.",
-      "truncated": "Velká skupina: náhled zobrazuje prvních {shown} z {count} výdajů. Vyměnit lze pouze skupiny s nejvýše 5000 výdaji.",
+      "truncated": "Velký náhled: zobrazuje prvních {shown} z {count} výdajů. Vyměnit lze pouze přehledy s nejvýše 5000 výdaji.",
       "loadingWithCount": "Načítání kurzů a příprava {count} výdajů…",
       "loadingMore": "Načítání dalších výdajů… {loaded} z {count}",
       "becomesLabel": "Bude",
@@ -5171,14 +5213,14 @@
       "exact-to-custom": "Tento výdaj používal přesnou částku, takže se převede vlastním kurzem.",
       "fixed-fallback": "Převedeno pevnou konverzí — tržní kurz nebyl k dispozici."
     },
-    "customLedgerNotice": "Tato skupina používá vlastní kód měny, takže automatické kurzy nejsou k dispozici.",
+    "customLedgerNotice": "Tento přehled používá vlastní kód měny, takže automatické kurzy nejsou k dispozici.",
     "target": {
       "title": "Nová měna",
-      "description": "Vyberte měnu, ve které se bude skupina odteď vyrovnávat.",
+      "description": "Vyberte měnu, ve které se bude odteď vyrovnávat.",
       "label": "Nová měna vyrovnání",
       "sameAsCurrent": "Vyberte jinou měnu, než je ta aktuální.",
-      "intro": "Výměna převede každý výdaj do nové měny a pak přepne účetní knihu skupiny. Zůstatky, součty a to, kdo komu dluží, se od té chvíle počítají v nové měně. Tuto akci nelze vrátit zpět.",
-      "currentLabel": "Aktuální měna skupiny",
+      "intro": "Výměna převede každý výdaj do nové měny a přepne měnu vyrovnání. Zůstatky, součty a to, kdo komu dluží, se od té chvíle počítají v nové měně. Tuto akci nelze vrátit zpět.",
+      "currentLabel": "Aktuální měna vyrovnání",
       "currentHint": "Zůstatky, součty a to, kdo komu dluží, se dnes počítají v {current}.",
       "targetHint": "Každá částka v {from} se kurzy, které zvolíte v dalším kroku, převede na {name} ({to}). Nové výdaje budou mít výchozí měnu {to}.",
       "placeholder": "Vyberte měnu"
@@ -5200,10 +5242,14 @@
     },
     "progressAriaLabel": "Průběh výměny",
     "entryNotice": {
-      "title": "Pokračování z nastavení skupiny",
-      "body": "Jako novou měnu vyrovnání jste vybrali {to} ({name}). Přímá změna není možná, protože tato skupina už má výdaje — projděte níže uvedené kroky a každý výdaj se převede s náhledem po jednotlivých řádcích, než se cokoli uloží."
+      "title": "Pokračování z nastavení",
+      "body": "Jako novou měnu vyrovnání jste vybrali {to} ({name}). Přímá změna není možná, protože už existují výdaje — projděte níže uvedené kroky a každý výdaj se převede s náhledem po jednotlivých řádcích, než se cokoli uloží."
     },
-    "adminOnlyNotice": "Měnu skupiny mohou vyměnit pouze správci — požádejte správce, aby výměnu spustil z Nástrojů."
+    "adminOnlyNotice": "Měnu vyrovnání mohou vyměnit pouze správci — požádejte správce, aby výměnu spustil z Nástrojů.",
+    "friend": {
+      "backToGroup": "Zpět ke společným výdajům",
+      "doneBackToGroup": "Zpět ke společným výdajům"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Vyberte, jak z vybraného souboru vytvořit výdaj.",

@@ -204,7 +204,7 @@
     "exportPdfSuccess": "Raportul PDF a fost descărcat.",
     "exportPdfRetryBounds": "Reîncearcă",
     "exportBundleTitle": "Pachet de backup Spliit Cloud",
-    "exportBundlePurpose": "Date portabile ale grupului cu cheltuieli, setări și documente atașate.",
+    "exportBundlePurpose": "Date portabile cu cheltuieli, setări și documente atașate.",
     "exportBundleAction": "Descarcă pachetul",
     "globalArchived": "arhivat",
     "globalHidden": "ascuns",
@@ -213,7 +213,11 @@
     "hiddenExpensesShowLess": "Arată mai puțin",
     "hiddenExpenses_one": "{count} cheltuială ascunsă care nu te implică",
     "hiddenExpenses_few": "{count} cheltuieli ascunse care nu te implică",
-    "hiddenExpenses_other": "{count} cheltuieli ascunse care nu te implică"
+    "hiddenExpenses_other": "{count} cheltuieli ascunse care nu te implică",
+    "friend": {
+      "description": "Aici sunt cheltuielile din acest registru de prieten.",
+      "noExpenses": "Acest registru de prieten nu conține încă nicio cheltuială."
+    }
   },
   "ExpenseCard": {
     "receivedBy": "Primit de <strong>{paidBy}</strong> pentru <paidFor></paidFor>",
@@ -243,7 +247,7 @@
     "loadingRecent": "Se încarcă ultimele tale grupuri…",
     "starred": "Favorite",
     "archived": "Grupuri arhivate",
-    "backToGroups": "Înapoi la grupuri",
+    "backToGroups": "Înapoi la pagina principală",
     "removeRecent": "Șterge din ultimele grupuri",
     "RecentRemovedToast": {
       "title": "Grupul a fost șters.",
@@ -288,7 +292,7 @@
     "bannerArchived": "Acest grup este arhivat. Nu pot fi adăugate cheltuieli noi.",
     "bannerUnarchive": "Dezarhivează",
     "bannerUnarchiveSuccess": "Grup dezarhivat.",
-    "invitationBannerTitle": "Ai fost invitat în acest grup",
+    "invitationBannerTitle": "Ai fost invitat",
     "invitationBannerDescription": "Acceptă pentru a te alătura ca membru sau refuză pentru a respinge invitația.",
     "invitationAccept": "Acceptă",
     "invitationDecline": "Refuză",
@@ -299,7 +303,7 @@
     "pendingInviteeSettingsTitle": "Setările grupului sunt blocate",
     "pendingInviteeSettingsDescription": "Trebuie să accepți invitația înainte de a putea schimba setările grupului sau a invita membri.",
     "pendingInviteeExpenseTitle": "Cheltuielile sunt doar în citire",
-    "pendingInviteeExpenseDescription": "Acceptă invitația de mai sus pentru a începe să adaugi sau să editezi cheltuieli. Până atunci, datele existente ale grupului sunt vizibile dar nu pot fi modificate.",
+    "pendingInviteeExpenseDescription": "Acceptă invitația de mai sus pentru a începe să adaugi sau să editezi cheltuieli. Până atunci, datele existente sunt vizibile, dar nu pot fi modificate.",
     "archivedReadOnly": "Acest grup este arhivat. Cheltuielile nu mai pot fi adăugate sau modificate.",
     "backToExpenses": "Înapoi la cheltuieli",
     "Unauthorized": {
@@ -692,9 +696,9 @@
           "invitations": "Invitații în așteptare",
           "receipts": "Fișiere de bonuri încărcate"
         },
-        "outstandingDebts": "Ștergerea acestui grup nu decontează datoriile restante.",
+        "outstandingDebts": "Ștergerea nu decontează datoriile restante.",
         "notificationInfo": "Membrii cu un e-mail verificat vor fi notificați prin e-mail.",
-        "exportInfo": "Până atunci, membrii pot exporta datele grupului din Setări.",
+        "exportInfo": "Până atunci, membrii pot exporta datele din Setări.",
         "scheduling": "Se programează…"
       },
       "error": {
@@ -702,7 +706,16 @@
       },
       "toast": {
         "deleted": "Grup șters.",
-        "scheduled": "Grupul este programat pentru ștergere în șapte zile."
+        "scheduled": "Ștergerea a fost programată în șapte zile."
+      },
+      "friend": {
+        "sectionTitle": "Șterge registrul de prieten",
+        "sectionDescription": "Acest registru de prieten devine doar în citire timp de șapte zile înainte de ștergerea definitivă. Oricare dintre voi poate anula în acest timp.",
+        "button": "Șterge registrul de prieten",
+        "dialog": {
+          "title": "Programezi ștergerea acestui registru de prieten?",
+          "description": "Registrul tău de prieten cu {name} va deveni doar în citire și va fi șters definitiv în șapte zile. Oricare dintre voi poate anula ștergerea înainte de atunci."
+        }
       }
     },
     "createGroupCard": {
@@ -724,7 +737,7 @@
       "title": "Urmărește cheltuielile cu un prieten"
     },
     "importGroup": "Importă grup",
-    "exportDescription": "Descarcă cheltuielile grupului ca raport PDF, foaie de calcul CSV sau copie de rezervă JSON.",
+    "exportDescription": "Tipărește cheltuielile ca raport PDF sau descarcă-le ca CSV sau JSON.",
     "allExpenses": "Toate cheltuielile",
     "viewOnlyBannerTitle": "Acces doar pentru vizualizare",
     "viewOnlyBannerDescription": "Poți explora acest grup, dar nu poți adăuga, edita, șterge sau comenta, nu poți deconta soldurile și nu poți descărca datele.",
@@ -749,7 +762,7 @@
       "openSettings": "Deschide setările grupului",
       "notNow": "Nu acum"
     },
-    "groupTabsHint": "Vrei să rearanjezi filele grupului sau să le ascunzi pe cele pe care nu le folosești?",
+    "groupTabsHint": "Vrei să rearanjezi filele sau să le ascunzi pe cele pe care nu le folosești?",
     "groupTabsHintLink": "Personalizează filele în setările contului tău",
     "linkInvitationFullTitle": "Acest link de invitație este plin",
     "linkInvitationFullDescription": "Toate locurile acestui link au fost folosite. Roagă un membru al grupului să distribuie unul nou.",
@@ -762,13 +775,26 @@
       "unknownRequester": "Un administrator",
       "cancel": "Anulează ștergerea",
       "cancelling": "Se anulează…",
-      "cancelSuccess": "Ștergerea grupului a fost anulată.",
+      "cancelSuccess": "Ștergerea programată a fost anulată.",
       "scheduledBadge": "Se șterge pe {date}",
-      "readOnlyNotice": "Acest grup este doar în citire deoarece este programat pentru ștergere."
+      "readOnlyNotice": "Modificările sunt dezactivate deoarece ștergerea este programată.",
+      "friend": {
+        "bannerTitle": "Acest registru de prieten este programat pentru ștergere",
+        "bannerDescription": "{requester} a programat ștergerea acestui registru de prieten pe {date}. Până atunci, poți vedea și exporta în continuare datele sale."
+      }
     },
     "sharedExpenseCard": {
       "title": "Împarte cheltuieli cu prietenii",
       "description": "Împarte o cheltuială cu mai mulți prieteni."
+    },
+    "friend": {
+      "linkInvitationBannerDescription": "{inviter} te-a invitat să împarți cheltuieli pe Spliit Cloud.",
+      "linkInvitationAlreadyMemberTitle": "Împarți deja cheltuieli cu {name}",
+      "linkInvitationAlreadyMemberDescription": "Ai deja un registru de prieten cu {name}. Linkul de invitație nu este necesar.",
+      "deletionCancelled": "Ștergerea programată pentru registrul tău de prieten cu {name} a fost anulată.",
+      "deletionCancelledUnnamed": "Ștergerea programată pentru registrul tău de prieten a fost anulată.",
+      "deletionCompleted": "Registrul tău de prieten cu {name} a fost șters definitiv.",
+      "deletionCompletedUnnamed": "Registrul tău de prieten a fost șters definitiv."
     }
   },
   "GroupForm": {
@@ -822,8 +848,8 @@
       "createDescription": "Soldurile, totalurile și cine cui datorează sunt calculate în această monedă. Alege moneda pe care o taxează efectiv cardurile, de obicei moneda ta obișnuită.",
       "editDescription": "Soldurile, totalurile și cine cui datorează sunt calculate în această monedă. Modificarea aceasta NU va converti cheltuielile deja introduse, cu excepția cazului în care moneda are \"unități minore\" diferite de cea curentă (de exemplu, schimbarea din Dolar American în Yen Japonez)",
       "customOption": "Personalizat",
-      "lockedAfterExpenses": "Moneda este blocată deoarece acest grup are deja cheltuieli.",
-      "lockedRedirectDescription": "Acest grup are deja cheltuieli, așa că moneda de decontare nu poate fi schimbată direct. Alege o monedă pentru a deschide instrumentul de schimbare — fiecare cheltuială este convertită cu o previzualizare pe cheltuială.",
+      "lockedAfterExpenses": "Moneda este blocată deoarece există deja cheltuieli.",
+      "lockedRedirectDescription": "Există deja cheltuieli, așa că moneda de decontare nu poate fi schimbată direct. Alege o monedă pentru a deschide instrumentul de schimbare — fiecare cheltuială este convertită cu o previzualizare pe cheltuială.",
       "swapConfirmTitle": "Renunți la modificările nesalvate?",
       "swapConfirmDescription": "Ai modificări nesalvate în aceste setări. Dacă treci la instrumentul de schimbare, le vei pierde, iar {code} va fi preselectat ca monedă nouă.",
       "swapConfirmContinue": "Continuă la schimbare",
@@ -874,12 +900,18 @@
       "preview": "Chitanțele în {entry} se decontează ca {settlement}.",
       "showOption": "Introduci cheltuieli în altă monedă?"
     },
-    "pendingDeletionNotice": "Setările sunt doar în citire deoarece acest grup este programat pentru ștergere.",
+    "pendingDeletionNotice": "Setările sunt doar în citire deoarece ștergerea este programată.",
     "SettlementViewField": {
       "label": "Vizualizare implicită a decontării",
       "description": "Alege ce vizualizare a soldurilor se deschide în mod implicit. Membrii pot schimba în continuare vizualizarea la fiecare vizită.",
       "simplified": "Simplificată",
       "direct": "Directă"
+    },
+    "friend": {
+      "title": "Informații despre registrul de prieten",
+      "informationLabel": "Informații",
+      "informationPlaceholder": "Ce informații sunt relevante pentru tine și prietenul tău?",
+      "readOnlyNote": "Acceptă invitația pentru a modifica setările registrului de prieten."
     }
   },
   "ExpenseForm": {
@@ -1068,7 +1100,7 @@
     "save": "Salvează",
     "saving": "Se salvează…",
     "cancel": "Anulează",
-    "conversionUnavailable": "Pentru a seta o monedă diferită per cheltuială și a converti sumele, selectează o monedă non-personalizată pentru grup.",
+    "conversionUnavailable": "Pentru a seta o monedă diferită per cheltuială și a converti sumele, selectează o monedă de decontare non-personalizată.",
     "conversionRateField": {
       "useApi": "Folosește rate de la Frankfurter",
       "useCustom": "Folosește rată personalizată",
@@ -1249,7 +1281,7 @@
       "stopTracking": "Oprește urmărirea",
       "modified": "Modificat",
       "loading": "Se încarcă presetările de împărțire…",
-      "confirmSharedOverwrite": "Suprascrii această presetare de împărțire partajată? Ceilalți membri ai grupului vor vedea modificarea.",
+      "confirmSharedOverwrite": "Suprascrii această presetare de împărțire partajată? Ceilalți membri vor vedea modificarea.",
       "loadedLabel": "Presetare încărcată",
       "actions": "Acțiuni pentru presetare",
       "payerDistribution": "Distribuția plătitorilor",
@@ -1353,12 +1385,12 @@
     "removedBadge": "Eliminat",
     "currencyDisplay": {
       "label": "Monedă",
-      "group": "Moneda grupului ({currency})",
+      "group": "Moneda de decontare ({currency})",
       "original": "Original",
       "title": "Alege cum să vizualizezi soldurile",
       "groupDescription": "Convertește toate cheltuielile în {currency} pentru o singură vizualizare.",
       "originalDescription": "Păstrează fiecare cheltuială în moneda în care a fost introdusă.",
-      "originalNote": "Plățile de decontare sunt de obicei înregistrate în moneda grupului. Această vizualizare în moneda originală este un registru separat pe monedă, astfel că soldurile pot părea nedecontate aici chiar și când planul în moneda grupului este decontat. Preferă vizualizarea în moneda grupului pentru decontare."
+      "originalNote": "Plățile de decontare sunt de obicei înregistrate în moneda de decontare. Această vizualizare în moneda originală este un registru separat pe monedă, astfel că soldurile pot părea nedecontate aici chiar și când planul în moneda de decontare este decontat. Preferă vizualizarea în moneda de decontare pentru decontare."
     },
     "direction": {
       "toReceive": "De primit",
@@ -1417,7 +1449,7 @@
     "Settlements": {
       "title": "Decontări sugerate",
       "description": "Folosește aceste plăți pentru a deconta soldurile cu cât mai puține transferuri.",
-      "noSettlements": "Toate soldurile din grupul tău sunt decontate 😁",
+      "noSettlements": "Toată lumea are soldurile decontate 😁",
       "owes": "<strong>{from}</strong> datorează <strong>{to}</strong>",
       "markAsPaid": "Bifează ca plătit",
       "markAsPaidAria": "Marchează {amount} de la {from} către {to} ca plătit"
@@ -1445,10 +1477,9 @@
       "yourShare": "Partea ta"
     },
     "Dashboard": {
-      "description": "O privire de ansamblu asupra modului în care acest grup cheltuie împreună.",
       "lifetime": "Cheltuieli totale",
       "selectedPeriod": "Perioada selectată",
-      "lifetimeDescription": "Pe întreaga durată a istoricului grupului",
+      "lifetimeDescription": "Pe întreaga durată a istoricului",
       "expenseCount_one": "{count} cheltuială",
       "expenseCount_few": "{count} cheltuieli",
       "expenseCount_other": "{count} cheltuieli",
@@ -1461,13 +1492,13 @@
       "participants": "Cotele participanților",
       "participantsDescription": "Cum au fost împărțite cheltuielile",
       "emptyTitle": "Nu există încă cheltuieli de afișat",
-      "emptyDescription": "Adaugă o cheltuială pentru a începe istoricul cheltuielilor acestui grup.",
-      "error": "Nu s-au putut încărca statisticile grupului.",
+      "emptyDescription": "Adaugă o cheltuială pentru a începe să construiești istoricul cheltuielilor.",
       "granularity": {
         "DAY": "zi",
         "WEEK": "săptămână",
         "MONTH": "lună"
       },
+      "description": "O privire de ansamblu asupra modului în care se însumează cheltuielile.",
       "title": "Activitatea cheltuielilor",
       "periods": {
         "LATEST_ACTIVITY": "Activitate recentă",
@@ -1477,6 +1508,7 @@
         "YEAR": "1A",
         "CUSTOM": "Personalizat"
       },
+      "error": "Nu s-au putut încărca statisticile.",
       "retry": "Încearcă din nou",
       "customRange": {
         "from": "De la",
@@ -1505,6 +1537,10 @@
       "earlierThisYear": "La începutul anului",
       "lastYear": "Anul trecut",
       "older": "Mai vechi"
+    },
+    "friend": {
+      "description": "Rezumatul întregii activități din acest registru de prieten.",
+      "noActivity": "Nu există încă nicio activitate în acest registru de prieten."
     }
   },
   "Information": {
@@ -2413,18 +2449,18 @@
       },
       "save": "Salvează presetarea",
       "description": "Salvează distribuții uzuale pentru plătitori și participanți și încarcă-le la crearea unei cheltuieli.",
-      "shared": "Partajat cu grupul",
+      "shared": "Partajat cu toată lumea",
       "personal": "Doar eu",
       "defaults": "Implicite",
       "defaultsDescription": "Alege împărțirea compatibilă folosită la începutul unei cheltuieli noi.",
       "paidBy": "Plătit de",
       "paidFor": "Plătit pentru",
-      "groupPaidBy": "Plătitorul grupului",
-      "groupPaidFor": "Împărțirea grupului",
+      "groupPaidBy": "Plătitorul partajat",
+      "groupPaidFor": "Împărțirea partajată",
       "myPaidBy": "Plătitorul meu",
       "myPaidFor": "Împărțirea mea",
       "noPreset": "Fără presetare",
-      "useGroupDefault": "Folosește valoarea implicită a grupului",
+      "useGroupDefault": "Folosește valoarea implicită partajată",
       "noPresetPersonal": "Fără presetare",
       "participants": "Participanți",
       "duplicate": "Duplică presetarea",
@@ -2434,12 +2470,12 @@
       "name": "Nume",
       "actions": "Acțiuni pentru presetare",
       "myDefault": "Presetarea mea implicită",
-      "groupDefault": "Presetarea implicită a grupului",
+      "groupDefault": "Presetarea implicită partajată",
       "setMyDefault": "Setează ca presetare implicită personală",
-      "setGroupDefault": "Setează ca presetare implicită a grupului",
-      "clearGroupDefault": "Șterge presetarea implicită a grupului",
+      "setGroupDefault": "Setează ca presetare implicită partajată",
+      "clearGroupDefault": "Șterge presetarea implicită partajată",
       "mine": "A mea",
-      "group": "Grup",
+      "group": "Partajat",
       "resetDistribution": "Resetează distribuția",
       "selectNone": "Nu selecta nimic",
       "selectAll": "Selectează tot",
@@ -2449,7 +2485,7 @@
       "noPresetForPaidBy": "Niciun preset personal pentru Plătit de",
       "noPresetForPaidFor": "Niciun preset personal pentru Plătit pentru",
       "removeMyDefault": "Elimină {name} ca implicit al meu",
-      "removeGroupDefault": "Elimină {name} ca implicit al grupului",
+      "removeGroupDefault": "Elimină {name} ca implicit partajat",
       "namePlaceholderAuto": "Generat automat: {name}",
       "autoName": {
         "paidBySingle": "{name} plătește",
@@ -2466,8 +2502,8 @@
         "paidByGroup": "{names} plătesc {value}",
         "paidForGroup": "{names} datorează {value}"
       },
-      "descriptionVisibility": "Presetările partajate cu grupul sunt vizibile pentru toată lumea; presetările „Doar eu” rămân private în contul tău.",
-      "descriptionDefaults": "Setează separat opțiunile implicite pentru cine plătește și pentru cine participă la împărțirea cheltuielii. Administratorii pot alege opțiunile implicite ale grupului, iar opțiunile tale personale le înlocuiesc."
+      "descriptionVisibility": "Presetările partajate sunt vizibile pentru toată lumea; presetările „Doar eu” rămân private în contul tău.",
+      "descriptionDefaults": "Setează separat opțiunile implicite pentru cine plătește și pentru cine participă la împărțirea cheltuielii. Administratorii pot alege opțiunile implicite partajate, iar opțiunile tale personale le înlocuiesc."
     }
   },
   "AccountSettings": {
@@ -2989,7 +3025,7 @@
       "notInvolved": "Nu ești implicat"
     },
     "group": {
-      "updated": "{participant} a actualizat setările grupului",
+      "updated": "{participant} a actualizat setările",
       "archived": "{participant} a arhivat grupul",
       "unarchived": "{participant} a dezarhivat grupul",
       "changedFields": {
@@ -3390,7 +3426,8 @@
         "deleteExpense": "Pentru a șterge definitiv cheltuiala <target>{name}</target>, introdu titlul acesteia exact așa cum apare mai jos.",
         "deleteRecurringExpense": "Pentru a confirma ștergerea <target>{name}</target>, introdu titlul cheltuielii exact așa cum apare mai jos.",
         "removeParticipant": "Pentru a elimina <target>{name}</target> din acest grup, introdu numele exact așa cum apare mai jos.",
-        "deleteAccount": "Pentru a-ți șterge definitiv contul, introdu <target>{name}</target> exact așa cum apare mai jos."
+        "deleteAccount": "Pentru a-ți șterge definitiv contul, introdu <target>{name}</target> exact așa cum apare mai jos.",
+        "deleteFriendLedger": "Pentru a șterge definitiv registrul tău de prieten cu <target>{name}</target>, introdu numele exact așa cum apare mai jos."
       },
       "placeholder": "Introdu „{name}” aici",
       "mismatch": "Nu se potrivește. Introdu exact {name}.",
@@ -3677,15 +3714,15 @@
     "history": "Istoricul perioadelor",
     "historyDescription": "Perioadele anterioare sunt recalculate folosind limita și domeniul actuale.",
     "noHistory": "Nu există încă perioade încheiate.",
-    "deleteDescription": "Șterge definitiv acest buget și istoricul alertelor sale. Cheltuielile grupului nu vor fi afectate.",
     "empty": {
       "title": "Nu există încă bugete",
-      "description": "Creează un buget comun pentru a urmări cheltuielile întregului grup sau ale participanților selectați."
+      "description": "Creează un buget comun pentru a urmări cheltuielile tuturor sau ale participanților selectați."
     },
+    "deleteDescription": "Șterge definitiv acest buget și istoricul alertelor sale. Cheltuielile nu vor fi afectate.",
     "validation": "Completează toate câmpurile obligatorii ale bugetului.",
     "form": {
       "description": "Setează limita, perioada, categoriile și participanții urmăriți de acest buget.",
-      "notAllowed": "Doar administratorii grupului pot gestiona bugetele.",
+      "notAllowed": "Doar administratorii pot gestiona bugetele.",
       "name": "Numele bugetului",
       "namePlaceholder": "De exemplu, cumpărături pentru casă",
       "amount": "Sumă",
@@ -3707,7 +3744,7 @@
       "overlapHint": "O cheltuială poate conta în mai multe bugete dacă domeniile se suprapun.",
       "notificationRecipients": "Alertele ajung la membrii contului incluși în lista participanților care au activat notificările pentru buget.",
       "allSubcategories": "toate subcategoriile",
-      "pendingDeletion": "Bugetele sunt doar în citire deoarece acest grup este programat pentru ștergere."
+      "pendingDeletion": "Bugetele sunt doar în citire deoarece ștergerea este programată."
     },
     "period": {
       "weekly": "Săptămânal",
@@ -3814,7 +3851,8 @@
     "itemsTotalNote": "Valoarea cheltuielii va fi totalul articolelor.",
     "sourceOfTruth": "Care total este corect?",
     "useExpenseTotal": "Totalul bonului {total}",
-    "useItemsTotal": "Totalul articolelor {items}"
+    "useItemsTotal": "Totalul articolelor {items}",
+    "friendLedgerLabel": "Registru de prieten"
   },
   "Feedback": {
     "navigationLabel": "Opinii",
@@ -4134,7 +4172,6 @@
       "description": "Adu mai multe cheltuieli dintr-o exportare bancară, de card de credit sau alt CSV/TSV în acest grup. Nimic nu e salvat până confirmi importul.",
       "start": "Începe importul",
       "archivedNotice": "Acest grup este arhivat.",
-      "readOnlyNotice": "Doar membrii activi ai grupului pot importa cheltuieli.",
       "steps": {
         "choose": {
           "title": "Alege un fișier",
@@ -4148,7 +4185,8 @@
           "title": "Revizuiește și importă",
           "detail": "Verifică duplicatele și confirmă importul."
         }
-      }
+      },
+      "readOnlyNotice": "Doar membrii activi pot importa cheltuieli."
     },
     "categorize": {
       "title": "Categorizează cheltuielile",
@@ -4161,7 +4199,7 @@
         },
         "calibrate": {
           "title": "Verifică eșantioane mici",
-          "detail": "Corectează sugestiile astfel încât runda următoare să învețe categoriile grupului tău."
+          "detail": "Corectează sugestiile astfel încât runda următoare să învețe categoriile tale."
         },
         "review": {
           "title": "Verifică fiecare cheltuială",
@@ -4174,7 +4212,7 @@
       }
     },
     "swap": {
-      "title": "Schimbă moneda grupului",
+      "title": "Schimbă moneda de decontare",
       "description": "Schimbă moneda de decontare după ce există cheltuieli. Fiecare cheltuială este convertită și previzualizată pe rând înainte să se schimbe ceva.",
       "start": "Schimbă moneda",
       "steps": {
@@ -4195,6 +4233,10 @@
           "detail": "Alege noua monedă de decontare."
         }
       }
+    },
+    "friend": {
+      "description": "Acțiuni în masă și utilitare pentru acest registru de prieten.",
+      "importDescription": "Adu mai multe cheltuieli dintr-o exportare bancară, de card de credit sau alt CSV/TSV în acest registru de prieten. Nimic nu e salvat până confirmi importul."
     }
   },
   "ExpenseImport": {
@@ -4203,11 +4245,11 @@
       "IMPORT_FX_RATE_UNAVAILABLE": "Curs de schimb indisponibil pentru {base}→{target} la {date} după mai multe încercări ({upstream}). Nu s-a importat nimic; reîncearcă într-un minut.",
       "IMPORT_GROUP_ARCHIVED": "Acest grup este arhivat",
       "IMPORT_GROUP_ARCHIVED_CANNOT_ACCEPT": "Acest grup este arhivat și nu poate accepta importuri",
-      "IMPORT_GROUP_CURRENCY_CHANGED": "Moneda grupului s-a schimbat în timpul pregătirii importului. Reîncearcă.",
+      "IMPORT_GROUP_CURRENCY_CHANGED": "Moneda de decontare s-a schimbat în timpul pregătirii importului. Reîncearcă.",
       "IMPORT_GROUP_NOT_FOUND": "Grup negăsit",
       "IMPORT_INVALID_PARTICIPANT": "ID participant invalid: {participantId}",
       "IMPORT_ITEMS_EXCEED_TOTAL": "Rândul {rowNumber}: sumele articolelor depășesc totalul cheltuielii",
-      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Importurile de fișiere de cheltuieli necesită un cod de monedă ISO pentru grup",
+      "IMPORT_LEDGER_CURRENCY_REQUIRED": "Importurile de fișiere de cheltuieli necesită un cod de monedă ISO",
       "IMPORT_NO_ROWS_SELECTED": "Selectează cel puțin un rând de cheltuieli",
       "IMPORT_SPLIT_BUDGET_EXCEEDED": "Totalul intrărilor de împărțire depășește limita de 200_000"
     },
@@ -4216,7 +4258,7 @@
       "distributionPaidFor": "Plătit pentru",
       "equalShare": "Parte egală",
       "paidByDescription": "Alege un plătitor sau o distribuție proporțională de copiat pe fiecare rând.",
-      "paidByFootnote": "Moneda grupului: {currencyCode}. Aceste valori proporționale sunt refolosite pentru fiecare cheltuială generată.",
+      "paidByFootnote": "Moneda de decontare: {currencyCode}. Aceste valori proporționale sunt refolosite pentru fiecare cheltuială generată.",
       "paidByTitle": "Plătit de",
       "paidForDescription": "Alege participanții și o împărțire proporțională. Sumele fixe și detalierea pe articole sunt disponibile la editarea unei cheltuieli individuale.",
       "paidForTitle": "Plătit pentru",
@@ -4647,7 +4689,7 @@
       "chooseAnotherFile": "Alege alt fișier",
       "chooseMatchingExpenses": "Alege cheltuieli potrivite",
       "continueToMapping": "Continuă la mapare",
-      "currencyRequiredDescription": "Alege o monedă ISO pentru acest grup înainte de a importa cheltuieli.",
+      "currencyRequiredDescription": "Alege o monedă ISO înainte de a importa cheltuieli.",
       "currencyRequiredTitle": "Monedă necesară",
       "delimiterDetectedAs": "(detectat ca {name})",
       "delimiterLabel": "Delimitator",
@@ -4659,7 +4701,7 @@
       "desktopRecommendedTitle": "Recomandat desktop",
       "detectedSuffix": " (detectat)",
       "dismissDesktopRecommendation": "Ignoră recomandarea de desktop",
-      "doneCardDescription": "Lotul este în activitatea grupului și fiecare cheltuială poate fi editată normal.",
+      "doneCardDescription": "Lotul este în fluxul de activitate și fiecare cheltuială poate fi editată normal.",
       "draftUnavailableDescription": "Editările rândurilor importate sunt păstrate doar în memorie. Alege din nou fișierul sursă pentru a continua.",
       "draftUnavailableTitle": "Acea ciornă nu mai este disponibilă",
       "dropFile": "Trage exportarea aici sau fă clic pentru a alege un fișier",
@@ -4686,8 +4728,8 @@
       "filterErrors": "Erori ({count})",
       "filterReady": "Gata ({count})",
       "filterWarnings": "Avertismente ({count})",
-      "groupUnavailableFallback": "Grupul nu a putut fi încărcat.",
-      "groupUnavailableTitle": "Grup indisponibil",
+      "groupUnavailableFallback": "Registrul nu a putut fi încărcat.",
+      "groupUnavailableTitle": "Registru indisponibil",
       "headerRowLabel": "Rând de antet",
       "importAnotherFile": "Importă alt fișier",
       "importAnyway": "Importă oricum",
@@ -4706,7 +4748,7 @@
       "leaveAndDiscard": "Pleacă și renunță",
       "leaveImportDescription": "Fișierul și toate ciornele de cheltuieli mapate sunt păstrate doar în memorie și se vor pierde.",
       "leaveImportTitle": "Părăsești acest import?",
-      "loadingGroup": "Se încarcă grupul…",
+      "loadingGroup": "Se încarcă registrul…",
       "mappingFailed": "Maparea nu a putut fi evaluată.",
       "mappingPreviewFailed": "Previzualizarea mapării nu a putut fi evaluată.",
       "mappingPreviewRetryHint": "Revino la pasul de fișier și încearcă din nou pregătirea mapărilor.",
@@ -4714,7 +4756,7 @@
       "matchingExpensesNotice_one": "{count} cheltuială are titluri potrivite sau similare.",
       "matchingExpensesNotice_other": "{count} de cheltuieli au titluri potrivite sau similare.",
       "noValidExpenses": "Nicio cheltuială validă produsă. Verifică mapările de câmpuri.",
-      "notMemberMessage": "Doar membrii activi ai grupului pot importa cheltuieli.",
+      "notMemberMessage": "Doar membrii activi pot importa cheltuieli.",
       "optionalMappingsDescription": "Sursă de categorie, note, ID tranzacție și cont",
       "optionalMappingsTitle": "Mapări de câmpuri opționale",
       "parsingFile": "Se interpretează fișierul…",
@@ -4730,7 +4772,7 @@
       "selectExpense": "Selectează cel puțin o cheltuială validă.",
       "similarTitle": "Titlu similar",
       "stayHere": "Rămâi aici",
-      "stepDoneDescription": "Cheltuielile tale selectate au fost adăugate în grup.",
+      "stepDoneDescription": "Cheltuielile tale selectate au fost importate.",
       "stepDoneTitle": "Import finalizat",
       "stepFileDescription": "Selectează o exportare bancară și confirmă că coloanele sunt interpretate corect.",
       "stepFileTitle": "Alege fișierul",
@@ -4909,7 +4951,7 @@
     "attachmentsNeedConnection": "Conectează-te pentru a vedea atașamentele",
     "needsConnection": "Această funcție are nevoie de conexiune",
     "expenseMissing": "Această cheltuială nu este disponibilă momentan. Reconectează-te pentru a o încărca.",
-    "groupMissing": "Acest grup nu este disponibil momentan. Reconectează-te pentru a-l încărca.",
+    "groupMissing": "Acest registru nu este disponibil momentan. Reconectează-te pentru a-l încărca.",
     "balancesStale": "Soldurile pot fi învechite.",
     "dataUnavailable": "Unele date nu sunt disponibile. Reconectează-te pentru a le încărca.",
     "dataStale": "Unele date pot fi neactualizate."
@@ -5074,14 +5116,13 @@
     "title": "Actualizare disponibilă a aplicației"
   },
   "Swap": {
-    "title": "Schimbă moneda grupului",
-    "description": "Convertește fiecare cheltuială într-o monedă nouă de decontare, apoi comută registrul grupului. Nimic nu se schimbă până nu confirmi previzualizarea.",
-    "groupUnavailable": "Grupul nu a putut fi încărcat.",
+    "title": "Schimbă moneda de decontare",
+    "description": "Convertește fiecare cheltuială într-o monedă nouă de decontare, apoi treci la aceasta. Nimic nu se schimbă până nu confirmi previzualizarea.",
+    "groupUnavailable": "Registrul nu a putut fi încărcat.",
     "backToTools": "Înapoi la Instrumente",
     "backToGroup": "Înapoi la grup",
     "continue": "Continuă",
     "retry": "Reîncearcă",
-    "offlineNotice": "Reconectează-te pentru a schimba moneda grupului.",
     "confirmCta": "Continuă pentru confirmare",
     "confirm": {
       "title": "Confirmă schimbarea monedei",
@@ -5122,7 +5163,7 @@
       "filterLabel": "Filtrează previzualizarea după rezultat",
       "showingXofY": "Se arată {filtered} din {count}",
       "noRows": "Nicio cheltuială nu corespunde filtrelor actuale.",
-      "truncated": "Grup mare: previzualizarea arată primele {shown} din {count} cheltuieli. Pot fi schimbate doar grupurile cu maximum 5000 de cheltuieli.",
+      "truncated": "Previzualizare amplă: sunt afișate primele {shown} din {count} cheltuieli. Pot fi schimbate doar registrele cu maximum 5000 de cheltuieli.",
       "loadingWithCount": "Se preiau cursurile și se planifică {count} cheltuieli…",
       "loadingMore": "Se încarcă mai multe cheltuieli… {loaded} din {count}",
       "becomesLabel": "Devine",
@@ -5151,15 +5192,16 @@
       "exact-to-custom": "Această cheltuială a folosit o sumă exactă, așa că se convertește la un curs personalizat.",
       "fixed-fallback": "Convertit cu conversia fixă — nu a fost disponibil niciun curs de piață."
     },
+    "offlineNotice": "Reconectează-te pentru a schimba moneda de decontare.",
     "archivedNotice": "Acest grup este arhivat. Dezarhivează grupul pentru a schimba moneda.",
-    "customLedgerNotice": "Acest grup folosește un cod de monedă personalizat, așa că cursurile automate nu sunt disponibile.",
+    "customLedgerNotice": "Acest registru folosește un cod de monedă personalizat, așa că cursurile automate nu sunt disponibile.",
     "target": {
       "title": "Monedă nouă",
-      "description": "Alege moneda în care grupul va deconta de acum înainte.",
+      "description": "Alege moneda în care se va deconta de acum înainte.",
       "label": "Monedă nouă de decontare",
       "sameAsCurrent": "Alege o altă monedă decât cea actuală.",
-      "intro": "Schimbul convertește fiecare cheltuială în moneda nouă și apoi comută registrul grupului. Soldurile, totalurile și cine cui datorează sunt calculate în moneda nouă din acel moment. Această acțiune nu poate fi anulată.",
-      "currentLabel": "Moneda actuală a grupului",
+      "intro": "Schimbul convertește fiecare cheltuială în moneda nouă și comută moneda de decontare. Soldurile, totalurile și cine cui datorează sunt calculate în moneda nouă din acel moment. Această acțiune nu poate fi anulată.",
+      "currentLabel": "Moneda de decontare actuală",
       "currentHint": "Soldurile, totalurile și cine cui datorează sunt calculate astăzi în {current}.",
       "targetHint": "Fiecare sumă în {from} devine {name} ({to}) la cursurile pe care le alegi în pasul următor. Cheltuielile noi vor fi implicit în {to}.",
       "placeholder": "Selectează o monedă"
@@ -5181,10 +5223,14 @@
     },
     "progressAriaLabel": "Progresul schimbului",
     "entryNotice": {
-      "title": "Continuare din setările grupului",
-      "body": "Ai ales {to} ({name}) ca monedă nouă de decontare. Schimbarea directă nu este posibilă deoarece acest grup are deja cheltuieli — parcurge pașii de mai jos, iar fiecare cheltuială va fi convertită cu o previzualizare pe cheltuială înainte de a se salva ceva."
+      "title": "Continuare din setări",
+      "body": "Ai ales {to} ({name}) ca monedă nouă de decontare. Schimbarea directă nu este posibilă deoarece există deja cheltuieli — parcurge pașii de mai jos, iar fiecare cheltuială va fi convertită cu o previzualizare pe cheltuială înainte de a se salva ceva."
     },
-    "adminOnlyNotice": "Doar administratorii pot schimba moneda grupului — roagă un administrator să o facă din Instrumente."
+    "adminOnlyNotice": "Doar administratorii pot schimba moneda de decontare — roagă un administrator să o facă din Instrumente.",
+    "friend": {
+      "backToGroup": "Înapoi la registrul de prieten",
+      "doneBackToGroup": "Înapoi la registrul de prieten"
+    }
   },
   "ShareTarget": {
     "actionsDescription": "Alege cum transformi fișierul selectat într-o cheltuială.",

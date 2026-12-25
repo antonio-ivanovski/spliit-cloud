@@ -361,7 +361,7 @@ export function ActivityList() {
     </div>
   ) : (
     <p className="px-4 py-6 text-sm sm:px-6" data-testid="activity-list-empty">
-      {t('noActivity')}
+      {t(group.groupType === 'FRIEND' ? 'friend.noActivity' : 'noActivity')}
     </p>
   )
 }

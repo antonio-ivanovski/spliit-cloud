@@ -565,4 +565,35 @@ describe('overviewRouter.get', () => {
       }),
     ])
   })
+
+  it('round-trips friend-ledger deletion notice metadata through the output schema', async () => {
+    const notice = {
+      groupId: 'friend-1',
+      groupName: 'your friend ledger with Alice',
+      event: 'deleted',
+      groupType: 'FRIEND',
+      friendName: 'Alice',
+    }
+    prismaMock.notificationDelivery.findMany.mockResolvedValue([
+      { snapshot: notice },
+    ] as never)
+    prismaMock.groupMember.findMany.mockResolvedValue([] as never)
+    prismaMock.accountGroupPreference.findMany.mockResolvedValue([] as never)
+
+    const caller = overviewRouter.createCaller({
+      auth: {
+        session: { id: 'session-1' },
+        user: {
+          id: 'acct-1',
+          email: 'alice@example.com',
+          emailVerified: true,
+          name: 'Alice',
+        },
+      },
+    } as never)
+
+    const result = await caller.get()
+
+    expect(result.deletionNotices).toEqual([notice])
+  })
 })

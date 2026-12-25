@@ -10,6 +10,7 @@ import {
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { useCurrentGroupOrNull } from '@/app/groups/[groupId]/current-group-context'
 import { AiReceiptItems } from '@/app/groups/[groupId]/expenses/ai-receipt-items'
 import { CategoryIcon } from '@/app/groups/[groupId]/expenses/category-icon'
 import Image from '@/components/app-image'
@@ -139,6 +140,8 @@ export function AiExpensePreview({
     keyPrefix: 'ExpensePreview',
   })
   const locale = useTranslation().i18n.language
+  const groupContext = useCurrentGroupOrNull()
+  const isFriendLedger = group.groupType === 'FRIEND'
   const { toast } = useToast()
   const createMutation = useCreateExpenseMutation()
   const createAttempt = useIdempotentCreate()
@@ -403,9 +406,13 @@ export function AiExpensePreview({
           <AiExpenseFields>
             <div className="col-span-2">
               <div className="text-xs font-medium text-muted-foreground">
-                {t('group')}
+                {t(isFriendLedger ? 'friendLedgerLabel' : 'group')}
               </div>
-              <div className="font-medium">{group.name}</div>
+              <div className="font-medium">
+                {isFriendLedger
+                  ? groupContext?.displayName || t('friendLedgerLabel')
+                  : group.name}
+              </div>
             </div>
             <div className="col-span-2">
               <div className="text-xs font-medium text-muted-foreground">

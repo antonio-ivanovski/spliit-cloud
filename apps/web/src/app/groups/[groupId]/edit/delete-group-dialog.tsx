@@ -20,6 +20,7 @@ import {
 export function DeleteGroupDialog({
   open,
   groupName,
+  isFriendLedger = false,
   scheduling,
   showDebtWarning,
   onOpenChange,
@@ -27,6 +28,7 @@ export function DeleteGroupDialog({
 }: {
   open: boolean
   groupName: string
+  isFriendLedger?: boolean
   scheduling: boolean
   /** Show the outstanding-debt warning when balances are non-zero or unknown. */
   showDebtWarning: boolean
@@ -51,10 +53,19 @@ export function DeleteGroupDialog({
       <ResponsiveDialogContent className="max-w-lg">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>
-            {t('delete.dialog.title')}
+            {t(
+              isFriendLedger
+                ? 'delete.friend.dialog.title'
+                : 'delete.dialog.title',
+            )}
           </ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            {t('delete.dialog.description', { name: groupName })}
+            {t(
+              isFriendLedger
+                ? 'delete.friend.dialog.description'
+                : 'delete.dialog.description',
+              { name: groupName },
+            )}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
@@ -84,7 +95,7 @@ export function DeleteGroupDialog({
             <p>{t('delete.dialog.exportInfo')}</p>
           </div>
           <TypedDestructiveConfirmation
-            kind="deleteGroup"
+            kind={isFriendLedger ? 'deleteFriendLedger' : 'deleteGroup'}
             targetName={groupName}
             value={confirmationValue}
             onValueChange={setConfirmationValue}
