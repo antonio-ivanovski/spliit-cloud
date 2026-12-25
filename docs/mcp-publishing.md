@@ -35,6 +35,7 @@ Set these values in the Dokploy Compose environment:
 ```dotenv
 MCP_PUBLIC_URL=https://mcp.spliit.example
 MCP_API_URL=https://api.spliit.example
+MCP_API_INTERNAL_URL=http://api:3001
 MCP_WEB_URL=https://app.spliit.example
 
 BETTER_AUTH_URL=https://api.spliit.example
@@ -58,7 +59,11 @@ Keep these invariants:
 1. `MCP_PUBLIC_URL` is an origin without `/mcp`.
 2. The connector URL entered into ChatGPT or Claude is `MCP_PUBLIC_URL` plus `/mcp`.
 3. `MCP_API_URL` and `BETTER_AUTH_URL` identify the same public API origin.
-   OAuth issuer and JWKS validation fail if internal and public API URLs differ.
+   OAuth issuer and authorization metadata use this public origin.
+   `MCP_API_INTERNAL_URL` is optional and controls only server-to-server API
+   calls, readiness probes, and JWKS fetching; in the bundled Compose stack it
+   defaults to `http://api:3001` so Cloudflare challenges on the public API do
+   not block the MCP container.
 4. `MCP_WEB_URL` is the public web origin that hosts `/oauth/login` and
    `/oauth/consent`.
 5. `ASSISTANT_CONFIRMATION_SECRET` is private, stable across API replicas and

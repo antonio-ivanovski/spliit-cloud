@@ -18,11 +18,33 @@ describe('parseMcpEnv', () => {
       nodeEnv: undefined,
       port: 3002,
       apiUrl: 'https://api.spliit.example',
+      apiInternalUrl: 'https://api.spliit.example',
       mcpUrl: 'https://mcp.spliit.example',
       webUrl: 'https://spliit.example',
       browserHosts: [],
       openaiAppsChallenge: undefined,
     })
+  })
+
+  it('uses a separate internal API origin without changing the public OAuth origin', () => {
+    const config = parseMcpEnv({
+      MCP_API_URL: 'https://api.spliit.example',
+      MCP_API_INTERNAL_URL: 'http://api:3001/',
+      MCP_PUBLIC_URL: 'https://mcp.spliit.example',
+      MCP_WEB_URL: 'https://spliit.example',
+    })
+    expect(config.apiUrl).toBe('https://api.spliit.example')
+    expect(config.apiInternalUrl).toBe('http://api:3001')
+  })
+
+  it('falls back to the public API origin for an empty internal URL', () => {
+    const config = parseMcpEnv({
+      MCP_API_URL: 'https://api.spliit.example',
+      MCP_API_INTERNAL_URL: '',
+      MCP_PUBLIC_URL: 'https://mcp.spliit.example',
+      MCP_WEB_URL: 'https://spliit.example',
+    })
+    expect(config.apiInternalUrl).toBe('https://api.spliit.example')
   })
 
   it('passes through a configured OpenAI Apps challenge token', () => {

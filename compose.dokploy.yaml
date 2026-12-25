@@ -206,6 +206,7 @@ services:
       HOST: 0.0.0.0
       MCP_PUBLIC_URL: ${MCP_PUBLIC_URL:?MCP_PUBLIC_URL must be set}
       MCP_API_URL: ${MCP_API_URL:?MCP_API_URL must be set}
+      MCP_API_INTERNAL_URL: ${MCP_API_INTERNAL_URL:-http://api:3001}
       MCP_WEB_URL: ${MCP_WEB_URL:?MCP_WEB_URL must be set}
       OPENAI_APPS_CHALLENGE: ${OPENAI_APPS_CHALLENGE:-}
     networks:
@@ -214,33 +215,12 @@ services:
       test:
         [
           'CMD-SHELL',
-          'node -e "fetch(''http://127.0.0.1:3002/health'').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"',
+          'node -e "fetch(''http://127.0.0.1:3002/health/readiness'').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"',
         ]
       interval: 10s
       timeout: 5s
       retries: 6
       start_period: 20s
-
-  mcp-diag:
-    image: node:24.12.0-bookworm-slim
-    env_file:
-      - .env
-    command:
-      - node
-      - -e
-      - >-
-        const base = process.env.MCP_API_URL;
-        console.log('CONFIG', JSON.stringify({mcp: process.env.MCP_PUBLIC_URL, api: process.env.MCP_API_URL, web: process.env.MCP_WEB_URL}));
-        Promise.all([base + '/health/readiness', base + '/.well-known/oauth-authorization-server', base + '/auth/jwks'].map(async (url) => {
-          try {
-            const r = await fetch(url, {headers: {accept: 'application/json'}, signal: AbortSignal.timeout(3000)});
-            console.log('PROBE', url, r.status, (await r.text()).slice(0, 300));
-          } catch (error) {
-            console.log('PROBE', url, 'ERROR', String(error));
-          }
-        }));
-    networks:
-      - dokploy-network
 
 networks:
   dokploy-network:

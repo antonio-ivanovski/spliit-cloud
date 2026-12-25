@@ -55,7 +55,7 @@ const mcpEnv = parseMcpEnv(
       }
     : process.env,
 )
-const { apiUrl, mcpUrl, webUrl, openaiAppsChallenge } = mcpEnv
+const { apiUrl, apiInternalUrl, mcpUrl, webUrl, openaiAppsChallenge } = mcpEnv
 process.env.MCP_URL = mcpUrl
 const readScope = 'spliit:groups:read'
 const writeScope = 'spliit:expenses:write'
@@ -117,7 +117,7 @@ const server = new MCPServer<
     createTokenVerifier: (resource) =>
       createJwtVerifier({
         issuer: `${apiUrl}/auth`,
-        jwksUrl: new URL(`${apiUrl}/auth/jwks`),
+        jwksUrl: new URL(`${apiInternalUrl}/auth/jwks`),
         audience: resource.href,
         resource,
       }),
@@ -132,7 +132,7 @@ server.app.get(
     }),
 )
 
-const readiness = createReadinessChecker({ apiUrl })
+const readiness = createReadinessChecker({ apiUrl: apiInternalUrl })
 server.app.get('/health/readiness', async () => {
   const result = await readiness.check()
   return new Response(JSON.stringify(result), {
@@ -292,7 +292,7 @@ function apiClient(accessToken: string): AssistantClient {
   return createTRPCProxyClient<any>({
     links: [
       httpLink({
-        url: `${apiUrl}/trpc`,
+        url: `${apiInternalUrl}/trpc`,
         transformer: superjson,
         headers: { Authorization: `Bearer ${accessToken}` },
       }),

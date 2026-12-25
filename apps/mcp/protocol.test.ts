@@ -39,6 +39,7 @@ const preview = {
 
 const origin = 'https://mcp.example.com'
 const api = 'https://api.example.com'
+const internalApi = 'http://api.internal:3001'
 const endpoint = `${origin}/mcp`
 const version = '2026-07-28'
 const confirmationToken = 'encrypted-confirmation-token'
@@ -156,6 +157,7 @@ const validTokens = new Set<string>()
 beforeAll(async () => {
   vi.stubEnv('MCP_PUBLIC_URL', origin)
   vi.stubEnv('MCP_API_URL', api)
+  vi.stubEnv('MCP_API_INTERNAL_URL', internalApi)
   vi.stubEnv('MCP_WEB_URL', 'https://app.example.com')
   vi.stubEnv('MCP_URL', origin)
   const { publicKey, privateKey } = await generateKeyPair('ES256')
@@ -191,7 +193,7 @@ beforeAll(async () => {
     validTokens.add(value)
   vi.stubGlobal('fetch', async (url: string | URL, init: RequestInit) => {
     const requestUrl = new URL(String(url))
-    if (String(url) === `${api}/auth/jwks`)
+    if (String(url) === `${internalApi}/auth/jwks`)
       return Response.json({ keys: [jwk] })
     const authorization = new Headers(init.headers).get('authorization')
     if (

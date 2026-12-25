@@ -19,6 +19,10 @@ const mcpEnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3002),
   MCP_PUBLIC_URL: serviceOrigin,
   MCP_API_URL: serviceUrl,
+  MCP_API_INTERNAL_URL: z.preprocess(
+    emptyStringAsUndefined,
+    serviceUrl.optional(),
+  ),
   MCP_WEB_URL: serviceUrl,
   MCP_BROWSER_ORIGINS: z
     .string()
@@ -48,6 +52,9 @@ export function parseMcpEnv(source: Record<string, string | undefined>) {
     nodeEnv: parsed.NODE_ENV,
     port: parsed.PORT,
     apiUrl: stripTrailingSlash(parsed.MCP_API_URL),
+    apiInternalUrl: stripTrailingSlash(
+      parsed.MCP_API_INTERNAL_URL ?? parsed.MCP_API_URL,
+    ),
     mcpUrl: stripTrailingSlash(parsed.MCP_PUBLIC_URL),
     webUrl: stripTrailingSlash(parsed.MCP_WEB_URL),
     browserHosts: parsed.MCP_BROWSER_ORIGINS.map(

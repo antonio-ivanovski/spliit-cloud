@@ -66,7 +66,8 @@ between ChatGPT and Claude.
 ## Configuration
 
 - `MCP_PUBLIC_URL`: public origin of this service, for example `https://mcp.example.com`
-- `MCP_API_URL`: public Spliit Cloud API origin used by the MCP server
+- `MCP_API_URL`: public Spliit Cloud API origin used for OAuth issuer and authorization metadata. It must match `BETTER_AUTH_URL`.
+- `MCP_API_INTERNAL_URL`: optional private API origin used for server-to-server requests, readiness probes, and JWKS fetching. Defaults to `MCP_API_URL`. The bundled Dokploy Compose sets it to `http://api:3001` so the public origin can stay behind a Cloudflare challenge.
 - `MCP_WEB_URL`: public Spliit Cloud web origin used by expense links
 - `MCP_BROWSER_ORIGINS`: optional comma-separated origins for additional browser clients. Origin checks use hostnames, independent of port. Localhost, the configured web and MCP hosts, `chatgpt.com` and `claude.ai` are allowed by default. Server-to-server requests without an `Origin` header need no entry.
 - `OPENAI_APPS_CHALLENGE`: OpenAI plugin domain-verification token (optional).
@@ -74,11 +75,13 @@ between ChatGPT and Claude.
   submitting and redeploy. When empty, the previous submission's token is
   served.
 
-These three variables are required by the MCP process. It validates them before
-constructing the server or binding its port, so `dev:mcp` and production `start`
-exit immediately when one is absent or malformed. The Docker Compose service
-also uses required-variable checks and will not create the MCP container when
-one is missing.
+These three origin variables (`MCP_PUBLIC_URL`, `MCP_API_URL`, and
+`MCP_WEB_URL`) are required by the MCP process. `MCP_API_INTERNAL_URL` is
+optional. The server validates them before constructing the server or binding
+its port, so `dev:mcp` and production `start` exit immediately when a required
+value is absent or malformed. The Docker Compose service also uses
+required-variable checks and will not create the MCP container when one is
+missing.
 
 The previous `MCP_URL`, `SPLIIT_API_URL`, and `SPLIIT_WEB_URL` names are no
 longer read. Rename them in local `.env` files and deployment secrets before
@@ -95,6 +98,9 @@ For a remote assistant host, these origins must be public HTTPS URLs:
 
 - MCP endpoint: `MCP_PUBLIC_URL` (`MCP_PUBLIC_URL/mcp` is the connector URL)
 - API/OAuth: `MCP_API_URL` and `BETTER_AUTH_URL` (the same origin)
+- MCP server-to-API calls: `MCP_API_INTERNAL_URL` (optional; defaults to
+  `MCP_API_URL`, or use a private endpoint so server requests bypass any public
+  bot challenge)
 - Web/OAuth UI: `MCP_WEB_URL`, `WEB_ORIGINS`, and `VITE_API_URL`
 
 Database, SMTP, storage, Better Auth secrets, and
