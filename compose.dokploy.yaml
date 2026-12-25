@@ -231,7 +231,7 @@ services:
       - >-
         const base = process.env.MCP_API_URL;
         console.log('CONFIG', JSON.stringify({mcp: process.env.MCP_PUBLIC_URL, api: process.env.MCP_API_URL, web: process.env.MCP_WEB_URL}));
-        Promise.all([`${base}/health/readiness`, `${base}/.well-known/oauth-authorization-server`, `${base}/auth/jwks`].map(async (url) => {
+        Promise.all([base + '/health/readiness', base + '/.well-known/oauth-authorization-server', base + '/auth/jwks'].map(async (url) => {
           try {
             const r = await fetch(url, {headers: {accept: 'application/json'}, signal: AbortSignal.timeout(3000)});
             console.log('PROBE', url, r.status, (await r.text()).slice(0, 300));
