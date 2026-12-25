@@ -72,42 +72,34 @@ type LocaleDictionaryModule = { default: unknown }
  * preloaded (fallback + majority locale); Macedonian is not downloaded for an
  * English session.
  */
-const LOCALE_DICTIONARY_LOADERS = new Map<
-  string,
-  () => Promise<LocaleDictionaryModule>
->([
-  [
-    'fr-FR',
-    () => import('./dictionaries/fr-FR.json', { with: { type: 'json' } }),
-  ],
-  [
-    'de-DE',
-    () => import('./dictionaries/de-DE.json', { with: { type: 'json' } }),
-  ],
-  ['es', () => import('./dictionaries/es.json', { with: { type: 'json' } })],
-  [
-    'it-IT',
-    () => import('./dictionaries/it-IT.json', { with: { type: 'json' } }),
-  ],
-  ['fi', () => import('./dictionaries/fi.json', { with: { type: 'json' } })],
-  ['pt', () => import('./dictionaries/pt.json', { with: { type: 'json' } })],
-  [
-    'pt-BR',
-    () => import('./dictionaries/pt-BR.json', { with: { type: 'json' } }),
-  ],
-  [
-    'cs-CZ',
-    () => import('./dictionaries/cs-CZ.json', { with: { type: 'json' } }),
-  ],
-  [
-    'zh-CN',
-    () => import('./dictionaries/zh-CN.json', { with: { type: 'json' } }),
-  ],
-  [
-    'mk-MK',
-    () => import('./dictionaries/mk-MK.json', { with: { type: 'json' } }),
-  ],
-])
+function importLocaleDictionary(
+  key: string,
+): Promise<LocaleDictionaryModule> | undefined {
+  switch (key) {
+    case 'fr-FR':
+      return import('./dictionaries/fr-FR.json', { with: { type: 'json' } })
+    case 'de-DE':
+      return import('./dictionaries/de-DE.json', { with: { type: 'json' } })
+    case 'es':
+      return import('./dictionaries/es.json', { with: { type: 'json' } })
+    case 'it-IT':
+      return import('./dictionaries/it-IT.json', { with: { type: 'json' } })
+    case 'fi':
+      return import('./dictionaries/fi.json', { with: { type: 'json' } })
+    case 'pt':
+      return import('./dictionaries/pt.json', { with: { type: 'json' } })
+    case 'pt-BR':
+      return import('./dictionaries/pt-BR.json', { with: { type: 'json' } })
+    case 'cs-CZ':
+      return import('./dictionaries/cs-CZ.json', { with: { type: 'json' } })
+    case 'zh-CN':
+      return import('./dictionaries/zh-CN.json', { with: { type: 'json' } })
+    case 'mk-MK':
+      return import('./dictionaries/mk-MK.json', { with: { type: 'json' } })
+    default:
+      return undefined
+  }
+}
 
 const loadedDictionaries = new Map<string, LocaleDictionary>([
   [defaultLocale, ENGLISH_DICTIONARY],
@@ -158,10 +150,10 @@ export async function loadLocaleDictionary(
   const inflight = inflightLoads.get(key)
   if (inflight) return inflight
 
-  const loader = LOCALE_DICTIONARY_LOADERS.get(key)
-  if (!loader) return undefined
+  const modulePromise = importLocaleDictionary(key)
+  if (!modulePromise) return undefined
 
-  const pending = loader()
+  const pending = modulePromise
     .then((module) => {
       const parsed = parseLocaleDictionary(module.default)
       loadedDictionaries.set(key, parsed)
