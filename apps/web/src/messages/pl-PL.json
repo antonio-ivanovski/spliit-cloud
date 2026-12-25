@@ -2688,7 +2688,8 @@
       "masterDescription": "Wyłącz, aby wyciszyć wszystkie powiadomienia e-mail i push. Twoje wybory według kategorii zostaną zachowane.",
       "emailAddToEnable": "Dodaj zweryfikowany e-mail, aby otrzymywać powiadomienia na skrzynkę.",
       "emailAddLink": "Dodaj e-mail",
-      "emailDeliveryDisabled": "Wysyłanie e-maili jest wyłączone. Twoje wybory e-maili są zapisywane, ale nie będą wysyłane, dopóki poczta nie zostanie skonfigurowana."
+      "emailDeliveryDisabled": "Wysyłanie e-maili jest wyłączone. Twoje wybory e-maili są zapisywane, ale nie będą wysyłane, dopóki poczta nie zostanie skonfigurowana.",
+      "showInstallSteps": "Pokaż kroki instalacji"
     },
     "preferences": {
       "title": "Preferencje aplikacji",
@@ -3139,7 +3140,13 @@
       "description": "Dodaj Spliit Cloud do ekranu początkowego, aby uzyskać dostęp jednym stuknięciem. Twoje grupy zostaną pobrane do czytania offline po zalogowaniu.",
       "step1": "Stuknij przycisk Udostępnij",
       "step2": "Przewiń w dół i stuknij Dodaj do ekranu początkowego",
-      "step3": "Stuknij Dodaj w prawym górnym rogu"
+      "step3": "Stuknij Dodaj w prawym górnym rogu",
+      "modern": {
+        "step1": "Stuknij Udostępnij. Jeśli go nie widzisz, otwórz menu strony obok paska adresu i stuknij Udostępnij.",
+        "step2": "Stuknij Pokaż więcej (lub przewiń w dół), a następnie stuknij Dodaj do ekranu początkowego.",
+        "step3": "Jeśli pojawi się Otwórz jako aplikację internetową, pozostaw ją włączoną, a następnie stuknij Dodaj."
+      },
+      "openInSafari": "Najpierw otwórz tę stronę w Safari (skopiuj link i wklej go do Safari)."
     },
     "firefox": {
       "title": "Zainstaluj Spliit Cloud",
@@ -3152,6 +3159,25 @@
       "description": "Dodaj Spliit Cloud do Docka, aby uzyskać dostęp jednym kliknięciem.",
       "step1": "W Safari otwórz menu Plik",
       "step2": "Wybierz Dodaj do Docka, a następnie kliknij Dodaj"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Otwórz menu przeglądarki (⋮) i stuknij Zainstaluj aplikację (lub Dodaj do ekranu początkowego)."
+      },
+      "edge": {
+        "step1": "Otwórz menu ⋮, a następnie stuknij Dodaj do telefonu (lub Dodaj do ekranu początkowego)."
+      },
+      "openInBrowser": "Najpierw otwórz tę stronę w Chrome lub swojej przeglądarce (skorzystaj z menu przeglądarki).",
+      "opera": {
+        "step1": "Otwórz menu Opery i stuknij Dodaj do ekranu początkowego."
+      },
+      "samsung": {
+        "step1": "Stuknij ikonę instalacji na pasku adresu lub otwórz ☰ → Dodaj stronę do → Ekran początkowy.",
+        "step2": "Potwierdź Zainstaluj lub Dodaj."
+      },
+      "vivaldi": {
+        "step1": "Otwórz menu Vivaldi i stuknij Dodaj stronę do → Ekran początkowy."
+      }
     }
   },
   "EmptyState": {

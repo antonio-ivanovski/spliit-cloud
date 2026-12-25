@@ -2668,7 +2668,8 @@
       "masterDescription": "Kapatarak tüm e-posta ve anlık bildirimleri susturun. Kategori bazlı seçimleriniz korunur.",
       "emailAddToEnable": "Gelen kutusu bildirimleri almak için doğrulanmış bir e-posta ekleyin.",
       "emailAddLink": "E-posta ekle",
-      "emailDeliveryDisabled": "E-posta gönderimi kapalı. E-posta tercihleriniz kaydedilir ancak e-posta ayarlanana kadar gönderilmez."
+      "emailDeliveryDisabled": "E-posta gönderimi kapalı. E-posta tercihleriniz kaydedilir ancak e-posta ayarlanana kadar gönderilmez.",
+      "showInstallSteps": "Yükleme adımlarını göster"
     },
     "preferences": {
       "title": "Uygulama tercihleri",
@@ -3117,7 +3118,13 @@
       "description": "Tek dokunuşla erişim için Spliit Cloud'i ana ekranınıza ekleyin. Oturum açtıktan sonra gruplarınız çevrimdışı okuma için indirilir.",
       "step1": "Paylaş düğmesine dokunun",
       "step2": "Aşağı kaydırın ve Ana Ekrana Ekle'ye dokunun",
-      "step3": "Sağ üst köşedeki Ekle'ye dokunun"
+      "step3": "Sağ üst köşedeki Ekle'ye dokunun",
+      "modern": {
+        "step1": "Paylaş'a dokunun. Göremiyorsanız adres çubuğunun yanındaki sayfa menüsünü açın ve Paylaş'a dokunun.",
+        "step2": "Daha fazla gör'e dokunun (veya aşağı kaydırın), ardından Ana Ekrana Ekle'ye dokunun.",
+        "step3": "Web Uygulaması Olarak Aç seçeneği görünürse açık bırakın, ardından Ekle'ye dokunun."
+      },
+      "openInSafari": "Önce bu sayfayı Safari'de açın (bağlantıyı kopyalayıp Safari'ye yapıştırın)."
     },
     "firefox": {
       "title": "Spliit Cloud'ı Yükle",
@@ -3130,6 +3137,25 @@
       "description": "Tek tıklamayla erişim için Spliit Cloud'u Dock'a ekleyin.",
       "step1": "Safari'de Dosya menüsünü açın",
       "step2": "Dock'a Ekle'yi seçin, ardından Ekle'ye tıklayın"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Tarayıcı menüsünü (⋮) açın ve Uygulamayı yükle'ye (veya Ana Ekrana Ekle'ye) dokunun."
+      },
+      "edge": {
+        "step1": "⋮ menüsünü açın, ardından Telefona ekle'ye (veya Ana Ekrana Ekle'ye) dokunun."
+      },
+      "openInBrowser": "Önce bu sayfayı Chrome'da veya tarayıcınızda açın (tarayıcı menüsünü kullanın).",
+      "opera": {
+        "step1": "Opera menüsünü açın ve Ana Ekrana Ekle'ye dokunun."
+      },
+      "samsung": {
+        "step1": "Adres çubuğundaki yükleme simgesine dokunun veya ☰ → Sayfayı ekle → Ana ekran yolunu izleyin.",
+        "step2": "Yükle veya Ekle'yi onaylayın."
+      },
+      "vivaldi": {
+        "step1": "Vivaldi menüsünü açın, ardından Sayfayı ekle → Ana ekran yolunu izleyin."
+      }
     }
   },
   "EmptyState": {

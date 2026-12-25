@@ -2678,7 +2678,8 @@
       "masterDescription": "Désactivez-les pour mettre en silence tous les e-mails et toutes les notifications push. Vos choix par catégorie sont conservés.",
       "emailAddToEnable": "Ajoutez un e-mail vérifié pour recevoir des notifications dans votre boîte de réception.",
       "emailAddLink": "Ajouter un e-mail",
-      "emailDeliveryDisabled": "L'envoi d'e-mails est désactivé. Vos choix d'e-mails sont enregistrés, mais ils ne seront envoyés que lorsque l'e-mail sera configuré."
+      "emailDeliveryDisabled": "L'envoi d'e-mails est désactivé. Vos choix d'e-mails sont enregistrés, mais ils ne seront envoyés que lorsque l'e-mail sera configuré.",
+      "showInstallSteps": "Afficher les étapes d'installation"
     },
     "preferences": {
       "title": "Préférences de l’application",
@@ -3126,7 +3127,13 @@
       "description": "Ajoutez Spliit Cloud à votre écran d'accueil pour y accéder en un seul geste. Vos groupes seront téléchargés pour la lecture hors ligne après votre connexion.",
       "step1": "Appuyez sur le bouton Partager",
       "step2": "Faites défiler vers le bas et appuyez sur Sur l'écran d'accueil",
-      "step3": "Appuyez sur Ajouter en haut à droite"
+      "step3": "Appuyez sur Ajouter en haut à droite",
+      "modern": {
+        "step1": "Appuyez sur Partager. Si vous ne le voyez pas, ouvrez le menu de la page à côté de la barre d'adresse et appuyez sur Partager.",
+        "step2": "Appuyez sur Voir plus (ou faites défiler vers le bas), puis appuyez sur Ajouter à l'écran d'accueil.",
+        "step3": "Si Ouvrir comme app web apparaît, laissez cette option activée, puis appuyez sur Ajouter."
+      },
+      "openInSafari": "Ouvrez d'abord cette page dans Safari (copiez le lien et collez-le dans Safari)."
     },
     "firefox": {
       "title": "Installer Spliit Cloud",
@@ -3139,6 +3146,25 @@
       "description": "Ajoutez Spliit Cloud à votre Dock pour y accéder en un clic.",
       "step1": "Dans Safari, ouvrez le menu Fichier",
       "step2": "Choisissez Ajouter au Dock, puis cliquez sur Ajouter"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Ouvrez le menu du navigateur (⋮) et appuyez sur Installer l'application (ou Ajouter à l'écran d'accueil)."
+      },
+      "edge": {
+        "step1": "Ouvrez le menu ⋮, puis appuyez sur Ajouter au téléphone (ou Ajouter à l'écran d'accueil)."
+      },
+      "openInBrowser": "Ouvrez d'abord cette page dans Chrome ou dans votre navigateur (utilisez le menu du navigateur).",
+      "opera": {
+        "step1": "Ouvrez le menu d'Opera et appuyez sur Ajouter à l'écran d'accueil."
+      },
+      "samsung": {
+        "step1": "Appuyez sur l'icône d'installation dans la barre d'adresse, ou ouvrez ☰ → Ajouter la page à → Écran d'accueil.",
+        "step2": "Confirmez Installer ou Ajouter."
+      },
+      "vivaldi": {
+        "step1": "Ouvrez le menu Vivaldi, puis appuyez sur Ajouter la page à → Écran d'accueil."
+      }
     }
   },
   "EmptyState": {

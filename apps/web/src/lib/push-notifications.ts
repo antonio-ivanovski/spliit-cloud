@@ -1,3 +1,5 @@
+import { isIosUserAgent } from './platform-detection'
+
 export type PushSubscriptionJSON = {
   endpoint: string
   keys: {
@@ -18,7 +20,10 @@ export function isPushSupported(): boolean {
 
 export function isIosHomeScreenRequired(): boolean {
   if (typeof navigator === 'undefined') return false
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent)
+  const isIos = isIosUserAgent(
+    navigator.userAgent,
+    navigator.maxTouchPoints ?? 0,
+  )
   const isStandalone =
     window.matchMedia?.('(display-mode: standalone)').matches ||
     ('standalone' in navigator &&

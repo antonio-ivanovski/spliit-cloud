@@ -13,6 +13,9 @@ const {
   mockReplaceLocation,
   mockSignOut,
   mockToast,
+  mockInstall,
+  mockRequestManualInstallOpen,
+  mockUseInstallPrompt,
 } = vi.hoisted(() => ({
   mockDisconnectPushSubscription: vi.fn(),
   mockReplaceLocation: vi.fn(),
@@ -20,6 +23,9 @@ const {
     .fn()
     .mockResolvedValue({ data: { success: true }, error: null }),
   mockToast: vi.fn(),
+  mockInstall: vi.fn().mockResolvedValue('accepted'),
+  mockRequestManualInstallOpen: vi.fn(),
+  mockUseInstallPrompt: vi.fn(),
 }))
 
 vi.mock('@tanstack/react-router', () => ({
@@ -64,6 +70,38 @@ vi.mock('@/lib/push-notifications', () => ({
   disconnectPushSubscription: mockDisconnectPushSubscription,
 }))
 
+vi.mock('@/lib/use-install-prompt', () => ({
+  useInstallPrompt: mockUseInstallPrompt,
+  requestManualInstallOpen: mockRequestManualInstallOpen,
+}))
+
+const androidChromeGuide = {
+  id: 'android-chrome',
+  platform: 'android',
+  canUseNativePrompt: true,
+  autoOpenWithoutPrompt: true,
+  autoPromote: true,
+  showNativeActionWithoutPrompt: false,
+} as const
+
+function mockSignedInAccount() {
+  vi.mocked(useCurrentAccount).mockReturnValue({
+    data: {
+      id: 'user-1',
+      name: 'Alice',
+      email: 'alice@example.com',
+      image: null,
+      emailVerified: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    },
+    isPending: false,
+    isRefetching: false,
+    error: null,
+    refetch: vi.fn(),
+  })
+}
+
 // ── Tests ───────────────────────────────────────────────────────────────
 
 describe('AccountMenu', () => {
@@ -71,6 +109,49 @@ describe('AccountMenu', () => {
     vi.clearAllMocks()
     mockDisconnectPushSubscription.mockResolvedValue(false)
     mockSignOut.mockResolvedValue({ data: { success: true }, error: null })
+    mockInstall.mockResolvedValue('accepted')
+    mockUseInstallPrompt.mockReturnValue({
+      guide: null,
+      promptCaptured: false,
+      installed: false,
+      install: mockInstall,
+    })
+  })
+
+  it('opens manual install steps when no native prompt is captured', async () => {
+    const user = userEvent.setup()
+    mockSignedInAccount()
+    mockUseInstallPrompt.mockReturnValue({
+      guide: androidChromeGuide,
+      promptCaptured: false,
+      installed: false,
+      install: mockInstall,
+    })
+
+    render(<AccountMenu />)
+    await user.click(screen.getByRole('button', { name: /account/i }))
+    await user.click(screen.getByText('Install app'))
+
+    expect(mockRequestManualInstallOpen).toHaveBeenCalledTimes(1)
+    expect(mockInstall).not.toHaveBeenCalled()
+  })
+
+  it('uses the native install prompt directly when it is captured', async () => {
+    const user = userEvent.setup()
+    mockSignedInAccount()
+    mockUseInstallPrompt.mockReturnValue({
+      guide: androidChromeGuide,
+      promptCaptured: true,
+      installed: false,
+      install: mockInstall,
+    })
+
+    render(<AccountMenu />)
+    await user.click(screen.getByRole('button', { name: /account/i }))
+    await user.click(screen.getByText('Install app'))
+
+    expect(mockInstall).toHaveBeenCalledTimes(1)
+    expect(mockRequestManualInstallOpen).not.toHaveBeenCalled()
   })
 
   it('shows skeleton pulse when isPending', () => {

@@ -2702,7 +2702,8 @@
       "masterDescription": "Desactívalas para silenciar todos los correos y las notificaciones push. Tus preferencias por categoría se conservan.",
       "emailAddToEnable": "Añade un correo verificado para recibir notificaciones en la bandeja de entrada.",
       "emailAddLink": "Añadir correo",
-      "emailDeliveryDisabled": "El envío de correos está desactivado. Tus elecciones de correo se guardan, pero no se enviarán hasta que el correo esté configurado."
+      "emailDeliveryDisabled": "El envío de correos está desactivado. Tus elecciones de correo se guardan, pero no se enviarán hasta que el correo esté configurado.",
+      "showInstallSteps": "Mostrar pasos de instalación"
     },
     "preferences": {
       "title": "Preferencias de la aplicación",
@@ -3153,7 +3154,13 @@
       "description": "Añade Spliit Cloud a tu pantalla de inicio para acceder con un solo toque. Tus grupos se descargarán para leerlos sin conexión cuando inicies sesión.",
       "step1": "Toca el botón Compartir",
       "step2": "Desplázate hacia abajo y toca Añadir a pantalla de inicio",
-      "step3": "Toca Añadir en la esquina superior derecha"
+      "step3": "Toca Añadir en la esquina superior derecha",
+      "modern": {
+        "step1": "Toca Compartir. Si no lo ves, abre el menú de la página junto a la barra de direcciones y toca Compartir.",
+        "step2": "Toca Ver más (o desplázate hacia abajo) y toca Añadir a pantalla de inicio.",
+        "step3": "Si aparece Abrir como app web, déjalo activado y toca Añadir."
+      },
+      "openInSafari": "Abre primero esta página en Safari (copia el enlace y pégalo en Safari)."
     },
     "firefox": {
       "title": "Instalar Spliit Cloud",
@@ -3166,6 +3173,25 @@
       "description": "Añade Spliit Cloud a tu Dock para acceder con un solo clic.",
       "step1": "En Safari, abre el menú Archivo",
       "step2": "Elige Añadir al Dock y haz clic en Añadir"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Abre el menú del navegador (⋮) y toca Instalar aplicación (o Añadir a pantalla de inicio)."
+      },
+      "edge": {
+        "step1": "Abre el menú ⋮ y toca Añadir al teléfono (o Añadir a pantalla de inicio)."
+      },
+      "openInBrowser": "Abre primero esta página en Chrome o en tu navegador (usa el menú del navegador).",
+      "opera": {
+        "step1": "Abre el menú de Opera y toca Añadir a pantalla de inicio."
+      },
+      "samsung": {
+        "step1": "Toca el icono de instalación en la barra de direcciones o abre ☰ → Añadir página a → Pantalla de inicio.",
+        "step2": "Confirma Instalar o Añadir."
+      },
+      "vivaldi": {
+        "step1": "Abre el menú de Vivaldi y toca Añadir página a → Pantalla de inicio."
+      }
     }
   },
   "EmptyState": {

@@ -2678,7 +2678,8 @@
       "masterDescription": "Disattivale per silenziare tutte le notifiche via e-mail e push. Le tue scelte per categoria vengono conservate.",
       "emailAddToEnable": "Aggiungi un'e-mail verificata per ricevere le notifiche nella posta in arrivo.",
       "emailAddLink": "Aggiungi e-mail",
-      "emailDeliveryDisabled": "L'invio delle email è disattivato. Le tue scelte email vengono salvate, ma non saranno inviate finché l'email non sarà configurata."
+      "emailDeliveryDisabled": "L'invio delle email è disattivato. Le tue scelte email vengono salvate, ma non saranno inviate finché l'email non sarà configurata.",
+      "showInstallSteps": "Mostra i passaggi di installazione"
     },
     "preferences": {
       "title": "Preferenze dell'app",
@@ -3126,7 +3127,13 @@
       "description": "Aggiungi Spliit Cloud alla schermata Home per accedervi con un solo tocco. I tuoi gruppi saranno scaricati per leggerli offline una volta effettuato l'accesso.",
       "step1": "Tocca il pulsante Condividi",
       "step2": "Scorri verso il basso e tocca Aggiungi alla schermata Home",
-      "step3": "Tocca Aggiungi nell'angolo in alto a destra"
+      "step3": "Tocca Aggiungi nell'angolo in alto a destra",
+      "modern": {
+        "step1": "Tocca Condividi. Se non lo vedi, apri il menu della pagina accanto alla barra degli indirizzi e tocca Condividi.",
+        "step2": "Tocca Mostra altro (o scorri verso il basso), poi tocca Aggiungi alla schermata Home.",
+        "step3": "Se compare Apri come app web, lascialo attivo, poi tocca Aggiungi."
+      },
+      "openInSafari": "Apri prima questa pagina in Safari (copia il link e incollalo in Safari)."
     },
     "firefox": {
       "title": "Installa Spliit Cloud",
@@ -3139,6 +3146,25 @@
       "description": "Aggiungi Spliit Cloud al Dock per accedervi con un solo clic.",
       "step1": "In Safari, apri il menu File",
       "step2": "Scegli Aggiungi al Dock, poi fai clic su Aggiungi"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Apri il menu del browser (⋮) e tocca Installa app (o Aggiungi alla schermata Home)."
+      },
+      "edge": {
+        "step1": "Apri il menu ⋮, poi tocca Aggiungi al telefono (o Aggiungi alla schermata Home)."
+      },
+      "openInBrowser": "Apri prima questa pagina in Chrome o nel tuo browser (usa il menu del browser).",
+      "opera": {
+        "step1": "Apri il menu di Opera e tocca Aggiungi alla schermata Home."
+      },
+      "samsung": {
+        "step1": "Tocca l'icona di installazione nella barra degli indirizzi, oppure apri ☰ → Aggiungi pagina a → Schermata Home.",
+        "step2": "Conferma Installa o Aggiungi."
+      },
+      "vivaldi": {
+        "step1": "Apri il menu di Vivaldi, poi tocca Aggiungi pagina a → Schermata Home."
+      }
     }
   },
   "EmptyState": {

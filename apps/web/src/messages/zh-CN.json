@@ -2661,7 +2661,8 @@
       "masterDescription": "关闭后，所有电子邮件和推送通知都将静默。您的分类选择会保留。",
       "emailAddToEnable": "添加已验证的邮箱以接收收件箱通知。",
       "emailAddLink": "添加邮箱",
-      "emailDeliveryDisabled": "邮件发送已关闭。你的邮件选项会被保存，但在邮件配置完成之前不会发送。"
+      "emailDeliveryDisabled": "邮件发送已关闭。你的邮件选项会被保存，但在邮件配置完成之前不会发送。",
+      "showInstallSteps": "查看安装步骤"
     },
     "preferences": {
       "title": "应用偏好设置",
@@ -3104,7 +3105,13 @@
       "description": "将 Spliit Cloud 添加到主屏幕，一键即可访问。登录后，您的群组将会下载以便离线阅读。",
       "step1": "点击分享按钮",
       "step2": "向下滚动并点击「添加到主屏幕」",
-      "step3": "点击右上角的「添加」"
+      "step3": "点击右上角的「添加」",
+      "modern": {
+        "step1": "点击「分享」。如果看不到，请打开地址栏旁的页面菜单，然后点击「分享」",
+        "step2": "点击「查看更多」（或向下滚动），然后点击「添加到主屏幕」",
+        "step3": "如果出现「打开为 Web App」，请保持开启，然后点击「添加」"
+      },
+      "openInSafari": "请先用 Safari 打开此页面（复制链接并粘贴到 Safari 中）"
     },
     "firefox": {
       "title": "安装 Spliit Cloud",
@@ -3117,6 +3124,25 @@
       "description": "将 Spliit Cloud 添加到程序坞，一键即可访问。",
       "step1": "在 Safari 中，打开“文件”菜单",
       "step2": "选取“添加到程序坞”，然后点按“添加”"
+    },
+    "android": {
+      "chrome": {
+        "step1": "打开浏览器菜单（⋮），然后点击「安装应用」（或「添加到主屏幕」）"
+      },
+      "edge": {
+        "step1": "打开 ⋮ 菜单，然后点击「添加到手机」（或「添加到主屏幕」）"
+      },
+      "openInBrowser": "请先通过浏览器菜单，在 Chrome 或您的浏览器中打开此页面",
+      "opera": {
+        "step1": "打开 Opera 菜单，然后点击「添加到主屏幕」"
+      },
+      "samsung": {
+        "step1": "点击地址栏中的安装图标，或依次点击 ☰ →「添加页面到」→「主屏幕」",
+        "step2": "确认「安装」或「添加」"
+      },
+      "vivaldi": {
+        "step1": "打开 Vivaldi 菜单，然后依次点击「添加页面到」→「主屏幕」"
+      }
     }
   },
   "EmptyState": {

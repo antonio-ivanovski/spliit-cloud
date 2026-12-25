@@ -2678,7 +2678,8 @@
       "masterDescription": "Dezactivează-le pentru a reduce la tăcere toate e-mailurile și notificările push. Alegerile tale pe categorii sunt păstrate.",
       "emailAddToEnable": "Adaugă un e-mail verificat pentru a primi notificări în căsuța de e-mail.",
       "emailAddLink": "Adaugă e-mail",
-      "emailDeliveryDisabled": "Trimiterea e-mailurilor este dezactivată. Opțiunile tale de e-mail sunt salvate, dar nu vor fi trimise până când e-mailul va fi configurat."
+      "emailDeliveryDisabled": "Trimiterea e-mailurilor este dezactivată. Opțiunile tale de e-mail sunt salvate, dar nu vor fi trimise până când e-mailul va fi configurat.",
+      "showInstallSteps": "Arată pașii de instalare"
     },
     "preferences": {
       "title": "Preferințele aplicației",
@@ -3126,7 +3127,13 @@
       "description": "Adaugă Spliit Cloud pe ecranul principal pentru acces cu o singură atingere. Grupurile tale se vor descărca pentru citire offline după ce te autentifici.",
       "step1": "Apasă pe butonul Partajare",
       "step2": "Derulează în jos și apasă pe Adaugă pe ecranul principal",
-      "step3": "Apasă pe Adaugă în colțul din dreapta sus"
+      "step3": "Apasă pe Adaugă în colțul din dreapta sus",
+      "modern": {
+        "step1": "Apasă pe Partajare. Dacă nu îl vezi, deschide meniul paginii de lângă bara de adrese și apasă pe Partajare.",
+        "step2": "Apasă pe Vezi mai mult (sau derulează în jos) și apasă pe Adaugă pe ecranul principal.",
+        "step3": "Dacă apare Deschide ca aplicație web, păstrează opțiunea activată, apoi apasă pe Adaugă."
+      },
+      "openInSafari": "Deschide mai întâi această pagină în Safari (copiază linkul și lipeste-l în Safari)."
     },
     "firefox": {
       "title": "Instalează Spliit Cloud",
@@ -3139,6 +3146,25 @@
       "description": "Adaugă Spliit Cloud în Dock pentru acces cu un singur clic.",
       "step1": "În Safari, deschide meniul Fișier",
       "step2": "Alege Adaugă în Dock, apoi apasă pe Adaugă"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Deschide meniul browserului (⋮) și apasă pe Instalează aplicația (sau Adaugă pe ecranul principal)."
+      },
+      "edge": {
+        "step1": "Deschide meniul ⋮, apoi apasă pe Adaugă pe telefon (sau Adaugă pe ecranul principal)."
+      },
+      "openInBrowser": "Deschide mai întâi această pagină în Chrome sau în browserul tău (folosește meniul browserului).",
+      "opera": {
+        "step1": "Deschide meniul Opera și apasă pe Adaugă pe ecranul principal."
+      },
+      "samsung": {
+        "step1": "Apasă pe pictograma de instalare din bara de adrese sau deschide ☰ → Adaugă pagina la → Ecranul principal.",
+        "step2": "Confirmă Instalează sau Adaugă."
+      },
+      "vivaldi": {
+        "step1": "Deschide meniul Vivaldi, apoi apasă pe Adaugă pagina la → Ecranul principal."
+      }
     }
   },
   "EmptyState": {

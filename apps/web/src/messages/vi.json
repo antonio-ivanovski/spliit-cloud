@@ -1135,7 +1135,8 @@
       "masterDescription": "Tắt để im lặng mọi thông báo qua email và push. Các lựa chọn theo danh mục của bạn vẫn được giữ nguyên.",
       "emailAddToEnable": "Thêm email đã xác minh để nhận thông báo qua hộp thư đến.",
       "emailAddLink": "Thêm email",
-      "emailDeliveryDisabled": "Tính năng gửi email đã bị tắt trên phiên bản này. Lựa chọn email của bạn được lưu, nhưng sẽ không gửi cho đến khi quản trị viên cấu hình email."
+      "emailDeliveryDisabled": "Tính năng gửi email đã bị tắt trên phiên bản này. Lựa chọn email của bạn được lưu, nhưng sẽ không gửi cho đến khi quản trị viên cấu hình email.",
+      "showInstallSteps": "Hiển thị các bước cài đặt"
     },
     "preferences": {
       "title": "Tùy chọn ứng dụng",
@@ -3232,7 +3233,13 @@
       "description": "Thêm vào màn hình chính. Các nhóm của bạn sẽ được tải xuống để đọc ngoại tuyến sau khi bạn đăng nhập.",
       "step1": "Nhấn Chia sẻ",
       "step2": "Chọn 'Thêm vào màn hình chính'",
-      "step3": "Nhấn 'Thêm'"
+      "step3": "Nhấn 'Thêm'",
+      "modern": {
+        "step1": "Nhấn Chia sẻ. Nếu không thấy, hãy mở menu trang cạnh thanh địa chỉ rồi nhấn Chia sẻ.",
+        "step2": "Nhấn Xem thêm (hoặc cuộn xuống), rồi nhấn 'Thêm vào màn hình chính'.",
+        "step3": "Nếu thấy 'Mở dưới dạng ứng dụng web', hãy giữ mục này ở trạng thái bật, rồi nhấn 'Thêm'."
+      },
+      "openInSafari": "Trước tiên hãy mở trang này trong Safari (sao chép liên kết và dán vào Safari)."
     },
     "firefox": {
       "title": "Cài trên Firefox",
@@ -3245,6 +3252,25 @@
       "description": "Thêm Spliit Cloud vào dock để truy cập chỉ bằng một cú nhấp chuột.",
       "step1": "Trong Safari, mở menu Tệp",
       "step2": "Chọn 'Thêm vào Dock', rồi nhấp vào Thêm"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Mở menu trình duyệt (⋮) rồi nhấn 'Cài đặt ứng dụng' (hoặc 'Thêm vào màn hình chính')."
+      },
+      "edge": {
+        "step1": "Mở menu ⋮, rồi nhấn 'Thêm vào điện thoại' (hoặc 'Thêm vào màn hình chính')."
+      },
+      "openInBrowser": "Trước tiên, hãy mở trang này trong Chrome hoặc trình duyệt của bạn (dùng menu trình duyệt).",
+      "opera": {
+        "step1": "Mở menu Opera rồi nhấn 'Thêm vào màn hình chính'."
+      },
+      "samsung": {
+        "step1": "Nhấn biểu tượng cài đặt trên thanh địa chỉ, hoặc mở ☰ → Thêm trang vào → Màn hình chính.",
+        "step2": "Xác nhận 'Cài đặt' hoặc 'Thêm'."
+      },
+      "vivaldi": {
+        "step1": "Mở menu Vivaldi, rồi nhấn Thêm trang vào → Màn hình chính."
+      }
     }
   },
   "PushOnboarding": {

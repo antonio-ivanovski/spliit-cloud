@@ -2661,7 +2661,8 @@
       "masterDescription": "關閉後，所有電子郵件和推播通知都會靜默。您的分類選擇會保留。",
       "emailAddToEnable": "新增已驗證的電子郵件以接收收件匣通知。",
       "emailAddLink": "新增電子郵件",
-      "emailDeliveryDisabled": "已關閉電子郵件傳送。你的電子郵件選項會儲存，但在電子郵件設定完成之前不會傳送。"
+      "emailDeliveryDisabled": "已關閉電子郵件傳送。你的電子郵件選項會儲存，但在電子郵件設定完成之前不會傳送。",
+      "showInstallSteps": "查看安裝步驟"
     },
     "preferences": {
       "title": "應用程式偏好設定",
@@ -3104,7 +3105,13 @@
       "description": "將 Spliit Cloud 加入主畫面，一鍵即可取用。登入後，您的群組將會下載以便離線閱讀。",
       "step1": "點一下分享按鈕",
       "step2": "向下捲動並點一下「加入主畫面」",
-      "step3": "點一下右上角的「加入」"
+      "step3": "點一下右上角的「加入」",
+      "modern": {
+        "step1": "點一下「分享」。如果沒看到，請開啟網址列旁的頁面選單，然後點一下「分享」",
+        "step2": "點一下「檢視更多」（或向下捲動），然後點一下「加入主畫面」",
+        "step3": "如果出現「以 Web App 開啟」，請保持開啟，然後點一下「加入」"
+      },
+      "openInSafari": "請先用 Safari 開啟此頁面（複製連結並貼到 Safari 中）"
     },
     "firefox": {
       "title": "安裝 Spliit Cloud",
@@ -3117,6 +3124,25 @@
       "description": "將 Spliit Cloud 加入 Dock，一鍵即可取用。",
       "step1": "在 Safari 中，打開「檔案」選單",
       "step2": "選擇「加入 Dock」，然後按一下「加入」"
+    },
+    "android": {
+      "chrome": {
+        "step1": "開啟瀏覽器選單（⋮），然後點一下「安裝應用程式」（或「加入主畫面」）"
+      },
+      "edge": {
+        "step1": "開啟 ⋮ 選單，然後點一下「加入手機」（或「加入主畫面」）"
+      },
+      "openInBrowser": "請先透過瀏覽器選單，在 Chrome 或您的瀏覽器中開啟此頁面",
+      "opera": {
+        "step1": "開啟 Opera 選單，然後點一下「加入主畫面」"
+      },
+      "samsung": {
+        "step1": "點一下網址列中的安裝圖示，或依序點一下 ☰ →「新增頁面至」→「主畫面」",
+        "step2": "確認「安裝」或「加入」"
+      },
+      "vivaldi": {
+        "step1": "開啟 Vivaldi 選單，然後依序點一下「新增頁面至」→「主畫面」"
+      }
     }
   },
   "EmptyState": {

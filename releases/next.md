@@ -29,6 +29,7 @@ A short paragraph per headline, with a screenshot where it helps.
 ### 🐛 Bug fixes
 
 - Friend ledger invite links can now be regenerated and resent from Settings or the pending invite callout on the group page, so expired or misplaced links remain recoverable. (`TBD` by @TBD)
+- Install guidance now matches the user's iOS version and browser, and Android browsers show their actual install menu steps instead of a Chrome-only prompt. Notifications settings now opens those install steps when iPhone or iPad push needs a Home Screen app, including when Spliit is open in an in-app browser. (`TBD` by @antonio-ivanovski)
 - Guest account deletion no longer sends email to synthetic addresses or claims a confirmation email was sent. (`TBD` by @TBD)
 - Password reset from the sign-in flow now completes on Docker Compose deployments: the web container forwards the reset form submission to the API instead of rejecting it with 405 ([#175](https://github.com/antonio-ivanovski/spliit-cloud/issues/175), thanks @yhterrance). (`TBD` by @TBD)
 - OIDC discovery now succeeds against TLS endpoints that only allow the post-quantum `X25519MLKEM768` group, so external identity providers are no longer skipped on those deployments ([#182](https://github.com/antonio-ivanovski/spliit-cloud/issues/182), thanks @David-Nahorniak). (`TBD` by @TBD)

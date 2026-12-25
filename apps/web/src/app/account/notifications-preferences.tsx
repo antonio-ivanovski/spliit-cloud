@@ -30,6 +30,7 @@ import { isPlaceholderEmail } from '@/lib/account'
 import { useDeploymentConfig } from '@/lib/deployment-config'
 import { useMediaQuery } from '@/lib/hooks'
 import { useCurrentAccount } from '@/lib/use-current-account'
+import { requestManualInstallOpen } from '@/lib/use-install-prompt'
 import { useOnlineStatus } from '@/lib/use-online-status'
 import { usePushNotifications } from '@/lib/use-push-notifications'
 import { cn } from '@/lib/utils'
@@ -652,10 +653,18 @@ export function NotificationsPreferences() {
                       : undefined
             }
             control={
-              push.supported &&
-              push.configured &&
-              !push.iosHomeScreenRequired &&
-              push.permission !== 'denied' ? (
+              push.iosHomeScreenRequired ? (
+                <Button
+                  type="button"
+                  className="w-full sm:w-auto"
+                  variant="outline"
+                  onClick={() => requestManualInstallOpen()}
+                >
+                  {t('showInstallSteps')}
+                </Button>
+              ) : push.supported &&
+                push.configured &&
+                push.permission !== 'denied' ? (
                 <Button
                   type="button"
                   className="w-full sm:w-auto"

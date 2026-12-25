@@ -2659,7 +2659,8 @@
       "masterDescription": "Matikan untuk membungkam semua notifikasi email dan push. Pilihan per kategori Anda tetap dipertahankan.",
       "emailAddToEnable": "Tambahkan email terverifikasi untuk menerima notifikasi di kotak masuk.",
       "emailAddLink": "Tambah email",
-      "emailDeliveryDisabled": "Pengiriman email dinonaktifkan di instans ini. Pilihan email Anda disimpan, tetapi tidak akan dikirim sampai administrator mengonfigurasi email."
+      "emailDeliveryDisabled": "Pengiriman email dinonaktifkan di instans ini. Pilihan email Anda disimpan, tetapi tidak akan dikirim sampai administrator mengonfigurasi email.",
+      "showInstallSteps": "Tampilkan langkah pemasangan"
     },
     "preferences": {
       "title": "Preferensi aplikasi",
@@ -3102,7 +3103,13 @@
       "description": "Tambahkan Spliit Cloud ke layar utama untuk akses satu ketukan. Grupmu akan diunduh untuk dibaca offline setelah kamu masuk.",
       "step1": "Ketuk tombol Bagikan",
       "step2": "Gulir ke bawah dan ketuk Tambahkan ke Layar Utama",
-      "step3": "Ketuk Tambahkan di pojok kanan atas"
+      "step3": "Ketuk Tambahkan di pojok kanan atas",
+      "modern": {
+        "step1": "Ketuk Bagikan. Jika tidak melihatnya, buka menu halaman di samping bilah alamat lalu ketuk Bagikan.",
+        "step2": "Ketuk Lihat Selengkapnya (atau gulir ke bawah), lalu ketuk Tambahkan ke Layar Utama.",
+        "step3": "Jika muncul Buka sebagai Aplikasi Web, biarkan tetap aktif, lalu ketuk Tambahkan."
+      },
+      "openInSafari": "Buka halaman ini di Safari terlebih dahulu (salin tautan lalu tempel di Safari)."
     },
     "firefox": {
       "title": "Pasang Spliit Cloud",
@@ -3115,6 +3122,25 @@
       "description": "Tambahkan Spliit Cloud ke dock untuk akses sekali klik.",
       "step1": "Di Safari, buka menu File",
       "step2": "Pilih Tambahkan ke Dock, lalu klik Tambah"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Buka menu browser (⋮) lalu ketuk Pasang aplikasi (atau Tambahkan ke Layar Utama)."
+      },
+      "edge": {
+        "step1": "Buka menu ⋮, lalu ketuk Tambahkan ke ponsel (atau Tambahkan ke Layar Utama)."
+      },
+      "openInBrowser": "Buka halaman ini di Chrome atau browser kamu terlebih dahulu (gunakan menu browser).",
+      "opera": {
+        "step1": "Buka menu Opera lalu ketuk Tambahkan ke Layar Utama."
+      },
+      "samsung": {
+        "step1": "Ketuk ikon pasang di bilah alamat, atau buka ☰ → Tambahkan halaman ke → Layar Utama.",
+        "step2": "Konfirmasi Pasang atau Tambahkan."
+      },
+      "vivaldi": {
+        "step1": "Buka menu Vivaldi, lalu ketuk Tambahkan halaman ke → Layar Utama."
+      }
     }
   },
   "EmptyState": {

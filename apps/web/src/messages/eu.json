@@ -2676,7 +2676,8 @@
       "masterDescription": "Desaktibatu posta- eta push-jakinarazpen guztiak isiltzeko. Kategorien araberako aukerak gordeta mantentzen dira.",
       "emailAddToEnable": "Gehitu egiaztatutako helbide elektroniko bat sarrerako ontziko jakinarazpenak jasotzeko.",
       "emailAddLink": "Gehitu helbidea",
-      "emailDeliveryDisabled": "Mezu elektronikoak bidaltzea desgaituta dago. Zure posta-elektronikoko aukerak gordetzen dira, baina ez dira bidaliko posta konfiguratzen den arte."
+      "emailDeliveryDisabled": "Mezu elektronikoak bidaltzea desgaituta dago. Zure posta-elektronikoko aukerak gordetzen dira, baina ez dira bidaliko posta konfiguratzen den arte.",
+      "showInstallSteps": "Erakutsi instalazio-urratsak"
     },
     "preferences": {
       "title": "Aplikazioaren hobespenak",
@@ -3124,7 +3125,13 @@
       "description": "Gehitu Spliit Cloud zure hasierako pantailan ukipen bakar batekin sartzeko. Zure taldeak offline irakurtzeko deskargatuko dira saioa hasten duzunean.",
       "step1": "Sakatu Partekatu botoia",
       "step2": "Korritu behera eta sakatu Gehitu hasierako pantailan",
-      "step3": "Sakatu Gehitu goi-eskuineko izkinan"
+      "step3": "Sakatu Gehitu goi-eskuineko izkinan",
+      "modern": {
+        "step1": "Sakatu Partekatu. Ez baduzu ikusten, ireki orriaren menua helbide-barraren ondoan eta sakatu Partekatu.",
+        "step2": "Sakatu Ikusi gehiago (edo korritu behera) eta sakatu Gehitu hasierako pantailan.",
+        "step3": "Ireki web aplikazio gisa agertzen bada, utzi aktibatuta eta sakatu Gehitu."
+      },
+      "openInSafari": "Ireki lehenik orri hau Safarin (kopiatu esteka eta itsatsi Safarin)."
     },
     "firefox": {
       "title": "Instalatu Spliit Cloud",
@@ -3137,6 +3144,25 @@
       "description": "Gehitu Spliit Cloud zure Dockean klik bakar batekin sartzeko.",
       "step1": "Safarin, ireki Fitxategia menua",
       "step2": "Aukeratu Gehitu Dockean eta sakatu Gehitu"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Ireki nabigatzailearen menua (⋮) eta sakatu Instalatu aplikazioa (edo Gehitu hasierako pantailan)."
+      },
+      "edge": {
+        "step1": "Ireki ⋮ menua eta sakatu Gehitu telefonora (edo Gehitu hasierako pantailan)."
+      },
+      "openInBrowser": "Ireki lehenik orri hau Chrome-n edo zure nabigatzailean (erabili nabigatzailearen menua).",
+      "opera": {
+        "step1": "Ireki Operaren menua eta sakatu Gehitu hasierako pantailan."
+      },
+      "samsung": {
+        "step1": "Sakatu instalazio-ikonoa helbide-barran, edo ireki ☰ → Gehitu orria → Hasierako pantaila.",
+        "step2": "Berretsi Instalatu edo Gehitu."
+      },
+      "vivaldi": {
+        "step1": "Ireki Vivaldiren menua eta sakatu Gehitu orria → Hasierako pantaila."
+      }
     }
   },
   "EmptyState": {

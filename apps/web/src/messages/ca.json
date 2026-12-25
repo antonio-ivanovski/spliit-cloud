@@ -2678,7 +2678,8 @@
       "masterDescription": "Desactiva-les per silenciar tots els correus electrònics i les notificacions push. Les teves preferències per categoria es conserven.",
       "emailAddToEnable": "Afegeix un correu verificat per rebre notificacions a la safata d'entrada.",
       "emailAddLink": "Afegeix un correu",
-      "emailDeliveryDisabled": "El lliurament de correu electrònic està desactivat. Les teves eleccions de correu es desen, però no s'enviaran fins que el correu estigui configurat."
+      "emailDeliveryDisabled": "El lliurament de correu electrònic està desactivat. Les teves eleccions de correu es desen, però no s'enviaran fins que el correu estigui configurat.",
+      "showInstallSteps": "Mostra els passos d'instal·lació"
     },
     "preferences": {
       "title": "Preferències de l'aplicació",
@@ -3126,7 +3127,13 @@
       "description": "Afegeix Spliit Cloud a la pantalla d'inici per accedir-hi amb un sol toc. Els teus grups es descarregaran per llegir-los sense connexió quan iniciïs sessió.",
       "step1": "Toca el botó Compartir",
       "step2": "Desplaça't cap avall i toca Afegeix a la pantalla d'inici",
-      "step3": "Toca Afegeix a la cantonada superior dreta"
+      "step3": "Toca Afegeix a la cantonada superior dreta",
+      "modern": {
+        "step1": "Toca Compartir. Si no el veus, obre el menú de la pàgina que hi ha al costat de la barra d'adreces i toca Compartir.",
+        "step2": "Toca Mostra'n més (o desplaça't cap avall) i toca Afegeix a la pantalla d'inici.",
+        "step3": "Si apareix Obre com a aplicació web, deixa-ho activat i toca Afegeix."
+      },
+      "openInSafari": "Obre primer aquesta pàgina al Safari (copia l'enllaç i enganxa'l al Safari)."
     },
     "firefox": {
       "title": "Instal·la Spliit Cloud",
@@ -3139,6 +3146,25 @@
       "description": "Afegeix Spliit Cloud al Dock per accedir-hi amb un sol clic.",
       "step1": "A Safari, obre el menú Fitxer",
       "step2": "Tria Afegeix al Dock i fes clic a Afegeix"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Obre el menú del navegador (⋮) i toca Instal·la l'aplicació (o Afegeix a la pantalla d'inici)."
+      },
+      "edge": {
+        "step1": "Obre el menú ⋮ i toca Afegeix al telèfon (o Afegeix a la pantalla d'inici)."
+      },
+      "openInBrowser": "Obre primer aquesta pàgina al Chrome o al teu navegador (fes servir el menú del navegador).",
+      "opera": {
+        "step1": "Obre el menú de l'Opera i toca Afegeix a la pantalla d'inici."
+      },
+      "samsung": {
+        "step1": "Toca la icona d'instal·lació a la barra d'adreces o obre ☰ → Afegeix la pàgina a → Pantalla d'inici.",
+        "step2": "Confirma Instal·la o Afegeix."
+      },
+      "vivaldi": {
+        "step1": "Obre el menú del Vivaldi i toca Afegeix la pàgina a → Pantalla d'inici."
+      }
     }
   },
   "EmptyState": {

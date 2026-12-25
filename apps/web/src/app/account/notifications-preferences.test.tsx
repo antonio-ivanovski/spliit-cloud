@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   useCurrentAccount: vi.fn(),
   usePushNotifications: vi.fn(),
   enablePush: vi.fn(),
+  requestManualInstallOpen: vi.fn(),
   toast: vi.fn(),
   emailDeliveryEnabled: true as boolean | null,
 }))
@@ -41,6 +42,10 @@ vi.mock('@/lib/use-current-account', () => ({
 
 vi.mock('@/lib/use-push-notifications', () => ({
   usePushNotifications: mocks.usePushNotifications,
+}))
+
+vi.mock('@/lib/use-install-prompt', () => ({
+  requestManualInstallOpen: mocks.requestManualInstallOpen,
 }))
 
 vi.mock('@/components/ui/use-toast', () => ({
@@ -204,6 +209,30 @@ describe('NotificationsPreferences', () => {
       'href',
       '/account/settings#account-settings-email',
     )
+  })
+
+  it('opens the install guide when iOS push needs a Home Screen app', async () => {
+    mocks.usePushNotifications.mockReturnValue({
+      supported: true,
+      configured: true,
+      iosHomeScreenRequired: true,
+      permission: 'default',
+      enabled: false,
+      isLoading: false,
+      isUpdating: false,
+      enable: mocks.enablePush,
+      disable: vi.fn(),
+    })
+    const user = userEvent.setup()
+    render(<NotificationsPreferences />)
+
+    expect(
+      screen.getByText(
+        /add Spliit Cloud to your Home Screen before enabling push/i,
+      ),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Show install steps' }))
+    expect(mocks.requestManualInstallOpen).toHaveBeenCalledTimes(1)
   })
 
   it('enrolls the current device before selecting Push and saves one row', async () => {

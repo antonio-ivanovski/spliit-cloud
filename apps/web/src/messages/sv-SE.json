@@ -147,7 +147,8 @@
       "masterDescription": "Stäng av för att tysta alla e-post- och push-aviseringar. Dina val per kategori behålls.",
       "emailAddToEnable": "Lägg till en verifierad e-postadress för att ta emot aviseringar i inkorgen.",
       "emailAddLink": "Lägg till e-post",
-      "emailDeliveryDisabled": "E-postutskick är avstängt. Dina e-postval sparas men skickas inte förrän e-post har konfigurerats."
+      "emailDeliveryDisabled": "E-postutskick är avstängt. Dina e-postval sparas men skickas inte förrän e-post har konfigurerats.",
+      "showInstallSteps": "Visa installationssteg"
     },
     "title": "Kontoinställningar",
     "profile": {
@@ -2942,13 +2943,38 @@
       "description": "Lägg till Spliit Cloud på din startskärm för åtkomst med ett tryck. Dina grupper laddas ner för offline läsning när du har loggat in.",
       "step1": "Tryck på Dela-knappen",
       "step2": "Scrolla ner och tryck på Lägg till på startskärmen",
-      "step3": "Tryck på Lägg till i det övre högra hörnet"
+      "step3": "Tryck på Lägg till i det övre högra hörnet",
+      "modern": {
+        "step1": "Tryck på Dela. Om du inte ser det, öppna sidmenyn bredvid adressfältet och tryck på Dela.",
+        "step2": "Tryck på Visa mer (eller scrolla ner) och tryck sedan på Lägg till på startskärmen.",
+        "step3": "Om Öppna som webbapp visas, låt det vara påslaget och tryck sedan på Lägg till."
+      },
+      "openInSafari": "Öppna den här sidan i Safari först (kopiera länken och klistra in den i Safari)."
     },
     "safari": {
       "title": "Installera Spliit Cloud",
       "description": "Lägg till Spliit Cloud i Dock för åtkomst med ett klick.",
       "step1": "Öppna Arkiv-menyn i Safari",
       "step2": "Välj Lägg till i Dock och klicka på Lägg till"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Öppna webbläsarmenyn (⋮) och tryck på Installera appen (eller Lägg till på startskärmen)."
+      },
+      "edge": {
+        "step1": "Öppna ⋮-menyn och tryck sedan på Lägg till i telefonen (eller Lägg till på startskärmen)."
+      },
+      "openInBrowser": "Öppna den här sidan i Chrome eller din webbläsare först (använd webbläsarmenyn).",
+      "opera": {
+        "step1": "Öppna Opera-menyn och tryck på Lägg till på startskärmen."
+      },
+      "samsung": {
+        "step1": "Tryck på installationsikonen i adressfältet eller öppna ☰ → Lägg till sida → Startskärm.",
+        "step2": "Bekräfta Installera eller Lägg till."
+      },
+      "vivaldi": {
+        "step1": "Öppna Vivaldi-menyn och tryck sedan på Lägg till sida → Startskärm."
+      }
     }
   },
   "Members": {

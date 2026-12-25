@@ -4,15 +4,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { markInstallEligible } from './install-eligibility'
 import {
+  INSTALL_PROMPT_TIMING,
+  isPromotionBlockedByWork,
+  shouldDeferPromotionForActivity,
+} from './install-policy'
+import {
   makePwaInstallService,
   type PwaInstallService,
 } from './services/pwa-install'
 import {
-  detectBrowserSupport,
-  INSTALL_PROMPT_TIMING,
-  isPromotionBlockedByWork,
   requestManualInstallOpen,
-  shouldDeferPromotionForActivity,
   useInstallPrompt,
 } from './use-install-prompt'
 
@@ -89,15 +90,14 @@ describe('install prompt policy', () => {
     }
   }
 
-  it('detects desktop Safari Add to Dock support', () => {
-    const SAFARI_DESKTOP_UA =
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15'
-    expect(detectBrowserSupport(SAFARI_DESKTOP_UA, 0)).toBe(
-      'safari-desktop-instructions',
-    )
-    expect(detectBrowserSupport(CHROME_UA, 0)).toBe('native-install')
-    expect(detectBrowserSupport(FIREFOX_DESKTOP_UA, 0)).toBe('unsupported')
-    expect(detectBrowserSupport('', 0)).toBe('unsupported')
+  it('exposes the detected guide and captured prompt state', async () => {
+    const { hook, target } = await renderWithService()
+    expect(hook.result.current.guide?.id).toBe('android-chrome')
+    expect(hook.result.current.promptCaptured).toBe(false)
+    act(() => {
+      target.dispatchEvent(fakePromptEvent())
+    })
+    expect(hook.result.current.promptCaptured).toBe(true)
   })
 
   it('gates auto-promotion on fresh-auth eligibility', async () => {
@@ -159,7 +159,8 @@ describe('install prompt policy', () => {
     const { result } = renderHook(() => useInstallPrompt())
     expect(result.current.readyToShow).toBe(false)
     expect(result.current.isOpen).toBe(false)
-    expect(result.current.browserSupport).toBe('unsupported')
+    expect(result.current.guide).toBeNull()
+    expect(result.current.promptCaptured).toBe(false)
   })
 
   it('exposes quiet-period and cooldown constants', () => {

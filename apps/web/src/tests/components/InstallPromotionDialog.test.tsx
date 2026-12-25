@@ -27,10 +27,30 @@ const CHROME_ANDROID_UA =
   'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36'
 const IOS_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+const IOS_26_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'
+const IOS_27_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1'
+const IPAD_26_DESKTOP_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15'
+const IOS_CHROME_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0.6723.90 Mobile/15E148 Safari/604.1'
+const IOS_INSTAGRAM_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 292.0.0.22.99'
 const FIREFOX_ANDROID_UA =
   'Mozilla/5.0 (Android 14; Mobile; rv:121.0) Gecko/121.0 Firefox/121.0'
 const FIREFOX_DESKTOP_UA =
   'Mozilla/5.0 (X11; Linux x86_64; rv:121.0) Gecko/20100101 Firefox/121.0'
+const ANDROID_SAMSUNG_UA =
+  'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0.0.0 Mobile Safari/537.36'
+const ANDROID_EDGE_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 EdgA/120.0.0.0'
+const ANDROID_OPERA_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 OPR/80.0.0.0'
+const ANDROID_VIVALDI_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 Vivaldi/6.8'
+const ANDROID_WEBVIEW_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A.240805.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Mobile Safari/537.36'
 
 const AUTO_OPEN_TIMEOUT_MS = 15_000
 
@@ -80,9 +100,10 @@ function mockMatchMedia(installed: boolean) {
 
 function fireBeforeInstallPrompt(
   outcome: 'accepted' | 'dismissed' = 'accepted',
+  prompt: () => Promise<void> = vi.fn().mockResolvedValue(undefined),
 ) {
   const event = new Event('beforeinstallprompt') as FakeInstallPromptEvent
-  event.prompt = vi.fn().mockResolvedValue(undefined)
+  event.prompt = prompt
   event.userChoice = Promise.resolve({ outcome })
   act(() => {
     window.dispatchEvent(event)
@@ -114,6 +135,13 @@ describe('InstallPromotionDialog', () => {
     await Effect.runPromise(resolved.start)
     const rendered = render(<InstallPromotionDialog service={resolved} />)
     return { service: resolved, ...rendered }
+  }
+
+  async function openManually() {
+    await act(async () => {
+      requestManualInstallOpen()
+    })
+    return screen.findByTestId('install-promotion-dialog')
   }
 
   beforeEach(() => {
@@ -209,6 +237,46 @@ describe('InstallPromotionDialog', () => {
     expect(dialog.textContent).toMatch(/add to home screen/i)
   })
 
+  it.each([
+    ['iPhone iOS 26', IOS_26_UA, 0],
+    ['iPhone iOS 27', IOS_27_UA, 0],
+    ['iPadOS 26 desktop UA', IPAD_26_DESKTOP_UA, 5],
+  ])(
+    'shows the page-menu, View More and Open as Web App steps for %s',
+    async (_label, userAgent, touchPoints) => {
+      setUserAgent(userAgent)
+      setMaxTouchPoints(touchPoints)
+      await renderDialog()
+      const dialog = await screen.findByTestId(
+        'install-promotion-dialog',
+        {},
+        { timeout: AUTO_OPEN_TIMEOUT_MS },
+      )
+      expect(dialog.textContent).toMatch(/page menu/i)
+      expect(dialog.textContent).toMatch(/view more/i)
+      expect(dialog.textContent).toMatch(/open as web app/i)
+      expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+    },
+  )
+
+  it('guides third-party and in-app iOS browsers through Safari', async () => {
+    setUserAgent(IOS_CHROME_UA)
+    await renderDialog()
+    const chromeDialog = await openManually()
+    expect(chromeDialog.textContent).toMatch(/open this page in safari/i)
+    expect(chromeDialog.textContent).toMatch(/page menu/i)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+  })
+
+  it('guides iOS in-app browsers to Safari without assuming a Share button', async () => {
+    setUserAgent(IOS_INSTAGRAM_UA)
+    await renderDialog()
+    const dialog = await openManually()
+    expect(dialog.textContent).toMatch(/open this page in safari/i)
+    expect(dialog.textContent).toMatch(/add to home screen/i)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+  })
+
   it('shows the Firefox Android menu-based instructions', async () => {
     setUserAgent(FIREFOX_ANDROID_UA)
     await renderDialog()
@@ -223,6 +291,71 @@ describe('InstallPromotionDialog', () => {
     // Source text mentions the menu and Install.
     expect(dialog.textContent).toMatch(/menu/i)
     expect(dialog.textContent).toMatch(/install/i)
+  })
+
+  it('shows Samsung Internet manual steps even if a prompt is captured', async () => {
+    setUserAgent(ANDROID_SAMSUNG_UA)
+    await renderDialog()
+    fireBeforeInstallPrompt()
+    const dialog = await screen.findByTestId(
+      'install-promotion-dialog',
+      {},
+      { timeout: AUTO_OPEN_TIMEOUT_MS },
+    )
+    expect(dialog.textContent).toMatch(/add page to/i)
+    expect(dialog.textContent).toMatch(/home screen/i)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+  })
+
+  it.each([
+    ['Edge Android', ANDROID_EDGE_UA, /add to phone/i],
+    ['Opera Android', ANDROID_OPERA_UA, /opera menu/i],
+    ['Vivaldi Android', ANDROID_VIVALDI_UA, /vivaldi menu/i],
+  ])('shows %s manual instructions', async (_label, userAgent, pattern) => {
+    setUserAgent(userAgent)
+    await renderDialog()
+    const dialog = await openManually()
+    expect(dialog.textContent).toMatch(pattern)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+  })
+
+  it('shows manual Chrome steps instead of a dead Install button without a prompt', async () => {
+    await renderDialog()
+    const dialog = await openManually()
+    expect(dialog.textContent).toMatch(/install app/i)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
+  })
+
+  it('falls back to manual steps when the native prompt is unavailable', async () => {
+    const user = userEvent.setup()
+    await renderDialog()
+    fireBeforeInstallPrompt(
+      'accepted',
+      vi.fn().mockRejectedValue(new Error('detached')),
+    )
+    await openManually()
+    const installButton = await screen.findByTestId('install-promotion-install')
+    expect(installButton).toBeInTheDocument()
+
+    await user.click(installButton)
+
+    await waitFor(() => {
+      expect(
+        screen.queryByTestId('install-promotion-install'),
+      ).not.toBeInTheDocument()
+    })
+    const dialog = screen.getByTestId('install-promotion-dialog')
+    expect(dialog).toBeInTheDocument()
+    expect(dialog.textContent).toMatch(/install app/i)
+  })
+
+  it('tells in-app Android browser users to open Chrome first', async () => {
+    setUserAgent(ANDROID_WEBVIEW_UA)
+    await renderDialog()
+    const dialog = await openManually()
+    expect(dialog.textContent).toMatch(/open this page in chrome/i)
+    expect(dialog.textContent).toMatch(/install app/i)
+    expect(screen.queryByTestId('install-promotion-install')).toBeNull()
   })
 
   // ── Install action ────────────────────────────────────────────────────

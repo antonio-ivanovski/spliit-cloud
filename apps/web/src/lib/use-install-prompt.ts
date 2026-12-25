@@ -1,7 +1,7 @@
 import { Effect } from 'effect'
 import { useCallback, useEffect } from 'react'
 
-import { hasPwaUpdateBlockers } from '@/lib/pwa-update-blockers'
+import type { InstallGuide } from '@/lib/install-guidance'
 import {
   selectInstallReady,
   type PwaInstallService,
@@ -12,33 +12,6 @@ import {
   createSnapshotBridge,
   useServiceSnapshot,
 } from '@/lib/services/snapshot'
-
-/**
- * `BeforeInstallPromptEvent` is not yet in lib.dom typings — Chrome / Edge /
- * Samsung / Brave / Arc expose it on `window` and stash a deferred prompt on
- * the event so the page can decide when to surface the install UI.
- */
-export interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
-}
-
-export type BrowserSupport =
-  | 'native-install'
-  | 'ios-instructions'
-  | 'firefox-android-instructions'
-  | 'safari-desktop-instructions'
-  | 'unsupported'
-
-export type InstallStatus =
-  | 'install' // ready to be promoted
-  | 'remind-later' // localStorage remind-later timer active
-  | 'dismissed' // user picked "don't show again"
-  | 'installed' // launched inside the installed app window
-  | 'unsupported' // no install path for this browser
-
-const REMIND_DELAY_MS = 7 * 24 * 60 * 60 * 1000 // 7 days
-const AUTO_OPEN_QUIET_MS = 10_000
 
 // Manual helper requests: the app menu opens the promotion dialog on demand,
 // bypassing auto-promotion cooldowns. The dialog instance subscribes. This is
@@ -65,42 +38,11 @@ export function subscribeManualInstallRequests(
   }
 }
 
-export function detectBrowserSupport(
-  userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent,
-  maxTouchPoints = typeof navigator === 'undefined'
-    ? 0
-    : (navigator.maxTouchPoints ?? 0),
-): BrowserSupport {
-  const ua = userAgent
-
-  // iPadOS 13+ sends desktop Safari UA unless the user requests mobile; the
-  // touch-points heuristic picks up the iPad case.
-  const isIOS =
-    /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && maxTouchPoints > 1)
-  const isAndroid = /Android/.test(ua)
-  // Firefox on desktop never ships a PWA install path; only Firefox on
-  // Android exposes "Install" via the browser menu.
-  const isFirefox = /Firefox/.test(ua) && !/Seamonkey/.test(ua)
-  const isEdge = /Edg/.test(ua)
-  // Chromium-based browsers (Chrome, Brave, Arc, Vivaldi, Samsung) all
-  // fire `beforeinstallprompt` once the manifest and browser installability
-  // criteria are satisfied.
-  const isChromium = /Chrome|Chromium|OPR/.test(ua) && !isFirefox
-  const isDesktopSafari =
-    /Safari/.test(ua) &&
-    !/Chrome|Chromium|OPR|Edg|Firefox/.test(ua) &&
-    !isIOS &&
-    !isAndroid
-
-  if (isIOS) return 'ios-instructions'
-  if (isAndroid && isFirefox) return 'firefox-android-instructions'
-  if (isChromium || isEdge) return 'native-install'
-  if (isDesktopSafari) return 'safari-desktop-instructions'
-  return 'unsupported'
-}
-
 export interface UseInstallPromptResult {
-  browserSupport: BrowserSupport
+  /** Browser/platform-specific install guide, or null when unsupported. */
+  guide: InstallGuide | null
+  /** Whether a `beforeinstallprompt` event is currently available. */
+  promptCaptured: boolean
   /** Whether the dialog currently has anything actionable to show. */
   readyToShow: boolean
   /** False once launched inside the installed app window. */
@@ -130,7 +72,7 @@ export interface UseInstallPromptResult {
 // that render presentation without injecting a service). Never publishes;
 // it only satisfies the subscription hook shape.
 const CLOSED_SNAPSHOT: PwaInstallSnapshot = {
-  browserSupport: 'unsupported',
+  guide: null,
   eligible: false,
   installed: false,
   promptCaptured: false,
@@ -264,7 +206,8 @@ export function useInstallPrompt(
   }, [service, run])
 
   return {
-    browserSupport: snapshot.browserSupport,
+    guide: snapshot.guide,
+    promptCaptured: snapshot.promptCaptured,
     readyToShow,
     installed: snapshot.installed,
     isOpen,
@@ -275,33 +218,5 @@ export function useInstallPrompt(
     remindLater,
     dismiss,
     install,
-  }
-}
-
-/**
- * Idle-gated auto-open delay and cooldown introspection for tests, without
- * importing internal module state.
- */
-export const INSTALL_PROMPT_TIMING = {
-  AUTO_OPEN_QUIET_MS,
-  REMIND_DELAY_MS,
-} as const
-
-/**
- * Whether routine update work must wait: unfinished-work blockers OR the user
- * was recently active. Shared by the promotion auto-open path.
- */
-export function shouldDeferPromotionForActivity(
-  lastActivityAt: number,
-  now: number = Date.now(),
-): boolean {
-  return now - lastActivityAt < AUTO_OPEN_QUIET_MS
-}
-
-export function isPromotionBlockedByWork(): boolean {
-  try {
-    return hasPwaUpdateBlockers()
-  } catch {
-    return false
   }
 }

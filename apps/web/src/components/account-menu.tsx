@@ -66,8 +66,8 @@ export function AccountMenu() {
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState(false)
   const [retryingCleanup, setRetryingCleanup] = useState(false)
-  const { browserSupport, installed, install } = useInstallPrompt()
-  const showInstallItem = browserSupport !== 'unsupported' && !installed
+  const { guide, promptCaptured, installed, install } = useInstallPrompt()
+  const showInstallItem = guide !== null && !installed
 
   function requestInstall() {
     setMenuOpen(false)
@@ -77,7 +77,11 @@ export function AccountMenu() {
     // install() invokes the deferred prompt synchronously in this gesture
     // (activation boundary); the fallback opens our dialog after the async
     // gap, which needs no gesture.
-    if (browserSupport === 'native-install') {
+    if (
+      guide &&
+      guide.canUseNativePrompt &&
+      (promptCaptured || guide.showNativeActionWithoutPrompt)
+    ) {
       void install().then((outcome) => {
         if (outcome === 'unavailable') requestManualInstallOpen()
       })

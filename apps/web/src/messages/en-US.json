@@ -1139,7 +1139,8 @@
       "masterDescription": "Turn off to silence all email and push notifications. Your per-category choices are preserved.",
       "emailAddToEnable": "Add a verified email to receive inbox notifications.",
       "emailAddLink": "Add email",
-      "emailDeliveryDisabled": "Email delivery is turned off. Your email choices are saved but won’t send until email is set up."
+      "emailDeliveryDisabled": "Email delivery is turned off. Your email choices are saved but won’t send until email is set up.",
+      "showInstallSteps": "Show install steps"
     },
     "preferences": {
       "title": "App preferences",
@@ -3277,7 +3278,13 @@
       "description": "Add Spliit Cloud to your home screen for one-tap access. Your groups download for offline reading after you sign in.",
       "step1": "Tap the Share button",
       "step2": "Scroll down and tap Add to Home Screen",
-      "step3": "Tap Add in the top-right corner"
+      "step3": "Tap Add in the top-right corner",
+      "modern": {
+        "step1": "Tap Share. If you don't see it, open the page menu next to the address bar and tap Share.",
+        "step2": "Tap View More (or scroll down), then tap Add to Home Screen.",
+        "step3": "If Open as Web App appears, keep it turned on, then tap Add."
+      },
+      "openInSafari": "Open this page in Safari first (copy the link and paste it into Safari)."
     },
     "firefox": {
       "title": "Install Spliit Cloud",
@@ -3290,6 +3297,25 @@
       "description": "Add Spliit Cloud to your dock for one-click access.",
       "step1": "In Safari, open the File menu",
       "step2": "Choose Add to Dock, then click Add"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Open the browser menu (⋮) and tap Install app (or Add to Home screen)."
+      },
+      "samsung": {
+        "step1": "Tap the install icon in the address bar, or open ☰ → Add page to → Home screen.",
+        "step2": "Confirm Install or Add."
+      },
+      "edge": {
+        "step1": "Open the ⋮ menu, then tap Add to phone (or Add to Home screen)."
+      },
+      "opera": {
+        "step1": "Open the Opera menu and tap Add to Home screen."
+      },
+      "vivaldi": {
+        "step1": "Open the Vivaldi menu, then tap Add page to → Home screen."
+      },
+      "openInBrowser": "Open this page in Chrome or your browser first (use the browser menu)."
     }
   },
   "PushOnboarding": {

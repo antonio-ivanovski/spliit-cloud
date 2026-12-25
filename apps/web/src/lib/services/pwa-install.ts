@@ -5,17 +5,24 @@ import {
   markInstallEligible,
   subscribeInstallEligibility,
 } from '@/lib/install-eligibility'
-import { INSTALLED_DISPLAY_MODES, isLaunchedAsApp } from '@/lib/pwa-app-mode'
+import { detectInstallGuide, type InstallGuide } from '@/lib/install-guidance'
 import {
-  detectBrowserSupport,
   INSTALL_PROMPT_TIMING,
-  isPromotionBlockedByWork,
   shouldDeferPromotionForActivity,
-  type BeforeInstallPromptEvent,
-  type BrowserSupport,
-} from '@/lib/use-install-prompt'
+} from '@/lib/install-policy'
+import { INSTALLED_DISPLAY_MODES, isLaunchedAsApp } from '@/lib/pwa-app-mode'
 
 import { createSnapshotBridge, type SnapshotBridge } from './snapshot'
+
+/**
+ * `BeforeInstallPromptEvent` is not yet in lib.dom typings — Chrome / Edge /
+ * Samsung / Brave / Arc expose it on `window` and stash a deferred prompt on
+ * the event so the page can decide when to surface the install UI.
+ */
+export interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
 
 /**
  * Install lifecycle service (Task 6).
@@ -37,7 +44,7 @@ import { createSnapshotBridge, type SnapshotBridge } from './snapshot'
  *   unfinished-work/onboarding blocker. Installed suppresses one-way; the
  *   permanent dismissal and 7-day cooldown are honored; the manual helper
  *   bypasses cooldowns but never an installed state (and includes Safari
- *   Add-to-Dock instructions via browserSupport).
+ *   Add-to-Dock instructions via the detected install guide).
  * - ACTIVATION BOUNDARY: the service NEVER calls prompt() itself. Components call
  *   takePromptForGesture() and invoke prompt.prompt() DIRECTLY in the gesture
  *   callback, then adopt the userChoice outcome via reportPromptOutcome(). No
@@ -48,7 +55,7 @@ export const INSTALL_DISMISS_KEY = 'spliit-pwa-install-dismissed'
 export const INSTALL_REMIND_KEY = 'spliit-pwa-install-remind-at'
 
 export interface PwaInstallSnapshot {
-  readonly browserSupport: BrowserSupport
+  readonly guide: InstallGuide | null
   readonly eligible: boolean
   readonly installed: boolean
   readonly promptCaptured: boolean
@@ -61,6 +68,8 @@ export interface PwaInstallSnapshot {
 export interface PwaInstallServiceDeps {
   readonly userAgent?: string
   readonly maxTouchPoints?: number
+  readonly uaBrands?: readonly string[]
+  readonly uaPlatform?: string
   readonly now?: () => number
   /** Tab-scoped eligibility store. Defaults to sessionStorage (guarded). */
   readonly sessionStore?: Pick<
@@ -176,23 +185,51 @@ function defaultEventSource(): PwaInstallServiceDeps['eventSource'] {
   }
 }
 
+function defaultUaHints(): {
+  readonly brands: readonly string[]
+  readonly platform?: string
+} {
+  try {
+    if (typeof navigator === 'undefined') return { brands: [] }
+    const data = navigator as Navigator & {
+      userAgentData?: {
+        brands?: readonly { brand?: string }[]
+        platform?: string
+      } | null
+    }
+    const brands = Array.isArray(data.userAgentData?.brands)
+      ? data.userAgentData.brands
+          .map((brand) => brand.brand ?? '')
+          .filter((brand) => brand.length > 0)
+      : []
+    const platform = data.userAgentData?.platform
+    return {
+      brands,
+      platform: typeof platform === 'string' ? platform : undefined,
+    }
+  } catch {
+    return { brands: [] }
+  }
+}
+
 /**
  * Pure auto-promotion readiness. Manual opens bypass it (openManual sets isOpen
- * directly without touching dismissed/cooldown flags).
+ * directly without touching dismissed/cooldown flags). Native-first guides wait
+ * for a captured prompt so already-installed users browsing in a tab are not
+ * prompted; manual-first guides keep the promotion available without one.
  */
 export function selectInstallReady(
   snapshot: PwaInstallSnapshot,
   nowMs: number,
 ): boolean {
-  if (snapshot.browserSupport === 'unsupported') return false
+  const guide = snapshot.guide
+  if (!guide) return false
   if (snapshot.installed) return false
   if (snapshot.dismissed) return false
   if (snapshot.remindAt !== null && nowMs < snapshot.remindAt) return false
   if (!snapshot.eligible) return false
-  if (
-    snapshot.browserSupport === 'native-install' &&
-    !snapshot.promptCaptured
-  ) {
+  if (!guide.autoPromote) return false
+  if (!guide.autoOpenWithoutPrompt && !snapshot.promptCaptured) {
     return false
   }
   return true
@@ -241,12 +278,17 @@ export function makePwaInstallService(
   let stopEligibility: (() => void) | null = null
   let stopDisplayMode: (() => void) | null = null
 
-  const support = detectBrowserSupport(
-    deps?.userAgent ??
+  const uaHints = defaultUaHints()
+  const guide = detectInstallGuide({
+    userAgent:
+      deps?.userAgent ??
       (typeof navigator === 'undefined' ? '' : navigator.userAgent),
-    deps?.maxTouchPoints ??
+    maxTouchPoints:
+      deps?.maxTouchPoints ??
       (typeof navigator === 'undefined' ? 0 : (navigator.maxTouchPoints ?? 0)),
-  )
+    uaBrands: deps?.uaBrands ?? uaHints.brands,
+    uaPlatform: deps?.uaPlatform ?? uaHints.platform,
+  })
 
   // Without a tab-scoped store (SSR) nothing can be eligible: eligibility
   // is only ever granted by an explicit auth success in this tab.
@@ -254,7 +296,7 @@ export function makePwaInstallService(
     sessionStore ? isInstallEligible(sessionStore) : false
 
   const bridge = createSnapshotBridge<PwaInstallSnapshot>({
-    browserSupport: support,
+    guide,
     eligible: readEligible(),
     installed: readInstalled(),
     promptCaptured: false,
@@ -391,7 +433,13 @@ export function makePwaInstallService(
         prompt = null
         if (outcome === 'accepted') {
           const current = bridge.getSnapshot()
-          bridge.publish({ ...current, installed: true, promptCaptured: false })
+          bridge.publish({
+            ...current,
+            installed: true,
+            promptCaptured: false,
+            isOpen: false,
+            manualOpen: false,
+          })
           return
         }
         // A native dismissal cools down like "Not now" (7-day timer).
@@ -418,7 +466,7 @@ export function makePwaInstallService(
     }),
     openManual: Effect.sync(() => {
       const current = bridge.getSnapshot()
-      if (current.browserSupport === 'unsupported' || current.installed) return
+      if (!current.guide || current.installed) return
       bridge.publish({ ...current, manualOpen: true, isOpen: true })
     }),
     close: Effect.sync(() => {
@@ -469,5 +517,3 @@ export function makePwaInstallServiceLive(
     ),
   )
 }
-
-export { isPromotionBlockedByWork }

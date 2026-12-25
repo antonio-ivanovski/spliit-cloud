@@ -2688,7 +2688,8 @@
       "masterDescription": "Vypnutím ztlumíte e-mailová i push oznámení. Vaše volby podle kategorií zůstanou zachovány.",
       "emailAddToEnable": "Přidejte ověřený e-mail, abyste dostávali oznámení do schránky.",
       "emailAddLink": "Přidat e-mail",
-      "emailDeliveryDisabled": "Doručování e-mailů je vypnuté. Vaše volby e-mailů se ukládají, ale nebudou se odesílat, dokud nebude e-mail nastaven."
+      "emailDeliveryDisabled": "Doručování e-mailů je vypnuté. Vaše volby e-mailů se ukládají, ale nebudou se odesílat, dokud nebude e-mail nastaven.",
+      "showInstallSteps": "Zobrazit postup instalace"
     },
     "preferences": {
       "title": "Předvolby aplikace",
@@ -3139,7 +3140,13 @@
       "description": "Přidejte si Spliit Cloud na domovskou obrazovku pro přístup jedním klepnutím. Vaše skupiny se po přihlášení stáhnou pro offline čtení.",
       "step1": "Klepněte na tlačítko Sdílet",
       "step2": "Přejděte dolů a klepněte na Přidat na plochu",
-      "step3": "Klepněte na Přidat v pravém horním rohu"
+      "step3": "Klepněte na Přidat v pravém horním rohu",
+      "modern": {
+        "step1": "Klepněte na Sdílet. Pokud ho nevidíte, otevřete nabídku stránky vedle adresního řádku a klepněte na Sdílet.",
+        "step2": "Klepněte na Zobrazit více (nebo přejděte dolů) a poté klepněte na Přidat na plochu.",
+        "step3": "Pokud se zobrazí Otevřít jako webovou aplikaci, nechte přepínač zapnutý, a poté klepněte na Přidat."
+      },
+      "openInSafari": "Nejprve tuto stránku otevřete v Safari (zkopírujte odkaz a vložte ho do Safari)."
     },
     "firefox": {
       "title": "Nainstalovat Spliit Cloud",
@@ -3152,6 +3159,25 @@
       "description": "Přidejte si Spliit Cloud do docku pro přístup jedním kliknutím.",
       "step1": "V Safari otevřete nabídku Soubor",
       "step2": "Zvolte Přidat do Docku a klikněte na Přidat"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Otevřete nabídku prohlížeče (⋮) a klepněte na Nainstalovat aplikaci (nebo Přidat na plochu)."
+      },
+      "edge": {
+        "step1": "Otevřete nabídku ⋮ a klepněte na Přidat do telefonu (nebo Přidat na plochu)."
+      },
+      "openInBrowser": "Nejprve tuto stránku otevřete v Chromu nebo ve svém prohlížeči (použijte nabídku prohlížeče).",
+      "opera": {
+        "step1": "Otevřete nabídku Opery a klepněte na Přidat na plochu."
+      },
+      "samsung": {
+        "step1": "Klepněte na ikonu instalace v adresním řádku, nebo otevřete ☰ → Přidat stránku do → Domovská obrazovka.",
+        "step2": "Potvrďte Instalovat nebo Přidat."
+      },
+      "vivaldi": {
+        "step1": "Otevřete nabídku Vivaldi a klepněte na Přidat stránku do → Domovská obrazovka."
+      }
     }
   },
   "EmptyState": {

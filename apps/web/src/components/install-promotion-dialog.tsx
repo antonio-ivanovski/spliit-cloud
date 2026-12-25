@@ -14,26 +14,18 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from '@/components/ui/responsive-dialog'
+import type { InstallGuideId } from '@/lib/install-guidance'
 import {
   INSTALL_PROMPT_TIMING,
   isPromotionBlockedByWork,
-  useInstallPrompt,
-} from '@/lib/use-install-prompt'
+} from '@/lib/install-policy'
+import { useInstallPrompt } from '@/lib/use-install-prompt'
 
 /**
  * Auto-opening promotion dialog that nudges the user to install Spliit Cloud as
- * a PWA. Replaces the previous toolbar icon button so the affordance is visible
- * on every browser that supports installation, not just Chromium (which alone
- * fires `beforeinstallprompt`).
- *
- * Browser-adaptive content: - Chrome / Edge / Brave / Samsung / Arc (Chromium,
- * native install): primary "Install" button that triggers
- * `deferredPrompt.prompt()`. - iOS Safari (and every WebKit-based iOS browser):
- * inline 3-step Share → Add to Home Screen instructions; no install button
- * (programmatic install is not possible on iOS). - Firefox on Android: inline
- * 2-step menu (⋮) → Install instructions; no install button (Firefox does not
- * expose `beforeinstallprompt`). - Other browsers (Firefox desktop, Safari
- * desktop, etc.): renders nothing.
+ * a PWA. Browser-adaptive content comes from the pure install guide, while a
+ * live `beforeinstallprompt` capture upgrades eligible guides to a native
+ * Install button.
  *
  * Persistence via localStorage: - "Not now" sets a 7-day cooldown. - "Don't ask
  * again" sets a permanent dismissal flag (auto-opened prompts only; explicit
@@ -52,7 +44,8 @@ export function InstallPromotionDialog(props?: {
 }) {
   const { t } = useTranslation()
   const {
-    browserSupport,
+    guide,
+    promptCaptured,
     readyToShow,
     isOpen,
     manualOpen,
@@ -136,7 +129,15 @@ export function InstallPromotionDialog(props?: {
     timeZoneCheck.promptActive,
   ])
 
-  if (browserSupport === 'unsupported') return null
+  if (!guide) return null
+
+  const content = GUIDE_CONTENT[guide.id]
+  const showNativeAction =
+    guide.canUseNativePrompt &&
+    (promptCaptured || guide.showNativeActionWithoutPrompt)
+  const showSteps =
+    content.steps.length > 0 && !(guide.canUseNativePrompt && promptCaptured)
+  const showBody = Boolean(content.preambleKey) || showSteps
 
   return (
     <ResponsiveDialog
@@ -156,12 +157,38 @@ export function InstallPromotionDialog(props?: {
         // broken on a promo dialog and Enter would fire the native prompt.
         initialFocus={() => null}
       >
-        {browserSupport === 'native-install' && <ChromeHeader />}
-        {browserSupport === 'ios-instructions' && <IosContent />}
-        {browserSupport === 'firefox-android-instructions' && (
-          <FirefoxContent />
-        )}
-        {browserSupport === 'safari-desktop-instructions' && <SafariContent />}
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{t(content.titleKey)}</ResponsiveDialogTitle>
+          <ResponsiveDialogDescription>
+            {t(content.descriptionKey)}
+          </ResponsiveDialogDescription>
+        </ResponsiveDialogHeader>
+
+        {showBody ? (
+          <ResponsiveDialogBody className="flex flex-col gap-3">
+            {content.preambleKey ? (
+              <p
+                className="rounded-lg border bg-muted/30 px-3 py-2 text-sm text-muted-foreground"
+                data-testid="install-promotion-preamble"
+              >
+                {t(content.preambleKey)}
+              </p>
+            ) : null}
+            {showSteps ? (
+              <ol className="flex flex-col gap-3 text-sm">
+                {content.steps.map((step, index) => (
+                  <InstallStep
+                    key={step.key}
+                    n={index + 1}
+                    icon={<StepIcon name={step.icon} />}
+                  >
+                    {t(step.key)}
+                  </InstallStep>
+                ))}
+              </ol>
+            ) : null}
+          </ResponsiveDialogBody>
+        ) : null}
 
         <ResponsiveDialogFooter className="flex-col-reverse gap-2 sm:flex-row sm:items-center">
           {!manualOpen && (
@@ -186,7 +213,7 @@ export function InstallPromotionDialog(props?: {
           >
             {t('InstallPromotion.remindLater')}
           </Button>
-          {browserSupport === 'native-install' && (
+          {showNativeAction ? (
             <Button
               type="button"
               onClick={() => {
@@ -200,106 +227,211 @@ export function InstallPromotionDialog(props?: {
             >
               {t('InstallPromotion.install')}
             </Button>
-          )}
+          ) : null}
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
 }
 
-function ChromeHeader() {
-  const { t } = useTranslation()
-  return (
-    <ResponsiveDialogHeader>
-      <ResponsiveDialogTitle>
-        {t('InstallPromotion.chrome.title')}
-      </ResponsiveDialogTitle>
-      <ResponsiveDialogDescription>
-        {t('InstallPromotion.chrome.description')}
-      </ResponsiveDialogDescription>
-    </ResponsiveDialogHeader>
-  )
+type StepIconName = 'share' | 'smartphone' | 'menu' | 'dock'
+type GuideMessageKey =
+  | 'InstallPromotion.ios.title'
+  | 'InstallPromotion.ios.description'
+  | 'InstallPromotion.ios.step1'
+  | 'InstallPromotion.ios.step2'
+  | 'InstallPromotion.ios.step3'
+  | 'InstallPromotion.ios.modern.step1'
+  | 'InstallPromotion.ios.modern.step2'
+  | 'InstallPromotion.ios.modern.step3'
+  | 'InstallPromotion.ios.openInSafari'
+  | 'InstallPromotion.chrome.title'
+  | 'InstallPromotion.chrome.description'
+  | 'InstallPromotion.firefox.title'
+  | 'InstallPromotion.firefox.description'
+  | 'InstallPromotion.firefox.step1'
+  | 'InstallPromotion.firefox.step2'
+  | 'InstallPromotion.safari.title'
+  | 'InstallPromotion.safari.description'
+  | 'InstallPromotion.safari.step1'
+  | 'InstallPromotion.safari.step2'
+  | 'InstallPromotion.android.chrome.step1'
+  | 'InstallPromotion.android.samsung.step1'
+  | 'InstallPromotion.android.samsung.step2'
+  | 'InstallPromotion.android.edge.step1'
+  | 'InstallPromotion.android.opera.step1'
+  | 'InstallPromotion.android.vivaldi.step1'
+  | 'InstallPromotion.android.openInBrowser'
+
+interface GuideStep {
+  readonly key: GuideMessageKey
+  readonly icon?: StepIconName
 }
 
-function IosContent() {
-  const { t } = useTranslation()
-  return (
-    <>
-      <ResponsiveDialogHeader>
-        <ResponsiveDialogTitle>
-          {t('InstallPromotion.ios.title')}
-        </ResponsiveDialogTitle>
-        <ResponsiveDialogDescription>
-          {t('InstallPromotion.ios.description')}
-        </ResponsiveDialogDescription>
-      </ResponsiveDialogHeader>
-      <ResponsiveDialogBody>
-        <ol className="flex flex-col gap-3 text-sm">
-          <InstallStep n={1} icon={<Share className="h-4 w-4 text-primary" />}>
-            {t('InstallPromotion.ios.step1')}
-          </InstallStep>
-          <InstallStep
-            n={2}
-            icon={<Smartphone className="h-4 w-4 text-primary" />}
-          >
-            {t('InstallPromotion.ios.step2')}
-          </InstallStep>
-          <InstallStep n={3}>{t('InstallPromotion.ios.step3')}</InstallStep>
-        </ol>
-      </ResponsiveDialogBody>
-    </>
-  )
+interface GuideContent {
+  readonly titleKey: GuideMessageKey
+  readonly descriptionKey: GuideMessageKey
+  readonly preambleKey?: GuideMessageKey
+  readonly steps: readonly GuideStep[]
 }
 
-function FirefoxContent() {
-  const { t } = useTranslation()
-  return (
-    <>
-      <ResponsiveDialogHeader>
-        <ResponsiveDialogTitle>
-          {t('InstallPromotion.firefox.title')}
-        </ResponsiveDialogTitle>
-        <ResponsiveDialogDescription>
-          {t('InstallPromotion.firefox.description')}
-        </ResponsiveDialogDescription>
-      </ResponsiveDialogHeader>
-      <ResponsiveDialogBody>
-        <ol className="flex flex-col gap-3 text-sm">
-          <InstallStep n={1} icon={<Menu className="h-4 w-4 text-primary" />}>
-            {t('InstallPromotion.firefox.step1')}
-          </InstallStep>
-          <InstallStep n={2}>{t('InstallPromotion.firefox.step2')}</InstallStep>
-        </ol>
-      </ResponsiveDialogBody>
-    </>
-  )
+const IOS_TITLE = 'InstallPromotion.ios.title'
+const IOS_DESCRIPTION = 'InstallPromotion.ios.description'
+const CHROME_TITLE = 'InstallPromotion.chrome.title'
+const CHROME_DESCRIPTION = 'InstallPromotion.chrome.description'
+const FIREFOX_TITLE = 'InstallPromotion.firefox.title'
+const FIREFOX_DESCRIPTION = 'InstallPromotion.firefox.description'
+const SAFARI_TITLE = 'InstallPromotion.safari.title'
+const SAFARI_DESCRIPTION = 'InstallPromotion.safari.description'
+const TAP_INSTALL = 'InstallPromotion.firefox.step2'
+
+const IOS_CLASSIC_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.ios.step1', icon: 'share' },
+  { key: 'InstallPromotion.ios.step2', icon: 'smartphone' },
+  { key: 'InstallPromotion.ios.step3' },
+]
+
+const IOS_MODERN_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.ios.modern.step1', icon: 'share' },
+  { key: 'InstallPromotion.ios.modern.step2', icon: 'smartphone' },
+  { key: 'InstallPromotion.ios.modern.step3' },
+]
+
+const ANDROID_CHROME_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.android.chrome.step1', icon: 'menu' },
+  { key: TAP_INSTALL },
+]
+
+const ANDROID_SAMSUNG_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.android.samsung.step1', icon: 'menu' },
+  { key: 'InstallPromotion.android.samsung.step2' },
+]
+
+const ANDROID_EDGE_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.android.edge.step1', icon: 'menu' },
+  { key: TAP_INSTALL },
+]
+
+const ANDROID_FIREFOX_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.firefox.step1', icon: 'menu' },
+  { key: TAP_INSTALL },
+]
+
+const ANDROID_OPERA_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.android.opera.step1', icon: 'menu' },
+]
+
+const ANDROID_VIVALDI_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.android.vivaldi.step1', icon: 'menu' },
+]
+
+const SAFARI_DESKTOP_STEPS: readonly GuideStep[] = [
+  { key: 'InstallPromotion.safari.step1', icon: 'dock' },
+  { key: 'InstallPromotion.safari.step2' },
+]
+
+const GUIDE_CONTENT: Record<InstallGuideId, GuideContent> = {
+  'ios-safari-26': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    steps: IOS_MODERN_STEPS,
+  },
+  'ios-safari-classic': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    steps: IOS_CLASSIC_STEPS,
+  },
+  'ios-safari-unknown': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    steps: IOS_MODERN_STEPS,
+  },
+  'ios-open-in-safari-26': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    preambleKey: 'InstallPromotion.ios.openInSafari',
+    steps: IOS_MODERN_STEPS,
+  },
+  'ios-open-in-safari-classic': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    preambleKey: 'InstallPromotion.ios.openInSafari',
+    steps: IOS_CLASSIC_STEPS,
+  },
+  'ios-open-in-safari-unknown': {
+    titleKey: IOS_TITLE,
+    descriptionKey: IOS_DESCRIPTION,
+    preambleKey: 'InstallPromotion.ios.openInSafari',
+    steps: IOS_MODERN_STEPS,
+  },
+  'android-chrome': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_CHROME_STEPS,
+  },
+  'android-samsung': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_SAMSUNG_STEPS,
+  },
+  'android-edge': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_EDGE_STEPS,
+  },
+  'android-firefox': {
+    titleKey: FIREFOX_TITLE,
+    descriptionKey: FIREFOX_DESCRIPTION,
+    steps: ANDROID_FIREFOX_STEPS,
+  },
+  'android-opera': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_OPERA_STEPS,
+  },
+  'android-vivaldi': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_VIVALDI_STEPS,
+  },
+  'android-generic': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: ANDROID_CHROME_STEPS,
+  },
+  'android-open-in-browser': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    preambleKey: 'InstallPromotion.android.openInBrowser',
+    steps: ANDROID_CHROME_STEPS,
+  },
+  'desktop-chromium': {
+    titleKey: CHROME_TITLE,
+    descriptionKey: CHROME_DESCRIPTION,
+    steps: [],
+  },
+  'desktop-safari': {
+    titleKey: SAFARI_TITLE,
+    descriptionKey: SAFARI_DESCRIPTION,
+    steps: SAFARI_DESKTOP_STEPS,
+  },
 }
 
-function SafariContent() {
-  const { t } = useTranslation()
-  return (
-    <>
-      <ResponsiveDialogHeader>
-        <ResponsiveDialogTitle>
-          {t('InstallPromotion.safari.title')}
-        </ResponsiveDialogTitle>
-        <ResponsiveDialogDescription>
-          {t('InstallPromotion.safari.description')}
-        </ResponsiveDialogDescription>
-      </ResponsiveDialogHeader>
-      <ResponsiveDialogBody>
-        <ol className="flex flex-col gap-3 text-sm">
-          <InstallStep
-            n={1}
-            icon={<AppWindowMac className="h-4 w-4 text-primary" />}
-          >
-            {t('InstallPromotion.safari.step1')}
-          </InstallStep>
-          <InstallStep n={2}>{t('InstallPromotion.safari.step2')}</InstallStep>
-        </ol>
-      </ResponsiveDialogBody>
-    </>
-  )
+function StepIcon({ name }: { name?: StepIconName }) {
+  switch (name) {
+    case 'share':
+      return <Share className="h-4 w-4 text-primary" aria-hidden="true" />
+    case 'smartphone':
+      return <Smartphone className="h-4 w-4 text-primary" aria-hidden="true" />
+    case 'menu':
+      return <Menu className="h-4 w-4 text-primary" aria-hidden="true" />
+    case 'dock':
+      return (
+        <AppWindowMac className="h-4 w-4 text-primary" aria-hidden="true" />
+      )
+    default:
+      return null
+  }
 }
 
 function InstallStep({

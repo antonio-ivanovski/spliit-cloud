@@ -1,7 +1,7 @@
 import { Effect } from 'effect'
 import { describe, expect, it } from 'vitest'
 
-import { INSTALL_PROMPT_TIMING } from '@/lib/use-install-prompt'
+import { INSTALL_PROMPT_TIMING } from '@/lib/install-policy'
 
 import { makePwaInstallService, type PromotionGates } from './pwa-install'
 
@@ -15,12 +15,19 @@ import { makePwaInstallService, type PromotionGates } from './pwa-install'
 // a prompt invoked after async scheduling would be rejected by the browser;
 // a cooldown applied to manual opens would strand the menu helper.
 // Browser detection, timing constants, and the thin hook binding stay owned
-// by use-install-prompt.test.tsx; this file owns the Effect service around
-// them (capture, eligibility, gating, suppression, activation boundary).
-// Memory stores are the production constructor parameters.
+// by install-guidance.test.ts / use-install-prompt.test.tsx; this file owns the
+// Effect service around them (capture, eligibility, gating, suppression,
+// activation boundary). Memory stores are the production constructor
+// parameters.
 
 const CHROMIUM_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+const ANDROID_CHROME_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36'
+const IOS_26_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'
+const ANDROID_FACEBOOK_UA =
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/440.0.0.30.106;]'
 
 function memoryStore() {
   const data = new Map<string, string>()
@@ -213,6 +220,44 @@ describe('activation boundary', () => {
     emit('beforeinstallprompt')
     await Effect.runPromise(service.reportPromptOutcome('dismissed'))
     expect(await Effect.runPromise(service.readyToShow)).toBe(false)
+    await Effect.runPromise(service.openManual)
+    expect((await Effect.runPromise(service.snapshot)).isOpen).toBe(true)
+    await Effect.runPromise(service.stop)
+  })
+
+  it('auto-opens Android Chrome with manual steps before a prompt is captured', async () => {
+    const { service } = harness({ userAgent: ANDROID_CHROME_UA })
+    await Effect.runPromise(service.start)
+    await Effect.runPromise(service.markEligible)
+    const snapshot = await Effect.runPromise(service.snapshot)
+    expect(snapshot.guide?.id).toBe('android-chrome')
+    expect(snapshot.promptCaptured).toBe(false)
+    expect(await Effect.runPromise(service.readyToShow)).toBe(true)
+    await Effect.runPromise(service.open)
+    expect((await Effect.runPromise(service.snapshot)).isOpen).toBe(true)
+    await Effect.runPromise(service.stop)
+  })
+
+  it('auto-opens iOS instructions after eligibility without a native prompt', async () => {
+    const { service } = harness({ userAgent: IOS_26_UA, maxTouchPoints: 5 })
+    await Effect.runPromise(service.start)
+    await Effect.runPromise(service.markEligible)
+    const snapshot = await Effect.runPromise(service.snapshot)
+    expect(snapshot.guide?.id).toBe('ios-safari-26')
+    expect(await Effect.runPromise(service.readyToShow)).toBe(true)
+    await Effect.runPromise(service.stop)
+  })
+
+  it('keeps in-app browser guides manual-only', async () => {
+    const { service } = harness({ userAgent: ANDROID_FACEBOOK_UA })
+    await Effect.runPromise(service.start)
+    await Effect.runPromise(service.markEligible)
+    expect((await Effect.runPromise(service.snapshot)).guide?.id).toBe(
+      'android-open-in-browser',
+    )
+    expect(await Effect.runPromise(service.readyToShow)).toBe(false)
+    await Effect.runPromise(service.open)
+    expect((await Effect.runPromise(service.snapshot)).isOpen).toBe(false)
     await Effect.runPromise(service.openManual)
     expect((await Effect.runPromise(service.snapshot)).isOpen).toBe(true)
     await Effect.runPromise(service.stop)

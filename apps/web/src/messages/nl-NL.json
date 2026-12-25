@@ -2700,7 +2700,8 @@
       "masterDescription": "Zet dit uit om alle e-mail- en pushmeldingen te dempen. Je keuzes per categorie blijven bewaard.",
       "emailAddToEnable": "Voeg een geverifieerd e-mailadres toe om meldingen in je inbox te ontvangen.",
       "emailAddLink": "E-mail toevoegen",
-      "emailDeliveryDisabled": "E-mailbezorging is uitgeschakeld. Je e-mailkeuzes worden wel opgeslagen, maar pas verzonden als e-mail is ingesteld."
+      "emailDeliveryDisabled": "E-mailbezorging is uitgeschakeld. Je e-mailkeuzes worden wel opgeslagen, maar pas verzonden als e-mail is ingesteld.",
+      "showInstallSteps": "Installatiestappen tonen"
     },
     "preferences": {
       "title": "Appvoorkeuren",
@@ -3149,7 +3150,13 @@
       "description": "Voeg Spliit Cloud toe aan je startscherm voor snelle toegang met één tik. Je groepen worden gedownload om offline te lezen zodra je bent ingelogd.",
       "step1": "Tik op de Deel-knop",
       "step2": "Scroll naar beneden en tik op Zet op beginscherm",
-      "step3": "Tik rechtsboven op Voeg toe"
+      "step3": "Tik rechtsboven op Voeg toe",
+      "modern": {
+        "step1": "Tik op Deel. Als je het niet ziet, open dan het paginamenu naast de adresbalk en tik op Deel.",
+        "step2": "Tik op Meer weergeven (of scroll naar beneden) en tik dan op Zet op beginscherm.",
+        "step3": "Als Open als web-app verschijnt, laat het dan aan staan en tik op Voeg toe."
+      },
+      "openInSafari": "Open deze pagina eerst in Safari (kopieer de link en plak deze in Safari)."
     },
     "firefox": {
       "title": "Spliit Cloud installeren",
@@ -3162,6 +3169,25 @@
       "description": "Voeg Spliit Cloud toe aan je Dock voor toegang met één klik.",
       "step1": "Open in Safari het menu Archief",
       "step2": "Kies Voeg toe aan Dock en klik op Voeg toe"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Open het browsermenu (⋮) en tik op App installeren (of Toevoegen aan startscherm)."
+      },
+      "edge": {
+        "step1": "Open het ⋮-menu en tik dan op Aan telefoon toevoegen (of Toevoegen aan startscherm)."
+      },
+      "openInBrowser": "Open deze pagina eerst in Chrome of je browser (gebruik het browsermenu).",
+      "opera": {
+        "step1": "Open het Opera-menu en tik op Toevoegen aan startscherm."
+      },
+      "samsung": {
+        "step1": "Tik op het installatiepictogram in de adresbalk of open ☰ → Pagina toevoegen aan → Startscherm.",
+        "step2": "Bevestig Installeren of Toevoegen."
+      },
+      "vivaldi": {
+        "step1": "Open het Vivaldi-menu en tik dan op Pagina toevoegen aan → Startscherm."
+      }
     }
   },
   "EmptyState": {

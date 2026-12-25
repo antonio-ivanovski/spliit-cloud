@@ -2700,7 +2700,8 @@
       "masterDescription": "Deaktivieren, um alle E-Mail- und Push-Benachrichtigungen stummzuschalten. Deine Auswahl pro Kategorie bleibt erhalten.",
       "emailAddToEnable": "Füge eine bestätigte E-Mail hinzu, um Benachrichtigungen im Posteingang zu erhalten.",
       "emailAddLink": "E-Mail hinzufügen",
-      "emailDeliveryDisabled": "Der E-Mail-Versand ist deaktiviert. Deine E-Mail-Auswahl wird gespeichert, aber erst versendet, wenn E-Mail eingerichtet ist."
+      "emailDeliveryDisabled": "Der E-Mail-Versand ist deaktiviert. Deine E-Mail-Auswahl wird gespeichert, aber erst versendet, wenn E-Mail eingerichtet ist.",
+      "showInstallSteps": "Installationsschritte anzeigen"
     },
     "preferences": {
       "title": "App-Einstellungen",
@@ -3149,7 +3150,13 @@
       "description": "Füge Spliit Cloud deinem Startbildschirm hinzu, um es mit einem Tipp zu öffnen. Deine Gruppen werden nach dem Anmelden zum Offline-Lesen heruntergeladen.",
       "step1": "Tippe auf den Teilen-Button",
       "step2": "Scrolle nach unten und tippe auf Zum Home-Bildschirm hinzufügen",
-      "step3": "Tippe oben rechts auf Hinzufügen"
+      "step3": "Tippe oben rechts auf Hinzufügen",
+      "modern": {
+        "step1": "Tippe auf Teilen. Wenn du es nicht siehst, öffne das Seitenmenü neben der Adressleiste und tippe auf Teilen.",
+        "step2": "Tippe auf Mehr anzeigen (oder scrolle nach unten) und dann auf Zum Home-Bildschirm hinzufügen.",
+        "step3": "Wenn Als Web-App öffnen erscheint, lass es eingeschaltet und tippe dann auf Hinzufügen."
+      },
+      "openInSafari": "Öffne diese Seite zuerst in Safari (kopiere den Link und füge ihn in Safari ein)."
     },
     "firefox": {
       "title": "Spliit Cloud installieren",
@@ -3162,6 +3169,25 @@
       "description": "Füge Spliit Cloud deinem Dock hinzu, um es mit einem Klick zu öffnen.",
       "step1": "Öffne in Safari das Menü Ablage",
       "step2": "Wähle Zum Dock hinzufügen und klicke auf Hinzufügen"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Öffne das Browser-Menü (⋮) und tippe auf App installieren (oder Zum Startbildschirm hinzufügen)."
+      },
+      "edge": {
+        "step1": "Öffne das ⋮-Menü und tippe dann auf Zum Telefon hinzufügen (oder Zum Startbildschirm hinzufügen)."
+      },
+      "openInBrowser": "Öffne diese Seite zuerst in Chrome oder deinem Browser (über das Browser-Menü).",
+      "opera": {
+        "step1": "Öffne das Opera-Menü und tippe auf Zum Startbildschirm hinzufügen."
+      },
+      "samsung": {
+        "step1": "Tippe auf das Installationssymbol in der Adressleiste oder öffne ☰ → Seite hinzufügen zu → Startbildschirm.",
+        "step2": "Bestätige Installieren oder Hinzufügen."
+      },
+      "vivaldi": {
+        "step1": "Öffne das Vivaldi-Menü und tippe dann auf Seite hinzufügen zu → Startbildschirm."
+      }
     }
   },
   "EmptyState": {

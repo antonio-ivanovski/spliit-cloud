@@ -2668,7 +2668,8 @@
       "masterDescription": "Poista käytöstä mykistääksesi kaikki sähköposti- ja push-ilmoitukset. Luokkakohtaiset valintasi säilyvät ennallaan.",
       "emailAddToEnable": "Lisää vahvistettu sähköposti vastaanottaaksesi ilmoituksia postilaatikkoosi.",
       "emailAddLink": "Lisää sähköposti",
-      "emailDeliveryDisabled": "Sähköpostin lähetys on poistettu käytöstä. Sähköpostivalintasi tallennetaan, mutta niitä ei lähetetä ennen kuin sähköposti on määritetty."
+      "emailDeliveryDisabled": "Sähköpostin lähetys on poistettu käytöstä. Sähköpostivalintasi tallennetaan, mutta niitä ei lähetetä ennen kuin sähköposti on määritetty.",
+      "showInstallSteps": "Näytä asennusohjeet"
     },
     "preferences": {
       "title": "Sovellusasetukset",
@@ -3109,7 +3110,13 @@
       "description": "Lisää Spliit Cloud aloitusnäytölle, jotta se avautuu yhdellä napautuksella. Ryhmäsi ladataan offline lukemista varten, kun kirjaudut sisään.",
       "step1": "Napauta Jaa-painiketta",
       "step2": "Vieritä alas ja napauta Lisää aloitusnäytölle",
-      "step3": "Napauta oikeasta yläkulmasta Lisää"
+      "step3": "Napauta oikeasta yläkulmasta Lisää",
+      "modern": {
+        "step1": "Napauta Jaa. Jos et näe sitä, avaa osoiterivin vieressä oleva sivun valikko ja napauta Jaa.",
+        "step2": "Napauta Näytä lisää (tai vieritä alas) ja napauta sitten Lisää aloitusnäytölle.",
+        "step3": "Jos Avaa verkkosovelluksena tulee näkyviin, pidä se päällä ja napauta sitten Lisää."
+      },
+      "openInSafari": "Avaa tämä sivu ensin Safarissa (kopioi linkki ja liitä se Safariin)."
     },
     "firefox": {
       "title": "Asenna Spliit Cloud",
@@ -3122,6 +3129,25 @@
       "description": "Lisää Spliit Cloud Dockiin, jotta se avautuu yhdellä klikkauksella.",
       "step1": "Avaa Safarissa Arkisto-valikko",
       "step2": "Valitse Lisää Dockiin ja klikkaa Lisää"
+    },
+    "android": {
+      "chrome": {
+        "step1": "Avaa selainvalikko (⋮) ja napauta Asenna sovellus (tai Lisää aloitusnäytölle)."
+      },
+      "edge": {
+        "step1": "Avaa ⋮-valikko ja napauta sitten Lisää puhelimeen (tai Lisää aloitusnäytölle)."
+      },
+      "openInBrowser": "Avaa tämä sivu ensin Chromessa tai omassa selaimessasi (käytä selainvalikkoa).",
+      "opera": {
+        "step1": "Avaa Opera-valikko ja napauta Lisää aloitusnäytölle."
+      },
+      "samsung": {
+        "step1": "Napauta osoiterivin asennuskuvaketta tai avaa ☰ → Lisää sivu → Aloitusnäyttö.",
+        "step2": "Vahvista Asenna tai Lisää."
+      },
+      "vivaldi": {
+        "step1": "Avaa Vivaldi-valikko ja napauta sitten Lisää sivu → Aloitusnäyttö."
+      }
     }
   },
   "EmptyState": {
