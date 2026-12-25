@@ -243,6 +243,7 @@
     "globalIncludeArchived": "Bao gồm các nhóm đã lưu trữ",
     "globalIncludeArchivedScopeNote": "Chỉ áp dụng khi chưa chọn nhóm nào.",
     "hiddenExpensesShowLess": "Thu gọn",
+    "hiddenExpenses_one": "{count} chi phí ẩn không liên quan đến bạn",
     "hiddenExpenses_other": "{count} chi phí ẩn không liên quan đến bạn"
   },
   "ExpenseCard": {
@@ -2790,6 +2791,7 @@
         "takeOver": "Tiếp quản & hiện mã mới",
         "alreadyActive": "Đã có mã QR đang được chia sẻ cho nhóm này.",
         "activeElsewhere": "Mã nằm trên thiết bị đã bắt đầu chia sẻ — hãy nhờ họ hiển thị mã.",
+        "joined_one": "{count} người đã tham gia",
         "joined_other": "{count} người đã tham gia",
         "retry": "Thử lại"
       },
@@ -3148,6 +3150,7 @@
     "unknownActor": "Ai đó",
     "openExpense": "Mở chi phí",
     "hiddenActivitiesShowLess": "Thu gọn",
+    "hiddenActivities_one": "{count} hoạt động ẩn không liên quan đến bạn",
     "hiddenActivities_other": "{count} hoạt động ẩn không liên quan đến bạn",
     "viewMode": {
       "label": "Chế độ xem hoạt động",
@@ -4562,6 +4565,7 @@
       "clearIssueFilter": "{field} · xóa",
       "close": "Đóng",
       "debitCredit": "Nợ: {debit} / Có: {credit}",
+      "expenseCount_one": "{count} chi phí",
       "expenseCount_other": "{count} chi phí",
       "expensesForSource": "Chi phí cho {sourceName}",
       "extractCurrency": "Trích xuất tiền tệ",
@@ -4663,6 +4667,7 @@
     },
     "wizard": {
       "applyCategoryTitle": "Áp dụng danh mục cho các chi phí khớp",
+      "applyToExpenses_one": "Áp dụng cho {count} chi phí",
       "applyToExpenses_other": "Áp dụng cho {count} chi phí",
       "archivedMessage": "Nhóm này đã được lưu trữ.",
       "backToFile": "Quay lại tệp",
@@ -4730,9 +4735,11 @@
       "importAnotherFile": "Nhập tệp khác",
       "importAnyway": "Vẫn nhập",
       "importBlockersHint": "Nhập mở khi {blockers}.",
+      "importExpenses_one": "Nhập {count} chi phí",
       "importExpenses_other": "Nhập {count} chi phí",
       "importFailed": "Không thể hoàn tất nhập.",
       "importUnavailableTitle": "Nhập không khả dụng",
+      "importedCount_one": "Đã nhập {count} chi phí",
       "importedCount_other": "Đã nhập {count} chi phí",
       "inspectRows": "Kiểm tra các hàng",
       "invalidFileType": "Chọn tệp CSV, TSV hoặc văn bản phân tách.",
@@ -4744,6 +4751,7 @@
       "mappingFailed": "Không thể đánh giá ánh xạ.",
       "mappingPreviewFailed": "Không thể đánh giá bản xem trước ánh xạ.",
       "mappingPreviewRetryHint": "Quay lại bước tệp và thử chuẩn bị ánh xạ lại.",
+      "matchingExpensesNotice_one": "{count} chi phí có tiêu đề khớp hoặc tương tự.",
       "matchingExpensesNotice_other": "{count} chi phí có tiêu đề khớp hoặc tương tự.",
       "noValidExpenses": "Không tạo được chi phí hợp lệ nào. Kiểm tra ánh xạ trường.",
       "notMemberMessage": "Chỉ thành viên đang hoạt động của nhóm mới có thể nhập chi phí.",
