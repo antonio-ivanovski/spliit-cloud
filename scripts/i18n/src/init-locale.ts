@@ -262,7 +262,7 @@ export async function initLocale(
     domainSrc,
     'export const localeLabels',
     opts.code,
-    `'${opts.label.replace(/'/g, "\\'")}'`,
+    JSON.stringify(opts.label),
   )
   if (sparse) {
     domainNext = insertObjectEntry(
@@ -297,7 +297,7 @@ export async function initLocale(
     switcherSrc,
     'export const localeFlags',
     opts.code,
-    `'${opts.flag.replace(/'/g, "\\'")}'`,
+    JSON.stringify(opts.flag),
   )
   await writeFile(switcherPath, switcherNext, 'utf8')
   filesTouched.push(LOCALE_SWITCHER)

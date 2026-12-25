@@ -72,28 +72,42 @@ type LocaleDictionaryModule = { default: unknown }
  * preloaded (fallback + majority locale); Macedonian is not downloaded for an
  * English session.
  */
-const LOCALE_DICTIONARY_LOADERS: Record<
+const LOCALE_DICTIONARY_LOADERS = new Map<
   string,
   () => Promise<LocaleDictionaryModule>
-> = {
-  'fr-FR': () =>
-    import('./dictionaries/fr-FR.json', { with: { type: 'json' } }),
-  'de-DE': () =>
-    import('./dictionaries/de-DE.json', { with: { type: 'json' } }),
-  es: () => import('./dictionaries/es.json', { with: { type: 'json' } }),
-  'it-IT': () =>
-    import('./dictionaries/it-IT.json', { with: { type: 'json' } }),
-  fi: () => import('./dictionaries/fi.json', { with: { type: 'json' } }),
-  pt: () => import('./dictionaries/pt.json', { with: { type: 'json' } }),
-  'pt-BR': () =>
-    import('./dictionaries/pt-BR.json', { with: { type: 'json' } }),
-  'cs-CZ': () =>
-    import('./dictionaries/cs-CZ.json', { with: { type: 'json' } }),
-  'zh-CN': () =>
-    import('./dictionaries/zh-CN.json', { with: { type: 'json' } }),
-  'mk-MK': () =>
-    import('./dictionaries/mk-MK.json', { with: { type: 'json' } }),
-}
+>([
+  [
+    'fr-FR',
+    () => import('./dictionaries/fr-FR.json', { with: { type: 'json' } }),
+  ],
+  [
+    'de-DE',
+    () => import('./dictionaries/de-DE.json', { with: { type: 'json' } }),
+  ],
+  ['es', () => import('./dictionaries/es.json', { with: { type: 'json' } })],
+  [
+    'it-IT',
+    () => import('./dictionaries/it-IT.json', { with: { type: 'json' } }),
+  ],
+  ['fi', () => import('./dictionaries/fi.json', { with: { type: 'json' } })],
+  ['pt', () => import('./dictionaries/pt.json', { with: { type: 'json' } })],
+  [
+    'pt-BR',
+    () => import('./dictionaries/pt-BR.json', { with: { type: 'json' } }),
+  ],
+  [
+    'cs-CZ',
+    () => import('./dictionaries/cs-CZ.json', { with: { type: 'json' } }),
+  ],
+  [
+    'zh-CN',
+    () => import('./dictionaries/zh-CN.json', { with: { type: 'json' } }),
+  ],
+  [
+    'mk-MK',
+    () => import('./dictionaries/mk-MK.json', { with: { type: 'json' } }),
+  ],
+])
 
 const loadedDictionaries = new Map<string, LocaleDictionary>([
   [defaultLocale, ENGLISH_DICTIONARY],
@@ -144,7 +158,7 @@ export async function loadLocaleDictionary(
   const inflight = inflightLoads.get(key)
   if (inflight) return inflight
 
-  const loader = LOCALE_DICTIONARY_LOADERS[key]
+  const loader = LOCALE_DICTIONARY_LOADERS.get(key)
   if (!loader) return undefined
 
   const pending = loader()

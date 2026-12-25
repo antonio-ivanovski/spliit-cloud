@@ -1,6 +1,7 @@
 import {
   getBalances,
   getCurrencyBalanceSummaries,
+  getDirectSettlementsByCurrency,
   getExpenseObligations,
   getPublicBalances,
   getSuggestedSettlements,
@@ -1119,6 +1120,60 @@ describe('getCurrencyBalanceSummaries', () => {
         suggestedSettlements: [{ from: 'p0', to: 'p1', amount: 5000 }],
       },
     ])
+  })
+
+  it('does not pollute built-in objects for prototype-like currency codes', () => {
+    const targets = [
+      Object.prototype,
+      Object,
+      Object.prototype.toString,
+      Object.prototype.valueOf,
+    ]
+    const pollutedKeys = ['p0', 'p1']
+    try {
+      for (const currencyCode of [
+        '__proto__',
+        'constructor',
+        'toString',
+        'valueOf',
+      ]) {
+        const expense = makeExpense({
+          amount: 10000,
+          originalAmount: 10000,
+          originalCurrency: currencyCode,
+          conversionRate: 1,
+          paidByList: defaultPaidByList('p0', 'P0'),
+          paidFor: [{ participant: { id: 'p1', name: 'P1' }, shares: 1 }],
+        })
+
+        const summaries = getCurrencyBalanceSummaries([expense], 'EUR')
+        expect(summaries).toHaveLength(1)
+        expect(summaries[0]!.currencyCode).toBe(currencyCode)
+        expect(summaries[0]!.balances.p0?.paid).toBe(10000)
+        expect(Object.hasOwn(summaries[0]!.balances, 'p1')).toBe(true)
+        expect(summaries[0]!.suggestedSettlements).toEqual([
+          { from: 'p1', to: 'p0', amount: 10000 },
+        ])
+
+        const direct = getDirectSettlementsByCurrency([expense], 'EUR')
+        expect(Object.hasOwn(direct, currencyCode)).toBe(true)
+        expect(direct[currencyCode]).toEqual([
+          { from: 'p1', to: 'p0', amount: 10000 },
+        ])
+
+        for (const target of targets) {
+          for (const key of pollutedKeys) {
+            expect(Object.hasOwn(target, key)).toBe(false)
+          }
+        }
+      }
+    } finally {
+      for (const target of targets) {
+        for (const key of pollutedKeys) {
+          Reflect.deleteProperty(target, key)
+        }
+      }
+    }
   })
 
   it('uses native item amounts for converted itemized expenses', () => {

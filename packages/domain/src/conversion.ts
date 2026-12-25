@@ -24,10 +24,17 @@ export const conversionSourceSchema = z.enum(conversionSourceValues)
 
 export type ConversionSourceSchema = z.infer<typeof conversionSourceSchema>
 
+// Reject keys that resolve to inherited properties on plain-object maps.
+const UNSAFE_CURRENCY_CODES = new Set([
+  'prototype',
+  ...Object.getOwnPropertyNames(Object.prototype),
+])
+
 const conversionCurrencySchema = z
   .string()
   .min(1, 'currencyRequired')
   .refine((c) => c.length <= 16, 'currencyTooLong')
+  .refine((c) => !UNSAFE_CURRENCY_CODES.has(c), 'currencyInvalid')
 
 /**
  * Present only when the expense currency differs from the ledger base.

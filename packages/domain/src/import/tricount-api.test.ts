@@ -410,6 +410,12 @@ describe('extractTricountToken', () => {
     expect(
       extractTricountToken('https://tricount.com/tMjbqgwJxaikhUbkNz'),
     ).toBe('tMjbqgwJxaikhUbkNz')
+    expect(extractTricountToken('https://www.tricount.com/tABC')).toBe('tABC')
+    expect(extractTricountToken('https://evil-tricount.com/tABC')).toBeNull()
+    expect(
+      extractTricountToken('https://tricount.com.evil.com/tABC'),
+    ).toBeNull()
+    expect(extractTricountToken('http://tricount.com/tABC')).toBeNull()
     expect(extractTricountToken('https://example.com/tABC')).toBeNull()
     expect(extractTricountToken('not a token')).toBeNull()
   })

@@ -71,13 +71,19 @@ function isCrossCurrency(expense: BalanceExpense): boolean {
 }
 
 function addExact(
-  target: Record<string, ExactAmount>,
+  target: Map<string, ExactAmount>,
   shares: Record<string, ExactAmount>,
 ): void {
   for (const [id, value] of Object.entries(shares)) {
-    const current = target[id]
-    target[id] = current ? addExactAmount(current, value) : value
+    const current = target.get(id)
+    target.set(id, current ? addExactAmount(current, value) : value)
   }
+}
+
+function exactSharesRecord(
+  exact: Map<string, ExactAmount>,
+): Record<string, ExactAmount> {
+  return Object.fromEntries(exact)
 }
 
 /** For literal modes, give amount−Σshares residual to the primary payer. */
@@ -321,8 +327,8 @@ function getExactExpenseShares(
 }
 
 export function getBalances(expenses: BalanceExpense[]): Balances {
-  const globalPaid: Record<string, ExactAmount> = {}
-  const globalPaidFor: Record<string, ExactAmount> = {}
+  const globalPaid = new Map<string, ExactAmount>()
+  const globalPaidFor = new Map<string, ExactAmount>()
   let totalAmount = 0
 
   for (const expense of expenses) {
@@ -332,24 +338,30 @@ export function getBalances(expenses: BalanceExpense[]): Balances {
     addExact(globalPaidFor, paidFor)
   }
 
-  const paid = distributeRemainder(globalPaid, totalAmount, { seed: 0 })
-  const paidFor = distributeRemainder(globalPaidFor, totalAmount, { seed: 0 })
+  const paid = distributeRemainder(exactSharesRecord(globalPaid), totalAmount, {
+    seed: 0,
+  })
+  const paidFor = distributeRemainder(
+    exactSharesRecord(globalPaidFor),
+    totalAmount,
+    { seed: 0 },
+  )
 
-  const balances: Balances = {}
   const ids = new Set([
-    ...Object.keys(globalPaid),
-    ...Object.keys(globalPaidFor),
+    ...globalPaid.keys(),
+    ...globalPaidFor.keys(),
     ...Object.keys(paid),
     ...Object.keys(paidFor),
   ])
 
+  const entries: Array<[string, Balances[string]]> = []
   for (const id of ids) {
     const p = (paid[id] ?? 0) + 0
     const pf = (paidFor[id] ?? 0) + 0
-    balances[id] = { paid: p, paidFor: pf, total: p - pf + 0 }
+    entries.push([id, { paid: p, paidFor: pf, total: p - pf + 0 }])
   }
 
-  return balances
+  return Object.fromEntries(entries)
 }
 
 /**
@@ -360,9 +372,9 @@ export function getBalancesByCurrency(
   expenses: BalanceExpense[],
   groupCurrencyCode: string | null | undefined,
 ): Record<string, Balances> {
-  const paidByCurrency: Record<string, Record<string, ExactAmount>> = {}
-  const paidForByCurrency: Record<string, Record<string, ExactAmount>> = {}
-  const totalsByCurrency: Record<string, number> = {}
+  const paidByCurrency = new Map<string, Map<string, ExactAmount>>()
+  const paidForByCurrency = new Map<string, Map<string, ExactAmount>>()
+  const totalsByCurrency = new Map<string, number>()
 
   for (const expense of expenses) {
     const { currencyCode, amount, paidBy, paidFor } = getExactExpenseShares(
@@ -370,41 +382,54 @@ export function getBalancesByCurrency(
       'NATIVE',
       groupCurrencyCode,
     )
-    const paid = (paidByCurrency[currencyCode] ??= {})
-    const paidForAccumulator = (paidForByCurrency[currencyCode] ??= {})
-    totalsByCurrency[currencyCode] =
-      (totalsByCurrency[currencyCode] ?? 0) + amount
+    let paid = paidByCurrency.get(currencyCode)
+    if (!paid) {
+      paid = new Map<string, ExactAmount>()
+      paidByCurrency.set(currencyCode, paid)
+    }
+    let paidForAccumulator = paidForByCurrency.get(currencyCode)
+    if (!paidForAccumulator) {
+      paidForAccumulator = new Map<string, ExactAmount>()
+      paidForByCurrency.set(currencyCode, paidForAccumulator)
+    }
+    totalsByCurrency.set(
+      currencyCode,
+      (totalsByCurrency.get(currencyCode) ?? 0) + amount,
+    )
 
     addExact(paid, paidBy)
     addExact(paidForAccumulator, paidFor)
   }
 
-  return Object.fromEntries(
-    Object.keys(totalsByCurrency).map((currencyCode) => {
-      const paid = distributeRemainder(
-        paidByCurrency[currencyCode] ?? {},
-        totalsByCurrency[currencyCode],
-        { seed: 0 },
-      )
-      const paidFor = distributeRemainder(
-        paidForByCurrency[currencyCode] ?? {},
-        totalsByCurrency[currencyCode],
-        { seed: 0 },
-      )
-      const balances: Balances = {}
-      const ids = new Set([...Object.keys(paid), ...Object.keys(paidFor)])
-      for (const id of ids) {
-        const participantPaid = (paid[id] ?? 0) + 0
-        const participantPaidFor = (paidFor[id] ?? 0) + 0
-        balances[id] = {
+  const summaries: Array<[string, Balances]> = []
+  for (const [currencyCode, totalAmount] of totalsByCurrency) {
+    const paid = distributeRemainder(
+      exactSharesRecord(paidByCurrency.get(currencyCode) ?? new Map()),
+      totalAmount,
+      { seed: 0 },
+    )
+    const paidFor = distributeRemainder(
+      exactSharesRecord(paidForByCurrency.get(currencyCode) ?? new Map()),
+      totalAmount,
+      { seed: 0 },
+    )
+    const balances: Array<[string, Balances[string]]> = []
+    const ids = new Set([...Object.keys(paid), ...Object.keys(paidFor)])
+    for (const id of ids) {
+      const participantPaid = (paid[id] ?? 0) + 0
+      const participantPaidFor = (paidFor[id] ?? 0) + 0
+      balances.push([
+        id,
+        {
           paid: participantPaid,
           paidFor: participantPaidFor,
           total: participantPaid - participantPaidFor + 0,
-        }
-      }
-      return [currencyCode, balances]
-    }),
-  )
+        },
+      ])
+    }
+    summaries.push([currencyCode, Object.fromEntries(balances)])
+  }
+  return Object.fromEntries(summaries)
 }
 
 export function getCurrencyBalanceSummaries(
@@ -426,21 +451,26 @@ export function getCurrencyBalanceSummaries(
 export function getPublicBalances(
   suggestedSettlements: SuggestedSettlement[],
 ): Balances {
-  const balances: Balances = {}
-  suggestedSettlements.forEach((settlement) => {
-    if (!balances[settlement.from])
-      balances[settlement.from] = { paid: 0, paidFor: 0, total: 0 }
+  const balances = new Map<string, Balances[string]>()
+  const getBalance = (id: string): Balances[string] => {
+    let balance = balances.get(id)
+    if (!balance) {
+      balance = { paid: 0, paidFor: 0, total: 0 }
+      balances.set(id, balance)
+    }
+    return balance
+  }
+  for (const settlement of suggestedSettlements) {
+    const from = getBalance(settlement.from)
+    const to = getBalance(settlement.to)
 
-    if (!balances[settlement.to])
-      balances[settlement.to] = { paid: 0, paidFor: 0, total: 0 }
+    from.paidFor += settlement.amount
+    from.total -= settlement.amount
 
-    balances[settlement.from].paidFor += settlement.amount
-    balances[settlement.from].total -= settlement.amount
-
-    balances[settlement.to].paid += settlement.amount
-    balances[settlement.to].total += settlement.amount
-  })
-  return balances
+    to.paid += settlement.amount
+    to.total += settlement.amount
+  }
+  return Object.fromEntries(balances)
 }
 
 /**
@@ -868,19 +898,21 @@ export function getDirectSettlementsByCurrency(
   expenses: BalanceExpense[],
   groupCurrencyCode: string | null | undefined,
 ): Record<string, SuggestedSettlement[]> {
-  const statesByCurrency: Record<string, DirectObligationState> = {}
+  const statesByCurrency = new Map<string, DirectObligationState>()
   for (const expense of expenses) {
     const shares = getExactExpenseShares(expense, 'NATIVE', groupCurrencyCode)
-    const state = (statesByCurrency[shares.currencyCode] ??= {
-      pairs: new Map(),
-    })
+    let state = statesByCurrency.get(shares.currencyCode)
+    if (!state) {
+      state = { pairs: new Map() }
+      statesByCurrency.set(shares.currencyCode, state)
+    }
     addExpenseDirectObligations(state, expense, shares)
   }
 
   const balancesByCurrency = getBalancesByCurrency(expenses, groupCurrencyCode)
   return Object.fromEntries(
     Object.entries(balancesByCurrency).map(([currencyCode, balances]) => {
-      const state = statesByCurrency[currencyCode] ?? { pairs: new Map() }
+      const state = statesByCurrency.get(currencyCode) ?? { pairs: new Map() }
       return [
         currencyCode,
         settleDirectObligations(state, getTargetTotals(balances)),

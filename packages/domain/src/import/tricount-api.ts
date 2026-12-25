@@ -301,7 +301,13 @@ export function extractTricountToken(input: string): string | null {
   if (/^t[A-Za-z0-9]+$/.test(trimmed)) return trimmed
   try {
     const url = new URL(trimmed)
-    if (!url.hostname.endsWith('tricount.com')) return null
+    if (url.protocol !== 'https:') return null
+    if (
+      url.hostname !== 'tricount.com' &&
+      !url.hostname.endsWith('.tricount.com')
+    ) {
+      return null
+    }
     const segments = url.pathname.split('/').filter(Boolean)
     const last = segments[segments.length - 1]
     if (last && /^t[A-Za-z0-9]+$/.test(last)) return last

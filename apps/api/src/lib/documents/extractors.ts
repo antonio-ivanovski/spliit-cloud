@@ -115,8 +115,51 @@ export function assertDocxArchiveBounds(bytes: Uint8Array): void {
   }
 }
 
-const ODT_PARAGRAPH_PATTERN = /<text:p[^>]*>([\s\S]*?)<\/text:p>/g
-const XML_TAG_PATTERN = /<[^>]+>/g
+const ODT_PARAGRAPH_OPEN = '<text:p'
+const ODT_PARAGRAPH_CLOSE = '</text:p>'
+
+/** Extract paragraph inner XML without a backtracking regex on hostile input. */
+function extractOdtParagraphInnerXml(xml: string): string[] {
+  const paragraphs: string[] = []
+  let cursor = 0
+  while (cursor < xml.length) {
+    const open = xml.indexOf(ODT_PARAGRAPH_OPEN, cursor)
+    if (open === -1) break
+    const openEnd = xml.indexOf('>', open + ODT_PARAGRAPH_OPEN.length)
+    if (openEnd === -1) break
+    const close = xml.indexOf(ODT_PARAGRAPH_CLOSE, openEnd + 1)
+    if (close === -1) break
+    paragraphs.push(xml.slice(openEnd + 1, close))
+    cursor = close + ODT_PARAGRAPH_CLOSE.length
+  }
+  return paragraphs
+}
+
+/** Strip `<...>` tags in one linear pass, matching `<[^>]+>` semantics. */
+function stripXmlTags(value: string): string {
+  let output = ''
+  let cursor = 0
+  while (cursor < value.length) {
+    const open = value.indexOf('<', cursor)
+    if (open === -1) {
+      output += value.slice(cursor)
+      break
+    }
+    if (value[open + 1] === '>') {
+      output += value.slice(cursor, open + 1)
+      cursor = open + 1
+      continue
+    }
+    const close = value.indexOf('>', open + 1)
+    if (close === -1) {
+      output += value.slice(cursor)
+      break
+    }
+    output += value.slice(cursor, open)
+    cursor = close + 1
+  }
+  return output
+}
 
 /**
  * Total uncompressed cap for ODT `content.xml`, mirroring the DOCX per-entry
@@ -172,10 +215,8 @@ export const extractOdtText = Effect.fnUntraced(function* (
     catch: fail,
   })
   const paragraphs: string[] = []
-  for (const match of xmlText.matchAll(ODT_PARAGRAPH_PATTERN)) {
-    const paragraph = decodeXmlEntities(
-      match[1]?.replace(XML_TAG_PATTERN, '') ?? '',
-    ).trim()
+  for (const inner of extractOdtParagraphInnerXml(xmlText)) {
+    const paragraph = decodeXmlEntities(stripXmlTags(inner)).trim()
     if (paragraph) paragraphs.push(paragraph)
   }
   return paragraphs.join('\n')

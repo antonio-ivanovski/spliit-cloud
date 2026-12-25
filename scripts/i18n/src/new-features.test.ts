@@ -77,11 +77,13 @@ describe('translation guides', () => {
       join(root, 'new-guide.md'),
       '# zz guide\nUse neutral wording.\n',
     )
+    const label = "Test\\'s"
+    const flag = '🏳️\\'
 
     const result = await initLocale({
       code: 'zz',
-      label: 'Test',
-      flag: '🏳️',
+      label,
+      flag,
       family: 'romance',
       guide: 'new-guide.md',
       root,
@@ -90,6 +92,15 @@ describe('translation guides', () => {
     await expect(
       readFile(join(root, 'scripts/i18n/guides/zz.md'), 'utf8'),
     ).resolves.toContain('Use neutral wording')
+    await expect(
+      readFile(join(root, 'packages/domain/src/i18n.ts'), 'utf8'),
+    ).resolves.toContain(`zz: ${JSON.stringify(label)}`)
+    await expect(
+      readFile(
+        join(root, 'apps/web/src/components/locale-switcher-data.ts'),
+        'utf8',
+      ),
+    ).resolves.toContain(`zz: ${JSON.stringify(flag)}`)
     await rm(root, { recursive: true, force: true })
   })
 })

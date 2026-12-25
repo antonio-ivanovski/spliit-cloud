@@ -65,6 +65,17 @@ describe('lazy locale dictionaries', () => {
     )
     expect(peekLocaleDictionary('mk-MK')).toBeUndefined()
   })
+
+  it('treats prototype-like locales as unknown without throwing', async () => {
+    for (const locale of [
+      'toString',
+      'constructor',
+      '__proto__',
+      'hasOwnProperty',
+    ]) {
+      await expect(loadLocaleDictionary(locale)).resolves.toBeUndefined()
+    }
+  })
 })
 
 describe('dictionaryLocaleFor', () => {

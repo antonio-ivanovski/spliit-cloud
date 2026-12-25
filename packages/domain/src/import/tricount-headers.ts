@@ -40,13 +40,24 @@ type CoreKey = keyof typeof CORE_LABELS
 
 const LABEL_SETS = defineCoreLabels(CORE_LABELS)
 
+function stripTrailingParenthetical(normalized: string): string {
+  if (!normalized.endsWith(')')) return normalized
+  // The trailing `(...)` cannot contain `)`, so the opening `(` must come
+  // after the previous `)` in the normalized label.
+  const previousClose = normalized.lastIndexOf(')', normalized.length - 2)
+  const open = normalized.indexOf('(', previousClose + 1)
+  if (open === -1) return normalized
+  let start = open
+  while (start > 0 && /\s/.test(normalized[start - 1]!)) start -= 1
+  return normalized.slice(0, start)
+}
+
 function isTricountCoreLabel(key: CoreKey, value: string): boolean {
-  if (isCoreLabel(LABEL_SETS, key, value)) return true
+  const normalized = normalizeHeaderLabel(value)
+  if (isCoreLabel(LABEL_SETS, key, normalized)) return true
   // `Amount in default currency (EUR)` — prefix match on the base label.
   if (key === 'amountDefault') {
-    return LABEL_SETS.amountDefault.has(
-      normalizeHeaderLabel(value).replace(/\s*\([^)]*\)\s*$/, ''),
-    )
+    return LABEL_SETS.amountDefault.has(stripTrailingParenthetical(normalized))
   }
   return false
 }
@@ -178,11 +189,60 @@ export function mapTricountHeader(
   }
 }
 
+const EXPORTED_ON = 'Exported on'
+const FOOTER_PREFIX = 'tricount'
+
 /** Footer row `tricount <name> - Exported on …` → group name, or null. */
 export function parseGroupFooter(
   row: readonly (string | undefined)[],
 ): string | null {
   const first = normalizeHeaderLabel(row[0])
-  const match = first.match(/^tricount\s+(.+?)\s+-\s+Exported on\s+/i)
-  return match ? match[1]!.trim() : null
+  if (
+    first.length <= FOOTER_PREFIX.length ||
+    first.slice(0, FOOTER_PREFIX.length).toLowerCase() !== FOOTER_PREFIX ||
+    !/\s/.test(first[FOOTER_PREFIX.length]!)
+  ) {
+    return null
+  }
+  let cursor = FOOTER_PREFIX.length
+  while (cursor < first.length && /\s/.test(first[cursor]!)) cursor += 1
+  const nameStart = cursor
+  while (cursor < first.length) {
+    if (first[cursor] !== '-') {
+      cursor += 1
+      continue
+    }
+    if (cursor === 0 || !/\s/.test(first[cursor - 1]!)) {
+      cursor += 1
+      continue
+    }
+    let nameEnd = cursor - 1
+    while (nameEnd > nameStart && /\s/.test(first[nameEnd - 1]!)) {
+      nameEnd -= 1
+    }
+    if (nameEnd <= nameStart) {
+      cursor += 1
+      continue
+    }
+    let phraseStart = cursor + 1
+    if (phraseStart >= first.length || !/\s/.test(first[phraseStart]!)) {
+      cursor += 1
+      continue
+    }
+    while (phraseStart < first.length && /\s/.test(first[phraseStart]!)) {
+      phraseStart += 1
+    }
+    const phraseEnd = phraseStart + EXPORTED_ON.length
+    if (
+      phraseEnd >= first.length ||
+      first.slice(phraseStart, phraseEnd).toLowerCase() !==
+        EXPORTED_ON.toLowerCase() ||
+      !/\s/.test(first[phraseEnd]!)
+    ) {
+      cursor += 1
+      continue
+    }
+    return first.slice(nameStart, nameEnd).trim() || null
+  }
+  return null
 }

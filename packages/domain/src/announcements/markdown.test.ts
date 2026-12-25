@@ -102,6 +102,12 @@ describe('announcement markdown', () => {
     expect(() => validateAnnouncementBody('```\ncode\n```')).toThrow()
   })
 
+  it('decodes entities once in plain text', () => {
+    const text = renderAnnouncementText('&amp;lt;script&amp;gt;')
+    expect(text).toContain('&lt;script&gt;')
+    expect(text).not.toContain('<script>')
+  })
+
   it('renders the same body to html and text', () => {
     const { body } = parseAnnouncementFile(SOURCE)
     const html = renderAnnouncementHtml(body)

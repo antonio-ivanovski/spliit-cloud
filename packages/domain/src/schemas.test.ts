@@ -1208,6 +1208,30 @@ describe('paidByList signed and migrated shapes', () => {
   })
 })
 
+describe('expense conversion currency validation', () => {
+  it('rejects prototype-like conversion currency keys', () => {
+    for (const currency of [
+      '__proto__',
+      'constructor',
+      'prototype',
+      'toString',
+      'valueOf',
+    ]) {
+      const result = expenseApiSchema.safeParse({
+        ...baseApi,
+        conversion: { type: 'custom', currency, rate: 1 },
+      })
+      expect(result.success).toBe(false)
+      if (result.success) continue
+      expect(
+        result.error.issues.some(
+          (issue) => issue.message === 'currencyInvalid',
+        ),
+      ).toBe(true)
+    }
+  })
+})
+
 describe('signed API item amounts', () => {
   it('accepts a positive expense with a negative discount item', () => {
     const result = expenseApiSchema.safeParse({

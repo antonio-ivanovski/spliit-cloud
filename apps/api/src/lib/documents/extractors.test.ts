@@ -158,6 +158,13 @@ describe('extractOdtText', () => {
     expect(text).toContain(`Fish & Chips <3> "Yum" 'OK'`)
   })
 
+  it('strips tags while preserving malformed angle brackets', async () => {
+    const text = await run(
+      extractOdtText(minimalOdt(['<tag>Hello</tag> <> <open'])),
+    )
+    expect(text).toBe('Hello <> <open')
+  })
+
   it('rejects content.xml exceeding the decompression limit without parsing it', async () => {
     // Highly compressible: tiny on the wire, but inflates past the cap, so the
     // post-inflate check must reject it before paragraph parsing.
