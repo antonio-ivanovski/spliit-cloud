@@ -52,11 +52,13 @@ const individualSettlementPlanSchema = z.object({
 export const listBalancesOutputSchema = z.object({
   balances: balancesRecordSchema,
   suggestedSettlements: z.array(suggestedSettlementSchema),
+  directSettlements: z.array(suggestedSettlementSchema),
   currencyBalances: z.array(
     z.object({
       currencyCode: z.string(),
       balances: balancesRecordSchema,
       suggestedSettlements: z.array(suggestedSettlementSchema),
+      directSettlements: z.array(suggestedSettlementSchema),
     }),
   ),
   participants: z.array(
@@ -71,3 +73,5 @@ export const listBalancesOutputSchema = z.object({
     individual: individualSettlementPlanSchema,
   }),
 })
+
+export type ListBalancesOutput = z.infer<typeof listBalancesOutputSchema>

@@ -84,6 +84,7 @@ function makeGroup(document: ExportDocumentRecord | null = null) {
     archived: false,
     groupType: 'GROUP' as const,
     subgroupsEnabled: false,
+    defaultSettlementView: 'SIMPLIFIED' as const,
     createdAt,
     ledgerId: 'ledger-1',
     ledger: {
@@ -139,6 +140,18 @@ async function readArtifact(
 }
 
 describe('createGroupExportArtifact', () => {
+  it('exports the group-wide default settlement view', async () => {
+    const group = makeGroup()
+    group.defaultSettlementView = 'DIRECT'
+    const artifact = createGroupExportArtifact(group, {
+      exportedAt: EXPORTED_AT,
+      documentReader: documentReader(),
+    })
+
+    const { manifest } = await readArtifact(artifact)
+    expect(manifest.group.defaultSettlementView).toBe('DIRECT')
+  })
+
   it('namespaces reusable descriptors and the manifest for a group slice', async () => {
     const entry = {
       sourceId: 'doc-1',

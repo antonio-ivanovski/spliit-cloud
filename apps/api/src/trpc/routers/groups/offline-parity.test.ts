@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import '../../../test/mocks'
 import { prismaMock } from '../../../test/state'
+import { offlineSnapshotOutputSchema } from '../../outputs/offline'
 import { groupsRouter } from './index'
 
 function makeCaller(accountId: string) {
@@ -137,6 +138,7 @@ describe('offline parity with live endpoints', () => {
       archived: false,
       createdAt: new Date('2026-01-01T00:00:00Z'),
       groupType: 'GROUP',
+      defaultSettlementView: 'DIRECT',
       ledgerId,
       friendPairKey: null,
       ledger: {
@@ -339,6 +341,7 @@ describe('offline parity with live endpoints', () => {
 
     const caller = makeCaller(accountId)
     const snapshot = await caller.offlineSnapshot({ groupId })
+    expect(snapshot.group.group.defaultSettlementView).toBe('DIRECT')
     expect(snapshot.expenses).toHaveLength(1)
     expect(snapshot.totalCount).toBe(1)
     expect(snapshot.downloadedCount).toBe(1)
@@ -369,5 +372,13 @@ describe('offline parity with live endpoints', () => {
     expect(liveBalances.suggestedSettlements).toEqual(
       snapshot.balances.suggestedSettlements,
     )
+    expect(liveBalances.directSettlements).toEqual(
+      snapshot.balances.directSettlements,
+    )
+    expect(liveBalances.currencyBalances).toEqual(
+      snapshot.balances.currencyBalances,
+    )
+    const parsedSnapshot = offlineSnapshotOutputSchema.safeParse(snapshot)
+    expect(parsedSnapshot.success).toBe(true)
   })
 })

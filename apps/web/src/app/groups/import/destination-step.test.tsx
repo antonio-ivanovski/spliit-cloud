@@ -231,6 +231,7 @@ describe('DestinationStep', () => {
           currencyCode: 'EUR',
           emoji: '🍻',
           color: 'teal',
+          defaultSettlementView: 'DIRECT',
         }}
         mode="NEW_GROUP"
         onBack={vi.fn()}
@@ -248,6 +249,7 @@ describe('DestinationStep', () => {
       currencyCode: 'EUR',
       emoji: '🍻',
       color: 'teal',
+      defaultSettlementView: 'DIRECT',
     })
 
     await user.click(screen.getByTestId('mock-group-submit'))
@@ -256,6 +258,42 @@ describe('DestinationStep', () => {
       targetGroupId: null,
       groupFormValues: expect.objectContaining({ emoji: '🎉', color: 'teal' }),
     })
+  })
+
+  it('forwards the picked settlement view to the import callback', async () => {
+    const onContinue = vi.fn()
+    render(
+      <DestinationStep
+        source={source}
+        initialGroupFormValues={{
+          name: 'Imported trip',
+          information: '',
+          currency: '€',
+          currencyCode: 'EUR',
+          defaultSettlementView: 'SIMPLIFIED',
+        }}
+        mode="NEW_GROUP"
+        onBack={vi.fn()}
+        onContinue={onContinue}
+      />,
+    )
+
+    await mocks.groupFormProps?.onSubmit({
+      name: 'Imported trip',
+      information: '',
+      currency: '€',
+      currencyCode: 'EUR',
+      defaultSettlementView: 'DIRECT',
+      participants: [{ name: 'Owner' }],
+    })
+
+    expect(onContinue).toHaveBeenCalledWith(
+      expect.objectContaining({
+        groupFormValues: expect.objectContaining({
+          defaultSettlementView: 'DIRECT',
+        }),
+      }),
+    )
   })
 
   it('forwards explicit-none appearance to the new-group form untouched', () => {
@@ -269,6 +307,7 @@ describe('DestinationStep', () => {
           currencyCode: 'EUR',
           emoji: '',
           color: null,
+          defaultSettlementView: 'SIMPLIFIED',
         }}
         mode="NEW_GROUP"
         onBack={vi.fn()}
@@ -284,6 +323,7 @@ describe('DestinationStep', () => {
       currencyCode: 'EUR',
       emoji: '',
       color: null,
+      defaultSettlementView: 'SIMPLIFIED',
     })
   })
 

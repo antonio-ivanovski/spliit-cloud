@@ -78,6 +78,9 @@ const cloudGroupFormValuesSchema = z.object({
   defaultEntryCurrencyCode: z
     .union([z.string().min(3).max(4).nullish(), z.literal('')])
     .optional(),
+  // Wizard settlement-view pick overrides the exported default on submit;
+  // omitted means untouched (the export is restored).
+  defaultSettlementView: z.enum(['SIMPLIFIED', 'DIRECT']).optional(),
 })
 
 const importedPresetSchema = z.object({

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 
 import { prismaMock } from '../../../test/state'
 import '../../../test/mocks'
-import { OFFLINE_CONTRACT_VERSION } from '../../outputs/offline'
+import {
+  OFFLINE_CONTRACT_VERSION,
+  offlineSnapshotOutputSchema,
+} from '../../outputs/offline'
 import { groupsRouter } from './index'
 
 function makeCaller(accountId: string) {
@@ -42,6 +45,7 @@ type BulkExpenseOpts = {
   originalCurrency?: string | null
   conversionRate?: number | null
   conversionSource?: 'EXCHANGE' | 'CUSTOM' | 'EXACT' | null
+  paidByShares?: number
   version?: number
   notes?: string | null
   recurrenceSequence?: number | null
@@ -104,7 +108,7 @@ function bulkRow(
   const paidByList = [
     {
       ledgerParticipantId: payerId,
-      shares: opts.amount ?? 1000,
+      shares: opts.paidByShares ?? opts.amount ?? 1000,
       ledgerParticipant:
         allDisplays.get(payerId) ?? participantDisplay(payerId, payerId),
     },
@@ -290,6 +294,7 @@ function setupSnapshotMocks(args: {
     archived: args.archived ?? false,
     createdAt: new Date('2026-01-01T00:00:00Z'),
     groupType: 'GROUP',
+    defaultSettlementView: 'DIRECT',
     ledgerId,
     friendPairKey: null,
     ledger: {
@@ -617,6 +622,7 @@ describe('groups.offlineSnapshot content', () => {
     expect(result.truncatedAt).toBeNull()
     expect(result.expenses).toEqual([])
     expect(result.group.viewer.source).toBe('MEMBER')
+    expect(result.group.group.defaultSettlementView).toBe('DIRECT')
     expect(result.group.currentMember?.status).toBe('ACTIVE')
     expect(result.group.currentInvitation).toBeNull()
     expect(result.group.linkInviteState).toBeNull()
@@ -701,6 +707,62 @@ describe('groups.offlineSnapshot content', () => {
     expect(fx.list.originalCurrency).toBe('EUR')
     expect(fx.list.conversionRate).toBe(1.1)
     expect(fx.detail.originalCurrency).toBe('EUR')
+  })
+
+  it('snapshots direct settlements for ledger and native-currency buckets', async () => {
+    const rows = [
+      bulkRow('ledger-1', 'lp-a', ['lp-b'], {
+        id: 'exp-chain-1',
+        amount: 100,
+      }),
+      bulkRow('ledger-1', 'lp-b', ['lp-c'], {
+        id: 'exp-chain-2',
+        amount: 100,
+      }),
+      bulkRow('ledger-1', 'lp-d', ['lp-e'], {
+        id: 'exp-fx',
+        amount: 1100,
+        originalAmount: 1000,
+        originalCurrency: 'EUR',
+        conversionRate: 1.1,
+        conversionSource: 'EXCHANGE',
+        paidByShares: 1000,
+      }),
+    ]
+    setupSnapshotMocks({ bulkRows: rows })
+
+    const result = await makeCaller('acct-self').offlineSnapshot({
+      groupId: 'grp-1',
+    })
+
+    expect(result.balances.suggestedSettlements).not.toEqual(
+      result.balances.directSettlements,
+    )
+    expect(result.balances.directSettlements).toEqual([
+      { from: 'lp-b', to: 'lp-a', amount: 100 },
+      { from: 'lp-c', to: 'lp-b', amount: 100 },
+      { from: 'lp-e', to: 'lp-d', amount: 1100 },
+    ])
+    const usdBucket = result.balances.currencyBalances.find(
+      (bucket) => bucket.currencyCode === 'USD',
+    )
+    expect(usdBucket).toMatchObject({
+      directSettlements: [
+        { from: 'lp-b', to: 'lp-a', amount: 100 },
+        { from: 'lp-c', to: 'lp-b', amount: 100 },
+      ],
+      suggestedSettlements: [{ from: 'lp-c', to: 'lp-a', amount: 100 }],
+    })
+    const eurBucket = result.balances.currencyBalances.find(
+      (bucket) => bucket.currencyCode === 'EUR',
+    )
+    expect(eurBucket).toMatchObject({
+      directSettlements: [{ from: 'lp-e', to: 'lp-d', amount: 1000 }],
+      suggestedSettlements: [{ from: 'lp-e', to: 'lp-d', amount: 1000 }],
+    })
+
+    const parsed = offlineSnapshotOutputSchema.safeParse(result)
+    expect(parsed.success).toBe(true)
   })
 
   it('builds recurrence neighbors without N+1 and excludes null sequences', async () => {

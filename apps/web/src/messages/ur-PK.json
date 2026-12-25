@@ -534,7 +534,8 @@
         "color": "رنگ",
         "subgroups": "ذیلی گروپ",
         "splitPresets": "تقسیم پری سیٹس",
-        "defaultEntryCurrencyCode": "طے شدہ اندراج کرنسی"
+        "defaultEntryCurrencyCode": "طے شدہ اندراج کرنسی",
+        "defaultSettlementView": "ڈیفالٹ تصفیہ منظر"
       }
     },
     "import": {
@@ -742,6 +743,16 @@
       "owes": "<strong>{from}</strong> <strong>{to}</strong> کو مقروض ہے",
       "markAsPaid": "ادا شدہ نشان زد کریں",
       "markAsPaidAria": "{from} سے {to} کو {amount} ادا شدہ نشان زد کریں"
+    },
+    "settlementView": {
+      "label": "تصفیہ کا منظر",
+      "title": "منتخب کریں کہ بیلنس کیسے تصفیہ ہوں",
+      "simplified": "آسان",
+      "simplifiedDescription": "قرضوں کو کم سے کم ادائیگیوں میں یکجا کریں۔",
+      "direct": "براہ راست",
+      "directDescription": "مشترکہ اخراجات سے دکھائیں کہ کون کس کا مقروض ہے۔",
+      "directNote": "براہ راست منظر مشترکہ اخراجات سے دکھاتا ہے کہ کون کس کا مقروض ہے، منتقلی کو یکجا کیے بغیر۔",
+      "directEmpty": "دکھانے کے لیے کوئی براہ راست ادائیگی نہیں ہے۔"
     }
   },
   "BulkCategorize": {
@@ -2234,7 +2245,13 @@
       "preview": "{entry} کی رسیدوں کا تصفیہ {settlement} کے طور پر ہوتا ہے۔",
       "showOption": "کسی اور کرنسی میں اخراجات درج کر رہے ہیں؟"
     },
-    "pendingDeletionNotice": "یہ گروپ حذف کرنے کے لیے شیڈول ہے، اس لیے ترتیبات صرف پڑھنے کے لیے ہیں۔"
+    "pendingDeletionNotice": "یہ گروپ حذف کرنے کے لیے شیڈول ہے، اس لیے ترتیبات صرف پڑھنے کے لیے ہیں۔",
+    "SettlementViewField": {
+      "label": "ڈیفالٹ تصفیہ منظر",
+      "description": "منتخب کریں کہ بیلنس کا کون سا منظر بطور ڈیفالٹ کھلے گا۔ اراکین ہر وزٹ پر منظر تبدیل کر سکتے ہیں۔",
+      "simplified": "آسان",
+      "direct": "براہ راست"
+    }
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} نے آپ کو Spliit Cloud پر {groupName} میں شامل ہونے کی دعوت دی۔",

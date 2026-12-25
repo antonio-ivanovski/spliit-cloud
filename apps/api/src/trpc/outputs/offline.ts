@@ -64,7 +64,8 @@ import { listSubgroupsOutputSchema } from './subgroups'
  */
 
 /**
- * Offline wire/projection version (v4: pending group deletion — projections
+ * Offline wire/projection version (v5: group payload carries the persisted
+ * `defaultSettlementView` setting. v4: pending group deletion — projections
  * carry `scheduledDeletionAt`/`deletionRequestedById` and read-only flags while
  * deletion is scheduled; v3 readers would drop those fields and persist
  * pending-deletion groups as writable. v3: milli-unit item quantities — v2
@@ -79,7 +80,7 @@ import { listSubgroupsOutputSchema } from './subgroups'
  * persisted payloads across a contract bump — treat them as
  * replacement-required.
  */
-export const OFFLINE_CONTRACT_VERSION = 4 as const
+export const OFFLINE_CONTRACT_VERSION = 5 as const
 /**
  * Backwards-compatible alias. New code should use OFFLINE_CONTRACT_VERSION for
  * wire payloads and the web OFFLINE_DB_VERSION for storage structure.

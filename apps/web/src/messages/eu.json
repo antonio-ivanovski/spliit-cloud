@@ -873,7 +873,13 @@
       "preview": "Ordainagiriak {entry} monetan sartzen dira eta {settlement} monetan kitatzen dira.",
       "showOption": "Gastuak beste moneta batean sartzen?"
     },
-    "pendingDeletionNotice": "Ezarpenak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako."
+    "pendingDeletionNotice": "Ezarpenak irakurtzeko soilik dira, talde hau ezabatzeko programatuta dagoelako.",
+    "SettlementViewField": {
+      "label": "Zor-kitapenaren ikuspegi lehenetsia",
+      "description": "Aukeratu zein saldo-ikuspegi irekiko den lehenespenez. Kideek ikuspegia aldatu dezakete bisita bakoitzean.",
+      "simplified": "Sinplifikatua",
+      "direct": "Zuzena"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1414,6 +1420,16 @@
       "owes": "<strong>{from}</strong>(e)k <strong>{to}</strong>(r)i zor dio",
       "markAsPaid": "Markatu ordainduta gisa",
       "markAsPaidAria": "Markatu {amount}-ko ordainketa ({from} → {to}) ordainduta gisa"
+    },
+    "settlementView": {
+      "label": "Zor-kitapenaren ikuspegia",
+      "title": "Aukeratu nola kitatzen diren saldoak",
+      "simplified": "Sinplifikatua",
+      "simplifiedDescription": "Batu zorrak ahalik eta ordainketa gutxienetan.",
+      "direct": "Zuzena",
+      "directDescription": "Erakutsi nork nori zor dion partekatutako gastuetan oinarrituta.",
+      "directNote": "Zuzeneko ikuspegiak nork nori zor dion erakusten du partekatutako gastuetan, transferentziak bat egin gabe.",
+      "directEmpty": "Ez dago erakusteko zuzeneko ordainketarik."
     }
   },
   "Stats": {
@@ -2986,7 +3002,8 @@
         "color": "Kolorea",
         "subgroups": "Azpitaldeak",
         "splitPresets": "Banaketa-aurrezarpenak",
-        "defaultEntryCurrencyCode": "Sarrerako lehenetsitako moneta"
+        "defaultEntryCurrencyCode": "Sarrerako lehenetsitako moneta",
+        "defaultSettlementView": "Zor-kitapenaren ikuspegi lehenetsia"
       }
     },
     "member": {

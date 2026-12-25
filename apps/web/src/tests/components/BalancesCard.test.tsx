@@ -195,6 +195,7 @@ describe('BalancesCard', () => {
             currency: EUR,
             balances,
             suggestedSettlements,
+            directSettlements: [],
           },
         ]}
         participants={participants}
@@ -309,5 +310,84 @@ describe('BalancesCard', () => {
       ),
     ).toBeInTheDocument()
     expect(screen.queryByRole('switch')).not.toBeInTheDocument()
+  })
+
+  it('renders direct cycle legs in pay and receive sections without subgroup routing', () => {
+    render(
+      <BalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        settlementMode="subgroups"
+        onSettlementModeChange={vi.fn()}
+        balances={{}}
+        suggestedSettlements={[]}
+        directSettlements={[
+          { from: 'alice', to: 'bob', amount: 1000 },
+          { from: 'bob', to: 'carol', amount: 1000 },
+          { from: 'carol', to: 'alice', amount: 1000 },
+        ]}
+        currencyBalances={[]}
+        participants={participants}
+        groupCurrency={EUR}
+        groupId="group-1"
+        subgroups={[
+          { id: 'couple', name: 'Couple', memberIds: ['alice', 'bob'] },
+        ]}
+        subgroupSettlementPlan={{
+          units: [
+            {
+              kind: 'subgroup',
+              id: 'couple',
+              name: 'Couple',
+              memberIds: ['alice', 'bob'],
+              total: 0,
+            },
+          ],
+          legs: [],
+          hasInternalBalances: true,
+        }}
+      />,
+    )
+
+    expect(screen.getByTestId('settlement-balances')).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('visual-subgroup-settlement'),
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText('Settle balances as')).not.toBeInTheDocument()
+    expect(screen.getByTestId('settle-group-pay-bob')).toBeInTheDocument()
+    expect(screen.getByTestId('settle-group-receive-bob')).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-carol'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-receive-alice-bob'),
+    ).toBeInTheDocument()
+  })
+
+  it('renders a soft-removed participant on a direct leg', () => {
+    render(
+      <BalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        balances={{}}
+        suggestedSettlements={[]}
+        directSettlements={[{ from: 'bob', to: 'alice', amount: 1000 }]}
+        currencyBalances={[]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob', removed: true },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(screen.getAllByText('Bob').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Removed').length).toBeGreaterThan(0)
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-alice'),
+    ).toBeInTheDocument()
   })
 })

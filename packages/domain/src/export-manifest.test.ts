@@ -45,6 +45,23 @@ describe('spliitGroupExportManifestSchema', () => {
     })
   })
 
+  it('accepts an optional default settlement view and rejects unknown values', () => {
+    const withView = {
+      ...minimalManifest,
+      group: { ...minimalManifest.group, defaultSettlementView: 'DIRECT' },
+    }
+    expect(
+      spliitGroupExportManifestSchema.parse(withView).group
+        .defaultSettlementView,
+    ).toBe('DIRECT')
+    expect(() =>
+      spliitGroupExportManifestSchema.parse({
+        ...minimalManifest,
+        group: { ...minimalManifest.group, defaultSettlementView: 'OTHER' },
+      }),
+    ).toThrow()
+  })
+
   it('exposes the group data as a reusable container-independent snapshot', () => {
     const {
       format: _format,

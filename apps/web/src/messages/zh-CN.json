@@ -862,7 +862,13 @@
       "preview": "{entry} 的小票将按 {settlement} 结算。",
       "showOption": "用其他货币录入支出？"
     },
-    "pendingDeletionNotice": "此群组已安排删除，因此设置为只读状态。"
+    "pendingDeletionNotice": "此群组已安排删除，因此设置为只读状态。",
+    "SettlementViewField": {
+      "label": "默认结算视图",
+      "description": "选择默认打开的余额视图。成员每次访问仍可切换视图。",
+      "simplified": "简化",
+      "direct": "直接"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1401,6 +1407,16 @@
       "owes": "<strong>{from}</strong> 欠 <strong>{to}</strong>",
       "markAsPaid": "标记为已支付",
       "markAsPaidAria": "将 {from} 向 {to} 的 {amount} 标记为已付款"
+    },
+    "settlementView": {
+      "label": "结算视图",
+      "title": "选择余额结算方式",
+      "simplified": "简化",
+      "simplifiedDescription": "将欠款合并为尽可能少的付款。",
+      "direct": "直接",
+      "directDescription": "按共同支出显示谁欠谁。",
+      "directNote": "直接视图按共同支出显示谁欠谁，不合并转账。",
+      "directEmpty": "没有需要显示的直付款项。"
     }
   },
   "Stats": {
@@ -2971,7 +2987,8 @@
         "color": "颜色",
         "subgroups": "子群组",
         "splitPresets": "分摊预设",
-        "defaultEntryCurrencyCode": "默认录入货币"
+        "defaultEntryCurrencyCode": "默认录入货币",
+        "defaultSettlementView": "默认结算视图"
       }
     },
     "member": {

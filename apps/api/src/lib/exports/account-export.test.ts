@@ -32,6 +32,7 @@ function makeGroup(document: ExportDocumentRecord | null = null) {
     archived: false,
     groupType: 'GROUP' as const,
     subgroupsEnabled: false,
+    defaultSettlementView: 'SIMPLIFIED' as const,
     createdAt,
     ledgerId: 'ledger-1',
     ledger: {

@@ -57,6 +57,7 @@ const mockGroup = {
   currency: '$',
   currencyCode: 'USD',
   defaultEntryCurrencyCode: null,
+  defaultSettlementView: 'SIMPLIFIED' as const,
   groupType: 'GROUP' as const,
   emoji: null,
   color: null,
@@ -743,6 +744,82 @@ describe('GroupForm', () => {
     )
   })
 
+  // ── Default settlement view ────────────────────────────────────────
+
+  it('defaults the settlement view to Simplified and submits Direct when picked', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const { user } = render(<GroupForm onSubmit={onSubmit} />)
+
+    expect(screen.getByRole('radio', { name: 'Simplified' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    expect(screen.getByRole('radio', { name: 'Direct' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    )
+
+    await user.type(screen.getByRole('textbox', { name: /name/i }), 'Trip')
+    await user.click(screen.getByRole('radio', { name: 'Direct' }))
+    await user.click(screen.getByRole('button', { name: /create/i }))
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+    })
+    expect(onSubmit.mock.calls[0][0]).toHaveProperty(
+      'defaultSettlementView',
+      'DIRECT',
+    )
+  })
+
+  it('edit mode reflects the stored settlement view and saves it unchanged', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    const { user } = render(
+      <GroupForm
+        group={
+          {
+            ...mockGroup,
+            defaultSettlementView: 'DIRECT',
+          } as Props['group']
+        }
+        onSubmit={onSubmit}
+      />,
+    )
+
+    expect(screen.getByRole('radio', { name: 'Direct' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    await user.click(screen.getByRole('button', { name: /save/i }))
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+    })
+    expect(onSubmit.mock.calls[0][0]).toHaveProperty(
+      'defaultSettlementView',
+      'DIRECT',
+    )
+  })
+
+  it('disables the settlement view control when read-only', () => {
+    render(
+      <GroupForm
+        group={mockGroup as Props['group']}
+        currentMemberRole="MEMBER"
+        onSubmit={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('radio', { name: 'Simplified' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+    expect(screen.getByRole('radio', { name: 'Direct' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
+  })
+
   // ── Appearance (inline pickers) ────────────────────────────────────
 
   it('create mode stays blank by default and submits a pick', async () => {
@@ -754,9 +831,11 @@ describe('GroupForm', () => {
       'My Vacation',
     )
 
-    // Nothing preselected: no emoji or color radio is checked.
+    // Nothing preselected in the appearance pickers (the settlement-view
+    // default is checked separately and carries no aria-label).
     const checked = screen
       .queryAllByRole('radio', { checked: true })
+      .filter((radio) => radio.getAttribute('aria-label') !== null)
       .map((radio) => radio.getAttribute('aria-label'))
     expect(checked).toEqual([])
 

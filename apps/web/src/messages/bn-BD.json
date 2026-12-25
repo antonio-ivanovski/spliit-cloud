@@ -534,7 +534,8 @@
         "color": "রঙ",
         "subgroups": "উপগ্রুপ",
         "splitPresets": "বিভাজন প্রিসেট",
-        "defaultEntryCurrencyCode": "ডিফল্ট এন্ট্রি মুদ্রা"
+        "defaultEntryCurrencyCode": "ডিফল্ট এন্ট্রি মুদ্রা",
+        "defaultSettlementView": "ডিফল্ট নিষ্পত্তি ভিউ"
       }
     },
     "import": {
@@ -746,6 +747,16 @@
       "owes": "<strong>{from}</strong> <strong>{to}</strong>-কে ঋণী",
       "markAsPaid": "পরিশোধিত হিসাবে চিহ্নিত করুন",
       "markAsPaidAria": "{amount} {from} থেকে {to}-কে পরিশোধিত হিসাবে চিহ্নিত করুন"
+    },
+    "settlementView": {
+      "label": "নিষ্পত্তি ভিউ",
+      "title": "ব্যালেন্স কীভাবে নিষ্পত্তি হবে তা বেছে নিন",
+      "simplified": "সরলীকৃত",
+      "simplifiedDescription": "যত কম পেমেন্টে সম্ভব বকেয়া একত্র করুন।",
+      "direct": "সরাসরি",
+      "directDescription": "শেয়ার করা খরচ থেকে কে কার কাছে ঋণী তা দেখান।",
+      "directNote": "সরাসরি ভিউ শেয়ার করা খরচ থেকে কে কার কাছে ঋণী তা দেখায়, স্থানান্তর একত্র না করে।",
+      "directEmpty": "দেখানোর মতো কোনো সরাসরি পেমেন্ট নেই।"
     }
   },
   "BulkCategorize": {
@@ -2286,7 +2297,13 @@
       "preview": "{entry} মুদ্রার রসিদ {settlement} মুদ্রায় নিষ্পত্তি হয়।",
       "showOption": "অন্য মুদ্রায় খরচ এন্ট্রি করছেন?"
     },
-    "pendingDeletionNotice": "এই গ্রুপটি মোছার জন্য নির্ধারিত থাকায় সেটিংস শুধুমাত্র-পঠনযোগ্য।"
+    "pendingDeletionNotice": "এই গ্রুপটি মোছার জন্য নির্ধারিত থাকায় সেটিংস শুধুমাত্র-পঠনযোগ্য।",
+    "SettlementViewField": {
+      "label": "ডিফল্ট নিষ্পত্তি ভিউ",
+      "description": "ডিফল্টভাবে কোন ব্যালেন্স ভিউ খুলবে তা বেছে নিন। সদস্যরা প্রতিবার ভিজিটে ভিউ বদলাতে পারবেন।",
+      "simplified": "সরলীকৃত",
+      "direct": "সরাসরি"
+    }
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} আপনাকে Spliit Cloud-এ {groupName}-এ যোগ দেওয়ার জন্য আমন্ত্রণ জানিয়েছেন।",

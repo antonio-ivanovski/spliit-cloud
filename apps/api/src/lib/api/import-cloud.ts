@@ -83,6 +83,8 @@ export type CloudImportInput = {
     // Wizard entry-currency pick; omitted = untouched (restore the export),
     // ''/null = same as settlement, else the ISO code.
     defaultEntryCurrencyCode?: string | null
+    // Wizard settlement-view pick; omitted = untouched (restore the export).
+    defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
   }
   archived: boolean
   participants: CloudImportParticipantMapping[]
@@ -903,6 +905,10 @@ export async function importCloudGroup(
       ]),
     )
     const isFriendLedger = manifest.group.groupType === 'FRIEND'
+    const restoredSettlementView =
+      input.groupFormValues.defaultSettlementView ??
+      manifest.group.defaultSettlementView ??
+      'SIMPLIFIED'
     let ledger: { id: string; currencyCode: string | null }
     let group: { id: string }
     let destinationIds: Map<string, string>
@@ -916,6 +922,12 @@ export async function importCloudGroup(
         tx,
         mappingBySource,
       )
+      if (restoredSettlementView !== 'SIMPLIFIED') {
+        await tx.group.update({
+          where: { id: friend.groupId },
+          data: { defaultSettlementView: restoredSettlementView },
+        })
+      }
       ledger = {
         id: friend.ledgerId,
         currencyCode: input.groupFormValues.currencyCode || null,
@@ -995,6 +1007,7 @@ export async function importCloudGroup(
             settlementCode && restoredEntry && restoredEntry !== settlementCode
               ? restoredEntry
               : null,
+          defaultSettlementView: restoredSettlementView,
           information: input.groupFormValues.information ?? null,
           archived: false,
           groupType: 'GROUP',

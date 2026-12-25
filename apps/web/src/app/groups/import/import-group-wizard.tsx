@@ -58,6 +58,7 @@ import {
   isDocumentImportFailure,
   prefillAppearanceFromManifest,
   prefillEntryCurrencyFromManifest,
+  prefillSettlementViewFromManifest,
   shouldDiscardStagedDocumentTokens,
   type ImportGroupFormValues,
   type ImportStep,
@@ -434,6 +435,10 @@ export function ImportGroupWizard() {
         // Same for the entry-currency picker: prefill only when the export
         // carries a foreign entry worth restoring.
         ...prefillEntryCurrencyFromManifest(
+          pendingCloudInspection.manifest.group,
+        ),
+        // Restore the export's default balances view (absent = SIMPLIFIED).
+        ...prefillSettlementViewFromManifest(
           pendingCloudInspection.manifest.group,
         ),
       },

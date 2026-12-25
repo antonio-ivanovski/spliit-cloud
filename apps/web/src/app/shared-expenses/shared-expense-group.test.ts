@@ -46,6 +46,7 @@ describe('buildSharedExpenseGroup', () => {
     expect(group.currency).toBe('$')
     expect(group.currencyCode).toBe('USD')
     expect(group.defaultEntryCurrencyCode).toBe('USD')
+    expect(group.defaultSettlementView).toBe('SIMPLIFIED')
     expect(group.participants).toEqual([
       {
         id: 'lp-1',

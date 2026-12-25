@@ -10,6 +10,7 @@ import { emojiDiffer } from './emoji.differ'
 import { entryCurrencyDiffer } from './entry-currency.differ'
 import { informationDiffer } from './information.differ'
 import { nameDiffer } from './name.differ'
+import { settlementViewDiffer } from './settlement-view.differ'
 import type { DiffableGroup, GroupChangeContext } from './types'
 
 export { compositeGroupDiffer } from './composite.differ'
@@ -27,12 +28,14 @@ export { emojiDiffer } from './emoji.differ'
 export { entryCurrencyDiffer } from './entry-currency.differ'
 export { informationDiffer } from './information.differ'
 export { nameDiffer } from './name.differ'
+export { settlementViewDiffer } from './settlement-view.differ'
 
 const defaultDiffer = compositeGroupDiffer([
   nameDiffer,
   informationDiffer,
   currencyDiffer,
   entryCurrencyDiffer,
+  settlementViewDiffer,
   emojiDiffer,
   colorDiffer,
 ])

@@ -163,7 +163,11 @@ function snapshotPayload(
     groupId,
     capturedAt: stamp,
     group: {
-      group: { participants: [], members: [] },
+      group: {
+        participants: [],
+        members: [],
+        defaultSettlementView: 'SIMPLIFIED',
+      },
       displayName: groupId,
       currentLedgerParticipantId: null,
       currentMember: null,
@@ -215,6 +219,7 @@ function snapshotPayload(
     balances: {
       balances: {},
       suggestedSettlements: [],
+      directSettlements: [],
       currencyBalances: [],
       participants: [],
       settlement: {

@@ -880,7 +880,13 @@
       "preview": "Účtenky v {entry} se vyrovnají jako {settlement}.",
       "showOption": "Zadáváte výdaje v jiné měně?"
     },
-    "pendingDeletionNotice": "Nastavení je jen pro čtení, protože tato skupina je naplánována ke smazání."
+    "pendingDeletionNotice": "Nastavení je jen pro čtení, protože tato skupina je naplánována ke smazání.",
+    "SettlementViewField": {
+      "label": "Výchozí zobrazení vyrovnání",
+      "description": "Vyberte, které zobrazení sald se ve výchozím nastavení otevře. Členové mohou zobrazení při každé návštěvě přepnout.",
+      "simplified": "Zjednodušené",
+      "direct": "Přímé"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1422,6 +1428,16 @@
       "owes": "<strong>{from}</strong> dluží <strong>{to}</strong>",
       "markAsPaid": "Označit jako zaplaceno",
       "markAsPaidAria": "Označit {amount} od {from} pro {to} jako zaplacené"
+    },
+    "settlementView": {
+      "label": "Zobrazení vyrovnání",
+      "title": "Vyberte, jak se zůstatky vyrovnávají",
+      "simplified": "Zjednodušené",
+      "simplifiedDescription": "Sloučte dluhy do co nejmenšího počtu plateb.",
+      "direct": "Přímé",
+      "directDescription": "Ukažte, kdo komu dluží ze sdílených výdajů.",
+      "directNote": "Přímé zobrazení ukazuje, kdo komu dluží ze sdílených výdajů, bez slučování převodů.",
+      "directEmpty": "Nejsou k dispozici žádné přímé platby."
     }
   },
   "Stats": {
@@ -2998,7 +3014,8 @@
         "color": "Barva",
         "subgroups": "Podskupiny",
         "splitPresets": "Předvolby rozdělení",
-        "defaultEntryCurrencyCode": "Výchozí měna zadávání"
+        "defaultEntryCurrencyCode": "Výchozí měna zadávání",
+        "defaultSettlementView": "Výchozí zobrazení vyrovnání"
       }
     },
     "member": {

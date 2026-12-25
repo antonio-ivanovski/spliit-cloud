@@ -1577,7 +1577,13 @@
       "preview": "Hóa đơn bằng {entry} được tất toán thành {settlement}.",
       "showOption": "Đang nhập chi phí bằng loại tiền khác?"
     },
-    "pendingDeletionNotice": "Cài đặt chỉ đọc vì nhóm này đã được lên lịch xóa."
+    "pendingDeletionNotice": "Cài đặt chỉ đọc vì nhóm này đã được lên lịch xóa.",
+    "SettlementViewField": {
+      "label": "Chế độ xem tất toán mặc định",
+      "description": "Chọn chế độ xem số dư mở mặc định. Thành viên vẫn có thể chuyển chế độ xem mỗi lần truy cập.",
+      "simplified": "Đơn giản hóa",
+      "direct": "Trực tiếp"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -2121,6 +2127,16 @@
       "owes": "<strong>{from}</strong> nợ <strong>{to}</strong>",
       "markAsPaid": "Đánh dấu đã tất toán",
       "markAsPaidAria": "Đánh dấu đã tất toán {amount} {from} → {to}"
+    },
+    "settlementView": {
+      "label": "Chế độ xem tất toán",
+      "title": "Chọn cách tất toán số dư",
+      "simplified": "Đơn giản hóa",
+      "simplifiedDescription": "Gộp các khoản nợ thành ít lần thanh toán nhất có thể.",
+      "direct": "Trực tiếp",
+      "directDescription": "Hiển thị ai nợ ai từ các khoản chi chung.",
+      "directNote": "Chế độ xem trực tiếp hiển thị ai nợ ai từ các khoản chi chung mà không gộp các khoản chuyển khoản.",
+      "directEmpty": "Không có khoản thanh toán trực tiếp nào để hiển thị."
     }
   },
   "Stats": {
@@ -3090,7 +3106,8 @@
         "color": "Màu",
         "subgroups": "Nhóm con",
         "splitPresets": "Mẫu chia",
-        "defaultEntryCurrencyCode": "Loại tiền nhập mặc định"
+        "defaultEntryCurrencyCode": "Loại tiền nhập mặc định",
+        "defaultSettlementView": "Chế độ xem tất toán mặc định"
       }
     },
     "member": {

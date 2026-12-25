@@ -768,7 +768,13 @@
       "preview": "{entry} 영수증은 {settlement}로 정산돼요.",
       "showOption": "다른 통화로 지출을 입력하세요?"
     },
-    "pendingDeletionNotice": "이 그룹은 삭제 예정이므로 설정은 읽기 전용입니다."
+    "pendingDeletionNotice": "이 그룹은 삭제 예정이므로 설정은 읽기 전용입니다.",
+    "SettlementViewField": {
+      "label": "기본 정산 보기",
+      "description": "기본으로 열릴 잔액 보기를 선택하세요. 구성원은 방문할 때마다 보기를 바꿀 수 있습니다.",
+      "simplified": "간소화",
+      "direct": "직접"
+    }
   },
   "ExpenseForm": {
     "Expense": {
@@ -1236,6 +1242,16 @@
       "owes": "<strong>{from}</strong>가 <strong>{to}</strong>에게 돈을 내야 해요",
       "markAsPaid": "지불 완료로 표시하기",
       "markAsPaidAria": "{from}에서 {to}로 {amount}을(를) 결제 완료로 표시"
+    },
+    "settlementView": {
+      "label": "정산 보기",
+      "title": "잔액 정산 방법 선택",
+      "simplified": "간소화",
+      "simplifiedDescription": "빚을 가능한 한 적은 결제로 합칩니다.",
+      "direct": "직접",
+      "directDescription": "공유 지출을 기준으로 누가 누구에게 빚이 있는지 보여 줍니다.",
+      "directNote": "직접 보기는 이체를 합치지 않고 공유 지출을 기준으로 누가 누구에게 빚이 있는지 보여 줍니다.",
+      "directEmpty": "표시할 직접 결제가 없습니다."
     }
   },
   "Stats": {
@@ -3009,7 +3025,8 @@
         "color": "색상",
         "subgroups": "하위 그룹",
         "splitPresets": "분할 프리셋",
-        "defaultEntryCurrencyCode": "기본 입력 통화"
+        "defaultEntryCurrencyCode": "기본 입력 통화",
+        "defaultSettlementView": "기본 정산 보기"
       }
     },
     "member": {

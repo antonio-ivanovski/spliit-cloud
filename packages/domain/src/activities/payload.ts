@@ -96,6 +96,7 @@ export const groupChangedFields = [
   'currency',
   'currencyCode',
   'defaultEntryCurrencyCode',
+  'defaultSettlementView',
   'emoji',
   'color',
   'linkedParticipant',

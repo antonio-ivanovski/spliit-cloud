@@ -302,6 +302,7 @@ export const balancesSearchSchema = groupAccessSearchSchema.extend({
     .enum(['individual', 'subgroups'])
     .optional()
     .catch(undefined),
+  settlementView: z.enum(['simplified', 'direct']).optional().catch(undefined),
 })
 
 /**

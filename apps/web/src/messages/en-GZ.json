@@ -587,7 +587,8 @@
         "color": "color",
         "subgroups": "subgroups",
         "splitPresets": "split presets",
-        "defaultEntryCurrencyCode": "default entry currency"
+        "defaultEntryCurrencyCode": "default entry currency",
+        "defaultSettlementView": "default settlement view"
       }
     },
     "import": {
@@ -795,6 +796,16 @@
       "owes": "<strong>{from}</strong> owes <strong>{to}</strong>, no cap",
       "markAsPaid": "mark as paid",
       "markAsPaidAria": "mark {amount} from {from} to {to} as paid"
+    },
+    "settlementView": {
+      "label": "settlement view",
+      "title": "pick how balances settle",
+      "simplified": "simplified",
+      "simplifiedDescription": "combine debts into as few payments as possible. fewer transfers, less drama.",
+      "direct": "direct",
+      "directDescription": "show who owes whom from shared expenses.",
+      "directNote": "direct view shows who owes whom from shared expenses without combining transfers. straight to the point.",
+      "directEmpty": "no direct payments to show. everyone's chill."
     }
   },
   "Budgets": {
@@ -2465,7 +2476,13 @@
       "preview": "receipts in {entry} settle as {settlement}.",
       "showOption": "entering expenses in another currency?"
     },
-    "pendingDeletionNotice": "settings are read-only because this group is scheduled for deletion."
+    "pendingDeletionNotice": "settings are read-only because this group is scheduled for deletion.",
+    "SettlementViewField": {
+      "label": "default settlement view",
+      "description": "pick which balances view opens by default. members can still switch views whenever they visit.",
+      "simplified": "simplified",
+      "direct": "direct"
+    }
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} just invited you to join {groupName} on Spliit Cloud.",

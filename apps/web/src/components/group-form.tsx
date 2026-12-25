@@ -33,6 +33,7 @@ import { groupFormSchema } from '@/lib/schemas'
 import { extractSingleTitleEmoji, isEmojiUndecided } from '@spliit/domain'
 
 import { CurrencySelector } from './currency-selector'
+import { RadioGroup, RadioGroupItem } from './ui/radio-group'
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
@@ -115,6 +116,9 @@ export type Props = {
     // Group-wide default entry currency prefill (e.g. restored from a cloud
     // export bundle). Omitted/undefined stays collapsed (same as settlement).
     defaultEntryCurrencyCode?: string
+    // Default balances-page mode prefilled from a cloud export bundle; omitted
+    // falls back to SIMPLIFIED.
+    defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
     // Appearance prefill (e.g. restored from a cloud export bundle).
     // Omitted/undefined stays undecided (blank unless a title emoji is
     // extracted live/at mount); null/'' means explicitly none.
@@ -196,6 +200,7 @@ export function GroupForm({
           currency: group.currency ?? '',
           currencyCode: group.currencyCode ?? '',
           defaultEntryCurrencyCode: group.defaultEntryCurrencyCode ?? '',
+          defaultSettlementView: group.defaultSettlementView,
           emoji: group.emoji ?? initialEmojiSuggestion?.emoji,
           color: resolveGroupColor(group.color),
           // The backend ignores `participants` on update; the form's
@@ -233,6 +238,8 @@ export function GroupForm({
             currencyCode: initialCurrencyCode,
             defaultEntryCurrencyCode:
               initialValues?.defaultEntryCurrencyCode ?? '',
+            defaultSettlementView:
+              initialValues?.defaultSettlementView ?? 'SIMPLIFIED',
             // Blank unless prefilled (e.g. cloud-export restore) or picked.
             // The form schema has no null emoji lane, so a null prefill
             // (undecided export) maps to undefined; explicit '' is kept.
@@ -786,6 +793,50 @@ export function GroupForm({
                 </FormItem>
               )}
             />
+
+            <div className="col-span-1 min-w-0 sm:col-span-2">
+              <FormField
+                control={form.control}
+                name="defaultSettlementView"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('SettlementViewField.label')}</FormLabel>
+                    <FormDescription>
+                      {t('SettlementViewField.description')}
+                    </FormDescription>
+                    <FormControl>
+                      <RadioGroup
+                        aria-label={t('SettlementViewField.label')}
+                        className="flex flex-wrap gap-4 pt-1"
+                        disabled={readOnly || isArchived}
+                        value={field.value ?? 'SIMPLIFIED'}
+                        onValueChange={(value) => {
+                          if (value === 'SIMPLIFIED' || value === 'DIRECT') {
+                            field.onChange(value)
+                          }
+                        }}
+                      >
+                        <label className="flex cursor-pointer items-center gap-2 text-sm">
+                          <RadioGroupItem
+                            value="SIMPLIFIED"
+                            disabled={readOnly || isArchived}
+                          />
+                          <span>{t('SettlementViewField.simplified')}</span>
+                        </label>
+                        <label className="flex cursor-pointer items-center gap-2 text-sm">
+                          <RadioGroupItem
+                            value="DIRECT"
+                            disabled={readOnly || isArchived}
+                          />
+                          <span>{t('SettlementViewField.direct')}</span>
+                        </label>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {!hideAppearance && (
               <div className="col-span-1 min-w-0 sm:col-span-2">

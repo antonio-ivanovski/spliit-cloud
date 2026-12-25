@@ -1612,7 +1612,13 @@
       "preview": "Receipts in {entry} settle as {settlement}.",
       "showOption": "Entering expenses in another currency?"
     },
-    "pendingDeletionNotice": "Settings are read-only because this group is scheduled for deletion."
+    "pendingDeletionNotice": "Settings are read-only because this group is scheduled for deletion.",
+    "SettlementViewField": {
+      "label": "Default settlement view",
+      "description": "Choose which balances view opens by default. Members can still switch views on each visit.",
+      "simplified": "Simplified",
+      "direct": "Direct"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -2156,6 +2162,16 @@
       "owes": "<strong>{from}</strong> owes <strong>{to}</strong>",
       "markAsPaid": "Mark as paid",
       "markAsPaidAria": "Mark {amount} from {from} to {to} as paid"
+    },
+    "settlementView": {
+      "label": "Settlement view",
+      "title": "Choose how balances are settled",
+      "simplified": "Simplified",
+      "simplifiedDescription": "Combine debts into as few payments as possible.",
+      "direct": "Direct",
+      "directDescription": "Show who owes whom from shared expenses.",
+      "directNote": "Direct view shows who owes whom from shared expenses without combining transfers.",
+      "directEmpty": "No direct payments to show."
     }
   },
   "Stats": {
@@ -3130,7 +3146,8 @@
         "color": "Color",
         "subgroups": "Subgroups",
         "splitPresets": "Split presets",
-        "defaultEntryCurrencyCode": "Default entry currency"
+        "defaultEntryCurrencyCode": "Default entry currency",
+        "defaultSettlementView": "Default settlement view"
       }
     },
     "member": {

@@ -23,6 +23,11 @@ import { useGroupAccessSearch } from '../use-group-access-search'
 import { BalanceViewSelector, type BalanceView } from './balance-view-selector'
 import { withDisplayCurrencies } from './currency-balances'
 import { CurrencyDisplaySelector } from './currency-display-selector'
+import type { SettlementMode } from './settlement-controls'
+import {
+  SettlementViewSelector,
+  type SettlementView,
+} from './settlement-view-selector'
 import { SimpleBalancesCard } from './simple-balances-card'
 
 const balancesRoute = getRouteApi('/groups/$groupId/balances')
@@ -37,6 +42,7 @@ type BalanceParticipant = {
 type CurrencyBalanceBucket = {
   balances: Balances
   suggestedSettlements: SuggestedSettlement[]
+  directSettlements: SuggestedSettlement[]
 }
 
 function mergeBalanceParticipants(
@@ -86,12 +92,26 @@ function hasUnsettledBalance(
   balances: Balances | undefined,
   suggestedSettlements: SuggestedSettlement[] | undefined,
   currencyBalances: CurrencyBalanceBucket[] | undefined,
+  directSettlements: SuggestedSettlement[] | undefined,
+  includeDirectLegs: boolean,
 ): boolean {
   if ((balances?.[participantId]?.total ?? 0) !== 0) return true
   if (appearsOnSettlementLeg(participantId, suggestedSettlements)) return true
+  if (
+    includeDirectLegs &&
+    appearsOnSettlementLeg(participantId, directSettlements)
+  ) {
+    return true
+  }
   for (const bucket of currencyBalances ?? []) {
     if ((bucket.balances[participantId]?.total ?? 0) !== 0) return true
     if (appearsOnSettlementLeg(participantId, bucket.suggestedSettlements)) {
+      return true
+    }
+    if (
+      includeDirectLegs &&
+      appearsOnSettlementLeg(participantId, bucket.directSettlements)
+    ) {
       return true
     }
   }
@@ -107,10 +127,17 @@ export default function BalancesAndSettlements() {
     currencyDisplay = 'group',
     view: viewParam,
     settlementMode: settlementModeParam,
+    settlementView: settlementViewParam,
   } = balancesRoute.useSearch()
   const navigate = useNavigate()
   const [storedView, setStoredView] = useState<BalanceView>('simple')
-  const settlementMode = settlementModeParam ?? 'individual'
+  const settlementView: SettlementView =
+    settlementViewParam ??
+    (group?.defaultSettlementView === 'DIRECT' ? 'direct' : 'simplified')
+  const settlementMode: SettlementMode =
+    settlementView === 'direct'
+      ? 'individual'
+      : (settlementModeParam ?? 'individual')
   const {
     data: balancesData,
     isLoading: balancesAreLoading,
@@ -172,9 +199,11 @@ export default function BalancesAndSettlements() {
           effectiveBalances.balances,
           effectiveBalances.suggestedSettlements,
           effectiveBalances.currencyBalances,
+          effectiveBalances.directSettlements,
+          settlementView === 'direct',
         ),
     )
-  }, [group?.participants, effectiveBalances])
+  }, [group?.participants, effectiveBalances, settlementView])
 
   const isLoading = useOfflineSource
     ? !effectiveBalances || !group
@@ -203,6 +232,7 @@ export default function BalancesAndSettlements() {
     return <OfflineEmptyState onRetry={() => void refetchBalances()} />
   }
   const canUseSubgroupSettlement =
+    settlementView !== 'direct' &&
     !isLoading &&
     subgroupsData?.enabled === true &&
     settlementSubgroups.length > 0 &&
@@ -231,6 +261,7 @@ export default function BalancesAndSettlements() {
         currencyDisplay,
         view: next,
         settlementMode,
+        ...(settlementViewParam ? { settlementView: settlementViewParam } : {}),
       },
     })
   }
@@ -244,6 +275,7 @@ export default function BalancesAndSettlements() {
         currencyDisplay: next,
         view,
         settlementMode,
+        ...(settlementViewParam ? { settlementView: settlementViewParam } : {}),
       },
     })
   }
@@ -257,6 +289,24 @@ export default function BalancesAndSettlements() {
         currencyDisplay,
         view,
         settlementMode: next,
+        ...(settlementViewParam ? { settlementView: settlementViewParam } : {}),
+      },
+    })
+  }
+
+  const changeSettlementView = (next: SettlementView) => {
+    void navigate({
+      to: '/groups/$groupId/balances',
+      params: { groupId },
+      replace: true,
+      search: {
+        currencyDisplay,
+        view,
+        settlementMode:
+          next === 'direct'
+            ? 'individual'
+            : (settlementModeParam ?? 'individual'),
+        settlementView: next,
       },
     })
   }
@@ -272,8 +322,12 @@ export default function BalancesAndSettlements() {
           </output>
         </PageInset>
       )}
-      <PageInset className="mb-3 grid w-full min-w-0 gap-3 sm:mb-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <PageInset className="mb-3 grid w-full min-w-0 gap-3 sm:mb-4 sm:grid-cols-3">
         <BalanceViewSelector value={view} onChange={changeView} />
+        <SettlementViewSelector
+          value={settlementView}
+          onChange={changeSettlementView}
+        />
         <CurrencyDisplaySelector
           value={currencyDisplay}
           groupCurrency={groupCurrency}
@@ -300,17 +354,27 @@ export default function BalancesAndSettlements() {
             ? individualSettlementPlan.suggestedSettlements
             : undefined
         }
+        directSettlements={effectiveBalances?.directSettlements}
+        settlementView={settlementView}
         currencyBalances={currencyBalances}
         participants={participants}
         groupCurrency={groupCurrency}
         groupId={groupId}
         settlementMode={settlementMode}
         onSettlementModeChange={
-          canUseSubgroupSettlement ? changeSettlementMode : undefined
+          settlementView === 'direct'
+            ? undefined
+            : canUseSubgroupSettlement
+              ? changeSettlementMode
+              : undefined
         }
         subgroups={settlementSubgroups}
         subgroupSettlementPlan={subgroupSettlementPlan}
-        individualSettlementPolicy={individualSettlementPlan.policy}
+        individualSettlementPolicy={
+          settlementView === 'direct'
+            ? undefined
+            : individualSettlementPlan.policy
+        }
         view={view}
       />
     </>

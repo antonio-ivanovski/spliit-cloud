@@ -11,6 +11,7 @@ export type DiffableGroup = {
   currency: string
   currencyCode: string | null
   defaultEntryCurrencyCode: string | null
+  defaultSettlementView: 'SIMPLIFIED' | 'DIRECT'
   emoji: string | null
   color: string | null
 }

@@ -484,7 +484,11 @@
       "preview": "Recibos em {entry} são acertados como {settlement}.",
       "showOption": "Lançando despesas em outra moeda?"
     },
-    "pendingDeletionNotice": "As configurações são somente leitura porque este grupo está agendado para exclusão."
+    "pendingDeletionNotice": "As configurações são somente leitura porque este grupo está agendado para exclusão.",
+    "SettlementViewField": {
+      "label": "Visualização de acerto padrão",
+      "description": "Escolha qual visualização de saldos abre por padrão. Os membros ainda podem alternar as visualizações a cada visita."
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -774,6 +778,14 @@
       "description": "Use estes pagamentos para acertar os saldos com o menor número possível de transferências.",
       "noSettlements": "Todos os saldos do seu grupo estão acertados 😁",
       "owes": "<strong>{from}</strong> deve <strong>{to}</strong>"
+    },
+    "settlementView": {
+      "label": "Visualização de acerto",
+      "title": "Escolha como os saldos são acertados",
+      "simplifiedDescription": "Combine as dívidas no menor número possível de pagamentos.",
+      "directDescription": "Mostra quem deve o quê a quem com base nas despesas compartilhadas.",
+      "directNote": "A visualização direta mostra quem deve o quê a quem com base nas despesas compartilhadas, sem combinar transferências.",
+      "directEmpty": "Nenhum pagamento direto para mostrar."
     }
   },
   "Stats": {
@@ -1608,7 +1620,8 @@
       "updated": "{participant} atualizou as configurações do grupo",
       "changedFields": {
         "publicViewLink": "Link público somente para visualização",
-        "defaultEntryCurrencyCode": "Moeda de lançamento padrão"
+        "defaultEntryCurrencyCode": "Moeda de lançamento padrão",
+        "defaultSettlementView": "Visualização de acerto padrão"
       }
     },
     "invitation": {

@@ -291,4 +291,42 @@ describe('group access search retention', () => {
       expenseId: 'exp-1',
     })
   })
+
+  it('retains access params and settlementView on balances navigation', async () => {
+    const router = await createGroupRouter(
+      '/groups/grp-1/balances?viewKey=public-secret&invite=invite-token',
+    )
+    const direct = router.buildLocation({
+      to: '/groups/$groupId/balances',
+      params: { groupId: 'grp-1' },
+      search: {
+        view: 'visual',
+        settlementMode: 'individual',
+        settlementView: 'direct',
+      },
+    })
+    expect(direct.search).toMatchObject({
+      ...retained,
+      view: 'visual',
+      settlementMode: 'individual',
+      settlementView: 'direct',
+    })
+
+    const simplified = router.buildLocation({
+      to: '/groups/$groupId/balances',
+      params: { groupId: 'grp-1' },
+      search: {
+        currencyDisplay: 'original',
+        settlementView: 'simplified',
+      },
+    })
+    expect(simplified.search).toMatchObject({
+      ...retained,
+      currencyDisplay: 'original',
+      settlementView: 'simplified',
+    })
+    expect(
+      balancesSearchSchema.parse({ settlementView: 'unknown' }).settlementView,
+    ).toBeUndefined()
+  })
 })

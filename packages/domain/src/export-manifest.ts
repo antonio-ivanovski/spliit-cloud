@@ -262,6 +262,9 @@ export const spliitGroupExportSnapshotSchema = z.object({
     // older bundles still validate; absent restores as same-as-settlement.
     // ISO code, or null/empty for same as settlement.
     defaultEntryCurrencyCode: z.string().max(4).nullable().optional(),
+    // Default balances-page view. Optional so older bundles still validate;
+    // absent restores as SIMPLIFIED.
+    defaultSettlementView: z.enum(['SIMPLIFIED', 'DIRECT']).optional(),
     createdAt: isoDateTime,
     ledger: z.object({
       sourceId,

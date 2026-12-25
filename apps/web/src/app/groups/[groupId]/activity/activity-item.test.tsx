@@ -319,6 +319,31 @@ describe('ActivityItem', () => {
     expect(change.textContent).toMatch(/Disabled.*→.*Enabled/)
   })
 
+  it('renders settlement view changes in the activity feed', () => {
+    renderItem(
+      makeActivity({
+        type: 'GROUP_UPDATED',
+        data: {
+          kind: 'group',
+          changedFields: ['defaultSettlementView'],
+          changes: [
+            {
+              field: 'defaultSettlementView',
+              before: 'Simplified',
+              after: 'Direct',
+            },
+          ],
+        },
+      }),
+    )
+
+    expect(screen.getByText('Default settlement view')).toBeInTheDocument()
+    const change = screen.getByTestId(
+      'activity-item-act-1-change-defaultSettlementView',
+    )
+    expect(change.textContent).toMatch(/Simplified.*→.*Direct/)
+  })
+
   it('renders group updated with changes but no changedFields (backward compat)', () => {
     renderItem(
       makeActivity({

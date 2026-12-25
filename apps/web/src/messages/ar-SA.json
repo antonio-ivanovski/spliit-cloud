@@ -294,7 +294,13 @@
       "preview": "الإيصالات بعملة {entry} تُسوّى بعملة {settlement}.",
       "showOption": "تُدخل مصروفات بعملة أخرى؟"
     },
-    "pendingDeletionNotice": "الإعدادات للقراءة فقط لأن هذه المجموعة مجدولة للحذف."
+    "pendingDeletionNotice": "الإعدادات للقراءة فقط لأن هذه المجموعة مجدولة للحذف.",
+    "SettlementViewField": {
+      "label": "طريقة عرض التسوية الافتراضية",
+      "description": "اختر طريقة عرض الأرصدة التي تُفتح افتراضيًا. يمكن للأعضاء التبديل بين طرق العرض في كل زيارة.",
+      "simplified": "مبسطة",
+      "direct": "مباشرة"
+    }
   },
   "Balances": {
     "removedBadge": "مُزال",
@@ -370,6 +376,16 @@
       "owes": "<strong>{from}</strong> مدين لـ <strong>{to}</strong>",
       "markAsPaid": "وضع علامة كمدفوع",
       "markAsPaidAria": "وضع علامة على {amount} من {from} إلى {to} كمدفوع"
+    },
+    "settlementView": {
+      "label": "طريقة عرض التسوية",
+      "title": "اختر كيفية تسوية الأرصدة",
+      "simplified": "مبسطة",
+      "simplifiedDescription": "دمج المستحقات في أقل عدد ممكن من الدفعات.",
+      "direct": "مباشرة",
+      "directDescription": "اعرض من يدين لمن من المصروفات المشتركة.",
+      "directNote": "تُظهر الطريقة المباشرة من يدين لمن من المصروفات المشتركة دون دمج التحويلات.",
+      "directEmpty": "لا توجد دفعات مباشرة لعرضها."
     }
   },
   "BulkCategorize": {
@@ -3502,7 +3518,8 @@
         "color": "اللون",
         "subgroups": "المجموعات الفرعية",
         "splitPresets": "إعدادات التقسيم",
-        "defaultEntryCurrencyCode": "عملة الإدخال الافتراضية"
+        "defaultEntryCurrencyCode": "عملة الإدخال الافتراضية",
+        "defaultSettlementView": "طريقة عرض التسوية الافتراضية"
       }
     },
     "openExpense": "فتح المصروف",

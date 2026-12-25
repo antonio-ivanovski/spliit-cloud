@@ -128,6 +128,8 @@ export function DestinationStep({
                   color: initialGroupFormValues.color,
                   defaultEntryCurrencyCode:
                     initialGroupFormValues.defaultEntryCurrencyCode,
+                  defaultSettlementView:
+                    initialGroupFormValues.defaultSettlementView,
                 }}
                 currencyLocked={currencyLocked}
                 hideNameField={hideNameField}
@@ -146,6 +148,8 @@ export function DestinationStep({
                       color: values.color,
                       defaultEntryCurrencyCode:
                         values.defaultEntryCurrencyCode ?? '',
+                      defaultSettlementView:
+                        values.defaultSettlementView ?? 'SIMPLIFIED',
                     },
                   })
                 }}

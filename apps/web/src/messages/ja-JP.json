@@ -862,7 +862,13 @@
       "preview": "{entry} のレシートは {settlement} として精算されます。",
       "showOption": "他の通貨で支出を入力しますか？"
     },
-    "pendingDeletionNotice": "このグループは削除予定のため、設定は読み取り専用です。"
+    "pendingDeletionNotice": "このグループは削除予定のため、設定は読み取り専用です。",
+    "SettlementViewField": {
+      "label": "デフォルトの精算表示",
+      "description": "デフォルトで開く残高表示を選択します。メンバーは訪問のたびに表示を切り替えられます。",
+      "simplified": "簡易",
+      "direct": "直接"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1401,6 +1407,16 @@
       "owes": "<strong>{from}</strong>は<strong>{to}</strong>に借りがあります",
       "markAsPaid": "支払い済みとしてマーク",
       "markAsPaidAria": "{from}から{to}への{amount}を支払い済みとしてマーク"
+    },
+    "settlementView": {
+      "label": "精算表示",
+      "title": "残高の精算方法を選択",
+      "simplified": "簡易",
+      "simplifiedDescription": "貸し借りをできるだけ少ない支払いにまとめます。",
+      "direct": "直接",
+      "directDescription": "共有の支出から、誰が誰にいくら借りがあるかを表示します。",
+      "directNote": "直接表示では、振込をまとめずに、共有の支出から誰が誰に借りがあるかを表示します。",
+      "directEmpty": "表示する直接の支払いはありません。"
     }
   },
   "Stats": {
@@ -2971,7 +2987,8 @@
         "color": "色",
         "subgroups": "サブグループ",
         "splitPresets": "分割プリセット",
-        "defaultEntryCurrencyCode": "デフォルトの入力通貨"
+        "defaultEntryCurrencyCode": "デフォルトの入力通貨",
+        "defaultSettlementView": "デフォルトの精算表示"
       }
     },
     "member": {

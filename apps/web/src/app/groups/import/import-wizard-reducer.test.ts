@@ -14,6 +14,7 @@ import {
   initialGroupFormValues,
   getStepNavigation,
   isDocumentImportFailure,
+  prefillSettlementViewFromManifest,
   shouldDiscardStagedDocumentTokens,
   type ParticipantMappingState,
 } from './import-wizard-state'
@@ -85,6 +86,21 @@ describe('initialGroupFormValues', () => {
 
     expect(values.currency).toBe('₽')
     expect(values.currencyCode).toBe('RUB')
+  })
+
+  it('defaults the settlement view to SIMPLIFIED', () => {
+    expect(initialGroupFormValues(null).defaultSettlementView).toBe(
+      'SIMPLIFIED',
+    )
+  })
+
+  it('prefills the settlement view from a manifest and defaults absent bundles', () => {
+    expect(
+      prefillSettlementViewFromManifest({ defaultSettlementView: 'DIRECT' }),
+    ).toEqual({ defaultSettlementView: 'DIRECT' })
+    expect(prefillSettlementViewFromManifest({})).toEqual({
+      defaultSettlementView: 'SIMPLIFIED',
+    })
   })
 
   it('keeps an unrecognized custom currency and explicit empty code', () => {

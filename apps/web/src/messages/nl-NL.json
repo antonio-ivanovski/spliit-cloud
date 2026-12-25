@@ -888,7 +888,13 @@
       "preview": "Bonnetjes in {entry} worden verrekend als {settlement}.",
       "showOption": "Uitgaven in een andere valuta invoeren?"
     },
-    "pendingDeletionNotice": "Instellingen zijn alleen-lezen omdat deze groep gepland staat voor verwijdering."
+    "pendingDeletionNotice": "Instellingen zijn alleen-lezen omdat deze groep gepland staat voor verwijdering.",
+    "SettlementViewField": {
+      "label": "Standaard verrekeningsweergave",
+      "description": "Kies welke saldoweergave standaard wordt geopend. Leden kunnen de weergave bij elk bezoek nog steeds wisselen.",
+      "simplified": "Vereenvoudigd",
+      "direct": "Rechtstreeks"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1432,6 +1438,16 @@
       "owes": "<strong>{from}</strong> betaalt aan <strong>{to}</strong>",
       "markAsPaid": "Markeer als betaald",
       "markAsPaidAria": "Markeer {amount} van {from} aan {to} als betaald"
+    },
+    "settlementView": {
+      "label": "Verrekeningsweergave",
+      "title": "Kies hoe saldi worden verrekend",
+      "simplified": "Vereenvoudigd",
+      "simplifiedDescription": "Combineer schulden in zo weinig mogelijk betalingen.",
+      "direct": "Rechtstreeks",
+      "directDescription": "Laat zien wie wie wat verschuldigd is uit gedeelde uitgaven.",
+      "directNote": "De directe weergave laat zien wie wie wat verschuldigd is uit gedeelde uitgaven, zonder overschrijvingen te combineren.",
+      "directEmpty": "Geen directe betalingen om te tonen."
     }
   },
   "Stats": {
@@ -3006,7 +3022,8 @@
         "color": "Kleur",
         "subgroups": "Subgroepen",
         "splitPresets": "Deelvoorinstellingen",
-        "defaultEntryCurrencyCode": "Standaardinvoervaluta"
+        "defaultEntryCurrencyCode": "Standaardinvoervaluta",
+        "defaultSettlementView": "Standaard verrekeningsweergave"
       }
     },
     "member": {

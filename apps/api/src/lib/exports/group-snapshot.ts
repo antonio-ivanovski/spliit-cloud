@@ -331,6 +331,7 @@ export function createGroupExportSnapshot(
       emoji: group.emoji,
       color: group.color,
       defaultEntryCurrencyCode: group.defaultEntryCurrencyCode ?? null,
+      defaultSettlementView: group.defaultSettlementView,
       createdAt: group.createdAt.toISOString(),
       ledger: {
         sourceId: group.ledger.id,

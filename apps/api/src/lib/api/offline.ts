@@ -1,17 +1,7 @@
 import { TRPCError } from '@trpc/server'
 
 import { GroupMemberStatus, GroupType, type Prisma } from '@spliit/db'
-import {
-  getBalances,
-  getCurrencyBalanceSummaries,
-  getPublicBalances,
-  getSuggestedSettlements,
-  type Balances,
-} from '@spliit/domain'
-import {
-  getIndividualSettlementPlan,
-  getSubgroupSettlementPlan,
-} from '@spliit/domain/subgroup-settlements'
+import { getBalances, type Balances } from '@spliit/domain'
 
 import {
   OFFLINE_MAX_ACTIVITIES,
@@ -34,6 +24,7 @@ import {
 import { getInvitationDisplayName } from '../invitations/display'
 import { resolveParticipantDisplayName } from '../invitations/display'
 import { getActivities } from './activities'
+import { buildBalancePayload } from './balance-payload'
 import { narrowCategoryId, resolveCategory } from './expenses/helpers'
 import { getGroup } from './groups'
 import { toRecurrenceConfig } from './recurrence-series'
@@ -954,79 +945,15 @@ async function loadOfflineBalances(
     tx,
   )
   const expenses = [...rows.map(toBalanceExpense), ...sharedExpenses]
-  const participantIds = Array.from(
-    new Set(
-      expenses.flatMap((expense) =>
-        [...expense.paidByList, ...expense.paidFor].map(
-          (share) => share.participant.id,
-        ),
-      ),
-    ),
-  )
-  const participants =
-    participantIds.length === 0
-      ? []
-      : await tx.ledgerParticipant.findMany({
-          where: { id: { in: participantIds } },
-          select: participantDisplayNameSelect({
-            pendingInvitationsOnly: true,
-          }),
-        })
-  const balances = getBalances(expenses)
-  const globalSuggestedSettlements = getSuggestedSettlements(balances)
-  const publicBalances = getPublicBalances(globalSuggestedSettlements)
-  const subgroupRows = group.subgroupsEnabled
-    ? ((await tx.subgroup.findMany({
-        where: { groupId: group.id },
-        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-        select: subgroupWithMembersSelect,
-      })) ?? [])
-    : []
-  const subgroupDefinitions = subgroupRows.map(mapSubgroup)
-  const settlementParticipantIds = [
-    ...new Set([
-      ...participantIds,
-      ...subgroupDefinitions.flatMap((subgroup) => subgroup.participantIds),
-    ]),
-  ]
-  const subgroupSettlement = getSubgroupSettlementPlan(
-    balances,
-    settlementParticipantIds,
-    subgroupDefinitions.map((subgroup) => ({
-      id: subgroup.id,
-      name: subgroup.name,
-      memberIds: subgroup.participantIds,
-    })),
-  )
-  const individualSettlement = getIndividualSettlementPlan(
-    balances,
-    subgroupDefinitions.map((subgroup) => ({
-      id: subgroup.id,
-      name: subgroup.name,
-      memberIds: subgroup.participantIds,
-    })),
-    settlementParticipantIds,
-  )
-  const currencyBalances = getCurrencyBalanceSummaries(
+  return buildBalancePayload({
+    client: tx,
+    group,
+    ledger,
     expenses,
-    ledger.currencyCode,
-  )
-  const publicParticipants = participants.map((participant) => ({
-    id: participant.id,
-    name: resolveParticipantDisplayName(participant),
-    removed: participant.removedAt != null,
-  }))
-
-  return {
-    balances: publicBalances,
-    suggestedSettlements: individualSettlement.suggestedSettlements,
-    currencyBalances,
-    participants: publicParticipants,
-    settlement: {
-      subgroup: subgroupSettlement,
-      individual: individualSettlement,
-    },
-  }
+    // Offline snapshots are membership-only: the viewer is always an ACTIVE
+    // member, so names resolve without public-viewer redaction.
+    resolveParticipantName: resolveParticipantDisplayName,
+  })
 }
 
 function resolveSnapshotDisplayName(

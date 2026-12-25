@@ -68,6 +68,7 @@ export function buildSharedExpenseGroup(
     currency: sharedExpense.currency,
     currencyCode: sharedExpense.currencyCode,
     defaultEntryCurrencyCode: sharedExpense.currencyCode,
+    defaultSettlementView: 'SIMPLIFIED',
     participants: sharedExpense.participants.map((participant) => ({
       id: participant.id,
       name: participant.name,

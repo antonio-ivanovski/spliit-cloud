@@ -144,6 +144,7 @@ function snapshot(
     capturedAt: BASE_TIME,
     group: {
       group: {
+        defaultSettlementView: 'SIMPLIFIED',
         participants: [
           {
             id: 'p-alice',
@@ -212,6 +213,7 @@ function snapshot(
     balances: {
       balances: { 'p-alice': { paid: 1000, paidFor: 0, total: 1000 } },
       suggestedSettlements: [{ from: 'p-bob', to: 'p-alice', amount: 500 }],
+      directSettlements: [],
       currencyBalances: [],
       participants: [
         { id: 'p-alice', name: 'Alice', removed: false },

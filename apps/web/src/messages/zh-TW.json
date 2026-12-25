@@ -862,7 +862,13 @@
       "preview": "{entry} 的收據將按 {settlement} 結算。",
       "showOption": "用其他貨幣輸入支出？"
     },
-    "pendingDeletionNotice": "此群組已安排刪除，因此設定為唯讀狀態。"
+    "pendingDeletionNotice": "此群組已安排刪除，因此設定為唯讀狀態。",
+    "SettlementViewField": {
+      "label": "預設結算檢視",
+      "description": "選擇預設開啟的餘額檢視。成員每次造訪仍可切換檢視。",
+      "simplified": "簡化",
+      "direct": "直接"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1401,6 +1407,16 @@
       "owes": "<strong>{from}</strong> 欠 <strong>{to}</strong>",
       "markAsPaid": "標記為已支付",
       "markAsPaidAria": "將 {from} 向 {to} 的 {amount} 標記為已付款"
+    },
+    "settlementView": {
+      "label": "結算檢視",
+      "title": "選擇餘額結算方式",
+      "simplified": "簡化",
+      "simplifiedDescription": "將欠款合併為盡可能少的付款。",
+      "direct": "直接",
+      "directDescription": "依共同支出顯示誰欠誰。",
+      "directNote": "直接檢視依共同支出顯示誰欠誰，不合併轉帳。",
+      "directEmpty": "沒有可顯示的直接付款。"
     }
   },
   "Stats": {
@@ -2971,7 +2987,8 @@
         "color": "顏色",
         "subgroups": "子群組",
         "splitPresets": "分攤預設",
-        "defaultEntryCurrencyCode": "預設輸入貨幣"
+        "defaultEntryCurrencyCode": "預設輸入貨幣",
+        "defaultSettlementView": "預設結算檢視"
       }
     },
     "member": {

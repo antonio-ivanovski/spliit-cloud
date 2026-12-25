@@ -30,7 +30,11 @@ function snapshot(groupId: string, ids: string[]): OfflineSnapshotOutput {
     groupId,
     capturedAt: new Date('2026-03-08T12:00:00.000Z'),
     group: {
-      group: { participants: [], members: [] },
+      group: {
+        participants: [],
+        members: [],
+        defaultSettlementView: 'SIMPLIFIED',
+      },
       displayName: groupId,
       currentLedgerParticipantId: null,
       currentMember: null,
@@ -82,6 +86,7 @@ function snapshot(groupId: string, ids: string[]): OfflineSnapshotOutput {
     balances: {
       balances: {},
       suggestedSettlements: [],
+      directSettlements: [],
       currencyBalances: [],
       participants: [],
       settlement: {

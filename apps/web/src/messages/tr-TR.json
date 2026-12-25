@@ -868,7 +868,13 @@
       "preview": "{entry} cinsinden fişler {settlement} olarak kapatılır.",
       "showOption": "Giderleri başka para biriminde mi giriyorsun?"
     },
-    "pendingDeletionNotice": "Bu grup silinmek üzere planlandığı için ayarlar salt okunurdur."
+    "pendingDeletionNotice": "Bu grup silinmek üzere planlandığı için ayarlar salt okunurdur.",
+    "SettlementViewField": {
+      "label": "Varsayılan borç kapatma görünümü",
+      "description": "Varsayılan olarak hangi bakiye görünümünün açılacağını seçin. Üyeler her ziyarette görünümü değiştirebilir.",
+      "simplified": "Basitleştirilmiş",
+      "direct": "Doğrudan"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1408,6 +1414,16 @@
       "owes": "<strong>{from}</strong>, <strong>{to}</strong>'ya borçlu",
       "markAsPaid": "Ödendi olarak işaretle",
       "markAsPaidAria": "{from} tarafından {to} için {amount} ödemesini yapıldı olarak işaretle"
+    },
+    "settlementView": {
+      "label": "Borç kapatma görünümü",
+      "title": "Bakiyelerin nasıl kapatılacağını seçin",
+      "simplified": "Basitleştirilmiş",
+      "simplifiedDescription": "Borçları mümkün olan en az ödemeyle birleştirin.",
+      "direct": "Doğrudan",
+      "directDescription": "Ortak giderlerden kimin kime ne borçlu olduğunu gösterin.",
+      "directNote": "Doğrudan görünüm, transferleri birleştirmeden ortak giderlerden kimin kime borçlu olduğunu gösterir.",
+      "directEmpty": "Gösterilecek doğrudan ödeme yok."
     }
   },
   "Stats": {
@@ -2978,7 +2994,8 @@
         "color": "Renk",
         "subgroups": "Alt gruplar",
         "splitPresets": "Bölüşüm ön ayarları",
-        "defaultEntryCurrencyCode": "Varsayılan giriş para birimi"
+        "defaultEntryCurrencyCode": "Varsayılan giriş para birimi",
+        "defaultSettlementView": "Varsayılan borç kapatma görünümü"
       }
     },
     "member": {

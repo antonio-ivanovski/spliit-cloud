@@ -174,7 +174,156 @@ describe('Group flow — real DB', () => {
   })
 
   // ------------------------------------------------------------------
-  // 3. Balance calculation with 3 members and 2 expenses
+  // 3. Group-wide default settlement view
+  // ------------------------------------------------------------------
+  it('defaults the settlement view to SIMPLIFIED, persists updates, and preserves omitted updates', async () => {
+    const caller = makeCaller()
+    const { groupId } = await caller.create({
+      requestId: crypto.randomUUID(),
+      groupFormValues: {
+        name: `View ${runId}`,
+        currency: '$',
+        currencyCode: 'USD',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    const created = await prisma.group.findUniqueOrThrow({
+      where: { id: groupId },
+      include: { ledger: true },
+    })
+    expect(created.defaultSettlementView).toBe('SIMPLIFIED')
+    trackLedger(created.ledger.id)
+
+    await caller.update({
+      groupId,
+      groupFormValues: {
+        name: `View ${runId}`,
+        currency: '$',
+        currencyCode: 'USD',
+        defaultSettlementView: 'DIRECT',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    expect(
+      (await prisma.group.findUniqueOrThrow({ where: { id: groupId } }))
+        .defaultSettlementView,
+    ).toBe('DIRECT')
+
+    // An omitted key (stale/partial API caller) preserves the stored view.
+    await caller.update({
+      groupId,
+      groupFormValues: {
+        name: `View ${runId} renamed`,
+        currency: '$',
+        currencyCode: 'USD',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    expect(
+      (await prisma.group.findUniqueOrThrow({ where: { id: groupId } }))
+        .defaultSettlementView,
+    ).toBe('DIRECT')
+
+    // Explicit SIMPLIFIED flips it back.
+    await caller.update({
+      groupId,
+      groupFormValues: {
+        name: `View ${runId} renamed`,
+        currency: '$',
+        currencyCode: 'USD',
+        defaultSettlementView: 'SIMPLIFIED',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    expect(
+      (await prisma.group.findUniqueOrThrow({ where: { id: groupId } }))
+        .defaultSettlementView,
+    ).toBe('SIMPLIFIED')
+  })
+
+  it('creates a group directly in DIRECT mode and exposes the view on reads', async () => {
+    const caller = makeCaller()
+    const { groupId } = await caller.create({
+      requestId: crypto.randomUUID(),
+      groupFormValues: {
+        name: `Direct ${runId}`,
+        currency: '$',
+        currencyCode: 'USD',
+        defaultSettlementView: 'DIRECT',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    const created = await prisma.group.findUniqueOrThrow({
+      where: { id: groupId },
+      include: { ledger: true },
+    })
+    expect(created.defaultSettlementView).toBe('DIRECT')
+    trackLedger(created.ledger.id)
+
+    const fetched = await caller.get({ groupId })
+    expect(fetched.group.defaultSettlementView).toBe('DIRECT')
+  })
+
+  it('rejects settlement view changes from non-admin members', async () => {
+    const caller = makeCaller()
+    const memberId = `member-view-${runId}`
+    extraAccountIds.push(memberId)
+    await prisma.user.create({
+      data: {
+        id: memberId,
+        email: `${memberId}@test.example`,
+        emailVerified: true,
+        name: 'Member View',
+      },
+    })
+    const { groupId } = await caller.create({
+      requestId: crypto.randomUUID(),
+      groupFormValues: {
+        name: `View auth ${runId}`,
+        currency: '$',
+        currencyCode: 'USD',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+    const created = await prisma.group.findUniqueOrThrow({
+      where: { id: groupId },
+      include: { ledger: true },
+    })
+    trackLedger(created.ledger.id)
+    await prisma.groupMember.create({
+      data: {
+        id: `gm-view-${runId}`,
+        groupId,
+        accountId: memberId,
+        role: 'MEMBER',
+        status: 'ACTIVE',
+        joinedAt: new Date(),
+      },
+    })
+
+    await expect(
+      makeCaller({
+        accountId: memberId,
+        email: `${memberId}@test.example`,
+      }).update({
+        groupId,
+        groupFormValues: {
+          name: `View auth ${runId}`,
+          currency: '$',
+          currencyCode: 'USD',
+          defaultSettlementView: 'DIRECT',
+          participants: [{ name: 'Member' }],
+        },
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(
+      (await prisma.group.findUniqueOrThrow({ where: { id: groupId } }))
+        .defaultSettlementView,
+    ).toBe('SIMPLIFIED')
+  })
+
+  // ------------------------------------------------------------------
+  // 4. Balance calculation with 3 members and 2 expenses
   // ------------------------------------------------------------------
   it('computes correct balances for 3 members with 2 expenses', async () => {
     const caller = makeCaller()

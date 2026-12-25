@@ -1350,6 +1350,34 @@ describe('groupFormSchema', () => {
     ).toBe(true)
   })
 
+  it('accepts an omitted or valid default settlement view and rejects unknown values', () => {
+    const base = {
+      name: 'Weekend Trip',
+      currency: '$',
+      currencyCode: 'USD',
+      participants: [{ name: 'Alice' }],
+    }
+    const omitted = groupFormSchema.safeParse(base)
+    expect(omitted.success).toBe(true)
+    if (omitted.success)
+      expect(omitted.data.defaultSettlementView).toBeUndefined()
+
+    expect(
+      groupFormSchema.safeParse({
+        ...base,
+        defaultSettlementView: 'SIMPLIFIED',
+      }).success,
+    ).toBe(true)
+    expect(
+      groupFormSchema.safeParse({ ...base, defaultSettlementView: 'DIRECT' })
+        .success,
+    ).toBe(true)
+    expect(
+      groupFormSchema.safeParse({ ...base, defaultSettlementView: 'OTHER' })
+        .success,
+    ).toBe(false)
+  })
+
   it('normalizes a custom hex color to lowercase on parse', () => {
     const result = groupFormSchema.safeParse({
       name: 'Weekend Trip',

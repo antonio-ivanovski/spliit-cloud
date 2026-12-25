@@ -888,7 +888,13 @@
       "preview": "Belege in {entry} werden als {settlement} ausgeglichen.",
       "showOption": "Ausgaben in einer anderen Währung eingeben?"
     },
-    "pendingDeletionNotice": "Einstellungen sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist."
+    "pendingDeletionNotice": "Einstellungen sind schreibgeschützt, weil die Löschung dieser Gruppe geplant ist.",
+    "SettlementViewField": {
+      "label": "Standard-Ausgleichsansicht",
+      "description": "Lege fest, welche Saldenansicht standardmäßig geöffnet wird. Mitglieder können die Ansicht bei jedem Besuch weiterhin wechseln.",
+      "simplified": "Vereinfacht",
+      "direct": "Direkt"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1432,6 +1438,16 @@
       "owes": "<strong>{from}</strong> schuldet <strong>{to}</strong>",
       "markAsPaid": "Als gezahlt markieren",
       "markAsPaidAria": "Markiere {amount} von {from} an {to} als bezahlt"
+    },
+    "settlementView": {
+      "label": "Ausgleichsansicht",
+      "title": "Wähle, wie Salden ausgeglichen werden",
+      "simplified": "Vereinfacht",
+      "simplifiedDescription": "Fasse Schulden in möglichst wenigen Zahlungen zusammen.",
+      "direct": "Direkt",
+      "directDescription": "Zeigt, wer wem aus gemeinsamen Ausgaben schuldet.",
+      "directNote": "Die direkte Ansicht zeigt, wer wem aus gemeinsamen Ausgaben schuldet, ohne Überweisungen zusammenzufassen.",
+      "directEmpty": "Keine direkten Zahlungen vorhanden."
     }
   },
   "Stats": {
@@ -3006,7 +3022,8 @@
         "color": "Farbe",
         "subgroups": "Untergruppen",
         "splitPresets": "Teilungsvorlagen",
-        "defaultEntryCurrencyCode": "Standard-Eingabewährung"
+        "defaultEntryCurrencyCode": "Standard-Eingabewährung",
+        "defaultSettlementView": "Standard-Ausgleichsansicht"
       }
     },
     "member": {

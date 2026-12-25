@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useLocale } from '@/i18n/react'
 import type { Balances, SuggestedSettlement } from '@/lib/balances'
+import { getPublicBalances } from '@/lib/balances'
 import type { Currency } from '@/lib/currency'
 import { formatCurrency } from '@/lib/utils'
 import type {
@@ -32,6 +33,7 @@ import {
   SettlementLegRow,
   type SettlementIdentity,
 } from './settlement-ui'
+import type { SettlementView } from './settlement-view-selector'
 import { VisualSubgroupSettlement } from './visual-subgroup-settlement'
 
 type Participant = {
@@ -49,6 +51,8 @@ export function BalancesCard({
   currencyDisplay,
   balances,
   suggestedSettlements,
+  directSettlements,
+  settlementView = 'simplified',
   currencyBalances,
   participants,
   groupCurrency,
@@ -64,6 +68,8 @@ export function BalancesCard({
   currencyDisplay: 'group' | 'original'
   balances: Balances | undefined
   suggestedSettlements: SuggestedSettlement[] | undefined
+  directSettlements?: SuggestedSettlement[]
+  settlementView?: SettlementView
   currencyBalances: CurrencyBalance[]
   participants: Participant[]
   groupCurrency: Currency | undefined
@@ -75,6 +81,24 @@ export function BalancesCard({
   individualSettlementPolicy?: IndividualSettlementPolicy
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'Balances' })
+  const isDirect = settlementView === 'direct'
+  const directLegs = isDirect ? (directSettlements ?? []) : []
+  const displayBalances = isDirect
+    ? getPublicBalances(directLegs)
+    : (balances ?? {})
+  const displaySettlements = isDirect
+    ? directLegs
+    : (suggestedSettlements ?? [])
+  const displayCurrencyBalances = isDirect
+    ? currencyBalances.map((summary) => {
+        const legs = summary.directSettlements ?? []
+        return {
+          ...summary,
+          balances: getPublicBalances(legs),
+          suggestedSettlements: legs,
+        }
+      })
+    : currencyBalances
 
   return (
     <Card className="mb-4">
@@ -82,27 +106,33 @@ export function BalancesCard({
         title={t('title')}
         description={t('description')}
         settlementMode={
-          currencyDisplay === 'group' && onSettlementModeChange
+          settlementView !== 'direct' &&
+          currencyDisplay === 'group' &&
+          onSettlementModeChange
             ? settlementMode
             : undefined
         }
-        onSettlementModeChange={onSettlementModeChange}
+        onSettlementModeChange={
+          settlementView === 'direct' ? undefined : onSettlementModeChange
+        }
+        settlementView={settlementView}
       />
       <CardContent className="px-4 pb-4 sm:px-6 sm:pb-6">
         {isLoading ? (
           <BalancesLoading participantCount={participantCount} />
         ) : currencyDisplay === 'original' ? (
           <div className="divide-y-2 divide-border/80">
-            {currencyBalances.length === 0 ? (
+            {displayCurrencyBalances.length === 0 ? (
               <SettlementSection
                 balances={{}}
                 suggestedSettlements={[]}
                 participants={participants}
                 currency={groupCurrency!}
                 groupId={groupId}
+                settlementView={settlementView}
               />
             ) : (
-              currencyBalances.map((summary) => (
+              displayCurrencyBalances.map((summary) => (
                 <CurrencySection
                   key={summary.currencyCode}
                   currency={summary.currency}
@@ -114,12 +144,14 @@ export function BalancesCard({
                     currency={summary.currency}
                     groupId={groupId}
                     includeOriginalCurrency
+                    settlementView={settlementView}
                   />
                 </CurrencySection>
               ))
             )}
           </div>
-        ) : settlementMode === 'subgroups' &&
+        ) : settlementView !== 'direct' &&
+          settlementMode === 'subgroups' &&
           groupCurrency &&
           subgroups.length > 0 ? (
           <VisualSubgroupSettlement
@@ -131,8 +163,8 @@ export function BalancesCard({
           />
         ) : (
           <SettlementSection
-            balances={balances ?? {}}
-            suggestedSettlements={suggestedSettlements ?? []}
+            balances={displayBalances}
+            suggestedSettlements={displaySettlements}
             participants={participants}
             currency={groupCurrency!}
             groupId={groupId}
@@ -141,11 +173,37 @@ export function BalancesCard({
                 ? individualSettlementPolicy
                 : undefined
             }
+            settlementView={settlementView}
           />
         )}
       </CardContent>
     </Card>
   )
+}
+
+function directDirectionParticipants(
+  participants: Participant[],
+  suggestedSettlements: SuggestedSettlement[],
+  direction: 'receive' | 'pay',
+  getParticipant: (id: string) => Participant,
+): Participant[] {
+  const endpointIds = new Set(
+    suggestedSettlements.map((leg) =>
+      direction === 'receive' ? leg.to : leg.from,
+    ),
+  )
+  const ordered: Participant[] = []
+  const seen = new Set<string>()
+  for (const participant of participants) {
+    if (endpointIds.has(participant.id)) {
+      ordered.push(participant)
+      seen.add(participant.id)
+    }
+  }
+  for (const id of endpointIds) {
+    if (!seen.has(id)) ordered.push(getParticipant(id))
+  }
+  return ordered
 }
 
 export function SettlementSection({
@@ -156,6 +214,7 @@ export function SettlementSection({
   groupId,
   includeOriginalCurrency,
   individualSettlementPolicy,
+  settlementView = 'simplified',
 }: {
   balances: Balances
   suggestedSettlements: SuggestedSettlement[]
@@ -164,6 +223,7 @@ export function SettlementSection({
   groupId: string
   includeOriginalCurrency?: boolean
   individualSettlementPolicy?: IndividualSettlementPolicy
+  settlementView?: SettlementView
 }) {
   const locale = useLocale()
   const { t } = useTranslation(undefined, { keyPrefix: 'Balances' })
@@ -177,19 +237,45 @@ export function SettlementSection({
       removed: false,
     }
 
-  const receiving = participants.filter(
-    (participant) => (balances[participant.id]?.total ?? 0) > 0,
-  )
-  const paying = participants.filter(
-    (participant) => (balances[participant.id]?.total ?? 0) < 0,
-  )
-  const settled = participants.filter(
-    (participant) => (balances[participant.id]?.total ?? 0) === 0,
-  )
+  const isDirect = settlementView === 'direct'
+  const receiving = isDirect
+    ? directDirectionParticipants(
+        participants,
+        suggestedSettlements,
+        'receive',
+        getParticipant,
+      )
+    : participants.filter(
+        (participant) => (balances[participant.id]?.total ?? 0) > 0,
+      )
+  const paying = isDirect
+    ? directDirectionParticipants(
+        participants,
+        suggestedSettlements,
+        'pay',
+        getParticipant,
+      )
+    : participants.filter(
+        (participant) => (balances[participant.id]?.total ?? 0) < 0,
+      )
+  const directEndpointIds = isDirect
+    ? new Set(suggestedSettlements.flatMap((leg) => [leg.from, leg.to]))
+    : null
+  const settled = isDirect
+    ? participants.filter(
+        (participant) =>
+          (balances[participant.id]?.total ?? 0) === 0 &&
+          !directEndpointIds?.has(participant.id),
+      )
+    : participants.filter(
+        (participant) => (balances[participant.id]?.total ?? 0) === 0,
+      )
 
   return (
     <div className="space-y-8" data-testid="settlement-balances">
-      <SettlementPolicyNote policy={individualSettlementPolicy} />
+      <SettlementPolicyNote
+        policy={isDirect ? undefined : individualSettlementPolicy}
+      />
       {receiving.length > 0 && (
         <SettlementDirection
           title={t('direction.toReceive')}

@@ -84,6 +84,8 @@ export const groupSchema = z.object({
   currencyCode: z.string().nullable(),
   // Null = same as the settlement currency.
   defaultEntryCurrencyCode: z.string().nullable().default(null),
+  // Default balances-page view; old/absent payloads fall back to SIMPLIFIED.
+  defaultSettlementView: z.enum(['SIMPLIFIED', 'DIRECT']).default('SIMPLIFIED'),
   participants: z.array(groupParticipantSchema),
 })
 

@@ -371,6 +371,7 @@ describe('buildImportBatch', () => {
       emoji: undefined,
       color: undefined,
       defaultEntryCurrencyCode: '',
+      defaultSettlementView: 'SIMPLIFIED',
       participants: [{ name: 'Owner' }],
     })
     expect(batch.participants).toEqual([
@@ -394,6 +395,31 @@ describe('buildImportBatch', () => {
       paidBySplitMode: 'BY_AMOUNT',
       paidFor: [{ participant: 'dest-b', shares: 1 }],
     })
+  })
+
+  it('carries the default settlement view through a NEW_GROUP batch', () => {
+    const participants: ParticipantMappingState[] = [
+      mappingRow('p-0', 'John', 'LINK_ACCOUNT', { linkedAccountId }),
+    ]
+    const state: ImportBatchState = {
+      source: baseSource,
+      mode: 'NEW_GROUP',
+      targetGroupId: null,
+      groupFormValues: {
+        name: 'Trip',
+        information: '',
+        currency: '€',
+        currencyCode: 'EUR',
+        defaultSettlementView: 'DIRECT',
+      },
+      participants,
+      sourceIdToDestId: { 'p-0': 'dest-a' },
+      destIds: { 'p-0': 'dest-a' },
+      resolvedExpenses: [],
+    }
+    const { batch } = Effect.runSync(buildImportBatch(state, 'EUR'))
+    if ('targetGroupId' in batch) throw new Error('expected new-group shape')
+    expect(batch.groupFormValues.defaultSettlementView).toBe('DIRECT')
   })
 
   it('carries picked emoji/color through a NEW_GROUP batch untouched', () => {

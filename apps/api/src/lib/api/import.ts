@@ -3,6 +3,7 @@ import {
   GroupRole,
   GroupType,
   LedgerParticipantKind,
+  SettlementView,
   prisma,
   type Prisma,
 } from '@spliit/db'
@@ -560,6 +561,10 @@ export async function importGroup(
             if (!settlement) return null
             return entry && entry !== settlement ? entry : null
           })(),
+          defaultSettlementView:
+            input.groupFormValues.defaultSettlementView === 'DIRECT'
+              ? SettlementView.DIRECT
+              : SettlementView.SIMPLIFIED,
         },
       })
       const adminMember = await tx.groupMember.create({

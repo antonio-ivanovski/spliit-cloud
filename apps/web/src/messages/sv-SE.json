@@ -530,7 +530,8 @@
         "color": "Färg",
         "subgroups": "Subgrupper",
         "splitPresets": "Delningsmallar",
-        "defaultEntryCurrencyCode": "Standardvaluta för inmatning"
+        "defaultEntryCurrencyCode": "Standardvaluta för inmatning",
+        "defaultSettlementView": "Standardvy för reglering"
       }
     },
     "import": {
@@ -738,6 +739,16 @@
       "owes": "<strong>{from}</strong> är skyldig <strong>{to}</strong>",
       "markAsPaid": "Markera som betald",
       "markAsPaidAria": "Markera {amount} från {from} till {to} som betald"
+    },
+    "settlementView": {
+      "label": "Regleringsvy",
+      "title": "Välj hur balanser regleras",
+      "simplified": "Förenklad",
+      "simplifiedDescription": "Kombinera skulder till så få betalningar som möjligt.",
+      "direct": "Direkt",
+      "directDescription": "Visa vem som är skyldig vem utifrån delade utgifter.",
+      "directNote": "Direktvyn visar vem som är skyldig vem utifrån delade utgifter utan att slå ihop överföringar.",
+      "directEmpty": "Inga direkta betalningar att visa."
     }
   },
   "BulkCategorize": {
@@ -2230,7 +2241,13 @@
       "preview": "Kvitton i {entry} regleras som {settlement}.",
       "showOption": "Matar du in utgifter i en annan valuta?"
     },
-    "pendingDeletionNotice": "Inställningar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning."
+    "pendingDeletionNotice": "Inställningar är skrivskyddade eftersom den här gruppen är schemalagd för borttagning.",
+    "SettlementViewField": {
+      "label": "Standardvy för reglering",
+      "description": "Välj vilken saldovy som öppnas som standard. Medlemmar kan fortfarande byta vy vid varje besök.",
+      "simplified": "Förenklad",
+      "direct": "Direkt"
+    }
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} bjöd in dig att gå med i {groupName} på Spliit Cloud.",

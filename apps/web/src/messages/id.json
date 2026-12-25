@@ -862,7 +862,13 @@
       "preview": "Kuitansi dalam {entry} dilunasi sebagai {settlement}.",
       "showOption": "Memasukkan pengeluaran dalam mata uang lain?"
     },
-    "pendingDeletionNotice": "Pengaturan bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus."
+    "pendingDeletionNotice": "Pengaturan bersifat hanya-baca karena grup ini dijadwalkan untuk dihapus.",
+    "SettlementViewField": {
+      "label": "Tampilan pelunasan bawaan",
+      "description": "Pilih tampilan saldo yang terbuka secara bawaan. Anggota tetap dapat beralih tampilan setiap kali berkunjung.",
+      "simplified": "Disederhanakan",
+      "direct": "Langsung"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1710,6 +1716,16 @@
       "owes": "<strong>{from}</strong> berutang <strong>{to}</strong>",
       "markAsPaid": "Tandai sebagai telah dibayar",
       "markAsPaidAria": "Tandai {amount} dari {from} ke {to} sebagai sudah dibayar"
+    },
+    "settlementView": {
+      "label": "Tampilan pelunasan",
+      "title": "Pilih cara saldo dilunasi",
+      "simplified": "Disederhanakan",
+      "simplifiedDescription": "Gabungkan utang menjadi sesedikit mungkin pembayaran.",
+      "direct": "Langsung",
+      "directDescription": "Tampilkan siapa berutang kepada siapa dari pengeluaran bersama.",
+      "directNote": "Tampilan langsung menampilkan siapa berutang kepada siapa dari pengeluaran bersama tanpa menggabungkan transfer.",
+      "directEmpty": "Tidak ada pembayaran langsung untuk ditampilkan."
     }
   },
   "Stats": {
@@ -2969,7 +2985,8 @@
         "color": "Warna",
         "subgroups": "Subgrup",
         "splitPresets": "Preset pembagian",
-        "defaultEntryCurrencyCode": "Mata uang entri bawaan"
+        "defaultEntryCurrencyCode": "Mata uang entri bawaan",
+        "defaultSettlementView": "Tampilan pelunasan bawaan"
       }
     },
     "member": {

@@ -5,6 +5,7 @@ export type CurrencyBalance = {
   currency: Currency
   balances: Record<string, { paid: number; paidFor: number; total: number }>
   suggestedSettlements: Array<{ from: string; to: string; amount: number }>
+  directSettlements: Array<{ from: string; to: string; amount: number }>
 }
 
 export function withDisplayCurrencies(

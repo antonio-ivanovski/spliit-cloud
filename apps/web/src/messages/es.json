@@ -889,7 +889,13 @@
       "preview": "Los recibos en {entry} se liquidan como {settlement}.",
       "showOption": "¿Introduces gastos en otra moneda?"
     },
-    "pendingDeletionNotice": "Los ajustes son de solo lectura porque este grupo está programado para su eliminación."
+    "pendingDeletionNotice": "Los ajustes son de solo lectura porque este grupo está programado para su eliminación.",
+    "SettlementViewField": {
+      "label": "Vista de liquidación predeterminada",
+      "description": "Elige qué vista de saldos se abre de forma predeterminada. Los miembros pueden seguir cambiando de vista en cada visita.",
+      "simplified": "Simplificada",
+      "direct": "Directa"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1433,6 +1439,16 @@
       "owes": "<strong>{from}</strong> debe a <strong>{to}</strong>",
       "markAsPaid": "Marcar como pagado",
       "markAsPaidAria": "Marca {amount} de {from} a {to} como pagado"
+    },
+    "settlementView": {
+      "label": "Vista de liquidación",
+      "title": "Elige cómo se liquidan los saldos",
+      "simplified": "Simplificada",
+      "simplifiedDescription": "Combina las deudas en la menor cantidad de pagos posible.",
+      "direct": "Directa",
+      "directDescription": "Muestra quién debe a quién según los gastos compartidos.",
+      "directNote": "La vista directa muestra quién debe a quién según los gastos compartidos sin combinar transferencias.",
+      "directEmpty": "No hay pagos directos que mostrar."
     }
   },
   "Stats": {
@@ -3012,7 +3028,8 @@
         "color": "Color",
         "subgroups": "Subgrupos",
         "splitPresets": "Preajustes de división",
-        "defaultEntryCurrencyCode": "Moneda de entrada predeterminada"
+        "defaultEntryCurrencyCode": "Moneda de entrada predeterminada",
+        "defaultSettlementView": "Vista de liquidación predeterminada"
       }
     },
     "member": {

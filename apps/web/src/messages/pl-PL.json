@@ -880,7 +880,13 @@
       "preview": "Paragony w {entry} rozliczane są jako {settlement}.",
       "showOption": "Wprowadzasz wydatki w innej walucie?"
     },
-    "pendingDeletionNotice": "Ustawienia są tylko do odczytu, ponieważ ta grupa jest zaplanowana do usunięcia."
+    "pendingDeletionNotice": "Ustawienia są tylko do odczytu, ponieważ ta grupa jest zaplanowana do usunięcia.",
+    "SettlementViewField": {
+      "label": "Domyślny widok rozliczenia",
+      "description": "Wybierz, który widok sald otwiera się domyślnie. Członkowie nadal mogą przełączać widok przy każdej wizycie.",
+      "simplified": "Uproszczony",
+      "direct": "Bezpośredni"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1422,6 +1428,16 @@
       "owes": "<strong>{from}</strong> jest winny dla <strong>{to}</strong>",
       "markAsPaid": "Zaznacz jako opłacone",
       "markAsPaidAria": "Oznacz {amount} od {from} dla {to} jako zapłacone"
+    },
+    "settlementView": {
+      "label": "Widok rozliczenia",
+      "title": "Wybierz sposób rozliczania sald",
+      "simplified": "Uproszczony",
+      "simplifiedDescription": "Połącz długi w jak najmniejszą liczbę płatności.",
+      "direct": "Bezpośredni",
+      "directDescription": "Pokaż, kto komu jest winien z wspólnych wydatków.",
+      "directNote": "Widok bezpośredni pokazuje, kto komu jest winien z wspólnych wydatków, bez łączenia przelewów.",
+      "directEmpty": "Brak bezpośrednich płatności do wyświetlenia."
     }
   },
   "Stats": {
@@ -2998,7 +3014,8 @@
         "color": "Kolor",
         "subgroups": "Podgrupy",
         "splitPresets": "Zapisane podziały",
-        "defaultEntryCurrencyCode": "Domyślna waluta wprowadzania"
+        "defaultEntryCurrencyCode": "Domyślna waluta wprowadzania",
+        "defaultSettlementView": "Domyślny widok rozliczenia"
       }
     },
     "member": {

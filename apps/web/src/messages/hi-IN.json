@@ -534,7 +534,8 @@
         "color": "रंग",
         "subgroups": "उपसमूह",
         "splitPresets": "विभाजन प्रीसेट",
-        "defaultEntryCurrencyCode": "डिफ़ॉल्ट प्रविष्टि मुद्रा"
+        "defaultEntryCurrencyCode": "डिफ़ॉल्ट प्रविष्टि मुद्रा",
+        "defaultSettlementView": "डिफ़ॉल्ट निपटान दृश्य"
       }
     },
     "import": {
@@ -742,6 +743,16 @@
       "owes": "<strong>{from}</strong> <strong>{to}</strong> को देता है",
       "markAsPaid": "भुगतान किया गया चिह्नित करें",
       "markAsPaidAria": "{from} से {to} को {amount} भुगतान किया गया चिह्नित करें"
+    },
+    "settlementView": {
+      "label": "निपटान दृश्य",
+      "title": "चुनें कि शेष राशि का निपटान कैसे हो",
+      "simplified": "सरलीकृत",
+      "simplifiedDescription": "बकाया राशि को कम से कम भुगतानों में मिलाएँ।",
+      "direct": "सीधा",
+      "directDescription": "साझा खर्चों से दिखाएँ कि किसे किसको कितना देना है।",
+      "directNote": "सीधा दृश्य साझा खर्चों से दिखाता है कि किसे किसको कितना देना है, बिना भुगतानों को मिलाए।",
+      "directEmpty": "दिखाने के लिए कोई सीधा भुगतान नहीं है।"
     }
   },
   "BulkCategorize": {
@@ -2234,7 +2245,13 @@
       "preview": "{entry} की रसीदों का निपटान {settlement} के रूप में होता है।",
       "showOption": "किसी अन्य मुद्रा में खर्च दर्ज कर रहे हैं?"
     },
-    "pendingDeletionNotice": "यह समूह हटाने के लिए शेड्यूल किया गया है, इसलिए सेटिंग केवल-पढ़ने के लिए हैं।"
+    "pendingDeletionNotice": "यह समूह हटाने के लिए शेड्यूल किया गया है, इसलिए सेटिंग केवल-पढ़ने के लिए हैं।",
+    "SettlementViewField": {
+      "label": "डिफ़ॉल्ट निपटान दृश्य",
+      "description": "चुनें कि डिफ़ॉल्ट रूप से कौन-सा शेष राशि दृश्य खुलेगा। सदस्य हर बार आने पर दृश्य बदल सकते हैं।",
+      "simplified": "सरलीकृत",
+      "direct": "सीधा"
+    }
   },
   "Groups": {
     "linkInvitationBannerDescription": "{inviter} ने आपको Spliit Cloud पर {groupName} में शामिल होने के लिए आमंत्रित किया है।",

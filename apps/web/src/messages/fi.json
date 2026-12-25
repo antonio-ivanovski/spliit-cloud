@@ -868,7 +868,13 @@
       "preview": "Kuitit valuutassa {entry} tasataan valuuttana {settlement}.",
       "showOption": "Kirjaatko kuluja toisessa valuutassa?"
     },
-    "pendingDeletionNotice": "Asetukset ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu."
+    "pendingDeletionNotice": "Asetukset ovat vain luku -tilassa, koska tämän ryhmän poistaminen on ajastettu.",
+    "SettlementViewField": {
+      "label": "Oletustasausnäkymä",
+      "description": "Valitse, mikä saldonäkymä avautuu oletuksena. Jäsenet voivat yhä vaihtaa näkymää jokaisella käynnillä.",
+      "simplified": "Yksinkertaistettu",
+      "direct": "Suora"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1408,6 +1414,16 @@
       "owes": "<strong>{from}</strong> maksaa henkilölle <strong>{to}</strong>",
       "markAsPaid": "Merkitse maksetuksi",
       "markAsPaidAria": "Merkitse {from}–{to}, {amount}, maksetuksi"
+    },
+    "settlementView": {
+      "label": "Tasausnäkymä",
+      "title": "Valitse, miten saldot tasataan",
+      "simplified": "Yksinkertaistettu",
+      "simplifiedDescription": "Yhdistä velat mahdollisimman harvoihin maksuihin.",
+      "direct": "Suora",
+      "directDescription": "Näytä, kuka on velkaa kenelle yhteisistä kuluista.",
+      "directNote": "Suora näkymä näyttää, kuka on velkaa kenelle yhteisistä kuluista yhdistämättä siirtoja.",
+      "directEmpty": "Ei näytettäviä suoria maksuja."
     }
   },
   "Stats": {
@@ -2974,7 +2990,8 @@
         "color": "Väri",
         "subgroups": "Alaryhmät",
         "splitPresets": "Jakomallit",
-        "defaultEntryCurrencyCode": "Oletuskirjausvaluutta"
+        "defaultEntryCurrencyCode": "Oletuskirjausvaluutta",
+        "defaultSettlementView": "Oletustasausnäkymä"
       }
     },
     "member": {

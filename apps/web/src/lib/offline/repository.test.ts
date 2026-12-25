@@ -197,6 +197,7 @@ function makeSnapshot(
         currency: 'USD',
         currencyCode: 'USD',
         defaultEntryCurrencyCode: null,
+        defaultSettlementView: 'SIMPLIFIED' as const,
         participants: [],
       },
       displayName: `Group ${groupId}`,
@@ -221,6 +222,7 @@ function makeSnapshot(
     balances: {
       balances: {},
       suggestedSettlements: [],
+      directSettlements: [],
       currencyBalances: [],
       participants: [],
       settlement: {

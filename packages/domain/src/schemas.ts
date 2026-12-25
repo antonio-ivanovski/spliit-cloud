@@ -50,6 +50,14 @@ const groupFormFields = {
     .describe(
       'ISO-4217 3-letter code for the default entry currency, or empty/null for same as settlement',
     ),
+  // Default balances-page mode. Optional on input: omitted on create falls
+  // back to SIMPLIFIED, and on update leaves the stored value untouched.
+  defaultSettlementView: z
+    .enum(['SIMPLIFIED', 'DIRECT'])
+    .optional()
+    .describe(
+      'Default balances-page view: SIMPLIFIED or DIRECT. Omitted on create defaults to SIMPLIFIED; omitted on update leaves the stored value unchanged.',
+    ),
   // Three states: omitted = leave undecided (title emoji is moved into the
   // field on create, otherwise the group stays blank; the intro may be
   // offered for existing groups), '' = explicitly none picked, any other

@@ -874,7 +874,13 @@
       "preview": "Les reçus en {entry} sont réglés en {settlement}.",
       "showOption": "Vous saisissez des dépenses dans une autre devise ?"
     },
-    "pendingDeletionNotice": "Les paramètres sont en lecture seule car la suppression de ce groupe est programmée."
+    "pendingDeletionNotice": "Les paramètres sont en lecture seule car la suppression de ce groupe est programmée.",
+    "SettlementViewField": {
+      "label": "Vue de règlement par défaut",
+      "description": "Choisissez la vue des soldes qui s'ouvre par défaut. Les membres peuvent toujours changer de vue à chaque visite.",
+      "simplified": "Simplifiée",
+      "direct": "Directe"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1415,6 +1421,16 @@
       "owes": "<strong>{from}</strong> doit à <strong>{to}</strong>",
       "markAsPaid": "Marquer comme payé",
       "markAsPaidAria": "Marquer comme payé : {amount} de {from} à {to}"
+    },
+    "settlementView": {
+      "label": "Vue de règlement",
+      "title": "Choisissez comment les soldes sont réglés",
+      "simplified": "Simplifiée",
+      "simplifiedDescription": "Regroupez les dettes en aussi peu de paiements que possible.",
+      "direct": "Directe",
+      "directDescription": "Affichez qui doit quoi à qui à partir des dépenses partagées.",
+      "directNote": "La vue directe affiche qui doit quoi à qui à partir des dépenses partagées, sans regrouper les virements.",
+      "directEmpty": "Aucun paiement direct à afficher."
     }
   },
   "Stats": {
@@ -2988,7 +3004,8 @@
         "color": "Couleur",
         "subgroups": "Sous-groupes",
         "splitPresets": "Préréglages de partage",
-        "defaultEntryCurrencyCode": "Devise de saisie par défaut"
+        "defaultEntryCurrencyCode": "Devise de saisie par défaut",
+        "defaultSettlementView": "Vue de règlement par défaut"
       }
     },
     "member": {

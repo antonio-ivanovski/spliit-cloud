@@ -874,7 +874,13 @@
       "preview": "Chitanțele în {entry} se decontează ca {settlement}.",
       "showOption": "Introduci cheltuieli în altă monedă?"
     },
-    "pendingDeletionNotice": "Setările sunt doar în citire deoarece acest grup este programat pentru ștergere."
+    "pendingDeletionNotice": "Setările sunt doar în citire deoarece acest grup este programat pentru ștergere.",
+    "SettlementViewField": {
+      "label": "Vizualizare implicită a decontării",
+      "description": "Alege ce vizualizare a soldurilor se deschide în mod implicit. Membrii pot schimba în continuare vizualizarea la fiecare vizită.",
+      "simplified": "Simplificată",
+      "direct": "Directă"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1415,6 +1421,16 @@
       "owes": "<strong>{from}</strong> datorează <strong>{to}</strong>",
       "markAsPaid": "Bifează ca plătit",
       "markAsPaidAria": "Marchează {amount} de la {from} către {to} ca plătit"
+    },
+    "settlementView": {
+      "label": "Vizualizare decontare",
+      "title": "Alege cum se decontează soldurile",
+      "simplified": "Simplificată",
+      "simplifiedDescription": "Combină datoriile în cât mai puține plăți.",
+      "direct": "Directă",
+      "directDescription": "Arată cine datorează cui din cheltuielile comune.",
+      "directNote": "Vizualizarea directă arată cine datorează cui din cheltuielile comune, fără a combina transferurile.",
+      "directEmpty": "Nu există plăți directe de afișat."
     }
   },
   "Stats": {
@@ -2988,7 +3004,8 @@
         "color": "Culoare",
         "subgroups": "Subgrupuri",
         "splitPresets": "Presetări de împărțire",
-        "defaultEntryCurrencyCode": "Monedă implicită de introducere"
+        "defaultEntryCurrencyCode": "Monedă implicită de introducere",
+        "defaultSettlementView": "Vizualizare implicită a decontării"
       }
     },
     "member": {

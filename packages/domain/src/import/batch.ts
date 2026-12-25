@@ -34,6 +34,8 @@ export type ImportBatchState = {
     // Group-wide default entry currency: omitted/'' = same as settlement.
     // Threaded untouched to the import procedure (`groupFormSchema` lane).
     defaultEntryCurrencyCode?: string
+    // Group-wide default balances view: omitted = SIMPLIFIED default.
+    defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
   }
   participants: ParticipantMappingState[]
   sourceIdToDestId: Record<string, string>
@@ -327,6 +329,7 @@ export type ImportBatchResult = {
           emoji?: string
           color?: string | null
           defaultEntryCurrencyCode?: string
+          defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
           participants: Array<{ name: string }>
         }
         participants: ImportBatchParticipant[]
@@ -557,6 +560,8 @@ export const buildImportBatch = Effect.fnUntraced(function* (
             color: state.groupFormValues.color,
             defaultEntryCurrencyCode:
               state.groupFormValues.defaultEntryCurrencyCode || '',
+            defaultSettlementView:
+              state.groupFormValues.defaultSettlementView ?? 'SIMPLIFIED',
             participants: [{ name: 'Owner' }],
           },
           participants,

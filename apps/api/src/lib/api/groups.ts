@@ -4,6 +4,7 @@ import {
   GroupMemberStatus,
   GroupRole,
   GroupType,
+  SettlementView,
   prisma,
   type Prisma,
 } from '@spliit/db'
@@ -63,6 +64,10 @@ export async function createGroup(
         ledgerId: ledger.id,
         defaultEntryCurrencyCode:
           entryCode && entryCode !== ledgerCode ? entryCode : null,
+        defaultSettlementView:
+          groupFormValues.defaultSettlementView === 'DIRECT'
+            ? SettlementView.DIRECT
+            : SettlementView.SIMPLIFIED,
       },
     })
 
@@ -133,12 +138,16 @@ export async function updateGroup(
             if (!settlement) return null
             return entry && entry !== settlement ? entry : null
           })()
+    const defaultSettlementView =
+      groupFormValues.defaultSettlementView ??
+      existingGroup.defaultSettlementView
     const oldGroup: DiffableGroup = {
       name: existingGroup.name,
       information: existingGroup.information,
       currency: existingGroup.ledger.currency,
       currencyCode: existingGroup.ledger.currencyCode,
       defaultEntryCurrencyCode: existingGroup.defaultEntryCurrencyCode ?? null,
+      defaultSettlementView: existingGroup.defaultSettlementView,
       emoji: existingGroup.emoji ?? null,
       color: existingGroup.color ?? null,
     }
@@ -148,6 +157,7 @@ export async function updateGroup(
       currency: groupFormValues.currency,
       currencyCode: groupFormValues.currencyCode || null,
       defaultEntryCurrencyCode: newEntryCurrencyCode,
+      defaultSettlementView,
       emoji: effectiveEmoji,
       color: effectiveColor,
     }
@@ -198,6 +208,7 @@ export async function updateGroup(
         name: groupFormValues.name,
         information: groupFormValues.information,
         defaultEntryCurrencyCode: newEntryCurrencyCode,
+        defaultSettlementView,
         ...appearance,
       },
     })

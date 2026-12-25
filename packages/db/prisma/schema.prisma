@@ -637,6 +637,13 @@ enum GroupType {
   FRIEND
 }
 
+// Group-wide default presentation mode for the balances page. Members can
+// still switch modes on each visit; this only picks the initial view.
+enum SettlementView {
+  SIMPLIFIED
+  DIRECT
+}
+
 model Group {
   id          String    @id
   name        String
@@ -691,6 +698,9 @@ model Group {
   // same as the ledger settlement currency. Editable anytime — it only
   // affects new expense defaults, never rewrites stored expenses.
   defaultEntryCurrencyCode String?
+  // Default balances-page view mode for members. Editable anytime — it only
+  // sets which mode opens by default; members can still toggle per visit.
+  defaultSettlementView    SettlementView @default(SIMPLIFIED)
   budgets            GroupBudget[]
   subgroupsEnabled   Boolean                    @default(false)
   subgroups          Subgroup[]

@@ -874,7 +874,13 @@
       "preview": "Le ricevute in {entry} vengono liquidate come {settlement}.",
       "showOption": "Inserisci spese in un'altra valuta?"
     },
-    "pendingDeletionNotice": "Le impostazioni sono in sola lettura perché questo gruppo è programmato per l'eliminazione."
+    "pendingDeletionNotice": "Le impostazioni sono in sola lettura perché questo gruppo è programmato per l'eliminazione.",
+    "SettlementViewField": {
+      "label": "Vista liquidazione predefinita",
+      "description": "Scegli quale vista dei saldi si apre per impostazione predefinita. I membri possono comunque cambiare vista a ogni visita.",
+      "simplified": "Semplificata",
+      "direct": "Diretta"
+    }
   },
   "ExpenseForm": {
     "Income": {
@@ -1415,6 +1421,16 @@
       "owes": "<strong>{from}</strong> deve dei soldi a <strong>{to}</strong>",
       "markAsPaid": "Segna come pagato",
       "markAsPaidAria": "Segna come pagato {amount} da {from} a {to}"
+    },
+    "settlementView": {
+      "label": "Vista liquidazione",
+      "title": "Scegli come vengono liquidati i saldi",
+      "simplified": "Semplificata",
+      "simplifiedDescription": "Combina i debiti nel minor numero possibile di pagamenti.",
+      "direct": "Diretta",
+      "directDescription": "Mostra chi deve cosa a chi dalle spese condivise.",
+      "directNote": "La vista diretta mostra chi deve cosa a chi dalle spese condivise senza combinare i trasferimenti.",
+      "directEmpty": "Nessun pagamento diretto da mostrare."
     }
   },
   "Stats": {
@@ -2988,7 +3004,8 @@
         "color": "Colore",
         "subgroups": "Sottogruppi",
         "splitPresets": "Preimpostazioni di divisione",
-        "defaultEntryCurrencyCode": "Valuta di inserimento predefinita"
+        "defaultEntryCurrencyCode": "Valuta di inserimento predefinita",
+        "defaultSettlementView": "Vista liquidazione predefinita"
       }
     },
     "member": {

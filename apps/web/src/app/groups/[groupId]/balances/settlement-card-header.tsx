@@ -7,17 +7,20 @@ import {
   SettlementModePicker,
   type SettlementMode,
 } from './settlement-controls'
+import type { SettlementView } from './settlement-view-selector'
 
 export function SettlementCardHeader({
   title,
   description,
   settlementMode,
   onSettlementModeChange,
+  settlementView,
 }: {
   title: ReactNode
   description: ReactNode
   settlementMode?: SettlementMode
   onSettlementModeChange?: (mode: SettlementMode) => void
+  settlementView?: SettlementView
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'Balances' })
 
@@ -26,6 +29,14 @@ export function SettlementCardHeader({
       <div className="min-w-0 sm:pt-0.5">
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
+        {settlementView === 'direct' ? (
+          <p
+            className="mt-2 text-xs leading-snug text-muted-foreground"
+            role="note"
+          >
+            {t('settlementView.directNote')}
+          </p>
+        ) : null}
       </div>
       {settlementMode && onSettlementModeChange ? (
         <div className="w-full min-w-0 space-y-1 sm:w-auto sm:min-w-52 sm:justify-self-end">

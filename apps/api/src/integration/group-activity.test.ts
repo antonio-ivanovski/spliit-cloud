@@ -324,6 +324,53 @@ describe('Group activity — real DB', () => {
     expect(eventsForGroup(capture, fixture.groupId)).toHaveLength(0)
   })
 
+  it('logs GROUP_UPDATED with a default settlement view change row', async () => {
+    fixture = await createGroupActivityFixture()
+    const capture = new CapturingDispatcher()
+    setDefaultActivityNotificationDispatchers([capture])
+
+    const caller = makeCaller(fixture)
+    const group = await prisma.group.findUniqueOrThrow({
+      where: { id: fixture.groupId },
+    })
+    await caller.update({
+      groupId: fixture.groupId,
+      groupFormValues: {
+        name: group.name,
+        currency: '$',
+        currencyCode: 'USD',
+        defaultSettlementView: 'DIRECT',
+        participants: [{ name: 'Admin' }],
+      },
+    })
+
+    const activity = await prisma.activity.findFirst({
+      where: {
+        ledger: { group: { id: fixture.groupId } },
+        type: 'GROUP_UPDATED',
+      },
+      orderBy: { time: 'desc' },
+    })
+    expect(activity).not.toBeNull()
+    const data = activity!.data as {
+      changedFields?: string[]
+      changes?: Array<{
+        field: string
+        before?: string | null
+        after?: string | null
+      }>
+    }
+    expect(data.changedFields).toContain('defaultSettlementView')
+    expect(data.changes).toContainEqual({
+      field: 'defaultSettlementView',
+      before: 'Simplified',
+      after: 'Direct',
+    })
+
+    await waitForScheduledNotificationDispatchesForTest()
+    expect(eventsForGroup(capture, fixture.groupId)).toHaveLength(0)
+  })
+
   // ------------------------------------------------------------------------
   // 2. Group archive — no unsettled balances, no force, no dispatch
   // ------------------------------------------------------------------------

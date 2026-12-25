@@ -664,6 +664,97 @@ describe('prepareCloudImport', () => {
     expect((await runEntryImport({})).defaultEntryCurrencyCode).toBeNull()
   })
 
+  it('restores the exported default settlement view unless the wizard overrides it', async () => {
+    async function runViewImport(
+      manifestGroup: { defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT' },
+      viewPick?: 'SIMPLIFIED' | 'DIRECT',
+    ) {
+      const groupCreateData: Array<Record<string, unknown>> = []
+      const tx = {
+        ledger: {
+          create: vi.fn(async ({ data }: { data: { id: string } }) => ({
+            id: data.id,
+            currencyCode: 'USD',
+          })),
+        },
+        group: {
+          findFirst: vi.fn(async () => null),
+          create: vi.fn(async ({ data }: { data: { id: string } }) => {
+            groupCreateData.push(data)
+            return { id: data.id }
+          }),
+          update: vi.fn(async () => ({})),
+        },
+        groupInvitation: { findFirst: vi.fn(async () => null) },
+        groupMember: { create: vi.fn(async () => ({ id: 'member-1' })) },
+        ledgerParticipant: {
+          create: vi.fn(async ({ data }: { data: { id?: string } }) => ({
+            id: data.id ?? 'actor-participant',
+          })),
+          findMany: vi.fn(async () => []),
+        },
+        accountGroupPreference: {
+          upsert: vi.fn(async () => ({ id: 'group-pref-1' })),
+        },
+        splitPreset: {
+          create: vi.fn(async ({ data }: { data: { id: string } }) => ({
+            id: data.id,
+          })),
+          createMany: vi.fn(async () => ({ count: 0 })),
+          findMany: vi.fn(async () => []),
+        },
+        splitPresetParticipant: {
+          createMany: vi.fn(async () => ({ count: 0 })),
+        },
+        activity: {
+          create: vi.fn(async () => ({ id: 'activity-1' })),
+        },
+      }
+
+      await importCloudGroup(
+        input({
+          manifest: {
+            ...manifest,
+            group: { ...manifest.group, ...manifestGroup },
+          },
+          groupFormValues: {
+            name: 'Trip copy',
+            information: null,
+            currency: '$',
+            currencyCode: 'USD',
+            ...(viewPick === undefined
+              ? {}
+              : { defaultSettlementView: viewPick }),
+          },
+        }),
+        { accountId: 'account-1' },
+        {
+          tx: tx as never,
+          prepared: { documents: new Map(), promotedDocumentUrls: [] },
+        },
+      )
+      return groupCreateData[0] as {
+        defaultSettlementView: 'SIMPLIFIED' | 'DIRECT'
+      }
+    }
+
+    // Untouched wizard restores the export.
+    expect(
+      (await runViewImport({ defaultSettlementView: 'DIRECT' }))
+        .defaultSettlementView,
+    ).toBe('DIRECT')
+    // Explicit wizard picks override the export.
+    expect(
+      (await runViewImport({ defaultSettlementView: 'DIRECT' }, 'SIMPLIFIED'))
+        .defaultSettlementView,
+    ).toBe('SIMPLIFIED')
+    expect((await runViewImport({}, 'DIRECT')).defaultSettlementView).toBe(
+      'DIRECT',
+    )
+    // Pre-setting bundles restore as SIMPLIFIED.
+    expect((await runViewImport({})).defaultSettlementView).toBe('SIMPLIFIED')
+  })
+
   it('restores account group preferences with remapped participant ids', async () => {
     const participantIds: string[] = []
     const tx = {

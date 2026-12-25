@@ -101,6 +101,8 @@ export type ImportGroupFormValues = {
   // Group-wide default entry currency, mirroring `groupFormSchema`:
   // omitted/'' = same as settlement. Threaded untouched to the import APIs.
   defaultEntryCurrencyCode?: string
+  // Default balances-page mode; omitted = SIMPLIFIED default.
+  defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
 }
 
 export function supportsDocumentRecovery(source: NormalizedSource | null) {
@@ -151,8 +153,21 @@ export const initialGroupFormValues = (
     information: source?.information ?? '',
     currency: sourceCurrency,
     currencyCode,
+    defaultSettlementView: 'SIMPLIFIED',
     emoji: undefined,
     color: undefined,
+  }
+}
+
+/**
+ * Prefill for the import settlement-view picker from a cloud export bundle.
+ * Absent bundles restore as SIMPLIFIED, matching the server.
+ */
+export function prefillSettlementViewFromManifest(manifestGroup: {
+  defaultSettlementView?: 'SIMPLIFIED' | 'DIRECT'
+}): Pick<ImportGroupFormValues, 'defaultSettlementView'> {
+  return {
+    defaultSettlementView: manifestGroup.defaultSettlementView ?? 'SIMPLIFIED',
   }
 }
 

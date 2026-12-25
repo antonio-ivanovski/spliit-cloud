@@ -5,7 +5,13 @@ import {
   useCurrentGroup,
   useIsReadOnlyGroupViewer,
 } from '@/app/groups/[groupId]/current-group-context'
-import { render, screen } from '@/test/test-utils'
+import { render, screen, waitFor, within } from '@/test/test-utils'
+
+const mocks = vi.hoisted(() => ({
+  mutateAsync: vi.fn(),
+  invalidateBalances: vi.fn(),
+  toast: vi.fn(),
+}))
 
 vi.mock('@/app/groups/[groupId]/current-group-context', () => ({
   useCurrentGroup: vi.fn(),
@@ -15,7 +21,7 @@ vi.mock('@/app/groups/[groupId]/current-group-context', () => ({
 
 vi.mock('@/app/groups/[groupId]/expenses/expense-mutation-hooks', () => ({
   useCreateExpenseMutation: () => ({
-    mutateAsync: vi.fn(),
+    mutateAsync: mocks.mutateAsync,
     isPending: false,
   }),
 }))
@@ -23,13 +29,13 @@ vi.mock('@/app/groups/[groupId]/expenses/expense-mutation-hooks', () => ({
 vi.mock('@/trpc/client', () => ({
   trpc: {
     useUtils: () => ({
-      groups: { balances: { invalidate: vi.fn() } },
+      groups: { balances: { invalidate: mocks.invalidateBalances } },
     }),
   },
 }))
 
 vi.mock('@/components/ui/use-toast', () => ({
-  useToast: () => ({ toast: vi.fn() }),
+  useToast: () => ({ toast: mocks.toast }),
 }))
 
 vi.mock('@tanstack/react-router', () => ({
@@ -86,6 +92,7 @@ function setupCurrentGroup() {
 describe('SimpleBalancesCard', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mocks.invalidateBalances.mockResolvedValue(undefined)
     setupCurrentGroup()
   })
 
@@ -200,6 +207,7 @@ describe('SimpleBalancesCard', () => {
             currency: EUR,
             balances,
             suggestedSettlements,
+            directSettlements: [],
           },
         ]}
         participants={participants}
@@ -310,5 +318,276 @@ describe('SimpleBalancesCard', () => {
       ),
     ).toBeInTheDocument()
     expect(screen.queryByRole('switch')).not.toBeInTheDocument()
+  })
+
+  it('renders direct chain legs instead of simplified legs', () => {
+    render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        balances={{
+          alice: { paid: 1000, paidFor: 0, total: 1000 },
+          bob: { paid: 0, paidFor: 0, total: 0 },
+          carol: { paid: 0, paidFor: 1000, total: -1000 },
+        }}
+        suggestedSettlements={[{ from: 'carol', to: 'alice', amount: 1000 }]}
+        directSettlements={[
+          { from: 'alice', to: 'bob', amount: 1000 },
+          { from: 'bob', to: 'carol', amount: 1000 },
+        ]}
+        currencyBalances={[]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob' },
+          { id: 'carol', name: 'Carol' },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(
+      screen.getByTestId('settlement-settle-pay-alice-bob'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-carol'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('settlement-settle-pay-carol-alice'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('is owed €10.00')).toBeInTheDocument()
+    expect(screen.getByText('owes €10.00')).toBeInTheDocument()
+    expect(screen.queryByText('is owed €30.00')).not.toBeInTheDocument()
+  })
+
+  it('renders every zero-net participant in a direct cycle in both directions', async () => {
+    const { user } = render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        balances={{}}
+        suggestedSettlements={[]}
+        directSettlements={[
+          { from: 'alice', to: 'bob', amount: 1000 },
+          { from: 'bob', to: 'carol', amount: 1000 },
+          { from: 'carol', to: 'alice', amount: 1000 },
+        ]}
+        currencyBalances={[]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob' },
+          { id: 'carol', name: 'Carol' },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(screen.getByText('Suggested payments')).toBeInTheDocument()
+    // Zero-net participants still on direct legs must not be called settled up,
+    // and an otherwise empty overview card is hidden instead of rendering blank.
+    expect(
+      screen.queryByRole('heading', { name: 'Balances' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Settled up' }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('settle-group-pay-bob')).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-carol'),
+    ).toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: 'To receive' }))
+
+    expect(screen.getByTestId('settle-group-receive-bob')).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-receive-alice-bob'),
+    ).toBeInTheDocument()
+    expect(screen.queryByTestId('simple-empty-state')).not.toBeInTheDocument()
+  })
+
+  it('does not mark original-currency direct cycle participants as settled up', () => {
+    render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="original"
+        settlementView="direct"
+        balances={undefined}
+        suggestedSettlements={undefined}
+        currencyBalances={[
+          {
+            currencyCode: 'EUR',
+            currency: EUR,
+            balances: {},
+            suggestedSettlements: [],
+            directSettlements: [
+              { from: 'alice', to: 'bob', amount: 1000 },
+              { from: 'bob', to: 'carol', amount: 1000 },
+              { from: 'carol', to: 'alice', amount: 1000 },
+            ],
+          },
+        ]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob' },
+          { id: 'carol', name: 'Carol' },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(
+      screen.queryByRole('heading', { name: 'Settled up' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-alice-bob'),
+    ).toBeInTheDocument()
+  })
+
+  it('renders direct cycle participants in the visual settlement section', () => {
+    render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        view="visual"
+        balances={{}}
+        suggestedSettlements={[]}
+        directSettlements={[
+          { from: 'alice', to: 'bob', amount: 1000 },
+          { from: 'bob', to: 'carol', amount: 1000 },
+          { from: 'carol', to: 'alice', amount: 1000 },
+        ]}
+        currencyBalances={[]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob' },
+          { id: 'carol', name: 'Carol' },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+        subgroups={[
+          { id: 'couple', name: 'Couple', memberIds: ['alice', 'bob'] },
+        ]}
+        settlementMode="subgroups"
+        subgroupSettlementPlan={{
+          units: [],
+          legs: [],
+          hasInternalBalances: true,
+        }}
+      />,
+    )
+
+    expect(screen.getByTestId('settlement-balances')).toBeInTheDocument()
+    expect(screen.queryByTestId('visual-subgroup-settlement')).toBeNull()
+    expect(screen.getByTestId('settle-group-pay-bob')).toBeInTheDocument()
+    expect(screen.getByTestId('settle-group-receive-bob')).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-carol'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-receive-alice-bob'),
+    ).toBeInTheDocument()
+  })
+
+  it('shows a direct empty state instead of simplified data', () => {
+    render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="group"
+        settlementView="direct"
+        balances={balances}
+        suggestedSettlements={suggestedSettlements}
+        directSettlements={[]}
+        currencyBalances={[]}
+        participants={participants}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(screen.getByTestId('simple-empty-state')).toHaveTextContent(
+      'No direct payments to show.',
+    )
+    expect(screen.queryByTestId(/settlement-settle-/)).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Balances' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('uses per-currency direct legs and preserves the original currency in the settle modal', async () => {
+    mocks.mutateAsync.mockResolvedValue({ expenseId: 'expense-1' })
+    const USD = {
+      code: 'USD',
+      symbol: '$',
+      decimal_digits: 2,
+      rounding: 0,
+    }
+    const { user } = render(
+      <SimpleBalancesCard
+        isLoading={false}
+        currencyDisplay="original"
+        settlementView="direct"
+        balances={undefined}
+        suggestedSettlements={undefined}
+        currencyBalances={[
+          {
+            currencyCode: 'USD',
+            currency: USD,
+            balances: {
+              carol: { paid: 999, paidFor: 0, total: 999 },
+              alice: { paid: 0, paidFor: 999, total: -999 },
+            },
+            suggestedSettlements: [{ from: 'carol', to: 'alice', amount: 999 }],
+            directSettlements: [{ from: 'alice', to: 'bob', amount: 999 }],
+          },
+          {
+            currencyCode: 'EUR',
+            currency: EUR,
+            balances,
+            suggestedSettlements,
+            directSettlements: [{ from: 'bob', to: 'carol', amount: 500 }],
+          },
+        ]}
+        participants={[
+          { id: 'alice', name: 'Alice' },
+          { id: 'bob', name: 'Bob' },
+          { id: 'carol', name: 'Carol' },
+        ]}
+        groupCurrency={EUR}
+        groupId="group-1"
+      />,
+    )
+
+    expect(
+      screen.getByTestId('settlement-settle-pay-alice-bob'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByTestId('settlement-settle-pay-bob-carol'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('settlement-settle-pay-carol-alice'),
+    ).not.toBeInTheDocument()
+
+    await user.click(screen.getByTestId('settlement-settle-pay-alice-bob'))
+
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toBeInTheDocument()
+    expect(within(dialog).getAllByText('Alice').length).toBeGreaterThan(0)
+    expect(within(dialog).getAllByText('Bob').length).toBeGreaterThan(0)
+    expect(within(dialog).getAllByText('$9.99').length).toBeGreaterThan(0)
+
+    await user.click(within(dialog).getByTestId('settlement-create'))
+
+    await waitFor(() => {
+      expect(mocks.mutateAsync).toHaveBeenCalledTimes(1)
+    })
+    expect(mocks.mutateAsync.mock.calls[0][0].expense.conversion).toEqual({
+      type: 'exchange',
+      currency: 'USD',
+    })
   })
 })
