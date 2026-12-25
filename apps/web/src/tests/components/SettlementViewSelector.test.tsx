@@ -10,7 +10,11 @@ describe('SettlementViewSelector', () => {
       <SettlementViewSelector value="simplified" onChange={onChange} />,
     )
 
-    expect(screen.getByText('Settlement view')).toBeInTheDocument()
+    expect(
+      screen.getByRole('radiogroup', {
+        name: 'Choose how balances are settled',
+      }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: /^Simplified/ })).toBeChecked()
     expect(screen.getByRole('radio', { name: /^Direct/ })).not.toBeChecked()
 

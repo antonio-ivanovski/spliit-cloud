@@ -7,7 +7,10 @@ import {
   SettlementModePicker,
   type SettlementMode,
 } from './settlement-controls'
-import type { SettlementView } from './settlement-view-selector'
+import {
+  SettlementViewSelector,
+  type SettlementView,
+} from './settlement-view-selector'
 
 export function SettlementCardHeader({
   title,
@@ -15,12 +18,14 @@ export function SettlementCardHeader({
   settlementMode,
   onSettlementModeChange,
   settlementView,
+  onSettlementViewChange,
 }: {
   title: ReactNode
   description: ReactNode
   settlementMode?: SettlementMode
   onSettlementModeChange?: (mode: SettlementMode) => void
   settlementView?: SettlementView
+  onSettlementViewChange?: (view: SettlementView) => void
 }) {
   const { t } = useTranslation(undefined, { keyPrefix: 'Balances' })
 
@@ -38,7 +43,30 @@ export function SettlementCardHeader({
           </p>
         ) : null}
       </div>
-      {settlementMode && onSettlementModeChange ? (
+      {settlementView && onSettlementViewChange ? (
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:justify-self-end lg:flex-row lg:items-start">
+          <div className="w-full min-w-0 space-y-1 lg:w-auto">
+            <span className="block text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:text-end">
+              {t('settlementView.label')}
+            </span>
+            <SettlementViewSelector
+              value={settlementView}
+              onChange={onSettlementViewChange}
+            />
+          </div>
+          {settlementMode && onSettlementModeChange ? (
+            <div className="w-full min-w-0 space-y-1 lg:w-auto">
+              <span className="block text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:text-end">
+                {t('settlementMode.label')}
+              </span>
+              <SettlementModePicker
+                value={settlementMode}
+                onChange={onSettlementModeChange}
+              />
+            </div>
+          ) : null}
+        </div>
+      ) : settlementMode && onSettlementModeChange ? (
         <div className="w-full min-w-0 space-y-1 sm:w-auto sm:min-w-52 sm:justify-self-end">
           <span className="block text-[11px] font-medium tracking-wide text-muted-foreground uppercase sm:text-end">
             {t('settlementMode.label')}

@@ -24,10 +24,7 @@ import { BalanceViewSelector, type BalanceView } from './balance-view-selector'
 import { withDisplayCurrencies } from './currency-balances'
 import { CurrencyDisplaySelector } from './currency-display-selector'
 import type { SettlementMode } from './settlement-controls'
-import {
-  SettlementViewSelector,
-  type SettlementView,
-} from './settlement-view-selector'
+import type { SettlementView } from './settlement-view-selector'
 import { SimpleBalancesCard } from './simple-balances-card'
 
 const balancesRoute = getRouteApi('/groups/$groupId/balances')
@@ -322,12 +319,8 @@ export default function BalancesAndSettlements() {
           </output>
         </PageInset>
       )}
-      <PageInset className="mb-3 grid w-full min-w-0 gap-3 sm:mb-4 sm:grid-cols-3">
+      <PageInset className="mb-3 grid w-full min-w-0 gap-3 sm:mb-4 sm:grid-cols-2">
         <BalanceViewSelector value={view} onChange={changeView} />
-        <SettlementViewSelector
-          value={settlementView}
-          onChange={changeSettlementView}
-        />
         <CurrencyDisplaySelector
           value={currencyDisplay}
           groupCurrency={groupCurrency}
@@ -356,6 +349,7 @@ export default function BalancesAndSettlements() {
         }
         directSettlements={effectiveBalances?.directSettlements}
         settlementView={settlementView}
+        onSettlementViewChange={changeSettlementView}
         currencyBalances={currencyBalances}
         participants={participants}
         groupCurrency={groupCurrency}

@@ -62,6 +62,7 @@ export function SimpleBalancesCard({
   suggestedSettlements,
   directSettlements,
   settlementView = 'simplified',
+  onSettlementViewChange,
   currencyBalances,
   participants,
   groupCurrency,
@@ -80,6 +81,7 @@ export function SimpleBalancesCard({
   suggestedSettlements: SuggestedSettlement[] | undefined
   directSettlements?: SuggestedSettlement[]
   settlementView?: SettlementView
+  onSettlementViewChange?: (view: SettlementView) => void
   currencyBalances: CurrencyBalance[]
   participants: Participant[]
   groupCurrency: Currency | undefined
@@ -131,6 +133,7 @@ export function SimpleBalancesCard({
         balances={displayBalances}
         suggestedSettlements={displaySettlements}
         settlementView={settlementView}
+        onSettlementViewChange={onSettlementViewChange}
         currencyBalances={displayCurrencyBalances}
         participants={participants}
         groupCurrency={groupCurrency}
@@ -172,6 +175,7 @@ type BalanceCardProps = {
   balances: Balances | undefined
   suggestedSettlements: SuggestedSettlement[] | undefined
   settlementView: SettlementView
+  onSettlementViewChange?: (view: SettlementView) => void
   currencyBalances: CurrencyBalance[]
   participants: Participant[]
   groupCurrency: Currency | undefined
@@ -191,6 +195,7 @@ function SuggestedPaymentsCard({
   balances,
   suggestedSettlements,
   settlementView,
+  onSettlementViewChange,
   currencyBalances,
   participants,
   groupCurrency,
@@ -224,6 +229,7 @@ function SuggestedPaymentsCard({
           settlementView === 'direct' ? undefined : onSettlementModeChange
         }
         settlementView={settlementView}
+        onSettlementViewChange={onSettlementViewChange}
       />
       <CardContent className="px-4 pb-4 sm:px-6 sm:pb-6">
         {isLoading ? (
