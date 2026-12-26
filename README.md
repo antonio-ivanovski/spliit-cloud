@@ -454,7 +454,7 @@ obtaining a token, and the full scope list. The interactive reference lives at
 
 Use ChatGPT, Claude, or another client that supports remote MCP over Streamable HTTP and OAuth.
 
-1. Add a custom connector using `https://mcp.spliit.cloud/mcp` (hosted availability is [pending verification](https://github.com/antonio-ivanovski/spliit-cloud/issues/179)). For a self-hosted instance, use the MCP server’s public URL followed by `/mcp`.
+1. Add a custom connector using `https://mcp.spliit.cloud/mcp`. For a self-hosted instance, use the MCP server’s public URL followed by `/mcp`.
 2. Sign in to Spliit Cloud. Grant group read access to check balances and recent expenses. Grant expense write access only to trusted clients if you want to add expenses.
 3. Try “What are the balances in our Lisbon group?” or “I paid €24 for lunch in Lisbon. Split it equally.” Review the group, amount, payer, and split before approving.
 
