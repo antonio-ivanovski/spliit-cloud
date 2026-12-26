@@ -454,6 +454,9 @@ it('lets a plain client approve the sealed preview', async () => {
   commits.mockClear()
   const result = await rpc('tools/call', prepare)
   expect(result.structuredContent).toMatchObject({ confirmationToken, preview })
+  expect(result.content[0].text).toContain(confirmationToken)
+  const [, payload] = result.content[0].text.split('\n\n')
+  expect(JSON.parse(payload)).toEqual(result.structuredContent)
   expect(commits).not.toHaveBeenCalled()
   expect((await rpc('tools/call', create)).structuredContent.expenseId).toBe(
     'dinner',
@@ -589,6 +592,9 @@ it('starts a draft, previews and commits a shared expense with the sealed token'
     preview: sharedPreview,
     confirmationToken: sharedConfirmationToken,
   })
+  expect(prepared.content[0].text).toContain(sharedConfirmationToken)
+  const [, sharedPayload] = prepared.content[0].text.split('\n\n')
+  expect(JSON.parse(sharedPayload)).toEqual(prepared.structuredContent)
   expect(sharedCommits).not.toHaveBeenCalled()
   const result = await rpc(
     'tools/call',
@@ -696,6 +702,7 @@ it('requires explicit form approval for shared expense updates and deletes', asy
   expect(prepareDelete.structuredContent.confirmationToken).toBe(
     sharedConfirmationToken,
   )
+  expect(prepareDelete.content[0].text).toContain(sharedConfirmationToken)
 
   const deleteCall = {
     name: 'delete-shared-expense',

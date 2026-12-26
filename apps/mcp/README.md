@@ -25,7 +25,7 @@ Approval depends on the capabilities declared on each request:
 
 - **MCP Apps:** advertise `io.modelcontextprotocol/ui` with `mimeTypes: ["text/html;profile=mcp-app"]` under `clientCapabilities.extensions`. The card reads `confirmationToken` from result `_meta` and calls `create-expense` when pressed.
 - **Form elicitation without a card:** pass `structuredContent.confirmationToken` to `create-expense`. With `elicitation.form: {}` the server responds with `resultType: "input_required"`. Show the returned form and retry the same call with `params.inputResponses` keyed by the returned request ID. Only `{"action":"accept","content":{"confirm":true}}` commits.
-- **Plain clients:** show `structuredContent.preview` and obtain explicit user approval before passing `structuredContent.confirmationToken` to `create-expense`. The client enforces human approval. The server cannot verify a conversation or trust capability declarations as proof of a click.
+- **Plain clients:** show `structuredContent.preview` and obtain explicit user approval before passing `structuredContent.confirmationToken` to `create-expense`. The client enforces human approval. The server cannot verify a conversation or trust capability declarations as proof of a click. The same preview payload, including `confirmationToken`, is serialized into the text content for hosts that do not forward `structuredContent` to the model, such as Gemini Connected Apps.
 
 Keep capabilities consistent across requests. Treat the token as sensitive: never print it in chat or logs. Clients without Apps support can expose it to their model. Grant `spliit:expenses:write` only to trusted hosts.
 

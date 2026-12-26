@@ -1,28 +1,9 @@
-Welcome to `vNEXT`! One or two sentences on what this release is about.
-
-## Highlights
-
-- Headline one
-
-### Headline one
-
-A short paragraph per headline, with a screenshot where it helps.
-
-![caption](./assets/next/shot.webp)
+Welcome to `vNEXT`: a patch that lets Gemini Apps commit an MCP expense preview after approval.
 
 ## What's Changed
 
-### 🚨 Breaking Changes
-
-Omit this section when there are none. Each entry names what breaks,
-who is affected, and the exact migration steps.
-
-### 🚀 Features
-
-- Short entry per user-facing change (`TBD` by @TBD)
-
 ### 🐛 Bug fixes
 
-- Short entry per fix (`TBD` by @TBD)
+- Spliit Cloud MCP preview tools now include the sealed confirmation token in text content for hosts that do not forward `structuredContent`, so Gemini Apps can create or update an expense after approval. (`TBD` by @TBD)
 
 **Full Changelog**: TBD
